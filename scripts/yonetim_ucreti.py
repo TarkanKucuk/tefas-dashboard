@@ -139,7 +139,7 @@ def fetch_management_fees(
             "applied_fee": _parse_turkish_decimal(fund.get("uygulananYu1Y")),
             "prospectus_fee": _parse_turkish_decimal(fund.get("fonIcTuzukYu1G")),
             "max_expense_ratio": _parse_turkish_decimal(fund.get("fonTopGiderKesoran")),
-            "annual_return": fund.get("yillikGetiri"),
+            "annual_return": _parse_turkish_decimal(fund.get("yillikGetiri")),
         })
 
     return pd.DataFrame(rows, columns=COLUMNS)
