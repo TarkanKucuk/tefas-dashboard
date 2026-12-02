@@ -36,7 +36,7 @@ def fetch_risk_values():
 
 
 def main():
-    from borsapy.tax import classify_fund_tax_category, get_withholding_tax_rate
+    from stopaj_tablosu import classify_fund_tax_category, get_withholding_tax_rate
     import borsapy as bp
 
     mapping = pd.read_excel(MAPPING_PATH)
