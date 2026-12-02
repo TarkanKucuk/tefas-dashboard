@@ -2,5 +2,10 @@ pytefas
 pandas
 openpyxl
 pyarrow
-borsapy
+# borsapy: 0.6.0'dan SONRAKİ her PyPI sürümü (0.6.5 .. güncel), kendi
+# bağımlılığı olan tradingview-screener>=3.0.0'ı istiyor; ama bu paket şu an
+# PyPI'dan pip ile kurulamıyor. Sabitlenmemiş halde pip her seferinde
+# 0.6.0'a kadar geri çekiliyor (yavaş + kırılgan). Zaten fiilen kullanılan
+# sürüm bu olduğu için doğrudan sabitliyoruz.
+borsapy==0.6.0
 tefasfon
