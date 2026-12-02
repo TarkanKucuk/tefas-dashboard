@@ -65,8 +65,8 @@ def _parse_turkish_decimal(value) -> float | None:
 def fetch_management_fees(
     fund_type: str = "YAT",
     founder: str | None = None,
-    timeout: float = 30.0,
-    max_retries: int = 3,
+    timeout: float = 60.0,
+    max_retries: int = 4,
 ) -> pd.DataFrame:
     """TEFAS'tan tüm fonların yönetim ücreti/gider oranı verisini çeker.
 
@@ -92,37 +92,55 @@ def fetch_management_fees(
 
     result_list = None
     son_hata = None
-    try:
-        with httpx.Client(timeout=timeout, headers=DEFAULT_HEADERS, verify=False) as client:
-            for deneme in range(max_retries):
-                if deneme > 0:
-                    bekleme = 20.0 if son_hata == "rate_limit" else 0.5 * (2 ** (deneme - 1))
-                    print(f"  [yonetim_ucreti] {bekleme:.0f}sn bekleyip tekrar deneniyor "
-                          f"({deneme + 1}/{max_retries})...")
-                    time.sleep(bekleme)
+    with httpx.Client(timeout=timeout, headers=DEFAULT_HEADERS, verify=False) as client:
+        for deneme in range(max_retries):
+            if deneme > 0:
+                # TEFAS ardışık isteklerde yavaşlıyor / 429 veriyor: uzun bekle
+                bekleme = 20.0 if son_hata in ("rate_limit", "zaman_asimi") else 2.0 * deneme
+                print(f"  [yonetim_ucreti] {bekleme:.0f}sn bekleyip tekrar deneniyor "
+                      f"({deneme + 1}/{max_retries})...")
+                time.sleep(bekleme)
 
+            try:
                 response = client.post(url, json=payload, headers=headers)
+            except httpx.TimeoutException as e:
+                son_hata = "zaman_asimi"
+                print(f"  [yonetim_ucreti] Zaman aşımı: {e!r}")
+                continue
+            except httpx.TransportError as e:
+                son_hata = "baglanti"
+                print(f"  [yonetim_ucreti] Bağlantı hatası: {e!r}")
+                continue
 
-                if response.status_code == 429:
-                    son_hata = "rate_limit"
-                    print("  [yonetim_ucreti] TEFAS rate limit (429), ~20sn bekleniyor...")
-                    continue
+            if response.status_code == 429:
+                son_hata = "rate_limit"
+                print("  [yonetim_ucreti] TEFAS rate limit (429).")
+                continue
+            if response.status_code >= 500:
+                son_hata = "sunucu"
+                print(f"  [yonetim_ucreti] TEFAS sunucu hatası (HTTP {response.status_code}).")
+                continue
 
+            try:
                 response.raise_for_status()
                 data = response.json()
+            except Exception as e:
+                son_hata = "gecersiz_yanit"
+                print(f"  [yonetim_ucreti] Geçersiz yanıt: {e!r}")
+                continue
 
-                if isinstance(data, dict):
-                    err_msg = data.get("errorMessage")
-                    if err_msg:
-                        print(f"  [yonetim_ucreti] TEFAS hata döndürdü: {err_msg}")
-                        return pd.DataFrame(columns=COLUMNS)
-                    result_list = data.get("resultList")
-                else:
-                    result_list = data
-                break
-    except Exception as e:
-        print(f"  [yonetim_ucreti] TEFAS isteği başarısız: {e}")
-        return pd.DataFrame(columns=COLUMNS)
+            if isinstance(data, dict):
+                err_msg = data.get("errorMessage")
+                if err_msg:
+                    print(f"  [yonetim_ucreti] TEFAS hata döndürdü: {err_msg}")
+                    return pd.DataFrame(columns=COLUMNS)
+                result_list = data.get("resultList")
+            else:
+                result_list = data
+            break
+        else:
+            print(f"  [yonetim_ucreti] {max_retries} denemenin hepsi başarısız (son hata: {son_hata}).")
+            return pd.DataFrame(columns=COLUMNS)
 
     if not result_list:
         return pd.DataFrame(columns=COLUMNS)
