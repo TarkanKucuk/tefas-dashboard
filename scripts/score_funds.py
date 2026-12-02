@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import os
+import traceback
 
 # ============================================================
 # TLREF (Borsa İstanbul TL Referans Faiz Endeksi) — Sharpe için risksiz oran.
@@ -269,6 +270,9 @@ function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxIn
 '''
 # ============================================================
 
+from piyasa_hesap import hesapla as piyasa_hesapla
+from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
+
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
 BENCHMARK_PATH = "benchmarklar.parquet"
@@ -286,6 +290,7 @@ LABEL_MAP = {'Skor_Momentum': 'Momentum', 'Skor_Getiri': 'Getiri',
 
 NAV_PAGES = [
     ('index.html', 'Hareketler'),
+    ('piyasa-gorunumu.html', '📊 Piyasa Görünümü'),
     ('fon-listeleme.html', 'Fon Listeleme'),
     ('favoriler.html', '★ Favorilerim'),
     ('portfoyum.html', '💼 Portföyüm'),
@@ -2367,6 +2372,20 @@ def write_fon_listeleme_page(anchor):
     print("Fon Listeleme sayfası oluşturuldu: docs/fon-listeleme.html")
 
 
+def write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor):
+    """Piyasa Görünümü sayfası. Bir hata olursa diğer sayfaların üretimini durdurmaz;
+    hata GitHub Actions'ta uyarı (warning) olarak görünür."""
+    try:
+        usd = None
+        if bench_df is not None and 'USD_Alis' in bench_df.columns:
+            usd = bench_df.set_index('Tarih')['USD_Alis']
+        sonuc = piyasa_hesapla(df, mapping, usd, acik_fon_kodlari)
+        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header)
+    except Exception as e:
+        traceback.print_exc()
+        print(f"::warning title=Piyasa Görünümü üretilemedi::{str(e)[:300]}")
+
+
 def main():
     df = pd.read_parquet(DATA_PATH)
     df['Tarih'] = pd.to_datetime(df['Tarih']).dt.normalize()
@@ -2423,6 +2442,7 @@ def main():
     write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
     write_fon_listeleme_page(anchor)
     write_category_summary(res, anchor)
+    write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)
     write_favoriler_page(anchor, guncel_risk_free)
     write_portfoyum_page(anchor, guncel_risk_free)
