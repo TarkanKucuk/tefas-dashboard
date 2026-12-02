@@ -8,6 +8,50 @@ MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
 RISK_DENEME = 3          # her fon tipi için en fazla kaç deneme
 RISK_BEKLEME_SN = 20     # denemeler arası bekleme (TEFAS zaman aşımı/rate limit için)
 
+KORUNACAK_KOLONLAR = [
+    "Risk_Degeri",
+    "Uygulanan_Yonetim_Ucreti_%", "Izahname_Yonetim_Ucreti_%",
+    "Maks_Toplam_Gider_Orani_%", "Yillik_Getiri_borsapy_%",
+]
+
+
+def eski_degerleri_koru(combined, eski_df, kolonlar=KORUNACAK_KOLONLAR):
+    """Yeni çekimde boş (NaN) gelen risk/yönetim ücreti değerlerini, önceki
+    parquet'te o fon için dolu bir değer varsa ondan geri doldurur.
+
+    Böylece TEFAS zaman aşımı/kesinti yüzünden bir kaynak tamamen veya kısmen
+    boş gelse bile daha önce elde edilmiş değerler silinmez. Yeni çekimde dolu
+    gelen değerler her zaman eskinin üzerine yazar (güncel veri önceliklidir).
+    Dönüş: (doldurulmuş df, {kolon: geri doldurulan fon sayısı})
+    """
+    if eski_df is None or eski_df.empty or "Fon Kodu" not in eski_df.columns:
+        return combined, {}
+
+    eski = eski_df.drop_duplicates(subset=["Fon Kodu"], keep="last").set_index("Fon Kodu")
+    out = combined.copy()
+    doldurulan = {}
+    for kol in kolonlar:
+        if kol not in out.columns or kol not in eski.columns:
+            continue
+        eski_deger = out["Fon Kodu"].map(eski[kol])
+        bos = out[kol].isna() & eski_deger.notna()
+        if bos.any():
+            out[kol] = out[kol].astype("float64")
+            out.loc[bos, kol] = pd.to_numeric(eski_deger[bos], errors="coerce")
+            doldurulan[kol] = int(bos.sum())
+    return out, doldurulan
+
+
+def eski_parquet_oku():
+    """Mevcut fon_bilgileri.parquet'i okur; yoksa/bozuksa None döner."""
+    if not os.path.exists(DATA_PATH):
+        return None
+    try:
+        return pd.read_parquet(DATA_PATH)
+    except Exception as e:
+        print(f"UYARI: Mevcut {DATA_PATH} okunamadı, eski değerler korunamayacak: {e}")
+        return None
+
 
 def fetch_risk_values():
     """TEFAS'tan tüm fonların risk değerlerini çeker (1-7 arası)."""
@@ -49,6 +93,8 @@ def fetch_risk_values():
 def main():
     from stopaj_tablosu import classify_fund_tax_category, get_withholding_tax_rate
     from yonetim_ucreti import fetch_management_fees
+
+    eski_df = eski_parquet_oku()  # TEFAS boş dönerse eski değerleri korumak için
 
     mapping = pd.read_excel(MAPPING_PATH)
 
@@ -97,6 +143,11 @@ def main():
     # Tümünü birleştir
     combined = stopaj_df.merge(risk_df, on="Fon Kodu", how="left")
     combined = combined.merge(fees_df, on="Fon Kodu", how="left")
+
+    combined, doldurulan = eski_degerleri_koru(combined, eski_df)
+    if doldurulan:
+        print("Yeni çekimde boş gelen değerler önceki kayıtlardan korundu: "
+              + ", ".join(f"{k}: {v} fon" for k, v in doldurulan.items()))
     combined.to_parquet(DATA_PATH, index=False)
     print(f"fon_bilgileri.parquet güncellendi. {len(combined)} fon işlendi, "
           f"{combined['Risk_Degeri'].notna().sum()} fon için risk değeri, "
