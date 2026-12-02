@@ -37,7 +37,7 @@ def fetch_risk_values():
 
 def main():
     from stopaj_tablosu import classify_fund_tax_category, get_withholding_tax_rate
-    import borsapy as bp
+    from yonetim_ucreti import fetch_management_fees
 
     mapping = pd.read_excel(MAPPING_PATH)
 
@@ -65,7 +65,9 @@ def main():
 
     # Yönetim ücreti
     try:
-        fees_df = bp.management_fees()
+        fees_df = fetch_management_fees()
+        if fees_df.empty:
+            print("UYARI: TEFAS'tan yönetim ücreti verisi boş geldi (istek başarısız olmuş olabilir).")
         fees_df = fees_df.rename(columns={
             "fund_code": "Fon Kodu",
             "applied_fee": "Uygulanan_Yonetim_Ucreti_%",
