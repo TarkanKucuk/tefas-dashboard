@@ -1,9 +1,12 @@
 import pandas as pd
 from datetime import date
 import os
+import time
 
 DATA_PATH = "fon_bilgileri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
+RISK_DENEME = 3          # her fon tipi için en fazla kaç deneme
+RISK_BEKLEME_SN = 20     # denemeler arası bekleme (TEFAS zaman aşımı/rate limit için)
 
 
 def fetch_risk_values():
@@ -14,8 +17,16 @@ def fetch_risk_values():
     fund_types = ["SEC", "PEN", "ETF", "RE", "VC"]
 
     for ft in fund_types:
+        df = None
+        for deneme in range(1, RISK_DENEME + 1):
+            try:
+                df = get_returns(fund_type=ft, basis="RB")
+                break
+            except Exception as e:
+                print(f"  ❌ {ft} hata (deneme {deneme}/{RISK_DENEME}): {e}")
+                if deneme < RISK_DENEME:
+                    time.sleep(RISK_BEKLEME_SN)
         try:
-            df = get_returns(fund_type=ft, basis="RB")
             if df is not None and not df.empty and "riskDegeri" in df.columns:
                 sub = df[["fonKodu", "riskDegeri"]].copy()
                 sub = sub.rename(columns={"fonKodu": "Fon Kodu", "riskDegeri": "Risk_Degeri"})
@@ -58,12 +69,8 @@ def main():
 
     stopaj_df = pd.DataFrame(kayitlar)
 
-    # --- RİSK DEĞERİNİ ÇEK ---
-    print("TEFAS'tan risk değerleri çekiliyor...")
-    risk_df = fetch_risk_values()
-    print(f"Toplam {len(risk_df)} fon için risk değeri alındı.")
-
-    # Yönetim ücreti
+    # Yönetim ücreti (TEFAS'a ilk istek olarak atılıyor: risk çağrılarından sonra
+    # TEFAS yavaşlayıp zaman aşımı verdiği için önce bunu çekiyoruz)
     try:
         fees_df = fetch_management_fees()
         if fees_df.empty:
@@ -81,6 +88,11 @@ def main():
         print("Yönetim ücreti verisi çekilemedi:", e)
         fees_df = pd.DataFrame(columns=["Fon Kodu", "Uygulanan_Yonetim_Ucreti_%", "Izahname_Yonetim_Ucreti_%",
                                          "Maks_Toplam_Gider_Orani_%", "Yillik_Getiri_borsapy_%"])
+
+    # --- RİSK DEĞERİNİ ÇEK ---
+    print("TEFAS'tan risk değerleri çekiliyor...")
+    risk_df = fetch_risk_values()
+    print(f"Toplam {len(risk_df)} fon için risk değeri alındı.")
 
     # Tümünü birleştir
     combined = stopaj_df.merge(risk_df, on="Fon Kodu", how="left")
