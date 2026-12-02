@@ -8,28 +8,31 @@ aynı mantıkla yeniden yazılmış, bağımsız bir sürümüdür
 NEDEN AYRI BİR DOSYA?
 ----------------------
 `scripts/stopaj_tablosu.py` dosyasındaki açıklamayla aynı sebep: borsapy'nin
-PyPI'daki 0.6.0'dan SONRAKİ hiçbir sürümü şu an pip ile kurulamıyor
-(kendi bağımlılığı olan tradingview-screener>=3.0.0 artık PyPI'dan
-çözülemiyor). GitHub Actions'ta fiilen kurulan sürüm olan 0.6.0'da ise
-`management_fees()` fonksiyonu hiç yok (daha sonraki bir sürümde eklenmiş).
-Bu yüzden script'teki `bp.management_fees()` çağrısı sessizce
-"module 'borsapy' has no attribute 'management_fees'" hatasıyla
-başarısız oluyor (try/except içinde olduğu için script çökmüyor ama
-Yönetim ücreti sütunları hep boş kalıyor).
+PyPI'daki 0.6.0'dan SONRAKİ hiçbir sürümü şu an pip ile kurulamıyor (kendi
+bağımlılığı olan tradingview-screener>=3.0.0 artık PyPI'dan çözülemiyor).
+GitHub Actions'ta fiilen kurulan sürüm olan 0.6.0'da ise `management_fees()`
+fonksiyonu hiç yok.
 
-Bu fonksiyon TEFAS'ın "Fon Karşılaştırma" sayfasının kullandığı genel
-(fon koduna özel olmayan, tüm fonları tek seferde döndüren)
-BindComparisonManagementFees uç noktasına basit bir POST isteği atıyor.
+NOT (2. bulgu): borsapy'nin PyPI'daki 0.7.5-0.11.0 sürümlerindeki ESKİ
+`get_management_fees()` kodu, TEFAS'ın ESKİ (`/api/DB/BindComparisonManagementFees`)
+uç noktasını kullanıyordu — bu da artık 404 dönüyor, çünkü TEFAS 2025'te API'sini
+tamamen yeniledi (yeni taban: `/api/funds/...`, JSON gövdeli, camelCase alan
+adlarıyla). Bunu borsapy'nin GitHub'daki (henüz PyPI'a yayınlanmamış) GÜNCEL
+ana koduna bakarak doğruladım: orada endpoint `fonYonetimBazliBilgiGetir`
+olarak düzeltilmiş. Bu dosya, o güncel/doğru mantığı kullanıyor.
+
 Sadece `httpx` (zaten kurulu) + `pandas` kullanıyor, borsapy'nin ağır
 bağımlılıklarına ihtiyaç duymuyor.
 """
 
 from __future__ import annotations
 
+import time
+
 import httpx
 import pandas as pd
 
-BASE_URL = "https://www.tefas.gov.tr/api/DB"
+BASE_URL = "https://www.tefas.gov.tr/api/funds"
 
 DEFAULT_HEADERS = {
     "User-Agent": (
@@ -39,6 +42,11 @@ DEFAULT_HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
+
+COLUMNS = [
+    "fund_code", "name", "fund_category", "founder_code",
+    "applied_fee", "prospectus_fee", "max_expense_ratio", "annual_return",
+]
 
 
 def _parse_turkish_decimal(value) -> float | None:
@@ -58,6 +66,7 @@ def fetch_management_fees(
     fund_type: str = "YAT",
     founder: str | None = None,
     timeout: float = 30.0,
+    max_retries: int = 3,
 ) -> pd.DataFrame:
     """TEFAS'tan tüm fonların yönetim ücreti/gider oranı verisini çeker.
 
@@ -65,6 +74,7 @@ def fetch_management_fees(
         fund_type: "YAT" (Yatırım Fonları, varsayılan) veya "EMK" (Emeklilik Fonları).
         founder: Kurucu şirket kodu ile filtreleme (örn. "AKP"). None ise tümü.
         timeout: HTTP isteği zaman aşımı (saniye).
+        max_retries: Geçici hatalarda (ör. 429) kaç kez tekrar denensin.
 
     Returns:
         Kolonlar: fund_code, name, fund_category, founder_code,
@@ -72,54 +82,64 @@ def fetch_management_fees(
         İstek başarısız olursa veya veri boşsa, bu kolonlara sahip boş bir
         DataFrame döner (script'i çökertmemek için).
     """
-    columns = [
-        "fund_code", "name", "fund_category", "founder_code",
-        "applied_fee", "prospectus_fee", "max_expense_ratio", "annual_return",
-    ]
-
-    url = f"{BASE_URL}/BindComparisonManagementFees"
-    data = {
-        "fontip": fund_type,
-        "sfontur": "",
-        "kurucukod": founder or "",
-        "fongrup": "",
-        "fonturkod": "",
-        "fonunvantip": "",
-        "islemdurum": "1",
-    }
+    url = f"{BASE_URL}/fonYonetimBazliBilgiGetir"
+    payload = {"fonTipi": fund_type, "dil": "TR"}
     headers = {
-        "Accept": "application/json, text/javascript, */*; q=0.01",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "Origin": "https://www.tefas.gov.tr",
-        "Referer": "https://www.tefas.gov.tr/FonKarsilastirma.aspx",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
         "User-Agent": DEFAULT_HEADERS["User-Agent"],
-        "X-Requested-With": "XMLHttpRequest",
     }
 
+    result_list = None
+    son_hata = None
     try:
         with httpx.Client(timeout=timeout, headers=DEFAULT_HEADERS, verify=False) as client:
-            response = client.post(url, data=data, headers=headers)
-            response.raise_for_status()
-            result = response.json()
+            for deneme in range(max_retries):
+                if deneme > 0:
+                    bekleme = 20.0 if son_hata == "rate_limit" else 0.5 * (2 ** (deneme - 1))
+                    print(f"  [yonetim_ucreti] {bekleme:.0f}sn bekleyip tekrar deneniyor "
+                          f"({deneme + 1}/{max_retries})...")
+                    time.sleep(bekleme)
+
+                response = client.post(url, json=payload, headers=headers)
+
+                if response.status_code == 429:
+                    son_hata = "rate_limit"
+                    print("  [yonetim_ucreti] TEFAS rate limit (429), ~20sn bekleniyor...")
+                    continue
+
+                response.raise_for_status()
+                data = response.json()
+
+                if isinstance(data, dict):
+                    err_msg = data.get("errorMessage")
+                    if err_msg:
+                        print(f"  [yonetim_ucreti] TEFAS hata döndürdü: {err_msg}")
+                        return pd.DataFrame(columns=COLUMNS)
+                    result_list = data.get("resultList")
+                else:
+                    result_list = data
+                break
     except Exception as e:
         print(f"  [yonetim_ucreti] TEFAS isteği başarısız: {e}")
-        return pd.DataFrame(columns=columns)
+        return pd.DataFrame(columns=COLUMNS)
 
-    all_funds = result.get("data", []) if isinstance(result, dict) else result
-    if not all_funds:
-        return pd.DataFrame(columns=columns)
+    if not result_list:
+        return pd.DataFrame(columns=COLUMNS)
 
     rows = []
-    for fund in all_funds:
+    for fund in result_list:
+        if founder and fund.get("kurucuKod", "") != founder:
+            continue
         rows.append({
-            "fund_code": fund.get("FONKODU", ""),
-            "name": fund.get("FONUNVAN", ""),
-            "fund_category": fund.get("FONTURACIKLAMA", ""),
-            "founder_code": fund.get("KURUCUKODU", ""),
-            "applied_fee": _parse_turkish_decimal(fund.get("UYGULANANYU1Y")),
-            "prospectus_fee": _parse_turkish_decimal(fund.get("FONICTUZUKYU1G")),
-            "max_expense_ratio": _parse_turkish_decimal(fund.get("FONTOPGIDERKESORAN")),
-            "annual_return": fund.get("YILLIKGETIRI"),
+            "fund_code": fund.get("fonKodu", ""),
+            "name": fund.get("fonUnvan", ""),
+            "fund_category": fund.get("fonTurAciklama", ""),
+            "founder_code": fund.get("kurucuKod", ""),
+            "applied_fee": _parse_turkish_decimal(fund.get("uygulananYu1Y")),
+            "prospectus_fee": _parse_turkish_decimal(fund.get("fonIcTuzukYu1G")),
+            "max_expense_ratio": _parse_turkish_decimal(fund.get("fonTopGiderKesoran")),
+            "annual_return": fund.get("yillikGetiri"),
         })
 
-    return pd.DataFrame(rows, columns=columns)
+    return pd.DataFrame(rows, columns=COLUMNS)
