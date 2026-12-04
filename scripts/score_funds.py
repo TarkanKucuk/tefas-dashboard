@@ -272,6 +272,7 @@ function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxIn
 
 from piyasa_hesap import hesapla as piyasa_hesapla
 from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
+from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
@@ -1839,6 +1840,7 @@ function recalcAndRender() {{
         document.getElementById('pf-empty').style.display = 'block';
         document.getElementById('pf-body').style.display = 'none';
         document.getElementById('pf-summary-wrap').style.display = 'none';
+        if (window.fonOzetYayinla) window.fonOzetYayinla(0, 0);
         return;
     }}
     document.getElementById('pf-empty').style.display = 'none';
@@ -1885,6 +1887,7 @@ function recalcAndRender() {{
     renderAllocChart(weightedAllocation(portfoy));
     renderRiskGauge(weightedRisk(portfoy));
     renderDailyPnlChart(portfoy);
+    if (window.fonOzetYayinla) window.fonOzetYayinla(toplamBugunTL, toplamDunTL);
 }}
 
 function render() {{
@@ -1940,6 +1943,7 @@ fetch('data/fon-kartlari/_index.json').then(r => r.ok ? r.json() : []).then(inde
 }}).catch(() => {{}});
 </script>"""
 
+    body = portfoy_varliklar_entegre(body)
     with open("docs/portfoyum.html", "w", encoding="utf-8") as f:
         f.write(page_shell("FONLARCA — Portföyüm", "portfoyum.html", body))
     print("Portföyüm sayfası oluşturuldu: docs/portfoyum.html")
