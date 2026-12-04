@@ -44,7 +44,11 @@ CSS = """
 .vk-in, .vk-sel { background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px;
     padding:4px 6px; font-size:13px; font-family:inherit; }
 .vk-in { width:96px; } .vk-in.w-s { width:70px; } .vk-in.w-m { width:120px; } .vk-in.w-l { width:150px; }
-.vk-in[type=date] { width:132px; }
+.vk-tw { position:relative; display:inline-flex; align-items:center; gap:3px; }
+.vk-in.vk-tarih { width:92px; }
+.vk-in.vk-bad { border-color:#e5484d; }
+.vk-cal { background:none; border:none; cursor:pointer; font-size:14px; padding:0 2px; color:var(--muted, #8a97a8); }
+.vk-cal-i { position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
 .vk-in:disabled { opacity:.35; }
 .vk-table td, .vk-table th { white-space:nowrap; }
 .vk-table td.n { text-align:right; font-variant-numeric:tabular-nums; }
@@ -403,7 +407,17 @@ const trTarih = s => { if (!s) return ''; const p = s.split('-'); return p[2] + 
 
 // ============================================================ TABLO İSKELETLERİ
 const SAYISAL = ['ana', 'faiz', 'stopaj', 'nominal', 'odenen', 'kupon', 'adet', 'maliyet'];
-const inp = (f, v, cls, ph, tip) => '<input class="vk-in ' + (cls || '') + '" data-f="' + f + '" type="' + (tip || 'text') + '" value="' + kapat(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + (tip === 'date' ? '' : ' inputmode="' + (SAYISAL.indexOf(f) >= 0 ? 'decimal' : 'text') + '"') + '>';
+const tarihInp = (f, v) => '<span class="vk-tw"><input class="vk-in vk-tarih" data-f="' + f + '" type="text" inputmode="numeric" maxlength="10" placeholder="gg.aa.yyyy" value="' + kapat(trTarih(v)) + '"><button type="button" class="vk-cal" data-cal="1" tabindex="-1" title="Takvimden seç">📅</button><input type="date" class="vk-cal-i" tabindex="-1" aria-hidden="true"></span>';
+function tarihCoz(t) {
+    t = String(t || '').trim(); if (!t) return '';
+    let m = t.match(/^(\d{1,2})[.\/\-](\d{1,2})[.\/\-](\d{4})$/) || t.match(/^(\d{2})(\d{2})(\d{4})$/);
+    if (!m) return null;
+    const g = +m[1], a = +m[2], y = +m[3];
+    if (y < 1990 || y > 2100 || a < 1 || a > 12 || g < 1) return null;
+    if (g > new Date(Date.UTC(y, a, 0)).getUTCDate()) return null;
+    return y + '-' + String(a).padStart(2, '0') + '-' + String(g).padStart(2, '0');
+}
+const inp = (f, v, cls, ph, tip) => tip === 'date' ? tarihInp(f, v) : '<input class="vk-in ' + (cls || '') + '" data-f="' + f + '" type="' + (tip || 'text') + '" value="' + kapat(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + (tip === 'date' ? '' : ' inputmode="' + (SAYISAL.indexOf(f) >= 0 ? 'decimal' : 'text') + '"') + '>';
 const paraSec = v => '<select class="vk-sel" data-f="para">' + ['TL', 'USD', 'EUR'].map(p => '<option value="' + p + '"' + (v === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
 const c = k => '<td class="n" data-h="' + k + '">—</td>';
 const sil = '<td><button class="vk-x" data-sil="1">Kaldır</button></td>';
@@ -592,9 +606,22 @@ document.querySelectorAll('[data-ekle]').forEach(b => b.addEventListener('click'
 ['mevduat', 'tahvil', 'yerli', 'yabanci'].forEach(sekme => {
     const el = document.getElementById('vk-tablo-' + sekme);
     el.addEventListener('change', e => {
+        if (e.target.classList.contains('vk-cal-i')) {
+            const t = e.target.closest('.vk-tw').querySelector('.vk-tarih');
+            t.value = e.target.value ? trTarih(e.target.value) : '';
+            t.dispatchEvent(new Event('change', { bubbles: true }));
+            return;
+        }
         const tr = e.target.closest('tr[data-id]'); const f = e.target.dataset.f; if (!tr || !f) return;
         const r = S[sekme].find(x => x.id === tr.dataset.id); if (!r) return;
         let v = e.target.value;
+        if (e.target.classList.contains('vk-tarih')) {
+            const iso = tarihCoz(v);
+            e.target.classList.toggle('vk-bad', iso === null);
+            e.target.title = iso === null ? 'Tarihi gg.aa.yyyy biçiminde yazın (örn. 04.12.2026)' : '';
+            v = iso === null ? '' : iso;
+            if (iso) e.target.value = trTarih(iso);
+        }
         if (f === 'kod') { v = v.trim().toUpperCase(); e.target.value = v; }
         r[f] = v;
         if (sekme === 'tahvil' && f === 'tur') {
@@ -603,7 +630,22 @@ document.querySelectorAll('[data-ekle]').forEach(b => b.addEventListener('click'
         }
         kaydet(); hesaplariGuncelle(sekme); ozetGuncelle();
     });
+    el.addEventListener('input', e => {
+        if (!e.target.classList.contains('vk-tarih')) return;
+        const x = e.target.value;
+        if (/[^\d.]/.test(x)) return;
+        for (let i = 0; i < x.length; i++) if (x[i] === '.' && i !== 2 && i !== 5) return;   // ayraç elle yazıldıysa karışma
+        const d = x.replace(/\./g, '').slice(0, 8);
+        e.target.value = d.length <= 2 ? d : d.length <= 4 ? d.slice(0, 2) + '.' + d.slice(2) : d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
+    });
     el.addEventListener('click', e => {
+        const cb = e.target.closest('[data-cal]');
+        if (cb) {
+            const w = cb.closest('.vk-tw'), t = w.querySelector('.vk-tarih'), ci = w.querySelector('.vk-cal-i');
+            ci.value = tarihCoz(t.value) || '';
+            try { if (ci.showPicker) ci.showPicker(); else ci.click(); } catch (er) { t.focus(); }
+            return;
+        }
         const b = e.target.closest('[data-sil]'); if (!b) return;
         const tr = b.closest('tr[data-id]'); S[sekme] = S[sekme].filter(x => x.id !== tr.dataset.id);
         kaydet(); tabloCiz(sekme); ozetGuncelle();
