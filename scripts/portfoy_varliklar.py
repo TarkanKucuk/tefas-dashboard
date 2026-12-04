@@ -350,6 +350,26 @@ let FON = null;            // {bugun, dun}  (mevcut fon bölümünden gelir)
 let KUR = {};              // {USD, EUR}
 let FIYAT = { yerli: {}, yabanci: {} };
 let FIYAT_META = {};
+const LIVE = { yerli: {}, yabanci: {} };           // canlı sorgu (Cloudflare Worker) sonuçları
+const ARANIYOR = {}, HATA = {}, DENENDI = {};
+const fiyatBul = (sekme, kod) => FIYAT[sekme][kod] || LIVE[sekme][kod];
+const fiyatBirlesik = () => ({ yerli: Object.assign({}, LIVE.yerli, FIYAT.yerli), yabanci: Object.assign({}, LIVE.yabanci, FIYAT.yabanci) });
+
+// Günlük kayıtta olmayan bir sembol yazılınca Worker'dan (/api/fiyat) anında sorgulanır.
+function canliAra(sekme, kod) {
+    const k = sekme + ':' + kod;
+    if (DENENDI[k]) return;
+    DENENDI[k] = true; ARANIYOR[k] = true;
+    const bitir = () => { delete ARANIYOR[k]; hesaplariGuncelle(sekme); ozetGuncelle(); setTimeout(() => { delete DENENDI[k]; }, 30000); };
+    fetch('api/fiyat?tip=' + sekme + '&kod=' + encodeURIComponent(kod))
+        .then(r => r.json().then(j => ({ ok: r.ok, st: r.status, j: j })).catch(() => ({ ok: false, st: r.status, j: null })))
+        .then(x => {
+            if (x.ok && x.j && x.j.kapanis != null) LIVE[sekme][kod] = Object.assign({}, x.j, { canli: true });
+            else HATA[k] = (x.j && x.j.hata) ? x.j.hata : (x.st === 404 ? 'Canlı fiyat sorgusu bu adreste çalışmıyor' : 'Fiyat alınamadı');
+            bitir();
+        })
+        .catch(() => { HATA[k] = 'Fiyat alınamadı (bağlantı hatası)'; bitir(); });
+}
 const BUGUN = H.yerelBugun();
 
 function yukle() {
@@ -436,7 +456,7 @@ function hesaplariGuncelle(sekme) {
     const alt = document.getElementById('vk-alt-' + sekme);
     const toplam = { TL: {}, USD: {}, EUR: {} };
     const topla = (pb, k, v) => { if (v != null && !isNaN(v)) toplam[pb][k] = (toplam[pb][k] || 0) + v; };
-    let eksikFiyat = 0;
+    let eksikFiyat = 0, canliVar = false;
 
     S[sekme].forEach(r => {
         const tr = el.querySelector('tr[data-id="' + r.id + '"]'); if (!tr) return;
@@ -463,11 +483,15 @@ function hesaplariGuncelle(sekme) {
             } else ['alisFiyat', 'kalan', 'brutKazanc', 'stopaj', 'net', 'vadeSonuNet', 'basit', 'bilesik', 'guncel'].forEach(k => set(tr, k, '—'));
         } else {
             const kod = (r.kod || '').trim().toUpperCase();
-            const f = (FIYAT[sekme] || {})[kod];
+            const f = kod ? fiyatBul(sekme, kod) : null;
             const pb = sekme === 'yerli' ? 'TL' : 'USD';
-            set(tr, 'ad', f ? kapat(f.ad || kod) : (kod ? '<span style="color:var(--ink-dim)">Fiyat listesinde yok</span>' : '—'));
+            if (kod && !f) canliAra(sekme, kod);
+            const k = sekme + ':' + kod;
+            const durum = ARANIYOR[k] ? 'Fiyat aranıyor…' : (HATA[k] || 'Fiyat bulunamadı');
+            set(tr, 'ad', f ? kapat(f.ad || kod) : (kod ? '<span style="color:var(--ink-dim)">' + kapat(durum) + '</span>' : '—'));
             const h = H.hisseHesapla(r, f);
-            if (kod && !f) eksikFiyat++;
+            if (f && f.canli) canliVar = true;
+            if (kod && !f && !ARANIYOR[k]) eksikFiyat++;
             if (h && f && h.kap != null) {
                 set(tr, 'kap', fmt(h.kap, 2) + (f.tarih ? ' <span style="color:var(--ink-dim); font-size:11px;">' + trTarih(f.tarih) + '</span>' : ''));
                 set(tr, 'deger', '<b>' + fmt(h.deger, 2) + '</b>');
@@ -499,8 +523,9 @@ function hesaplariGuncelle(sekme) {
     let ek = '';
     if (sekme === 'yerli' || sekme === 'yabanci') {
         const m = FIYAT_META[sekme];
-        ek = m && m.tarih ? '<br>Fiyatlar: ' + trTarih(m.tarih) + ' kapanışı' + (m.guncelleme ? ' (son güncelleme: ' + m.guncelleme + ')' : '') + '.' : '<br>Fiyat dosyası henüz yok; günlük çalışma bittikten sonra fiyatlar görünür.';
-        if (eksikFiyat && m && m.tarih) ek += '<br>⚠ ' + eksikFiyat + ' sembol için fiyat yok. Sembolü <code>portfoy_semboller.txt</code> dosyasına eklerseniz sonraki günlük çalışmada gelir.';
+        if (m && m.tarih) ek = '<br>Günlük kayıt: ' + trTarih(m.tarih) + ' kapanışı' + (m.guncelleme ? ' (son güncelleme: ' + m.guncelleme + ')' : '') + '.';
+        if (canliVar) ek += '<br>Günlük kayıtta olmayan semboller yazıldığı anda sorgulanır; fiyatın tarihi satırda görünür.' + (sekme === 'yabanci' ? '' : ' (Tarihi görünmeyen fiyatlar, seans saatlerine göre hesaplanmış son tamamlanmış kapanıştır.)');
+        if (eksikFiyat) ek += '<br>⚠ ' + eksikFiyat + ' sembol için fiyat bulunamadı. Kodu kontrol edin.';
     }
     alt.innerHTML = satirlar.join('<br>') + ek;
 }
@@ -526,7 +551,7 @@ function pasta(mevcut, canvasId, etiketler, degerler, toplamTL) {
 }
 
 function ozetGuncelle() {
-    const T = H.toplamHesapla(S, FON, KUR, FIYAT, BUGUN);
+    const T = H.toplamHesapla(S, FON, KUR, fiyatBirlesik(), BUGUN);
     const q = id => document.getElementById(id);
     q('vk-t-tl').textContent = para(T.toplamTL, 'TL', 0);
     q('vk-t-usd').textContent = T.toplamUSD != null ? para(T.toplamUSD, 'USD', 0) : '—';
