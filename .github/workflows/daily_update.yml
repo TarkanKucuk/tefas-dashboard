@@ -32,6 +32,11 @@ jobs:
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python scripts/update_benchmarks.py
+      - name: Hisse fiyatlarini guncelle (Portfoyum - yerli ve yabanci hisse)
+        continue-on-error: true
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python scripts/update_piyasa_fiyatlari.py
       - name: Fon bilgilerini guncelle (stopaj/yonetim ucreti)
         run: python scripts/update_fon_bilgileri.py
       - name: TEFAS'a acik fon listesini guncelle
