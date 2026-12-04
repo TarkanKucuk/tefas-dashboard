@@ -1,0 +1,19 @@
+name: TEST - Hisse Kaynaklari
+on:
+  workflow_dispatch: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bagimliliklari kur
+        run: |
+          pip install requests pandas
+          pip install borsapy==0.6.0 || echo "borsapy kurulamadi"
+      - name: Hisse kaynaklarini test et
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python test_hisse_kaynaklari.py
