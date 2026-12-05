@@ -117,7 +117,7 @@ HTML_ALT = """
 <div id="sek-tahvil" class="vk-sek" style="display:none;">
   <div class="card">
     <h2 style="color:var(--teal-bright); margin-top:0;">📜 Tahvil / Bono</h2>
-    <p class="vk-not">Alışta ödediğiniz toplam tutarı (aracı kurumun işlem onayında yazan tutar) ve nominal değeri girin.
+    <p class="vk-not">Şu üç bilgiden herhangi ikisini girmeniz yeter, üçüncüsü hesaplanır: nominal (adet), ödediğiniz toplam tutar (aracı kurumun işlem onayında yazan tutar), ortalama maliyet (100 nominal başına fiyat, örn. 96,8666).
         Kuponlu tahvilde yıllık kupon oranını ve kupon sıklığını da girin. Hesaplar, vadeye kadar elde tutulacağı varsayımıyla
         yapılır; "tahakkuk değeri", maliyetten vade sonuna doğrusal ilerleyen değerdir (piyasa fiyatı değildir).
         Stopaj oranı alış tarihine göre seçilir, farklıysa kendiniz yazabilirsiniz.</p>
@@ -247,8 +247,18 @@ H.kuponTarihleri = (alis, vade, sik) => {
     }
     return out.reverse();
 };
+// Nominal (adet), ödenen tutar, ort. maliyet (100 nominal başına fiyat): herhangi ikisi yeter, üçüncüsü türetilir.
+H.tahvilTutarlar = r => {
+    let nominal = H.sayi(r.nominal), odenen = H.sayi(r.odenen), maliyet = H.sayi(r.maliyet);
+    const var_ = x => x != null && x > 0;
+    if (!var_(nominal)) nominal = null; if (!var_(odenen)) odenen = null; if (!var_(maliyet)) maliyet = null;
+    if (nominal != null && odenen != null) maliyet = odenen / nominal * 100;
+    else if (nominal != null && maliyet != null) odenen = nominal * maliyet / 100;
+    else if (odenen != null && maliyet != null) nominal = odenen / maliyet * 100;
+    return { nominal, odenen, maliyet };
+};
 H.tahvilHesapla = (r, bugun) => {
-    const nominal = H.sayi(r.nominal), odenen = H.sayi(r.odenen);
+    const tt = H.tahvilTutarlar(r), nominal = tt.nominal, odenen = tt.odenen;
     if (!(nominal > 0) || !(odenen > 0) || !H.tarihGecerli(r.alis) || !H.tarihGecerli(r.vade)) return null;
     const gun = H.gunFarki(r.alis, r.vade);
     if (gun <= 0) return null;
@@ -270,7 +280,7 @@ H.tahvilHesapla = (r, bugun) => {
     const getiri = net / odenen;
     const gecen = Math.min(Math.max(H.gunFarki(r.alis, bugun), 0), gun);
     return {
-        alisFiyat: odenen / nominal * 100, gun, oran, otomatik, kuponSayisi: kuponlar.length, toplamKupon,
+        nominal, odenen, alisFiyat: odenen / nominal * 100, gun, oran, otomatik, kuponSayisi: kuponlar.length, toplamKupon,
         brutKazanc, stopaj, net,
         vadeSonuNet: nominal + toplamKupon - stopaj,
         basit: getiri * 365 / gun * 100,
@@ -311,7 +321,15 @@ H.toplamHesapla = (S, fon, kur, fiyat, bugun) => {
         if (tl == null) { if (eksik.indexOf(pb) < 0) eksik.push(pb); return; }
         sinif[snf] += tl; para[pb] += tutar; paraTL[pb] += tl;
     };
-    if (fon) { ekle('fon', fon.bugun, 'TL'); gunluk += (fon.bugun - fon.dun) || 0; }
+    if (fon) {
+        // Döviz fonlarının (TL değeri) kısmı, kur varsa kendi para cinsinde gösterilir; toplam TL değişmez.
+        let tlKalan = fon.bugun;
+        ['USD', 'EUR'].forEach(pb => {
+            const dv = fon.doviz && fon.doviz[pb];
+            if (dv && dv.bugun > 0 && kur && kur[pb] > 0) { ekle('fon', dv.bugun / kur[pb], pb); tlKalan -= dv.bugun; }
+        });
+        ekle('fon', tlKalan, 'TL'); gunluk += (fon.bugun - fon.dun) || 0;
+    }
     (S.mevduat || []).forEach(r => {
         const h = H.mevduatHesapla(r, bugun); if (!h) return;
         ekle('mevduat', h.guncel, r.para);
@@ -387,7 +405,7 @@ const yeniId = () => Math.random().toString(36).slice(2, 10);
 
 const VARSAYILAN = {
     mevduat: () => ({ id: yeniId(), ana: '', para: 'TL', faiz: '', bas: '', bit: '', stopaj: '' }),
-    tahvil: () => ({ id: yeniId(), tur: 'iskontolu', ad: '', para: 'TL', nominal: '', odenen: '', alis: '', vade: '', kupon: '', sik: '2', stopaj: '' }),
+    tahvil: () => ({ id: yeniId(), tur: 'iskontolu', ad: '', para: 'TL', nominal: '', odenen: '', maliyet: '', alis: '', vade: '', kupon: '', sik: '2', stopaj: '' }),
     yerli: () => ({ id: yeniId(), kod: '', adet: '', maliyet: '' }),
     yabanci: () => ({ id: yeniId(), kod: '', adet: '', maliyet: '' }),
 };
@@ -430,16 +448,16 @@ const TABLOLAR = {
             '<td>' + inp('stopaj', r.stopaj, 'w-s', 'otomatik') + '</td>' + c('gun') + c('brut') + c('stopaj') + c('net') + c('vadeSonu') + c('guncel') + c('kalan') + sil,
     },
     tahvil: {
-        baslik: ['Tür', 'Ad / ISIN', 'Para', 'Nominal', 'Ödenen Tutar', 'Alış Tarihi', 'Vade Tarihi', 'Kupon % (yıllık)', 'Kupon Sıklığı', 'Stopaj %',
-            'Alış Fiyatı (100 nom.)', 'Vadeye Kalan Gün', 'Brüt Kazanç', 'Stopaj', 'Net Kazanç', 'Vade Sonu Net Geri Dönüş', 'Net Yıllık Basit %', 'Net Yıllık Bileşik %', 'Tahakkuk Değeri', ''],
+        baslik: ['Tür', 'Ad / ISIN', 'Para', 'Nominal / Adet', 'Ödenen Tutar', 'Ort. Maliyet (100 nom.)', 'Alış Tarihi', 'Vade Tarihi', 'Kupon % (yıllık)', 'Kupon Sıklığı', 'Stopaj %',
+            'Vadeye Kalan Gün', 'Brüt Kazanç', 'Stopaj', 'Net Kazanç', 'Vade Sonu Net Geri Dönüş', 'Net Yıllık Basit %', 'Net Yıllık Bileşik %', 'Tahakkuk Değeri', ''],
         satir: r => '<td><select class="vk-sel" data-f="tur"><option value="iskontolu"' + (r.tur === 'iskontolu' ? ' selected' : '') + '>İskontolu bono</option><option value="kuponlu"' + (r.tur === 'kuponlu' ? ' selected' : '') + '>Kuponlu tahvil</option></select></td>' +
             '<td>' + inp('ad', r.ad, 'w-l', 'örn. TRB170327T15') + '</td><td>' + paraSec(r.para) + '</td>' +
-            '<td>' + inp('nominal', r.nominal, 'w-m', '0') + '</td><td>' + inp('odenen', r.odenen, 'w-m', '0') + '</td>' +
+            '<td>' + inp('nominal', r.nominal, 'w-m', '0') + '</td><td>' + inp('odenen', r.odenen, 'w-m', '0') + '</td><td>' + inp('maliyet', r.maliyet, 'w-m', 'örn. 96,8666') + '</td>' +
             '<td>' + inp('alis', r.alis, '', '', 'date') + '</td><td>' + inp('vade', r.vade, '', '', 'date') + '</td>' +
             '<td>' + inp('kupon', r.kupon, 'w-s', '0').replace('<input', '<input' + (r.tur === 'kuponlu' ? '' : ' disabled')) + '</td>' +
             '<td><select class="vk-sel" data-f="sik"' + (r.tur === 'kuponlu' ? '' : ' disabled') + '><option value="2"' + (String(r.sik) === '2' ? ' selected' : '') + '>6 aylık</option><option value="4"' + (String(r.sik) === '4' ? ' selected' : '') + '>3 aylık</option></select></td>' +
             '<td>' + inp('stopaj', r.stopaj, 'w-s', 'otomatik') + '</td>' +
-            c('alisFiyat') + c('kalan') + c('brutKazanc') + c('stopaj') + c('net') + c('vadeSonuNet') + c('basit') + c('bilesik') + c('guncel') + sil,
+            c('kalan') + c('brutKazanc') + c('stopaj') + c('net') + c('vadeSonuNet') + c('basit') + c('bilesik') + c('guncel') + sil,
     },
     yerli: {
         baslik: ['Hisse Kodu', 'Hisse Adı', 'Adet', 'Ort. Maliyet (₺)', 'Önceki İş Günü Kapanış (₺)', 'Toplam Değer (₺)', 'Günlük Değişim (%)', 'Günlük Kâr/Zarar (₺)', 'Maliyet Toplamı (₺)', 'Kâr/Zarar (₺)', 'Kâr/Zarar (%)', ''],
@@ -489,12 +507,18 @@ function hesaplariGuncelle(sekme) {
             const st = tr.querySelector('[data-f="stopaj"]');
             if (h) {
                 st.placeholder = '%' + fmt(h.otomatik * 100, 1) + ' (otomatik)';
-                set(tr, 'alisFiyat', fmt(h.alisFiyat, 4)); set(tr, 'kalan', h.bitti ? 'Vade doldu' : h.kalan);
+                set(tr, 'kalan', h.bitti ? 'Vade doldu' : h.kalan);
                 set(tr, 'brutKazanc', para(h.brutKazanc, pb)); set(tr, 'stopaj', para(h.stopaj, pb) + ' <span style="color:var(--ink-dim)">(%' + fmt(h.oran * 100, 1) + ')</span>');
                 set(tr, 'net', para(h.net, pb)); set(tr, 'vadeSonuNet', '<b>' + para(h.vadeSonuNet, pb) + '</b>');
                 set(tr, 'basit', '%' + fmt(h.basit, 2)); set(tr, 'bilesik', h.bilesik == null ? '—' : '%' + fmt(h.bilesik, 2)); set(tr, 'guncel', para(h.guncel, pb));
-                topla(pb, 'odenen', H.sayi(r.odenen)); topla(pb, 'net', h.net); topla(pb, 'vadeSonuNet', h.vadeSonuNet); topla(pb, 'guncel', h.guncel);
-            } else ['alisFiyat', 'kalan', 'brutKazanc', 'stopaj', 'net', 'vadeSonuNet', 'basit', 'bilesik', 'guncel'].forEach(k => set(tr, k, '—'));
+                topla(pb, 'odenen', h.odenen); topla(pb, 'net', h.net); topla(pb, 'vadeSonuNet', h.vadeSonuNet); topla(pb, 'guncel', h.guncel);
+            } else ['kalan', 'brutKazanc', 'stopaj', 'net', 'vadeSonuNet', 'basit', 'bilesik', 'guncel'].forEach(k => set(tr, k, '—'));
+            // boş bırakılan alan, girilen ikisinden hesaplanıp ipucu olarak gösterilir
+            const tt = H.tahvilTutarlar(r);
+            [['nominal', tt.nominal, 2], ['odenen', tt.odenen, 2], ['maliyet', tt.maliyet, 4]].forEach(a => {
+                const el = tr.querySelector('[data-f="' + a[0] + '"]'); if (!el) return;
+                el.placeholder = (!el.value && a[1] != null) ? 'hesaplanan: ' + fmt(a[1], a[2]) : (a[0] === 'maliyet' ? 'örn. 96,8666' : '0');
+            });
         } else {
             const kod = (r.kod || '').trim().toUpperCase();
             const f = kod ? fiyatBul(sekme, kod) : null;
@@ -586,10 +610,10 @@ function ozetGuncelle() {
     const u = q('vk-uyari'), msg = [];
     if (T.eksik.length) msg.push(T.eksik.join('/') + ' kuru bulunamadığı için bu para cinsindeki varlıklar toplama katılamadı.');
     if (msg.length) { u.style.display = 'block'; u.textContent = msg.join(' '); } else u.style.display = 'none';
-    q('vk-kur-bilgi').textContent = KUR.USD ? 'Kurlar (TCMB döviz alış, ' + trTarih(KUR.tarih) + '): 1 USD = ' + fmt(KUR.USD, 4) + ' ₺ · 1 EUR = ' + fmt(KUR.EUR, 4) + ' ₺. Fonlar, TEFAS son fiyatıyla; mevduat ve tahvil, bugüne kadar tahakkuk eden net faizle değerlenir.' : '';
+    q('vk-kur-bilgi').textContent = KUR.USD ? 'Kurlar (TCMB döviz alış, ' + trTarih(KUR.tarih) + '): 1 USD = ' + fmt(KUR.USD, 4) + ' ₺ · 1 EUR = ' + fmt(KUR.EUR, 4) + ' ₺. Fonlar, TEFAS son fiyatıyla (unvanında DÖVİZ geçen fonlar USD, avro/euro yazanlar EUR olarak gösterilir); mevduat ve tahvil, bugüne kadar tahakkuk eden net faizle değerlenir.' : '';
 }
 
-window.fonOzetYayinla = function (bugunTL, dunTL) { FON = { bugun: bugunTL || 0, dun: dunTL || 0 }; ozetGuncelle(); };
+window.fonOzetYayinla = function (bugunTL, dunTL, doviz) { FON = { bugun: bugunTL || 0, dun: dunTL || 0, doviz: doviz || null }; ozetGuncelle(); };
 
 // ============================================================ OLAYLAR
 function sekmeGoster(ad) {
