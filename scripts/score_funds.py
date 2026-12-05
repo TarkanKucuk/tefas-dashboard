@@ -1851,12 +1851,23 @@ function recalcAndRender() {{
 
     // Bugünkü ve dünkü toplam TL değeri (pay sabit varsayımıyla)
     let toplamBugunTL = 0, toplamDunTL = 0;
+    const dovizKirilim = {{ USD: {{ bugun: 0, dun: 0 }}, EUR: {{ bugun: 0, dun: 0 }} }};
+    // Döviz fonu: unvanda DÖVİZ geçiyorsa; avro/euro yazıyorsa EUR, aksi halde USD. (Fon fiyatı TEFAS'ta hep TL'dir.)
+    const fonParaBirimi = ad => {{
+        const t = String(ad || '').toLocaleUpperCase('tr').split(/[^A-ZÇĞİÖŞÜ0-9]+/);
+        const var_ = x => t.indexOf(x) >= 0;
+        if (var_('STERLİN') || var_('POUND') || var_('GBP')) return 'TL';   // sterlin kuru henüz yok, TL'de kalır
+        if (var_('AVRO') || var_('EURO') || var_('EUR')) return 'EUR';
+        if (var_('USD') || var_('DOLAR') || var_('DOLARI') || var_('DÖVİZ') || var_('DOVIZ')) return 'USD';
+        return 'TL';
+    }};
     kodlar.forEach(k => {{
         const d = fundsData[k];
         if (!d) return;
         const pay = portfoy[k] || 0;
-        if (d._sonFiyat != null) toplamBugunTL += d._sonFiyat * pay;
-        if (d._oncekiFiyat != null) toplamDunTL += d._oncekiFiyat * pay;
+        const pb = fonParaBirimi(d.fon_adi);
+        if (d._sonFiyat != null) {{ toplamBugunTL += d._sonFiyat * pay; if (pb !== 'TL') dovizKirilim[pb].bugun += d._sonFiyat * pay; }}
+        if (d._oncekiFiyat != null) {{ toplamDunTL += d._oncekiFiyat * pay; if (pb !== 'TL') dovizKirilim[pb].dun += d._oncekiFiyat * pay; }}
     }});
 
     const bugunTarihi = Object.values(fundsData)[0] ? Object.values(fundsData).find(d => d && d._sonTarih)?._sonTarih : null;
@@ -1887,7 +1898,7 @@ function recalcAndRender() {{
     renderAllocChart(weightedAllocation(portfoy));
     renderRiskGauge(weightedRisk(portfoy));
     renderDailyPnlChart(portfoy);
-    if (window.fonOzetYayinla) window.fonOzetYayinla(toplamBugunTL, toplamDunTL);
+    if (window.fonOzetYayinla) window.fonOzetYayinla(toplamBugunTL, toplamDunTL, dovizKirilim);
 }}
 
 function render() {{
