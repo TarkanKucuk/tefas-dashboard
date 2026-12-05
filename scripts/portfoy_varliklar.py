@@ -46,6 +46,7 @@ CSS = """
 .vk-in { width:96px; } .vk-in.w-s { width:70px; } .vk-in.w-m { width:120px; } .vk-in.w-l { width:150px; }
 .vk-tw { position:relative; display:inline-flex; align-items:center; gap:3px; }
 .vk-in.vk-tarih { width:92px; }
+.vk-tk { font-size:12px; padding:3px 7px; }
 .vk-in.vk-bad { border-color:#e5484d; }
 .vk-cal { background:none; border:none; cursor:pointer; font-size:14px; padding:0 2px; color:var(--muted, #8a97a8); }
 .vk-cal-i { position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
@@ -362,6 +363,25 @@ H.toplamHesapla = (S, fon, kur, fiyat, bugun) => {
     };
 };
 
+// ---- takvim hatırlatıcıları (.ics / Google Takvim)
+H.gunEkle = (iso, n) => { const d = new Date(H.ms(iso) + n * 86400000); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
+H.icsKacis = t => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+// olaylar: [{tarih:'YYYY-MM-DD', baslik, aciklama}] — tüm gün olayı; 1 gün önce 09:00 ve o gün 09:00 uyarısı
+H.icsOlustur = (olaylar, damga) => {
+    const k = s => s.replace(/-/g, '');
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FONLARCA//Portfoyum//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    olaylar.forEach((o, i) => {
+        L.push('BEGIN:VEVENT', 'UID:' + k(o.tarih) + '-' + i + '-' + Math.abs(H.icsKacis(o.baslik).length * 7919 + i) + '@fonlarca',
+            'DTSTAMP:' + damga, 'DTSTART;VALUE=DATE:' + k(o.tarih), 'DTEND;VALUE=DATE:' + k(H.gunEkle(o.tarih, 1)),
+            'SUMMARY:' + H.icsKacis(o.baslik), 'DESCRIPTION:' + H.icsKacis(o.aciklama || ''), 'TRANSP:TRANSPARENT',
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + H.icsKacis(o.baslik), 'TRIGGER:-PT15H', 'END:VALARM',
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + H.icsKacis(o.baslik), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.join('\r\n') + '\r\n';
+};
+H.googleLink = o => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(o.baslik) +
+    '&dates=' + o.tarih.replace(/-/g, '') + '/' + H.gunEkle(o.tarih, 1).replace(/-/g, '') + '&details=' + encodeURIComponent(o.aciklama || '');
 window.__VK_H = H;
 if (!document.getElementById('vk-sekmeler')) return;   // (node testi: DOM yok)
 
@@ -439,17 +459,18 @@ const inp = (f, v, cls, ph, tip) => tip === 'date' ? tarihInp(f, v) : '<input cl
 const paraSec = v => '<select class="vk-sel" data-f="para">' + ['TL', 'USD', 'EUR'].map(p => '<option value="' + p + '"' + (v === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
 const c = k => '<td class="n" data-h="' + k + '">—</td>';
 const sil = '<td><button class="vk-x" data-sil="1">Kaldır</button></td>';
+const takvim = '<td><button class="vk-x vk-tk" data-takvim="ics" title="Vade gününü takvime ekle (iPhone, Outlook, Mac, Google)">📅 Takvime ekle</button> <button class="vk-x vk-tk" data-takvim="g" title="Google Takvim\'de aç">Google</button></td>';
 
 const TABLOLAR = {
     mevduat: {
-        baslik: ['Ana Para', 'Para', 'Faiz (% yıllık)', 'Vade Başlangıç', 'Vade Bitiş', 'Stopaj %', 'Gün', 'Brüt Faiz', 'Stopaj', 'Net Faiz', 'Vade Sonu Net Bakiye', 'Güncel Değer', 'Kalan Gün', ''],
+        baslik: ['Ana Para', 'Para', 'Faiz (% yıllık)', 'Vade Başlangıç', 'Vade Bitiş', 'Stopaj %', 'Gün', 'Brüt Faiz', 'Stopaj', 'Net Faiz', 'Vade Sonu Net Bakiye', 'Güncel Değer', 'Kalan Gün', 'Hatırlatıcı', ''],
         satir: r => '<td>' + inp('ana', r.ana, 'w-m', '0') + '</td><td>' + paraSec(r.para) + '</td><td>' + inp('faiz', r.faiz, 'w-s', '0') + '</td>' +
             '<td>' + inp('bas', r.bas, '', '', 'date') + '</td><td>' + inp('bit', r.bit, '', '', 'date') + '</td>' +
-            '<td>' + inp('stopaj', r.stopaj, 'w-s', 'otomatik') + '</td>' + c('gun') + c('brut') + c('stopaj') + c('net') + c('vadeSonu') + c('guncel') + c('kalan') + sil,
+            '<td>' + inp('stopaj', r.stopaj, 'w-s', 'otomatik') + '</td>' + c('gun') + c('brut') + c('stopaj') + c('net') + c('vadeSonu') + c('guncel') + c('kalan') + takvim + sil,
     },
     tahvil: {
         baslik: ['Tür', 'Ad / ISIN', 'Para', 'Nominal / Adet', 'Ödenen Tutar', 'Ort. Maliyet (100 nom.)', 'Alış Tarihi', 'Vade Tarihi', 'Kupon % (yıllık)', 'Kupon Sıklığı', 'Stopaj %',
-            'Vadeye Kalan Gün', 'Brüt Kazanç', 'Stopaj', 'Net Kazanç', 'Vade Sonu Net Geri Dönüş', 'Net Yıllık Basit %', 'Net Yıllık Bileşik %', 'Tahakkuk Değeri', ''],
+            'Vadeye Kalan Gün', 'Brüt Kazanç', 'Stopaj', 'Net Kazanç', 'Vade Sonu Net Geri Dönüş', 'Net Yıllık Basit %', 'Net Yıllık Bileşik %', 'Tahakkuk Değeri', 'Hatırlatıcı', ''],
         satir: r => '<td><select class="vk-sel" data-f="tur"><option value="iskontolu"' + (r.tur === 'iskontolu' ? ' selected' : '') + '>İskontolu bono</option><option value="kuponlu"' + (r.tur === 'kuponlu' ? ' selected' : '') + '>Kuponlu tahvil</option></select></td>' +
             '<td>' + inp('ad', r.ad, 'w-l', 'örn. TRB170327T15') + '</td><td>' + paraSec(r.para) + '</td>' +
             '<td>' + inp('nominal', r.nominal, 'w-m', '0') + '</td><td>' + inp('odenen', r.odenen, 'w-m', '0') + '</td><td>' + inp('maliyet', r.maliyet, 'w-m', 'örn. 96,8666') + '</td>' +
@@ -457,7 +478,7 @@ const TABLOLAR = {
             '<td>' + inp('kupon', r.kupon, 'w-s', '0').replace('<input', '<input' + (r.tur === 'kuponlu' ? '' : ' disabled')) + '</td>' +
             '<td><select class="vk-sel" data-f="sik"' + (r.tur === 'kuponlu' ? '' : ' disabled') + '><option value="2"' + (String(r.sik) === '2' ? ' selected' : '') + '>6 aylık</option><option value="4"' + (String(r.sik) === '4' ? ' selected' : '') + '>3 aylık</option></select></td>' +
             '<td>' + inp('stopaj', r.stopaj, 'w-s', 'otomatik') + '</td>' +
-            c('kalan') + c('brutKazanc') + c('stopaj') + c('net') + c('vadeSonuNet') + c('basit') + c('bilesik') + c('guncel') + sil,
+            c('kalan') + c('brutKazanc') + c('stopaj') + c('net') + c('vadeSonuNet') + c('basit') + c('bilesik') + c('guncel') + takvim + sil,
     },
     yerli: {
         baslik: ['Hisse Kodu', 'Hisse Adı', 'Adet', 'Ort. Maliyet (₺)', 'Önceki İş Günü Kapanış (₺)', 'Toplam Değer (₺)', 'Günlük Değişim (%)', 'Günlük Kâr/Zarar (₺)', 'Maliyet Toplamı (₺)', 'Kâr/Zarar (₺)', 'Kâr/Zarar (%)', ''],
@@ -663,6 +684,8 @@ document.querySelectorAll('[data-ekle]').forEach(b => b.addEventListener('click'
         e.target.value = d.length <= 2 ? d : d.length <= 4 ? d.slice(0, 2) + '.' + d.slice(2) : d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
     });
     el.addEventListener('click', e => {
+        const tb = e.target.closest('[data-takvim]');
+        if (tb) { takvimEkle(sekme, tb); return; }
         const cb = e.target.closest('[data-cal]');
         if (cb) {
             const w = cb.closest('.vk-tw'), t = w.querySelector('.vk-tarih'), ci = w.querySelector('.vk-cal-i');
@@ -675,6 +698,37 @@ document.querySelectorAll('[data-ekle]').forEach(b => b.addEventListener('click'
         kaydet(); tabloCiz(sekme); ozetGuncelle();
     });
 });
+
+function takvimOlaylari(sekme, r) {
+    if (sekme === 'mevduat') {
+        const h = H.mevduatHesapla(r, BUGUN); if (!h) return null;
+        const pb = r.para, ana = H.sayi(r.ana);
+        return [{ tarih: r.bit, baslik: 'Vadeli mevduat vadesi: ' + para(ana, pb, 0),
+            aciklama: 'Vade bitişi: ' + trTarih(r.bit) + '. Ana para ' + para(ana, pb) + ', faiz %' + fmt(H.sayi(r.faiz), 2) + ', vade sonu net bakiye ' + para(h.vadeSonu, pb) + '. (FONLARCA Portföyüm)' }];
+    }
+    const h = H.tahvilHesapla(r, BUGUN); if (!h) return null;
+    const pb = r.para, ad = (r.ad || '').trim() || (r.tur === 'kuponlu' ? 'Tahvil' : 'Bono'), out = [];
+    if (r.tur === 'kuponlu') {
+        const sik = Number(r.sik) || 2, kt = h.nominal * H.sayi(r.kupon) / 100 / sik;
+        H.kuponTarihleri(r.alis, r.vade, sik).forEach(t => { if (t < r.vade) out.push({ tarih: t, baslik: ad + ' kupon ödemesi', aciklama: 'Brüt kupon ≈ ' + para(kt, pb) + ' (stopaj öncesi). (FONLARCA Portföyüm)' }); });
+    }
+    out.push({ tarih: r.vade, baslik: ad + ' vadesi', aciklama: 'Vade: ' + trTarih(r.vade) + '. Nominal ' + para(h.nominal, pb, 0) + ', vade sonu net geri dönüş ≈ ' + para(h.vadeSonuNet, pb) + '. (FONLARCA Portföyüm)' });
+    return out;
+}
+function takvimEkle(sekme, btn) {
+    const tr = btn.closest('tr[data-id]'), r = tr && S[sekme].find(x => x.id === tr.dataset.id); if (!r) return;
+    const ol = takvimOlaylari(sekme, r), eski = btn.textContent;
+    const uyar = m => { btn.textContent = m; setTimeout(() => { btn.textContent = eski; }, 2500); };
+    if (!ol) return uyar('Önce satırı doldurun');
+    const gelecek = ol.filter(o => o.tarih >= BUGUN);
+    if (!gelecek.length) return uyar('Vade geçmiş');
+    if (btn.dataset.takvim === 'g') { window.open(H.googleLink(gelecek[gelecek.length - 1]), '_blank', 'noopener'); return; }
+    const damga = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const blob = new Blob([H.icsOlustur(gelecek, damga)], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'vade-' + ((r.ad || sekme).replace(/[^A-Za-z0-9_-]+/g, '') || sekme) + '-' + (gelecek[gelecek.length - 1].tarih) + '.ics';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
 
 // ---- yedek al / yükle
 document.getElementById('vk-yedek-al').addEventListener('click', () => {
