@@ -3,11 +3,36 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+# Ayni anda iki guncelleme calismasin (ikincisi birincinin bitmesini bekler).
+concurrency:
+  group: tefas-guncelleme
+  cancel-in-progress: false
+env:
+  # Bir calismadan digerine tasinan veri dosyalari. Bunlar artik main dalinda
+  # degil, her seferinde silinip yeniden yazilan "yayin" dalinda tutuluyor.
+  VERI_DOSYALARI: >-
+    tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet
+    tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
+    docs/data/piyasa_fiyatlari.json
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Son verileri yayin dalindan al
+        run: |
+          if git ls-remote --exit-code --heads origin yayin > /dev/null; then
+            git fetch --depth 1 origin yayin
+            for f in $VERI_DOSYALARI; do
+              if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then
+                git checkout FETCH_HEAD -- "$f"
+              else
+                echo "Uyari: $f yayin dalinda yok, main'deki kopya kullanilacak."
+              fi
+            done
+          else
+            echo "yayin dali henuz yok: ilk calisma, main'deki veri dosyalari kullanilacak."
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -49,17 +74,19 @@ jobs:
         run: python scripts/update_portfoy.py
       - name: Fon karti JSON'larini yeniden uret
         run: python scripts/export_fon_kartlari.py
-      - name: Degisiklikleri kaydet
+      - name: Yayin dalina gonder (gecmis tutulmaz, depo buyumez)
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          for f in tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet; do
-            if [ -f "$f" ]; then
-              git add "$f"
-            else
-              echo "Uyari: $f bulunamadi, atlaniyor (o gunku ilgili script basarisiz olmus olabilir)."
-            fi
+          echo "__pycache__/" >> .git/info/exclude
+          echo "*.pyc" >> .git/info/exclude
+          for f in $VERI_DOSYALARI; do
+            [ -f "$f" ] || echo "Uyari: $f bulunamadi (o gunku ilgili script basarisiz olmus olabilir)."
           done
-          git add docs/
-          git diff --quiet --cached || git commit -m "Otomatik guncelleme"
-          git push
+          # Tek commit'lik, gecmissiz yeni bir dal olustur: kod + veri + uretilen site.
+          git checkout --orphan yayin-yeni
+          git add -A
+          # Is akisi dosyalari yayin dalina konmaz (Cloudflare ve Pages icin gereksiz).
+          git rm -r -q --cached .github
+          git commit -q -m "Yayin: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M') (main $(git rev-parse --short "$GITHUB_SHA"))"
+          git push --force origin HEAD:refs/heads/yayin
