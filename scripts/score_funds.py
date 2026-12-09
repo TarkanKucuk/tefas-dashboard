@@ -1165,9 +1165,10 @@ function removeFavorite(kod) {{
     loadAll();
 }}
 
-function fmtPct(v) {{
+function fmtPct(v, hane) {{
     if (v == null) return '—';
-    return (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:2, maximumFractionDigits:2}}) + '%';
+    const h = hane == null ? 2 : hane;
+    return (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:h, maximumFractionDigits:h}}) + '%';
 }}
 function fmtTL(v) {{
     if (v == null) return '—';
@@ -1306,7 +1307,7 @@ function renderTable(favsRaw) {{
             const v = getiriler[c[0]];
             if (v == null) return '<td>—</td>';
             const cls = v >= 0 ? 'good' : 'bad';
-            return '<td><span class="score-badge ' + cls + '">' + fmtPct(v) + '</span></td>';
+            return '<td><span class="score-badge ' + cls + '">' + fmtPct(v, c[0] === 'Günlük' ? 4 : 2) + '</span></td>';
         }}).join('');
         return '<tr>' +
             '<td><a href="fon-karti.html?kod=' + kod + '">' + kod + '</a></td>' +
@@ -1612,7 +1613,7 @@ function truncate(s, n) {{
 function gunlukDegisimHucre(v) {{
     if (v == null) return '—';
     const cls = v >= 0 ? 'good' : 'bad';
-    const txt = (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:2, maximumFractionDigits:2}}) + '%';
+    const txt = (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:4, maximumFractionDigits:4}}) + '%';
     return '<span class="score-badge ' + cls + '">' + txt + '</span>';
 }}
 
@@ -1881,7 +1882,7 @@ function recalcAndRender() {{
         const gosterilenDegisim = (fx && currency !== 'TL') ? degisimTL / fx : degisimTL;
         document.getElementById('pf-daily-change').textContent = (degisimTL >= 0 ? '+' : '') + fmtMoney(gosterilenDegisim);
         document.getElementById('pf-daily-change').style.color = degisimTL >= 0 ? 'var(--green)' : 'var(--red)';
-        document.getElementById('pf-daily-change-pct').textContent = (degisimPct >= 0 ? '+' : '') + fmtNum(degisimPct, 2) + '%';
+        document.getElementById('pf-daily-change-pct').textContent = (degisimPct >= 0 ? '+' : '') + fmtNum(degisimPct, 4) + '%';
         document.getElementById('pf-daily-change-pct').style.color = degisimPct >= 0 ? 'var(--green)' : 'var(--red)';
 
         let mood = '😞';

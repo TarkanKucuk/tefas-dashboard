@@ -68,9 +68,16 @@ CSS = """
     .vk-ana, .vk-kirilim { padding:16px; }
     .vk-buyuk { font-size:30px; }
 }
-.vk-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:8px; }
-@media (max-width: 1100px) { .vk-cols { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.vk-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px; margin-top:8px; }
 @media (max-width: 760px) { .vk-cols { grid-template-columns:minmax(0,1fr); } }
+.vk-gt { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-top:10px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+.vk-gt .e { color:var(--ink-dim); font-size:12px; text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+.vk-gt .d { text-align:right; font-variant-numeric:tabular-nums; }
+.vk-gt .d b { font-size:18px; }
+.vk-gt .d small { display:block; color:var(--ink-dim); font-size:12px; margin-top:2px; }
+.vk-chart-bos { height:260px; display:flex; align-items:center; justify-content:center; color:var(--ink-dim); font-size:13px;
+    border:1px dashed var(--line); border-radius:10px; text-align:center; padding:0 12px; }
 .vk-chart { position:relative; height:260px; }
 .vk-in, .vk-sel { background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px;
     padding:4px 6px; font-size:13px; font-family:inherit; }
@@ -120,7 +127,14 @@ HTML_UST = """
     <div class="vk-cols">
         <div><div style="color:var(--ink-dim); font-size:13px; margin-bottom:6px;">Varlık sınıfına göre dağılım</div><div class="vk-chart"><canvas id="vk-chart-sinif"></canvas></div></div>
         <div><div style="color:var(--ink-dim); font-size:13px; margin-bottom:6px;">Para birimine göre dağılım</div><div class="vk-chart"><canvas id="vk-chart-para"></canvas></div></div>
-        <div><div style="color:var(--ink-dim); font-size:13px; margin-bottom:6px;">Varlık sınıflarına göre günlük kazanç/kayıp</div><div class="vk-chart"><canvas id="vk-chart-gunluk"></canvas></div></div>
+        <div><div style="color:var(--ink-dim); font-size:13px; margin-bottom:6px;">TL varlıklar · günlük kazanç/kayıp</div>
+            <div class="vk-chart" id="vk-kutu-gunluk-tl"><canvas id="vk-chart-gunluk-tl"></canvas></div>
+            <div class="vk-chart-bos" id="vk-bos-gunluk-tl" style="display:none;">TL cinsi varlığınız yok.</div>
+            <div class="vk-gt"><span class="e">Günlük toplam</span><span class="d" id="vk-gt-tl">—</span></div></div>
+        <div><div style="color:var(--ink-dim); font-size:13px; margin-bottom:6px;">YP (döviz) varlıklar · günlük kazanç/kayıp</div>
+            <div class="vk-chart" id="vk-kutu-gunluk-yp"><canvas id="vk-chart-gunluk-yp"></canvas></div>
+            <div class="vk-chart-bos" id="vk-bos-gunluk-yp" style="display:none;">Döviz cinsi varlığınız yok.</div>
+            <div class="vk-gt"><span class="e">Günlük toplam</span><span class="d" id="vk-gt-yp">—</span></div></div>
     </div>
     <div class="vk-uyari" id="vk-uyari"></div>
     <div class="vk-alt" id="vk-kur-bilgi"></div>
@@ -353,49 +367,57 @@ H.toplamHesapla = (S, fon, kur, fiyat, bugun) => {
     const para = { TL: 0, USD: 0, EUR: 0 };   // yerel para cinsinden
     const paraTL = { TL: 0, USD: 0, EUR: 0 }; // TL karşılığı
     let gunluk = 0, eksik = [];
-    const gunlukSinif = { fon: 0, mevduat: 0, tahvil: 0, yerli: 0, yabanci: 0 }; // TL
-    const gEkle = (snf, tl) => { if (tl == null || isNaN(tl)) return; gunluk += tl; gunlukSinif[snf] += tl; };
+    // TL ve YP (döviz) varlıklar ayrı izlenir: değer ve günlük değişim, sınıf bazında, TL karşılığı.
+    const bos = () => ({ fon: 0, mevduat: 0, tahvil: 0, yerli: 0, yabanci: 0 });
+    const grupSinif = { TL: bos(), YP: bos() }, grupGunluk = { TL: bos(), YP: bos() };
+    const grp = pb => pb === 'TL' ? 'TL' : 'YP';
+    const gEkle = (snf, tl, g) => { if (tl == null || isNaN(tl)) return; gunluk += tl; grupGunluk[g][snf] += tl; };
     const ekle = (snf, tutar, pb) => {
         if (tutar == null) return;
         const tl = H.tlye(tutar, pb, kur);
         if (tl == null) { if (eksik.indexOf(pb) < 0) eksik.push(pb); return; }
-        sinif[snf] += tl; para[pb] += tutar; paraTL[pb] += tl;
+        sinif[snf] += tl; para[pb] += tutar; paraTL[pb] += tl; grupSinif[grp(pb)][snf] += tl;
     };
     if (fon) {
         // Döviz fonlarının (TL değeri) kısmı, kur varsa kendi para cinsinde gösterilir; toplam TL değişmez.
-        let tlKalan = fon.bugun;
+        let tlKalan = fon.bugun, ypDegisim = 0;
         ['USD', 'EUR'].forEach(pb => {
             const dv = fon.doviz && fon.doviz[pb];
-            if (dv && dv.bugun > 0 && kur && kur[pb] > 0) { ekle('fon', dv.bugun / kur[pb], pb); tlKalan -= dv.bugun; }
+            if (dv && dv.bugun > 0 && kur && kur[pb] > 0) {
+                ekle('fon', dv.bugun / kur[pb], pb); tlKalan -= dv.bugun;
+                ypDegisim += (dv.bugun - (dv.dun || 0)) || 0;
+            }
         });
-        ekle('fon', tlKalan, 'TL'); gEkle('fon', (fon.bugun - fon.dun) || 0);
+        ekle('fon', tlKalan, 'TL');
+        gEkle('fon', ypDegisim, 'YP');
+        gEkle('fon', ((fon.bugun - fon.dun) || 0) - ypDegisim, 'TL');
     }
     (S.mevduat || []).forEach(r => {
         const h = H.mevduatHesapla(r, bugun); if (!h) return;
         ekle('mevduat', h.guncel, r.para);
-        gEkle('mevduat', H.tlye(h.gunlukNet, r.para, kur));
+        gEkle('mevduat', H.tlye(h.gunlukNet, r.para, kur), grp(r.para));
     });
     (S.tahvil || []).forEach(r => {
         const h = H.tahvilHesapla(r, bugun); if (!h) return;
         ekle('tahvil', h.guncel, r.para);
-        gEkle('tahvil', H.tlye(h.gunlukNet, r.para, kur));
+        gEkle('tahvil', H.tlye(h.gunlukNet, r.para, kur), grp(r.para));
     });
     (S.yerli || []).forEach(r => {
         const h = H.hisseHesapla(r, fiyat && fiyat.yerli && fiyat.yerli[(r.kod || '').toUpperCase()]);
         if (!h) return;
         ekle('yerli', h.deger, 'TL');
-        if (h.gunlukKz != null) gEkle('yerli', h.gunlukKz);
+        if (h.gunlukKz != null) gEkle('yerli', h.gunlukKz, 'TL');
     });
     (S.yabanci || []).forEach(r => {
         const h = H.hisseHesapla(r, fiyat && fiyat.yabanci && fiyat.yabanci[(r.kod || '').toUpperCase()]);
         if (!h) return;
         ekle('yabanci', h.deger, 'USD');
-        gEkle('yabanci', H.tlye(h.gunlukKz, 'USD', kur));
+        gEkle('yabanci', H.tlye(h.gunlukKz, 'USD', kur), 'YP');
     });
     const toplamTL = sinif.fon + sinif.mevduat + sinif.tahvil + sinif.yerli + sinif.yabanci;
     const dun = toplamTL - gunluk;
     return {
-        sinif, para, paraTL, toplamTL, gunluk, gunlukSinif, eksik,
+        sinif, para, paraTL, toplamTL, gunluk, grupSinif, grupGunluk, eksik,
         toplamUSD: (kur && kur.USD) ? toplamTL / kur.USD : null,
         toplamEUR: (kur && kur.EUR) ? toplamTL / kur.EUR : null,
         gunlukPct: dun > 0 ? gunluk / dun * 100 : null,
@@ -629,7 +651,8 @@ function hesaplariGuncelle(sekme) {
 }
 
 // ============================================================ TOPLAM KARTI
-let chSinif = null, chPara = null, chGunluk = null;
+let chSinif = null, chPara = null;
+const chGunluk = { TL: null, YP: null };
 const RENK = ['#4a90d9', '#e0b23f', '#4cbb6d', '#a06fd0', '#e07a5f', '#4cbbb0'];
 const PB_RENK = { TL: '#4a90d9', USD: '#e0b23f', EUR: '#4cbb6d' };
 
@@ -664,7 +687,7 @@ function cubuk(mevcut, canvasId, satirlar) {
                 legend: { display: false },
                 tooltip: { callbacks: { label: x => {
                     const r = satirlar[x.dataIndex];
-                    return ' ' + isaretli(r.kz, 'TL', 0) + (r.yuzde != null ? ' (' + (r.yuzde >= 0 ? '+' : '') + fmt(r.yuzde, 2) + '%)' : '');
+                    return ' ' + isaretli(r.kz, 'TL', 0) + (r.yuzde != null ? ' (' + (r.yuzde >= 0 ? '+' : '') + fmt(r.yuzde, 4) + '%)' : '');
                 } } },
             },
             scales: {
@@ -685,7 +708,7 @@ function ozetGuncelle() {
     const rz = q('vk-t-gun'), g = T.gunluk || 0;
     rz.className = 'vk-rozet' + (g > 0.5 ? ' art' : g < -0.5 ? ' eks' : '');
     rz.textContent = (g > 0.5 ? '▲ ' : g < -0.5 ? '▼ ' : '') + isaretli(Math.round(g), 'TL', 0)
-        + (T.gunlukPct != null ? '  ·  ' + (T.gunlukPct > 0 ? '+' : '') + fmt(T.gunlukPct, 2) + '%' : '');
+        + (T.gunlukPct != null ? '  ·  ' + (T.gunlukPct > 0 ? '+' : '') + fmt(T.gunlukPct, 4) + '%' : '');
     const pbSat = ['TL', 'USD', 'EUR'].filter(pb => T.paraTL[pb] > 0);
     q('vk-pb-liste').innerHTML = pbSat.length ? pbSat.map(pb => {
         const pay = T.toplamTL > 0 ? T.paraTL[pb] / T.toplamTL * 100 : 0;
@@ -702,11 +725,23 @@ function ozetGuncelle() {
     chSinif = pasta(chSinif, 'vk-chart-sinif', sn.map(e => e[0]), sn.map(e => Math.round(e[1])), T.toplamTL);
     chPara = pasta(chPara, 'vk-chart-para', pr.map(e => e[0]), pr.map(e => Math.round(e[1])), T.toplamTL, pr.map(e => PB_RENK[e[0]]));
     const ADLAR = { fon: 'Fonlar', mevduat: 'Mevduat', tahvil: 'Tahvil/Bono', yerli: 'Yerli Hisse/BYF', yabanci: 'Yabancı Hisse/ETF' };
-    const gs = Object.keys(ADLAR).filter(k => T.sinif[k] > 0).map(k => {
-        const kz = T.gunlukSinif[k] || 0, dun = T.sinif[k] - kz;
-        return { ad: ADLAR[k], kz, yuzde: dun > 0 ? kz / dun * 100 : null };
+    ['TL', 'YP'].forEach(g => {
+        const deger = T.grupSinif[g], kzS = T.grupGunluk[g], k = g.toLowerCase();
+        const satirlar = Object.keys(ADLAR).filter(s => deger[s] > 0).map(s => {
+            const kz = kzS[s] || 0, dun = deger[s] - kz;
+            return { ad: ADLAR[s], kz, yuzde: dun > 0 ? kz / dun * 100 : null };
+        });
+        const var_ = satirlar.length > 0;
+        q('vk-kutu-gunluk-' + k).style.display = var_ ? '' : 'none';
+        q('vk-bos-gunluk-' + k).style.display = var_ ? 'none' : 'flex';
+        if (var_) chGunluk[g] = cubuk(chGunluk[g], 'vk-chart-gunluk-' + k, satirlar);
+        else if (chGunluk[g]) { chGunluk[g].destroy(); chGunluk[g] = null; }
+        const top = satirlar.reduce((t, r) => t + r.kz, 0);
+        q('vk-gt-' + k).innerHTML = var_
+            ? renkli(top, '<b>' + isaretli(Math.round(top), 'TL', 0) + '</b>')
+              + '<small>' + (KUR.USD ? '≈ ' + isaretli(top / KUR.USD, 'USD', 2) : 'USD kuru yok') + '</small>'
+            : '—';
     });
-    chGunluk = cubuk(chGunluk, 'vk-chart-gunluk', gs);
 
     const u = q('vk-uyari'), msg = [];
     if (T.eksik.length) msg.push(T.eksik.join('/') + ' kuru bulunamadığı için bu para cinsindeki varlıklar toplama katılamadı.');

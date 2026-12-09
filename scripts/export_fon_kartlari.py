@@ -129,7 +129,9 @@ def build_returns_table(fund_prices):
     if len(prices) >= 2:
         prev, last = prices.iloc[-2], prices.iloc[-1]
         if prev and not pd.isna(prev):
-            gunluk = round(float((last / prev - 1) * 100), 2)
+            # 4 hane: Favorilerim ve Portföyüm günlük getiriyi 4 haneyle gösteriyor
+            # (diğer sayfalar kendi biçimlendirmesiyle 2 haneye yuvarlıyor).
+            gunluk = round(float((last / prev - 1) * 100), 4)
 
     return {
         "Günlük": gunluk,
