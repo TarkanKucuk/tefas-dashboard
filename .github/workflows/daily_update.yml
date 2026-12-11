@@ -14,6 +14,7 @@ env:
     tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet
     tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
     docs/data/piyasa_fiyatlari.json
+    byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -66,6 +67,11 @@ jobs:
         run: python scripts/update_fon_bilgileri.py
       - name: TEFAS'a acik fon listesini guncelle
         run: python scripts/update_tefas_durum.py
+      # Hata verirse yatirim fonu guncellemesi durmasin; onceki BYF verisi kullanilir.
+      - name: Borsa yatirim fonu (BYF) verilerini guncelle
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python scripts/update_byf.py
       - name: Puanlama sistemini calistir
         run: python scripts/score_funds.py
       - name: Skor gecmisi arsivini guncelle
