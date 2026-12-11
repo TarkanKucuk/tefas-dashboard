@@ -1,0 +1,53 @@
+# PORTFÖYÜM sayfası - İSTEĞE BAĞLI günlük liste.
+# Portföyüm'e yazılan HER kod artık anında sorgulanır; bu listeye eklemek zorunlu değildir.
+# Burada olan kodlar: sayfada otomatik tamamlama önerisi olarak çıkar ve fiyatları her sabah önceden kaydedilir (hızlı açılış, yedek kaynak).
+# Bir satıra bir kod. (# ile başlayan satırlar yoksayılır.) İsteğe bağlı: THYAO ; Türk Hava Yolları
+
+[yerli]
+# Borsa İstanbul hisseleri ve BYF'ler (kodu .IS olmadan yazın)
+AKBNK
+ARCLK
+ASELS
+BIMAS
+EKGYO
+ENKAI
+EREGL
+FROTO
+GARAN
+GUBRF
+HEKTS
+ISCTR
+KCHOL
+KONTR
+KRDMD
+MGROS
+ODAS
+PETKM
+PGSUS
+SAHOL
+SASA
+SISE
+TAVHL
+TCELL
+THYAO
+TOASO
+TTKOM
+TUPRS
+VAKBN
+YKBNK
+
+[yabanci]
+# ABD hisseleri ve ETF'ler (kapanış fiyatı Finnhub'dan alınır)
+AAOI
+AAPL
+AMD
+AMZN
+DRAM
+GLD
+MSFT
+MU
+NVDA
+QQQ
+SLV
+SOXX
+SPY
