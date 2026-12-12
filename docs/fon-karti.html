@@ -70,6 +70,10 @@
     border-radius:6px;padding:2px 8px;margin-top:2px;display:inline-block;
   }
   .header .fund-name{font-size:22px;font-weight:700;}
+  .score-badge .tefas-kod{font-size:11px;color:#d8f2ef;font-weight:600;line-height:1.2;}
+  .score-badge .tefas-kod b{font-size:13px;color:#fff;}
+  .row-2.tek{grid-template-columns:1fr;}
+  .bos-not{color:var(--ink-dim);font-size:13px;padding:18px 6px;text-align:center;}
 
   .stat-strip{
     background:var(--panel);
@@ -82,6 +86,7 @@
   }
   @media (max-width:700px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
   .stat{display:flex;align-items:center;gap:10px;min-width:0;}
+  .stat > div{min-width:0;}
   .stat .icon{font-size:28px;opacity:.9;flex-shrink:0;}
   .stat .num{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .stat .lbl{font-size:12.5px;color:var(--ink-dim);}
@@ -255,7 +260,7 @@
   <div class="header">
     <div class="score-badge" id="score-badge">
       <div class="code" id="hdr-code">PBR</div>
-      <div class="score-box">
+      <div class="score-box" id="hdr-score-box">
         <div class="label">Kategori Skoru</div>
         <div class="val" id="hdr-score">—</div>
       </div>
@@ -272,14 +277,14 @@
   <div class="page-tabs" id="page-tabs">
     <button class="page-tab active" data-panel="panel-genel">Genel Bilgi</button>
     <button class="page-tab" data-panel="panel-dagilim">Varlık Dağılımı</button>
-    <button class="page-tab" data-panel="panel-yatirimci">Yatırımcı &amp; Değer</button>
-    <button class="page-tab" data-panel="panel-skor">Fonlarca Skoru</button>
+    <button class="page-tab" data-panel="panel-yatirimci" id="tab-yatirimci">Yatırımcı &amp; Değer</button>
+    <button class="page-tab" data-panel="panel-skor" id="tab-skor">Fonlarca Skoru</button>
   </div>
 
   <!-- PANEL: GENEL BİLGİ -->
   <div class="page-panel active" id="panel-genel">
     <!-- STAT STRIP -->
-    <div class="stat-strip">
+    <div class="stat-strip" id="stat-strip">
       <div class="stat"><span class="icon">💰</span><div><div class="num" id="stat-toplam">—</div><div class="lbl">Toplam Fon Değeri</div></div></div>
       <div class="stat"><span class="icon">👥</span><div><div class="num" id="stat-yatirimci">—</div><div class="lbl">Yatırımcı Sayısı</div></div></div>
       <div class="stat"><span class="icon">🎯</span><div><div class="num" id="stat-risk">—</div><div class="lbl">Risk Değeri</div></div></div>
@@ -296,7 +301,7 @@
 
     <!-- PRICE CHART -->
     <div class="card">
-      <h3>Fiyat Grafiği</h3>
+      <h3 id="price-chart-title">Fiyat Grafiği</h3>
       <div class="mode-tabs" id="chart-range-tabs">
         <button class="tab" data-range="1h">1 Hafta</button>
         <button class="tab" data-range="1a">1 Ay</button>
@@ -339,11 +344,12 @@
 
   <!-- PANEL: VARLIK DAĞILIMI -->
   <div class="page-panel" id="panel-dagilim">
-    <div class="card">
+    <div class="card bos-not" id="alloc-empty" style="display:none;">TEFAS bu fon için varlık dağılımı bilgisi yayınlamıyor.</div>
+    <div class="card" id="alloc-latest-card">
       <h3>Son Tarihli Varlık Dağılımı</h3>
       <canvas id="alloc-latest-chart"></canvas>
     </div>
-    <div class="card">
+    <div class="card" id="alloc-change-card">
       <h3>Varlık Dağılımı Değişimi</h3>
       <div class="tabs" data-group="alloc-change">
         <button class="tab" data-period="1H">Haftalık</button>
@@ -371,8 +377,8 @@
       <button class="tab" data-period="3Y">3 Yıllık</button>
       <button class="tab" data-period="5Y">5 Yıllık</button>
     </div>
-    <div class="row-2">
-      <div class="card">
+    <div class="row-2" id="flows-row">
+      <div class="card" id="investors-card">
         <h3><span style="font-size:18px;">👥</span> <span id="tt-investors">Fon</span> Yatırımcı Sayısı Grafiği</h3>
         <canvas id="investors-chart"></canvas>
       </div>
@@ -425,7 +431,7 @@
     </div>
   </div>
 
-  <div class="note">Bu sayfa docs/data/fon-kartlari/{KOD}.json dosyasından gerçek veriyle besleniyor. Benchmark karşılaştırmasında bazı dönemler benchmarklar.parquet'teki veri boşlukları nedeniyle "—" görünebilir.</div>
+  <div class="note" id="page-note">Bu sayfa docs/data/fon-kartlari/{KOD}.json dosyasından gerçek veriyle besleniyor. Benchmark karşılaştırmasında bazı dönemler benchmarklar.parquet'teki veri boşlukları nedeniyle "—" görünebilir.</div>
 
 </div>
 
@@ -438,7 +444,10 @@
    ile aynı seviyede olduğu varsayılır — farklıysa DATA_BASE'i güncelle.
    ========================================================================= */
 const DATA_BASE = "data/fon-kartlari";
-const FUND_CODE = new URLSearchParams(location.search).get("kod") || "PBR";
+// URL'deki kod: yatırım fonu kodu, BYF'nin TEFAS kodu ya da BYF'nin BIST kodu olabilir.
+// BIST kodu gelirse veri yüklenirken TEFAS koduna çevrilir (dosyalar TEFAS koduyla).
+let FUND_CODE = (new URLSearchParams(location.search).get("kod") || "PBR").trim().toUpperCase();
+let BYF_INDEX = [];
 
 const PERIOD_LABELS = {"1H":"Haftalık","1A":"Aylık","3A":"3 Aylık","6A":"6 Aylık","YB":"Yılbaşından İtibaren","1Y":"1 Yıllık","3Y":"3 Yıllık","5Y":"5 Yıllık"};
 const PERIOD_MONTHS = {"1H":1,"1A":1,"3A":3,"6A":6,"YB":8,"1Y":12,"3Y":36,"5Y":60};
@@ -505,45 +514,92 @@ function makeValueLabelPlugin(formatter, color){
 const ALLOC_BAR_COLORS = ["#5b9bd5","#f2b134","#79c26a","#a58ad1","#e0806b","#4fb8a0","#e05ac0","#9b8cff","#5dd5d0","#ff8c42"];
 
 /* ---------- ana akış ---------- */
-Promise.all([
-  fetch(`${DATA_BASE}/${FUND_CODE}.json`).then(r => {
-    if(!r.ok) throw new Error(`${FUND_CODE}.json bulunamadı (HTTP ${r.status})`);
+function kartGetir(kod){
+  return fetch(`${DATA_BASE}/${kod}.json`).then(r => {
+    if(!r.ok) throw new Error(`${kod}.json bulunamadı (HTTP ${r.status})`);
     return r.json();
-  }),
+  });
+}
+Promise.all([
+  kartGetir(FUND_CODE).catch(() => null),
   fetch(`${DATA_BASE}/_benchmarks.json`).then(r => r.ok ? r.json() : {}).catch(()=>({})),
   fetch(`${DATA_BASE}/_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
+  fetch(`${DATA_BASE}/_byf_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
 ])
-  .then(([data, benchmarks, index]) => renderCard(data, benchmarks, index))
+  .then(async ([data, benchmarks, index, byfIndex]) => {
+    BYF_INDEX = byfIndex || [];
+    if (!data){
+      // BIST koduyla gelinmiş olabilir (örn. ?kod=ZPX30) -> TEFAS koduna çevir
+      const m = BYF_INDEX.find(f => (f.bist || '').toUpperCase() === FUND_CODE);
+      if (!m) throw new Error(`${FUND_CODE}.json bulunamadı`);
+      FUND_CODE = m.kod;
+      data = await kartGetir(FUND_CODE);
+    }
+    renderCard(data, benchmarks, index);
+  })
   .catch(err => {
     document.getElementById('hdr-name').textContent = "Veri yüklenemedi";
     console.error(err);
   });
 
 function renderCard(data, benchmarks, index){
+  const isByf = data.tur === 'BYF';
+  // Arama ve karşılaştırma listesi: yatırım fonları + BYF'ler
+  const tumListe = (index || []).concat(BYF_INDEX.map(f => ({kod:f.kod, ad:f.ad, bist:f.bist, byf:true})));
+  const gorunenKod = isByf ? (data.bist_kodu || data.fon_kodu) : (data.fon_kodu || FUND_CODE);
+  renderFavToggle();
   renderHeader(data);
-  renderFundSearch(index || []);
+  renderFundSearch(tumListe);
   renderReturns(data.getiriler || {});
-  renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, data.fon_kodu || FUND_CODE, index || []);
+  renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
-  renderScore(data.fonlarca_skoru || {}, data.skor_gecmisi || []);
+  if (isByf) byfDuzeni(data);
+  else renderScore(data.fonlarca_skoru || {}, data.skor_gecmisi || []);
   wireTabs(data);
   wirePageTabs();
+}
+
+/* ---------- BYF kartı: yatırım fonu kartından farkları ---------- */
+function byfDuzeni(d){
+  document.getElementById('tab-skor').style.display = 'none';
+  document.getElementById('tab-yatirimci').textContent = 'Fon Değeri';
+  document.getElementById('investors-card').style.display = 'none';
+  document.getElementById('flows-row').classList.add('tek');
+  document.getElementById('price-chart-title').textContent = 'Borsa Fiyatı Grafiği';
+  // Favoriler sayfası BYF'leri bir sonraki adımda destekleyecek; o zamana kadar gizli
+  document.getElementById('fav-toggle-btn').style.display = 'none';
+  document.getElementById('page-note').textContent =
+    'Getiriler ve fiyat grafiği, TEFAS\'ın da kullandığı gibi borsa fiyatından hesaplanır. ' +
+    'Prim/iskonto: borsa fiyatının fonun pay değerinden ne kadar yüksek (prim) ya da düşük (iskonto) olduğunu gösterir. ' +
+    'Veriler TEFAS\'tan alınmaktadır.';
+}
+
+/* Arama/karşılaştırma listesi yardımcıları — BYF'ler BIST koduyla gösterilir */
+function secenekHtml(f){
+  if (f.byf){
+    const b = f.bist || f.kod;
+    return `<option value="${b}">${b} · TEFAS: ${f.kod} — ${f.ad || ''}</option>`;
+  }
+  return `<option value="${f.kod}">${f.kod} — ${f.ad || ''}</option>`;
+}
+function listedeBul(liste, yazilan){
+  const k = yazilan.split(/[—·-]/)[0].trim().toUpperCase();
+  if (!k) return null;
+  return liste.find(f => f.kod.toUpperCase() === k)
+      || liste.find(f => f.byf && (f.bist || '').toUpperCase() === k) || null;
 }
 
 /* ---------- fon arama (başlıkta) ---------- */
 function renderFundSearch(index){
   const list = document.getElementById('fund-search-list');
-  list.innerHTML = index
-    .map(f => `<option value="${f.kod}">${f.kod} — ${f.ad || ''}</option>`)
-    .join('');
+  list.innerHTML = index.map(secenekHtml).join('');
   const input = document.getElementById('fund-search-input');
   function goToFund(){
     const raw = input.value.trim();
     if (!raw) return;
-    const kod = raw.split(/[—-]/)[0].trim().toUpperCase();
-    const match = index.find(f => f.kod.toUpperCase() === kod);
+    const match = listedeBul(index, raw);
     if (match) window.location.href = `fon-karti.html?kod=${match.kod}`;
   }
   input.addEventListener('change', goToFund);
@@ -586,12 +642,12 @@ document.getElementById('fav-toggle-btn').addEventListener('click', () => {
   setFavoriteState(FUND_CODE, !isFavorite(FUND_CODE));
   renderFavToggle();
 });
-renderFavToggle(); // FUND_CODE URL'den geldiği için veri yüklenmeden hemen gösterilebilir
 
 function renderHeader(d){
   document.getElementById('hdr-code').textContent = d.fon_kodu || FUND_CODE;
   document.getElementById('hdr-name').textContent = d.fon_adi || "—";
   document.title = `${d.fon_kodu || FUND_CODE} — ${d.fon_adi || ''} | Fon Kartı`;
+  if (d.tur === 'BYF'){ renderByfHeader(d); return; }
   const score = d.fonlarca_skoru ? d.fonlarca_skoru.kategori_skoru : null;
   document.getElementById('hdr-score').textContent = score!=null ? trNum(score, 1) : "—";
   document.getElementById('score-badge').style.background = tierColor(score);
@@ -620,6 +676,37 @@ function renderHeader(d){
 
   ["tt-investors","tt-totalvalue","tt-cashflow"].forEach(id => {
     document.getElementById(id).textContent = d.fon_kodu || FUND_CODE;
+  });
+}
+
+function renderByfHeader(d){
+  const bist = d.bist_kodu || d.fon_kodu;
+  document.getElementById('hdr-code').textContent = bist;
+  document.title = `${bist} — ${d.fon_adi || ''} | Fon Kartı`;
+  // Skor kutusunun yerinde TEFAS kodu
+  document.getElementById('hdr-score-box').innerHTML = `<div class="tefas-kod">TEFAS<br><b>${d.fon_kodu}</b></div>`;
+
+  const stat = (icon, num, lbl) =>
+    `<div class="stat"><span class="icon">${icon}</span><div><div class="num" title="${num}">${num}</div><div class="lbl">${lbl}</div></div></div>`;
+  let primTxt = '—';
+  if (d.prim_iskonto != null){
+    const p = d.prim_iskonto;
+    primTxt = p > 0 ? `+%${trNum(p,2)} prim` : p < 0 ? `-%${trNum(-p,2)} iskonto` : '%0,00';
+  }
+  document.getElementById('stat-strip').innerHTML = [
+    stat('💰', trBigMoney(d.toplam_fon_degeri), 'Toplam Fon Değeri'),
+    stat('📈', d.borsa_fiyati != null ? trNum(d.borsa_fiyati, 2) + ' TL' : '—', 'Borsa Fiyatı'),
+    stat('🧮', d.pay_degeri != null ? trNum(d.pay_degeri, 4) + ' TL' : '—', 'Fon Pay Değeri'),
+    stat('⚖️', primTxt, 'Prim / İskonto'),
+    stat('🎯', d.risk_degeri != null ? `${trInt(d.risk_degeri)}/7` : '—', 'Risk Değeri'),
+    stat('✂️', d.stopaj_orani != null ? `%${trNum(d.stopaj_orani*100,1)}` : '—', 'Stopaj'),
+    stat('🏦', d.azami_gider_orani != null ? `%${trNum(d.azami_gider_orani,2)}` : '—', 'Azami Gider Oranı (Yıllık)'),
+    stat('🗂️', d.fon_turu || '—', 'Fon Türü (TEFAS)'),
+    stat('📅', trDate(d.veri_tarihi), 'Veri Tarihi'),
+  ].join('');
+
+  ["tt-investors","tt-totalvalue","tt-cashflow"].forEach(id => {
+    document.getElementById(id).textContent = bist;
   });
 }
 
@@ -736,8 +823,8 @@ function renderPriceChart(series, benchmarks, fundCode, index){
 
   const datalist = document.getElementById('fund-compare-list');
   datalist.innerHTML = index
-    .filter(f => f.kod !== fundCode)
-    .map(f => `<option value="${f.kod}">${f.kod} — ${f.ad || ''}</option>`)
+    .filter(f => f.kod !== FUND_CODE)
+    .map(secenekHtml)
     .join('');
 
   priceChart = LightweightCharts.createChart(document.getElementById('price-chart'), {
@@ -970,13 +1057,16 @@ function runFundCompare(){
   const raw = document.getElementById('fund-compare-input').value.trim();
   showFundCompareError('');
   if (!raw) return;
-  const kodTyped = raw.split(/[—-]/)[0].trim().toUpperCase();
-
-  if (kodTyped === currentFundCode.toUpperCase()){
+  const match = listedeBul(fundIndex, raw);
+  if (!match){
+    showFundCompareError('Bu kodda bir fon bulunamadı. Listeden seçmeyi deneyin.');
+    return;
+  }
+  if (match.kod === FUND_CODE){
     showFundCompareError('Bu zaten görüntülediğiniz fon.');
     return;
   }
-  if (activeCompares.some(c => c.type==='fund' && c.key===kodTyped)){
+  if (activeCompares.some(c => c.type==='fund' && c.key===match.kod)){
     showFundCompareError('Bu fon zaten karşılaştırmada.');
     return;
   }
@@ -984,17 +1074,12 @@ function runFundCompare(){
     showFundCompareError(`En fazla ${MAX_COMPARES} varlık aynı anda karşılaştırılabilir.`);
     return;
   }
-  const match = fundIndex.find(f => f.kod.toUpperCase() === kodTyped);
-  if (!match){
-    showFundCompareError('Bu kodda bir fon bulunamadı. Listeden seçmeyi deneyin.');
-    return;
-  }
   fetch(`${DATA_BASE}/${match.kod}.json`)
     .then(r => { if(!r.ok) throw new Error('fon verisi bulunamadı'); return r.json(); })
     .then(otherData => {
       const series = otherData.fiyat_grafigi || [];
       if (!series.length){ showFundCompareError('Bu fon için karşılaştırılacak veri yok.'); return; }
-      activeCompares.push({type:'fund', key: match.kod, label: match.kod, color: nextFundColor(), rawSeries: series, series:null});
+      activeCompares.push({type:'fund', key: match.kod, label: (match.byf && match.bist) || match.kod, color: nextFundColor(), rawSeries: series, series:null});
       document.getElementById('fund-compare-input').value = '';
       drawChart();
     })
@@ -1010,6 +1095,12 @@ document.getElementById('fund-compare-input').addEventListener('keydown', e=>{
 let allocChangeChart, allocHistory;
 function renderAllocation(alloc){
   const latest = alloc.son_tarihli || {};
+  if (!Object.keys(latest).length){
+    // Dağılım verisi hiç yok (örn. TEFAS'ın dağılım yayınlamadığı FUS/USDTR)
+    document.getElementById('alloc-empty').style.display = '';
+    document.getElementById('alloc-latest-card').style.display = 'none';
+    document.getElementById('alloc-change-card').style.display = 'none';
+  }
   const labels = Object.keys(latest);
   const values = Object.values(latest);
   const yuzdeEtiket = v => (v < 0 ? '-%' + trNum(Math.abs(v), 2) : '%' + trNum(v, 2));

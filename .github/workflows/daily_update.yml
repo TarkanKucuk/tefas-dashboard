@@ -80,6 +80,9 @@ jobs:
         run: python scripts/update_portfoy.py
       - name: Fon karti JSON'larini yeniden uret
         run: python scripts/export_fon_kartlari.py
+      - name: BYF fon karti JSON'larini uret
+        continue-on-error: true
+        run: python scripts/export_byf_kartlari.py
       - name: Yayin dalina gonder (gecmis tutulmaz, depo buyumez)
         run: |
           git config user.name "github-actions"
