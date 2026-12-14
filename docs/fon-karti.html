@@ -698,7 +698,7 @@ function renderByfHeader(d){
     stat('⚖️', primTxt, 'Prim / İskonto'),
     stat('🎯', d.risk_degeri != null ? `${trInt(d.risk_degeri)}/7` : '—', 'Risk Değeri'),
     stat('✂️', d.stopaj_orani != null ? `%${trNum(d.stopaj_orani*100,1)}` : '—', 'Stopaj'),
-    stat('🏦', d.azami_gider_orani != null ? `%${trNum(d.azami_gider_orani,2)}` : '—', 'Azami Gider Oranı (Yıllık)'),
+    stat('🏦', d.yonetim_ucreti != null ? '%' + d.yonetim_ucreti.toLocaleString('tr-TR', {maximumFractionDigits: 3}) : '—', 'Fon Yönetim Ücreti (Yıllık)'),
     stat('🗂️', d.fon_turu || '—', 'Fon Türü (TEFAS)'),
     stat('📅', trDate(d.veri_tarihi), 'Veri Tarihi'),
   ].join('');

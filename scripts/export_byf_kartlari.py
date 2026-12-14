@@ -17,6 +17,12 @@ Kaynaklar (scripts/update_byf.py üretir):
   byf_bilgileri.parquet (Fon Kodu, Fon Adı, Fon Türü, Risk Değeri, Azami Gider Oranı,
                          Kurucu, Stopaj Oranı, BIST Kodu, BIST Kaynak)
   benchmarklar.parquet  (karşılaştırma tablosu için)
+  byf_yonetim_ucretleri.csv (repoda sabit liste: BIST kodu -> yıllık fon yönetim ücreti %.
+                         TEFAS BYF'ler için yönetim ücreti yayınlamıyor; yalnızca içtüzükteki
+                         azami toplam gider oranını veriyor. Bu yüzden kartta TEFAS'ın azami
+                         oranı yerine bu listedeki fiili yönetim ücreti gösterilir. Yeni bir BYF
+                         eklendiğinde ücreti kurucunun sitesinden bulunup listeye eklenmeli;
+                         listede olmayan BYF için iş akışında uyarı çıkar.)
 
 Getiriler ve fiyat grafiği BORSA FİYATINDAN hesaplanır — TEFAS da BYF getirilerini
 borsa fiyatından hesaplıyor. Pay değeri (Fiyat) yalnızca prim/iskonto ve nakit
@@ -43,6 +49,7 @@ GECMIS_PATH = "byf_gecmis.parquet"
 DAGILIM_PATH = "byf_dagilim.parquet"
 BILGI_PATH = "byf_bilgileri.parquet"
 BENCHMARK_PATH = "benchmarklar.parquet"
+YONETIM_UCRETI_PATH = "byf_yonetim_ucretleri.csv"
 OUT_DIR = "docs/data/fon-kartlari"
 
 
@@ -50,6 +57,15 @@ def _sayi(v, hane=None):
     if v is None or pd.isna(v):
         return None
     return round(float(v), hane) if hane is not None else float(v)
+
+
+def yonetim_ucretleri():
+    """BIST kodu -> yıllık fon yönetim ücreti (%)."""
+    if not os.path.exists(YONETIM_UCRETI_PATH):
+        print(f"::warning title=BYF yönetim ücretleri::{YONETIM_UCRETI_PATH} bulunamadı")
+        return {}
+    u = pd.read_csv(YONETIM_UCRETI_PATH, dtype={"BIST": str})
+    return dict(zip(u["BIST"].str.strip(), pd.to_numeric(u["Yonetim_Ucreti_Yillik_%"], errors="coerce")))
 
 
 def main():
@@ -62,6 +78,8 @@ def main():
     gecmis = gecmis.sort_values(["Fon Kodu", "Tarih"])
 
     bilgi = pd.read_parquet(BILGI_PATH).set_index("Fon Kodu")
+    ucretler = yonetim_ucretleri()
+    ucretsiz = []
 
     dagilim = None
     if os.path.exists(DAGILIM_PATH):
@@ -113,6 +131,9 @@ def main():
             if not fd.empty:
                 fon_dagilim = build_allocation(fd)
 
+        if bist and pd.isna(ucretler.get(bist, float("nan"))):
+            ucretsiz.append(bist)
+
         card = {
             "tur": "BYF",
             "fon_kodu": kod,
@@ -129,7 +150,7 @@ def main():
 
             "risk_degeri": None if b is None else _sayi(b.get("Risk Değeri")),
             "stopaj_orani": None if b is None else _sayi(b.get("Stopaj Oranı")),
-            "azami_gider_orani": None if b is None else _sayi(b.get("Azami Gider Oranı"), 2),
+            "yonetim_ucreti": _sayi(ucretler.get(bist), 3),
 
             "getiriler": build_returns_table(borsa),
             "fiyat_grafigi": build_price_history(borsa),
@@ -165,6 +186,9 @@ def main():
         json.dump(listeleme_list, f, ensure_ascii=False, allow_nan=False)
 
     print(f"[byf-kart] {len(index_list)} BYF için kart JSON'u üretildi -> {OUT_DIR}/")
+    if ucretsiz:
+        print(f"::warning title=BYF yönetim ücreti eksik::{', '.join(sorted(ucretsiz))} için "
+              f"{YONETIM_UCRETI_PATH} listesinde yönetim ücreti yok; kurucunun sitesinden bulunup eklenmeli.")
 
 
 if __name__ == "__main__":
