@@ -826,8 +826,62 @@ def build_movers(df, mapping, days, acik_fon_kodlari=None):
     return movers, anchor
 
 
+def byf_hareketleri_hesapla(gecmis_path="byf_gecmis.parquet", bilgi_path="byf_bilgileri.parquet",
+                            periods=(('gunluk', 1), ('haftalik', 7), ('aylik', 30))):
+    """Borsa yatırım fonları (BYF) için Hareketler verisi: fiyat değişimi BORSA
+    FİYATINDAN (TEFAS'ın ve fon kartının kullandığı gibi), net para akışı
+    (pay sayısı değişimi x son pay değeri). BYF'lerde yatırımcı sayısı ve skor yok.
+    Kategori = TEFAS'ın fon türü. Dosyalar yoksa boş döner (sayfa BYF seçimini gizler)."""
+    if not (os.path.exists(gecmis_path) and os.path.exists(bilgi_path)):
+        return {key: [] for key, _ in periods}, []
+    g_all = pd.read_parquet(gecmis_path)
+    g_all["Tarih"] = pd.to_datetime(g_all["Tarih"]).dt.normalize()
+    g_all = g_all.sort_values(["Fon Kodu", "Tarih"])
+    bilgi = pd.read_parquet(bilgi_path).set_index("Fon Kodu")
+
+    sonuc = {}
+    for key, days in periods:
+        kayitlar = []
+        for kod, g in g_all.groupby("Fon Kodu"):
+            borsa = g[g["Borsa Fiyatı"] > 0]
+            if borsa.empty or kod not in bilgi.index:
+                continue
+            b = bilgi.loc[kod]
+            anchor = borsa["Tarih"].max()
+            gecmis = borsa[borsa["Tarih"] <= anchor - pd.Timedelta(days=days)]
+            if gecmis.empty:
+                continue
+            fiyat = (borsa["Borsa Fiyatı"].iloc[-1] / gecmis["Borsa Fiyatı"].iloc[-1] - 1) * 100
+
+            akis = None
+            nav = g[g["Fiyat"] > 0]
+            nav_gecmis = nav[nav["Tarih"] <= nav["Tarih"].max() - pd.Timedelta(days=days)]
+            if not nav.empty and not nav_gecmis.empty:
+                pay_bas = nav_gecmis["Tedavüldeki Pay Sayısı"].iloc[-1]
+                pay_son = nav["Tedavüldeki Pay Sayısı"].iloc[-1]
+                if pd.notna(pay_bas) and pd.notna(pay_son) and pay_bas != 0:
+                    akis = round(float((pay_son - pay_bas) * nav["Fiyat"].iloc[-1]), 2)
+
+            kayitlar.append({
+                "kod": kod,
+                "bist": None if pd.isna(b.get("BIST Kodu")) else str(b.get("BIST Kodu")),
+                "ad": kisalt_unvan(b.get("Fon Adı")),
+                "kat": b.get("Fon Türü"),
+                "fiyat": round(float(fiyat), 4),
+                "kisi": None,
+                "akis": akis,
+            })
+        sonuc[key] = kayitlar
+    turler = sorted({r["kat"] for r in sonuc.get("gunluk", []) if r["kat"]})
+    return sonuc, turler
+
+
 def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=None):
     import json
+
+    byf_movers, byf_turleri = byf_hareketleri_hesapla()
+    byf_json = json.dumps(byf_movers, ensure_ascii=False)
+    byf_turleri_json = json.dumps(byf_turleri, ensure_ascii=False)
 
     skor_hareketleri = skor_hareketleri_hesapla(skor_gecmisi_df, mapping)
     skor_hareketleri_json = json.dumps(skor_hareketleri, ensure_ascii=False)
@@ -881,10 +935,17 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
         f'<option value="{k}">{k}</option>' for k in all_categories)
 
     controls = f"""
+<div class="tur-secim" id="tur-secim">
+    <button data-tur="yat" class="aktif" onclick="turSec('yat')">Yatırım Fonları</button>
+    <button data-tur="byf" onclick="turSec('byf')">Borsa Yatırım Fonları (BYF)</button>
+</div>
+<div id="byf-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
+    BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez.
+</div>
 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
     <div class="period-tabs" id="ana-period-tabs" style="margin-bottom:0;">{''.join(tab_buttons)}</div>
     <div>
-        <label for="categorySelect" style="font-size:13px; color:var(--ink-dim); margin-right:8px;">Kategori:</label>
+        <label for="categorySelect" id="categoryLabel" style="font-size:13px; color:var(--ink-dim); margin-right:8px;">Kategori:</label>
         <select id="categorySelect" onchange="onCategoryChange()">{category_options}</select>
     </div>
 </div>"""
@@ -893,20 +954,49 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     # sadece veri yer tutucularını yerleştiriyoruz.
     script_js = """
 <script>
-const MOVERS_DATA = __DATA__;
+const YAT_DATA = __DATA__;
+const BYF_DATA = __BYF_DATA__;
+const BYF_TURLERI = __BYF_TURLERI__;
 const SKOR_HAREKETLERI = __SKOR_DATA__;
+let MOVERS_DATA = YAT_DATA;
+let tur = 'yat';
+let yatKategoriHtml = null;
 let aktifSkorPencere = '5';
 
 function fmtPct(v) { return (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; }
 function fmtNum(v) { return (v >= 0 ? '+' : '') + Math.round(v).toLocaleString('tr-TR'); }
 function fmtSkor(v) { return (v >= 0 ? '+' : '') + v.toFixed(1); }
-function fonLink(kod) { return '<a href="fon-karti.html?kod=' + kod + '" target="_blank">' + kod + '</a>'; }
+// BYF'ler BIST koduyla gösterilir; kart bağlantısı TEFAS koduyla
+function fonLink(kod, bist) { return '<a href="fon-karti.html?kod=' + kod + '" target="_blank">' + (bist || kod) + '</a>'; }
 
-const METRICS = [
+const TUM_METRICS = [
     {title: 'Fiyat Hareketleri', key: 'fiyat', fmt: fmtPct, unit: 'Değişim'},
     {title: 'Yatırımcı Sayısı Hareketleri', key: 'kisi', fmt: fmtNum, unit: 'Kişi'},
     {title: 'Para Akışı Hareketleri (TL)', key: 'akis', fmt: fmtNum, unit: 'TL'},
 ];
+let METRICS = TUM_METRICS;
+
+function turSec(yeni) {
+    if (yeni === tur) return;
+    tur = yeni;
+    const byf = (tur === 'byf');
+    document.querySelectorAll('#tur-secim button').forEach(b => b.classList.toggle('aktif', b.dataset.tur === tur));
+    MOVERS_DATA = byf ? BYF_DATA : YAT_DATA;
+    METRICS = byf ? TUM_METRICS.filter(m => m.key !== 'kisi') : TUM_METRICS;
+    document.getElementById('byf-not').style.display = byf ? '' : 'none';
+    document.getElementById('tab-skor').style.display = byf ? 'none' : '';
+    const sel = document.getElementById('categorySelect');
+    if (yatKategoriHtml === null) yatKategoriHtml = sel.innerHTML;
+    sel.innerHTML = byf
+        ? '<option value="">Tüm Fon Türleri</option>' + BYF_TURLERI.map(k => '<option value="' + k + '">' + k + '</option>').join('')
+        : yatKategoriHtml;
+    sel.value = '';
+    document.getElementById('categoryLabel').textContent = byf ? 'Fon Türü (TEFAS):' : 'Kategori:';
+    try { history.replaceState(null, '', byf ? '?tur=byf' : location.pathname); } catch (e) {}
+    const aktif = document.querySelector('.period-panel.active');
+    const key = aktif ? aktif.id.replace('panel-', '') : 'gunluk';
+    showPeriod(byf && key === 'skor' ? 'gunluk' : key);
+}
 
 function topBottom(data, key) {
     const valid = data.filter(r => r[key] !== null && r[key] !== undefined);
@@ -916,7 +1006,7 @@ function topBottom(data, key) {
 }
 
 function buildRows(list, key, fmt, cls) {
-    return list.map(r => '<tr><td>' + fonLink(r.kod) + '</td><td>' + r.ad + '</td>' +
+    return list.map(r => '<tr><td>' + fonLink(r.kod, r.bist) + '</td><td>' + r.ad + '</td>' +
         '<td><span class="score-badge ' + cls + '">' + fmt(r[key]) + '</span></td></tr>').join('');
 }
 
@@ -995,12 +1085,22 @@ function onCategoryChange() {
 }
 
 renderPanel('gunluk');
+if (!BYF_DATA.gunluk || !BYF_DATA.gunluk.length) {
+    document.getElementById('tur-secim').style.display = 'none';  // BYF verisi yoksa seçim gizli
+} else if (new URLSearchParams(location.search).get('tur') === 'byf') {
+    turSec('byf');
+}
 </script>"""
-    script_js = script_js.replace("__DATA__", data_json).replace("__SKOR_DATA__", skor_hareketleri_json)
+    script_js = (script_js.replace("__DATA__", data_json).replace("__SKOR_DATA__", skor_hareketleri_json)
+                 .replace("__BYF_DATA__", byf_json).replace("__BYF_TURLERI__", byf_turleri_json))
 
     extra_style = """
 #categorySelect { border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: var(--panel); color: var(--ink); }
 #categorySelect option { background: var(--panel); color: var(--ink); }
+.tur-secim { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
+.tur-secim button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+.tur-secim button + button { border-left:1px solid var(--line); }
+.tur-secim button.aktif { background:var(--blue); color:#fff; }
 """
 
     body = f"""{page_header('index.html', 'Hareketler', anchor)}
