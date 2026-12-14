@@ -85,9 +85,16 @@ def _usd_serisi(usd: pd.Series | None, gunler: pd.DatetimeIndex):
 
 
 def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = None,
-            acik_kodlar: set | None = None) -> dict:
-    """Ana hesap. Dönüş: sayfaya gömülecek JSON'lanabilir sözlük."""
-    h = hist[["Fon Kodu", "Tarih", "Fiyat", "Tedavüldeki Pay Sayısı", "Fon Toplam Değer"]].copy()
+            acik_kodlar: set | None = None, getiri_kolon: str | None = None,
+            toplam_ad: str = "Tüm Fonlar") -> dict:
+    """Ana hesap. Dönüş: sayfaya gömülecek JSON'lanabilir sözlük.
+
+    getiri_kolon: fiyat hareketi için Fiyat yerine kullanılacak kolon (BYF'de "Borsa Fiyatı").
+    Para akışı her zaman Fiyat (birim pay değeri) ile hesaplanır."""
+    kolonlar = ["Fon Kodu", "Tarih", "Fiyat", "Tedavüldeki Pay Sayısı", "Fon Toplam Değer"]
+    h = hist[kolonlar + ([getiri_kolon] if getiri_kolon else [])].copy()
+    h["gfiyat"] = h[getiri_kolon] if getiri_kolon else h["Fiyat"]
+    h.loc[~(h["gfiyat"] > 0), "gfiyat"] = np.nan
     h["Tarih"] = pd.to_datetime(h["Tarih"]).dt.normalize()
     son_tarih = h["Tarih"].max()
     h = h[h["Tarih"] >= son_tarih - pd.Timedelta(days=GERI_BAKIS_GUN)]
@@ -117,7 +124,7 @@ def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = N
     h["acik"] = h["Fon Kodu"].isin(acik_kodlar) if acik_kodlar is not None else True
 
     # --- fiyat / ftd pivotları (referans için) ---
-    fiyat = h.pivot(index="Tarih", columns="Fon Kodu", values="Fiyat").reindex(gunler)
+    fiyat = h.pivot(index="Tarih", columns="Fon Kodu", values="gfiyat").reindex(gunler)
     ftd = h.pivot(index="Tarih", columns="Fon Kodu", values="ftd").reindex(gunler)
     # referans değerleri: gün sayısı toleransı kadar ileri doldur (satır sayısı olarak yaklaşık)
     fiyat_ref = fiyat.ffill(limit=REF_FIYAT_TOLERANS)
@@ -166,7 +173,7 @@ def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = N
                     return {
                         "ad": ad,
                         "n": int(len(dg)),
-                        "ftd": float(df.loc[df["grup"] == ad, "ftd_son"].sum()) if ad != "Tüm Fonlar" else float(df["ftd_son"].sum()),
+                        "ftd": float(df.loc[df["grup"] == ad, "ftd_son"].sum()) if ad != toplam_ad else float(df["ftd_son"].sum()),
                         "akis_tl": _f(akis_tl), "akis_usd": _f(akis_usd),
                         "akis_oran": _f(akis_tl / ftd0 * 100) if ftd0 and not np.isnan(ftd0) and akis_tl is not None and not np.isnan(akis_tl) else None,
                         "getiri_tl": _f(r_tl * 100),
@@ -182,7 +189,7 @@ def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = N
                                           a["akis_usd"] if a is not None else np.nan))
                 toplam_tl = akis_d["akis_tl"].sum(min_count=1) if not akis_d.empty else np.nan
                 toplam_usd = akis_d["akis_usd"].sum(min_count=1) if not akis_d.empty else np.nan
-                satirlar.append(satir("Tüm Fonlar", dr, toplam_tl, toplam_usd))
+                satirlar.append(satir(toplam_ad, dr, toplam_tl, toplam_usd))
                 sonuc["veri"][kap_ad][kir_ad][d_ad] = satirlar
 
             # günlük seri (son SERI_GUN işlem günü)
@@ -210,8 +217,19 @@ def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = N
             for k, d in donemler.items()
         },
         "acik_filtre_var": acik_kodlar is not None,
+        "toplam_ad": toplam_ad,
     }
     return sonuc
+
+
+def hesapla_byf(byf_hist: pd.DataFrame, byf_bilgi: pd.DataFrame, usd: pd.Series | None = None) -> dict:
+    """BYF'ler için aynı hesap. Gruplama TEFAS'ın BYF fon türüne göredir (şemsiye/alt kategori
+    yerine ikisi de "Fon Türü"). Fiyat hareketi borsa fiyatından, para akışı pay sayısı değişimi x
+    birim pay değerinden hesaplanır. BYF'ler yatırım fonu verisinde yer almadığı için çift sayım olmaz."""
+    m = byf_bilgi[["Fon Kodu", "Fon Türü"]].dropna().drop_duplicates("Fon Kodu")
+    m = m.assign(**{"Şemsiye Fon Türü": m["Fon Türü"], "Alt Kategori": m["Fon Türü"]})
+    return hesapla(byf_hist, m, usd, acik_kodlar=set(m["Fon Kodu"]),
+                   getiri_kolon="Borsa Fiyatı", toplam_ad="Tüm BYF'ler")
 
 
 def _f(x):

@@ -271,6 +271,7 @@ function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxIn
 # ============================================================
 
 from piyasa_hesap import hesapla as piyasa_hesapla
+from piyasa_hesap import hesapla_byf as piyasa_hesapla_byf
 from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
 from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 
@@ -2606,7 +2607,17 @@ def write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor):
         if bench_df is not None and 'USD_Alis' in bench_df.columns:
             usd = bench_df.set_index('Tarih')['USD_Alis']
         sonuc = piyasa_hesapla(df, mapping, usd, acik_fon_kodlari)
-        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header)
+        # BYF'ler ayrı hesaplanır (yatırım fonu verisinde yer almazlar, çift sayım olmaz).
+        # BYF hesabı hata verirse sayfa yalnızca yatırım fonlarıyla üretilir.
+        byf_sonuc = None
+        try:
+            if os.path.exists("byf_gecmis.parquet") and os.path.exists("byf_bilgileri.parquet"):
+                byf_sonuc = piyasa_hesapla_byf(pd.read_parquet("byf_gecmis.parquet"),
+                                               pd.read_parquet("byf_bilgileri.parquet"), usd)
+        except Exception as e:
+            traceback.print_exc()
+            print(f"::warning title=Piyasa Görünümü BYF hesabı yapılamadı::{str(e)[:300]}")
+        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc)
     except Exception as e:
         traceback.print_exc()
         print(f"::warning title=Piyasa Görünümü üretilemedi::{str(e)[:300]}")

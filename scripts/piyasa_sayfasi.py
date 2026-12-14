@@ -44,15 +44,39 @@ table.pg tr.toplam td { font-weight:700; border-top:1px solid var(--line); backg
 """
 
 SAYFA_JS = r"""
-const VERI = __PIYASA_JSON__;
-const META = VERI.meta;
+const VERI_YAT = __PIYASA_JSON__;
+const VERI_BYF = __BYF_JSON__;
+let VERI = VERI_YAT;
+let META = VERI.meta;
+let TOPLAM = META.toplam_ad || 'Tüm Fonlar';
 // "X Şemsiye Fonu" -> "X" (grafik etiketleri mobilde kesilmesin)
 function kisa(a) { return a.replace(/ Şemsiye Fonu$/, ''); }
 Object.values(VERI.veri).forEach(k => Object.values(k).forEach(kir => Object.values(kir).forEach(rows => rows.forEach(r => { r.ad = kisa(r.ad); }))));
 Object.values(VERI.seri).forEach(k => Object.values(k).forEach(sr => {
     const yeni = {}; Object.keys(sr.gruplar).forEach(ad => { yeni[kisa(ad)] = sr.gruplar[ad]; }); sr.gruplar = yeni;
 }));
-const DURUM = { kirilim: 'semsiye', kapsam: META.acik_filtre_var ? 'acik' : 'tum', para: 'tl', donem: 'gun' };
+const DURUM = { tur: 'yat', kirilim: 'semsiye', kapsam: META.acik_filtre_var ? 'acik' : 'tum', para: 'tl', donem: 'gun' };
+const YAT_DURUM = { kirilim: DURUM.kirilim, kapsam: DURUM.kapsam };
+let yukluTur = 'yat';
+// Yatırım Fonları <-> BYF geçişi: veri setini değiştirir, BYF'de anlamsız seçimleri gizler.
+function turUygula() {
+    if (DURUM.tur === yukluTur) return;
+    const byf = DURUM.tur === 'byf';
+    if (byf) { YAT_DURUM.kirilim = DURUM.kirilim; YAT_DURUM.kapsam = DURUM.kapsam; }
+    VERI = byf ? VERI_BYF : VERI_YAT; META = VERI.meta; TOPLAM = META.toplam_ad || 'Tüm Fonlar';
+    DURUM.kirilim = byf ? 'semsiye' : YAT_DURUM.kirilim;
+    DURUM.kapsam = byf ? (META.acik_filtre_var ? 'acik' : 'tum') : YAT_DURUM.kapsam;
+    if (!META.donemler[DURUM.donem]) DURUM.donem = 'gun';
+    el('kirilim-grup').style.display = byf ? 'none' : '';
+    el('kapsam-grup').style.display = (byf || !META.acik_filtre_var) ? 'none' : '';
+    el('byf-not').style.display = byf ? '' : 'none';
+    el('byf-dipnot').style.display = byf ? '' : 'none';
+    const u = new URL(location.href);
+    if (byf) u.searchParams.set('tur', 'byf'); else u.searchParams.delete('tur');
+    history.replaceState(null, '', u);
+    yukluTur = DURUM.tur;
+}
+function grupBasligi() { return DURUM.tur === 'byf' ? 'Fon türü' : 'Kategori'; }
 const DONEM_SIRASI = ['gun', 'hafta', 'ay', 'gecen_hafta', 'gecen_ay'];
 let akisGrafik = null, getiriGrafik = null, seriGrafik = null;
 const RENKLER = ['#4a7fe0','#3fb6ab','#e0a33c','#e05a5a','#9a6fe0','#4cbb6d','#e07fb0','#7fb8e0','#c4d14a','#e08a4a',
@@ -92,8 +116,8 @@ function satirlar(donem) {
 function akisDeger(r) { return DURUM.para === 'usd' ? r.akis_usd : r.akis_tl; }
 function getiriDeger(r) { return DURUM.para === 'usd' ? r.getiri_usd : r.getiri_tl; }
 function medyanDeger(r) { return DURUM.para === 'usd' ? r.medyan_usd : r.medyan_tl; }
-function toplamSatiri(rows) { return rows.find(r => r.ad === 'Tüm Fonlar'); }
-function grupSatirlari(rows) { return rows.filter(r => r.ad !== 'Tüm Fonlar'); }
+function toplamSatiri(rows) { return rows.find(r => r.ad === TOPLAM); }
+function grupSatirlari(rows) { return rows.filter(r => r.ad !== TOPLAM); }
 
 function donemEtiketleriniYaz() {
     const kap = el('donem-tabs'); kap.innerHTML = '';
@@ -117,11 +141,11 @@ function ozetKartlari(rows) {
     const kart = (e, d, a, cls) => '<div class="ozet"><div class="e">' + e + '</div><div class="d ' + (cls || '') + '">' + d +
                                    '</div><div class="a">' + (a || '') + '</div></div>';
     let h = '';
-    h += kart('Net para akışı (tüm fonlar)', fmtPara(t && akisDeger(t)), t && t.akis_oran != null ? 'dönem başı büyüklüğün ' + fmtYuzde(t.akis_oran) : '', sinif(t && akisDeger(t)));
+    h += kart('Net para akışı (' + (DURUM.tur === 'byf' ? 'tüm BYF\'ler' : 'tüm fonlar') + ')', fmtPara(t && akisDeger(t)), t && t.akis_oran != null ? 'dönem başı büyüklüğün ' + fmtYuzde(t.akis_oran) : '', sinif(t && akisDeger(t)));
     h += kart('Fiyat hareketi (ağırlıklı)', fmtYuzde(t && getiriDeger(t)), t && medyanDeger(t) != null ? 'medyan ' + fmtYuzde(medyanDeger(t)) : '', sinif(t && getiriDeger(t)));
     if (enGiris) h += kart('En çok giriş', fmtPara(akisDeger(enGiris)), enGiris.ad, sinif(akisDeger(enGiris)));
     if (enCikis) h += kart('En çok çıkış', fmtPara(akisDeger(enCikis)), enCikis.ad, sinif(akisDeger(enCikis)));
-    h += kart('Fon sayısı', t ? String(t.n) : '—', m.gun_sayisi + ' işlem günü');
+    h += kart(DURUM.tur === 'byf' ? 'BYF sayısı' : 'Fon sayısı', t ? String(t.n) : '—', m.gun_sayisi + ' işlem günü');
     el('ozet-kartlar').innerHTML = h;
 }
 
@@ -144,7 +168,7 @@ function yatayBar(canvasId, eski, etiketler, degerler, fmt) {
 function akisBolumu(rows) {
     const g = grupSatirlari(rows).filter(r => akisDeger(r) != null).sort((a, b) => akisDeger(b) - akisDeger(a));
     akisGrafik = yatayBar('akis-chart', akisGrafik, g.map(r => r.ad), g.map(akisDeger), fmtPara);
-    let h = '<tr><th>Kategori</th><th>Net akış</th><th>Büyüklüğe oranı</th><th>Fon büyüklüğü</th><th>Fon</th></tr>';
+    let h = '<tr><th>' + grupBasligi() + '</th><th>Net akış</th><th>Büyüklüğe oranı</th><th>Fon büyüklüğü</th><th>Fon</th></tr>';
     const t = toplamSatiri(rows);
     if (t) h += satirAkis(t, true);
     g.forEach(r => { h += satirAkis(r, false); });
@@ -158,7 +182,7 @@ function satirAkis(r, toplam) {
 function getiriBolumu(rows) {
     const g = grupSatirlari(rows).filter(r => getiriDeger(r) != null).sort((a, b) => getiriDeger(b) - getiriDeger(a));
     getiriGrafik = yatayBar('getiri-chart', getiriGrafik, g.map(r => r.ad), g.map(getiriDeger), v => fmtYuzde(v));
-    let h = '<tr><th>Kategori</th><th>Ağırlıklı</th><th>Medyan</th><th>Fon</th></tr>';
+    let h = '<tr><th>' + grupBasligi() + '</th><th>Ağırlıklı</th><th>Medyan</th><th>Fon</th></tr>';
     const t = toplamSatiri(rows);
     const sat = (r, toplam) => '<tr class="' + (toplam ? 'toplam' : '') + '"><td>' + r.ad + '</td><td class="' + sinif(getiriDeger(r)) + '">' +
         fmtYuzde(getiriDeger(r)) + '</td><td class="' + sinif(medyanDeger(r)) + '">' + fmtYuzde(medyanDeger(r)) + '</td><td>' + r.n + '</td></tr>';
@@ -170,15 +194,15 @@ function getiriBolumu(rows) {
 function isiHaritasi() {
     const gruplar = grupSatirlari(satirlar('gun')).map(r => r.ad);
     const donemler = DONEM_SIRASI.filter(k => META.donemler[k]);
-    let h = '<tr><th>Kategori</th>' + donemler.map(k => '<th style="text-align:center">' + META.donemler[k].etiket + '</th>').join('') + '</tr>';
+    let h = '<tr><th>' + grupBasligi() + '</th>' + donemler.map(k => '<th style="text-align:center">' + META.donemler[k].etiket + '</th>').join('') + '</tr>';
     const renk = v => {
         if (v == null) return 'transparent';
         const a = Math.min(Math.abs(v) / 5, 1) * 0.65 + 0.08;
         return v >= 0 ? 'rgba(76,187,109,' + a + ')' : 'rgba(224,90,90,' + a + ')';
     };
-    const tum = ['Tüm Fonlar'].concat(gruplar);
+    const tum = [TOPLAM].concat(gruplar);
     tum.forEach(ad => {
-        h += '<tr class="' + (ad === 'Tüm Fonlar' ? 'toplam' : '') + '"><td>' + ad + '</td>';
+        h += '<tr class="' + (ad === TOPLAM ? 'toplam' : '') + '"><td>' + ad + '</td>';
         donemler.forEach(k => {
             const r = satirlar(k).find(x => x.ad === ad); const v = r ? getiriDeger(r) : null;
             h += '<td class="h" style="background:' + renk(v) + '">' + fmtYuzde(v) + '</td>';
@@ -230,9 +254,9 @@ function segDurumlari() {
 }
 
 function guncelle() {
-    segDurumlari(); donemEtiketleriniYaz(); uyariler();
+    turUygula(); segDurumlari(); donemEtiketleriniYaz(); uyariler();
     const rows = satirlar();
-    el('kirilim-adi').textContent = DURUM.kirilim === 'semsiye' ? 'Şemsiye fon türü' : 'Alt kategori';
+    el('kirilim-adi').textContent = DURUM.tur === 'byf' ? 'TEFAS fon türü' : (DURUM.kirilim === 'semsiye' ? 'Şemsiye fon türü' : 'Alt kategori');
     ozetKartlari(rows); akisBolumu(rows); getiriBolumu(rows); isiHaritasi(); seriBolumu();
 }
 
@@ -242,6 +266,8 @@ document.querySelectorAll('.seg').forEach(seg => {
     });
 });
 if (!META.acik_filtre_var) { const g = el('kapsam-grup'); if (g) g.style.display = 'none'; }
+if (!VERI_BYF) { el('tur-grup').style.display = 'none'; }
+else if (new URLSearchParams(location.search).get('tur') === 'byf') { DURUM.tur = 'byf'; }
 guncelle();
 """
 
@@ -250,7 +276,11 @@ SAYFA_GOVDE = """
 
 <div class="card">
     <div class="pg-kontrol">
-        <div class="pg-grup"><label>Kırılım</label>
+        <div class="pg-grup" id="tur-grup"><label>Fon grubu</label>
+            <div class="seg" data-k="tur">
+                <button data-v="yat">Yatırım Fonları</button><button data-v="byf">Borsa Yatırım Fonları (BYF)</button>
+            </div></div>
+        <div class="pg-grup" id="kirilim-grup"><label>Kırılım</label>
             <div class="seg" data-k="kirilim">
                 <button data-v="semsiye">Şemsiye fon türü</button><button data-v="alt">Alt kategori</button>
             </div></div>
@@ -261,6 +291,8 @@ SAYFA_GOVDE = """
         <div class="pg-grup"><label>Para birimi</label>
             <div class="seg" data-k="para"><button data-v="tl">TL (₺)</button><button data-v="usd">USD ($)</button></div></div>
     </div>
+    <div class="dipnot" id="byf-not" style="display:none; margin-top:12px;">BYF'ler TEFAS'ın fon türlerine göre gruplanır.
+        Fiyat hareketi borsa fiyatından hesaplanır. BYF'ler yatırım fonlarından ayrı tutulur; iki grup birbirine eklenmez.</div>
     <div class="pg-grup" style="margin-top:16px;"><label>Dönem (takvime göre)</label>
         <div class="donem-tabs" id="donem-tabs"></div></div>
 </div>
@@ -305,6 +337,9 @@ SAYFA_GOVDE = """
         • <b>Dönemler takvime göredir:</b> Günlük = son işlem günü; Bu hafta = pazartesiden bugüne; Bu ay = ayın başından bugüne. Dönem başı referansı, dönemden önceki son işlem gününün kapanışıdır.
         Haftanın/ayın ilk günlerinde dönem kısa olacağından "Geçen hafta" / "Geçen ay" sekmeleri tam dönemleri gösterir.<br>
         • Yeni kurulan veya bir önceki gün verisi bulunmayan fonların akışı hesaba katılmaz.
+        <span id="byf-dipnot" style="display:none;"><br>• <b>BYF'lerde</b> fiyat hareketi, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır (borsa fiyatı olmayan BYF'ler fiyat hareketine katılmaz).
+        Para akışı yine tedavüldeki pay sayısındaki değişim × birim pay değeridir. BYF'lerde pay oluşturma/geri alma büyük bloklar hâlinde yapıldığı için günlük akışlar
+        dalgalı görünebilir.</span>
     </div>
 </div>
 
@@ -315,10 +350,12 @@ SAYFA_GOVDE = """
 """
 
 
-def yaz(anchor, sonuc: dict, page_shell, page_header, yol="docs/piyasa-gorunumu.html"):
-    """HTML dosyasını yazar. page_shell/page_header score_funds.py'den gelir."""
+def yaz(anchor, sonuc: dict, page_shell, page_header, yol="docs/piyasa-gorunumu.html", byf_sonuc: dict | None = None):
+    """HTML dosyasını yazar. page_shell/page_header score_funds.py'den gelir.
+    byf_sonuc verilirse sayfada "Yatırım Fonları / BYF" seçimi çıkar (BYF'ler ayrı tutulur)."""
     veri_json = json.dumps(sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    js = SAYFA_JS.replace("__PIYASA_JSON__", veri_json)
+    byf_json = json.dumps(byf_sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = SAYFA_JS.replace("__PIYASA_JSON__", veri_json).replace("__BYF_JSON__", byf_json)
     govde = SAYFA_GOVDE.replace("{header}", page_header("piyasa-gorunumu.html", "Piyasa Görünümü", anchor)).replace("{js}", js)
     html = page_shell("FONLARCA — Piyasa Görünümü", "piyasa-gorunumu.html", govde, extra_style=SAYFA_STIL)
     with open(yol, "w", encoding="utf-8") as f:
