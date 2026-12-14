@@ -257,7 +257,7 @@ function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxIn
     satirlar.sort((a, b) => b.onerilen - a.onerilen);
     const mevcutBaslik = elementIdleri.mevcutEtiket || 'Mevcut Ağırlık';
     const tabloHtml = '<tr><th>Kod</th><th>Fonun Sharpe Rasyosu</th><th style="text-align:right;">' + mevcutBaslik + '</th><th style="text-align:right;">Önerilen Ağırlık</th></tr>' +
-        satirlar.map(s => '<tr><td><a href="fon-karti.html?kod=' + s.kod + '">' + s.kod + '</a></td>' +
+        satirlar.map(s => '<tr><td><a href="fon-karti.html?kod=' + s.kod + '">' + ((window.FON_ETIKET && window.FON_ETIKET[s.kod]) || s.kod) + '</a></td>' +
             '<td>' + (s.kendiSharpe != null ? s.kendiSharpe.toFixed(2) : '—') + '</td>' +
             '<td style="text-align:right;">' + s.mevcut.toFixed(1) + '%</td>' +
             '<td style="text-align:right;"><strong>' + s.onerilen.toFixed(1) + '%</strong></td></tr>').join('');
@@ -464,21 +464,36 @@ FUND_SEARCH_SCRIPT = """
     var list = document.getElementById('fundSearchList');
     if (!input || !list) return;
     var funds = [];
-    fetch('data/fon-kartlari/_index.json')
-        .then(function(r) { return r.ok ? r.json() : []; })
-        .then(function(data) {
-            funds = data || [];
+    function jsonAl(yol) {
+        return fetch(yol).then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; });
+    }
+    // Yatırım fonları + borsa yatırım fonları (BYF'ler BIST koduyla listelenir)
+    Promise.all([jsonAl('data/fon-kartlari/_index.json'), jsonAl('data/fon-kartlari/_byf_index.json')])
+        .then(function(sonuc) {
+            var byfler = (sonuc[1] || []).map(function(f) {
+                return {kod: f.kod, ad: f.ad, bist: f.bist, byf: true};
+            });
+            funds = (sonuc[0] || []).concat(byfler);
             list.innerHTML = funds.map(function(f) {
+                if (f.byf) {
+                    var b = f.bist || f.kod;
+                    return '<option value="' + b + '">' + b + ' · BYF (TEFAS: ' + f.kod + ') — ' + (f.ad || '') + '</option>';
+                }
                 var isaret = (f.acik === false) ? ' 🔴' : '';
                 return '<option value="' + f.kod + '">' + f.kod + ' — ' + (f.ad || '') + isaret + '</option>';
             }).join('');
-        })
-        .catch(function() {});
-    function go() {
+        });
+    function go(e) {
         var raw = input.value.trim();
         if (!raw) return;
-        var kod = raw.split(/[—-]/)[0].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-        var match = funds.find(function(f) { return f.kod.toUpperCase() === kod; });
+        var kod = raw.split(/[—·-]/)[0].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        // Yazarken: daha uzun bir BIST kodunun başıysa (örn. "OPX" -> "OPX30") bekle
+        if (e && e.type === 'input' && funds.some(function(f) {
+            var b = (f.bist || '').toUpperCase();
+            return b.length > kod.length && b.indexOf(kod) === 0;
+        })) return;
+        var match = funds.find(function(f) { return f.kod.toUpperCase() === kod; })
+                 || funds.find(function(f) { return f.byf && (f.bist || '').toUpperCase() === kod; });
         if (match) window.location.href = 'fon-karti.html?kod=' + match.kod;
     }
     // 'change' olayı, datalist'ten fareyle seçim yapıldığında bazı tarayıcılarda
@@ -1091,6 +1106,9 @@ def write_favoriler_page(anchor, risk_free=RISK_FREE_RATE):
     <div class="card">
         <h3 style="color:var(--ink);">Yatırımcı Sayısı Değişimi (Adet)</h3>
         <div style="height:240px;"><canvas id="fav-investor-chart"></canvas></div>
+        <div id="fav-investor-not" style="display:none; color:var(--ink-dim); font-size:12px; margin-top:6px;">
+            Borsa yatırım fonları (BYF) için TEFAS yatırımcı sayısı yayınlamıyor.
+        </div>
     </div>
 
     <div class="card">
@@ -1262,6 +1280,9 @@ function investorChangeFor(d, period) {{
 }}
 
 let fundsData = {{}};
+// Görünen kod: BYF'lerde BIST kodu (dosyalar ve favori listesi TEFAS koduyla tutulur)
+window.FON_ETIKET = {{}};
+function etiket(kod) {{ return window.FON_ETIKET[kod] || kod; }}
 let currentPeriod = 'Günlük';
 let cashflowChart, investorChart;
 
@@ -1278,7 +1299,7 @@ function truncate(s, n) {{
 
 function sortedFavs(favs) {{
     if (!sortKey) return favs;
-    const withData = favs.map(kod => ({{ kod, v: sortKey === 'kod' ? kod :
+    const withData = favs.map(kod => ({{ kod, v: sortKey === 'kod' ? etiket(kod) :
         (sortKey === 'ad' ? (fundsData[kod] && fundsData[kod].fon_adi) || '' :
         (fundsData[kod] && fundsData[kod].getiriler ? fundsData[kod].getiriler[sortKey] : null)) }}));
     withData.sort((a, b) => {{
@@ -1310,7 +1331,8 @@ function renderTable(favsRaw) {{
             return '<td><span class="score-badge ' + cls + '">' + fmtPct(v, c[0] === 'Günlük' ? 4 : 2) + '</span></td>';
         }}).join('');
         return '<tr>' +
-            '<td><a href="fon-karti.html?kod=' + kod + '">' + kod + '</a></td>' +
+            '<td><a href="fon-karti.html?kod=' + kod + '">' + etiket(kod) + '</a>' +
+                (d.tur === 'BYF' ? '<div style="color:var(--ink-dim);font-size:11px;">BYF · TEFAS: ' + kod + '</div>' : '') + '</td>' +
             '<td class="fon-adi"><div class="fon-adi-inner">' + truncate(d.fon_adi, 40) + '</div></td>' + tds +
             '<td><button onclick="removeFavorite(\\'' + kod + '\\')" style="background:transparent;border:1px solid var(--line);color:var(--red);border-radius:6px;padding:3px 10px;cursor:pointer;">Kaldır</button></td>' +
             '</tr>';
@@ -1364,12 +1386,12 @@ function updateCharts(favs) {{
     const ivVals = favs.map(kod => fundsData[kod] ? investorChangeFor(fundsData[kod], currentPeriod) : null);
     const posColor = 'rgba(76,187,109,0.75)', negColor = 'rgba(224,90,90,0.75)';
 
-    cashflowChart.data.labels = favs;
+    cashflowChart.data.labels = favs.map(etiket);
     cashflowChart.data.datasets[0].data = cfVals;
     cashflowChart.data.datasets[0].backgroundColor = cfVals.map(v => v == null ? '#3a3d48' : (v >= 0 ? posColor : negColor));
     cashflowChart.update();
 
-    investorChart.data.labels = favs;
+    investorChart.data.labels = favs.map(etiket);
     investorChart.data.datasets[0].data = ivVals;
     investorChart.data.datasets[0].backgroundColor = ivVals.map(v => v == null ? '#3a3d48' : (v >= 0 ? posColor : negColor));
     investorChart.update();
@@ -1391,7 +1413,13 @@ function loadAll() {{
         fetch('data/fon-kartlari/' + kod + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
     )).then(results => {{
         fundsData = {{}};
-        favs.forEach((kod, i) => {{ fundsData[kod] = results[i]; }});
+        favs.forEach((kod, i) => {{
+            fundsData[kod] = results[i];
+            const d = results[i];
+            window.FON_ETIKET[kod] = (d && d.tur === 'BYF' && d.bist_kodu) ? d.bist_kodu : kod;
+        }});
+        document.getElementById('fav-investor-not').style.display =
+            favs.some(k => fundsData[k] && fundsData[k].tur === 'BYF') ? 'block' : 'none';
         renderTable(favs);
         if (!cashflowChart) {{
             cashflowChart = makeChart('fav-cashflow-chart', fmtTL, fmtTLLabel);
@@ -1969,6 +1997,11 @@ FON_LISTELEME_STYLE = """
   background:var(--panel); color:var(--ink); border:1px solid var(--line);
   border-radius:8px; padding:8px 10px; font-size:14px; min-width:150px;
 }
+.fl-tur { display:flex; gap:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; align-self:flex-start; }
+.fl-tur button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+.fl-tur button + button { border-left:1px solid var(--line); }
+.fl-tur button.aktif { background:var(--blue); color:#fff; }
+.fl-tefas-kod { color:var(--ink-dim); font-size:12px; }
 .fl-btn { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; font-size:14px; }
 .fl-btn.sec { background:var(--panel); color:var(--ink); border:1px solid var(--line); }
 .fl-kolonlar-kutu { margin-top:2px; }
@@ -1995,21 +2028,25 @@ FON_LISTELEME_STYLE = """
 
 FON_LISTELEME_HTML = """
 <div class="card fl-filtreler">
+  <div class="fl-tur" id="fl-tur">
+    <button data-tur="yat" class="aktif">Yatırım Fonları</button>
+    <button data-tur="byf">Borsa Yatırım Fonları (BYF)</button>
+  </div>
   <div class="fl-satir">
-    <label>TEFAS İşlem Durumu
+    <label id="fl-durum-kutu">TEFAS İşlem Durumu
       <select id="fl-durum">
         <option value="tumu">Tümü</option>
         <option value="acik" selected>Açık</option>
         <option value="kapali">Kapalı</option>
       </select>
     </label>
-    <label>Portföy Yönetim Şirketi
+    <label><span id="fl-pys-etiket">Portföy Yönetim Şirketi</span>
       <select id="fl-pys"><option value="">Tümü</option></select>
     </label>
-    <label>Şemsiye Fon Türü
+    <label id="fl-semsiye-kutu">Şemsiye Fon Türü
       <select id="fl-semsiye"><option value="">Tümü</option></select>
     </label>
-    <label>Kategori
+    <label><span id="fl-kategori-etiket">Kategori</span>
       <select id="fl-kategori"><option value="">Tümü</option></select>
     </label>
     <label>Risk Değeri
@@ -2078,9 +2115,38 @@ FON_LISTELEME_JS = """
     {key:'skor', label:'Kategori Skoru', hizala:'right', tip:'skor'},
     {key:'sira', label:'Sıra No', hizala:'right', tip:'num'}
   ];
-  var METIN_KOLON = {kod:1, ad:1, kategori:1};
+  // BYF görünümü: BIST kodu önde, TEFAS kodu ayrı kolonda; kategori = TEFAS fon türü;
+  // BYF'ler puanlanmadığı için skor/sıra kolonu yok.
+  var BYF_NORMAL_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'BIST Kodu', hizala:'left', tip:'kod'},
+    {key:'tefas', label:'TEFAS Kodu', hizala:'left', tip:'text'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'},
+    {key:'risk', label:'Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'Günlük', label:'Günlük', hizala:'right', tip:'pct'},
+    {key:'Haftalık', label:'Haftalık', hizala:'right', tip:'pct'},
+    {key:'Aylık', label:'Aylık', hizala:'right', tip:'pct'},
+    {key:'3 Ay', label:'3 Aylık', hizala:'right', tip:'pct'},
+    {key:'6 Ay', label:'6 Aylık', hizala:'right', tip:'pct'},
+    {key:'Yılbaşı', label:'YBB', hizala:'right', tip:'pct'},
+    {key:'1 Yıl', label:'Yıllık', hizala:'right', tip:'pct'},
+    {key:'3 Yıl', label:'3 Yıllık', hizala:'right', tip:'pct'}
+  ];
+  var BYF_IKITARIH_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'BIST Kodu', hizala:'left', tip:'kod'},
+    {key:'tefas', label:'TEFAS Kodu', hizala:'left', tip:'text'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'},
+    {key:'risk', label:'Fon Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'ikitarih', label:'İki Tarih Arası Getiri (%)', hizala:'right', tip:'pct'}
+  ];
+  var METIN_KOLON = {kod:1, tefas:1, ad:1, kategori:1};
 
   var tumFonlar = [];
+  var veriler = {yat: null, byf: null};   // byf listesi ilk seçimde yüklenir
+  var tur = 'yat';
   var mod = 'normal';
   var sortKey = '1 Yıl';
   var sortDir = 'desc';
@@ -2121,6 +2187,8 @@ FON_LISTELEME_JS = """
 
   function deger(f, key){
     if(key === 'ikitarih'){ var x = ikitarihGetiri[f.kod]; return (x === undefined ? null : x); }
+    if(key === 'kod' && f.byf) return f.bist || f.kod;
+    if(key === 'tefas') return f.kod;
     if(f.getiriler && (key in f.getiriler)) return f.getiriler[key];
     return f[key];
   }
@@ -2128,11 +2196,12 @@ FON_LISTELEME_JS = """
   function uygula(){
     var durum = $('fl-durum').value, pys = $('fl-pys').value,
         sem = $('fl-semsiye').value, kat = $('fl-kategori').value, risk = $('fl-risk').value;
+    var byf = (tur === 'byf');
     return tumFonlar.filter(function(f){
-      if(durum === 'acik' && f.acik !== true) return false;
-      if(durum === 'kapali' && f.acik !== false) return false;
+      if(!byf && durum === 'acik' && f.acik !== true) return false;
+      if(!byf && durum === 'kapali' && f.acik !== false) return false;
       if(pys && f.pys !== pys) return false;
-      if(sem && f.semsiye !== sem) return false;
+      if(!byf && sem && f.semsiye !== sem) return false;
       if(kat && f.kategori !== kat) return false;
       if(risk && String(f.risk) !== risk) return false;
       return true;
@@ -2155,7 +2224,9 @@ FON_LISTELEME_JS = """
   }
 
   function aktifKolonlar(){
-    var kaynak = (mod === 'ikitarih') ? IKITARIH_KOLON : NORMAL_KOLON;
+    var kaynak = (tur === 'byf')
+      ? ((mod === 'ikitarih') ? BYF_IKITARIH_KOLON : BYF_NORMAL_KOLON)
+      : ((mod === 'ikitarih') ? IKITARIH_KOLON : NORMAL_KOLON);
     return kaynak.filter(function(k){
       if(k.key === 'fav') return true;
       if(mod === 'ikitarih') return true;
@@ -2169,6 +2240,10 @@ FON_LISTELEME_JS = """
       var favli = favSet.has(f.kod);
       return '<td class="' + cls + '"><span class="fl-yildiz" data-kod="' + f.kod + '">' + (favli ? '★' : '☆') + '</span></td>';
     }
+    if(k.key === 'kod' && f.byf){
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + (f.bist || f.kod) + '</a></td>';
+    }
+    if(k.key === 'tefas') return '<td class="' + cls + ' fl-tefas-kod">' + f.kod + '</td>';
     if(k.key === 'kod'){
       return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + f.kod + '</a>' + (f.acik === false ? ' 🔴' : '') + '</td>';
     }
@@ -2258,6 +2333,7 @@ FON_LISTELEME_JS = """
 
   function doldurDropdown(id, arr){
     var s = $(id);
+    s.innerHTML = '<option value="">Tümü</option>';
     arr.forEach(function(v){
       var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o);
     });
@@ -2265,7 +2341,8 @@ FON_LISTELEME_JS = """
 
   function kolonSeciciKur(){
     var c = $('fl-kolonlar');
-    c.innerHTML = NORMAL_KOLON.filter(function(k){ return k.key !== 'fav'; }).map(function(k){
+    kolonGorunur = {};
+    c.innerHTML = (tur === 'byf' ? BYF_NORMAL_KOLON : NORMAL_KOLON).filter(function(k){ return k.key !== 'fav'; }).map(function(k){
       kolonGorunur[k.key] = true;
       return '<label><input type="checkbox" data-key="' + k.key + '" checked> ' + k.label + '</label>';
     }).join('');
@@ -2330,21 +2407,51 @@ FON_LISTELEME_JS = """
     render();
   }
 
+  function benzersiz(alan){
+    var a = Array.from(new Set(tumFonlar.map(function(f){ return f[alan]; }).filter(Boolean)));
+    a.sort(function(x, y){ return x.localeCompare(y, 'tr'); });
+    return a;
+  }
+
+  // Yatırım Fonları / BYF görünümü: filtreleri ve kolonları o listeye göre kurar
+  function turKur(){
+    var byf = (tur === 'byf');
+    tumFonlar = veriler[tur] || [];
+    document.querySelectorAll('#fl-tur button').forEach(function(b){
+      b.classList.toggle('aktif', b.getAttribute('data-tur') === tur);
+    });
+    $('fl-durum-kutu').style.display = byf ? 'none' : '';
+    $('fl-semsiye-kutu').style.display = byf ? 'none' : '';
+    $('fl-pys-etiket').textContent = byf ? 'Kurucu' : 'Portföy Yönetim Şirketi';
+    $('fl-kategori-etiket').textContent = byf ? 'Fon Türü (TEFAS)' : 'Kategori';
+    doldurDropdown('fl-pys', benzersiz('pys'));
+    doldurDropdown('fl-semsiye', benzersiz('semsiye'));
+    doldurDropdown('fl-kategori', benzersiz('kategori'));
+    $('fl-risk').value = '';
+    kolonSeciciKur();
+    mod = 'normal'; sortKey = '1 Yıl'; sortDir = 'desc'; sayfa = 1; ikitarihGetiri = {};
+    $('fl-normal').style.display = 'none';
+    mesaj(byf ? 'BYF getirileri, TEFAS’ın da kullandığı gibi borsa fiyatından hesaplanır.' : '');
+    render();
+  }
+
+  function turSec(yeni){
+    if(yeni === tur && veriler[yeni]) return;
+    var dosya = (yeni === 'byf') ? 'byf-listeleme.json' : 'fon-listeleme.json';
+    var hazir = veriler[yeni] ? Promise.resolve(veriler[yeni])
+      : fetch('data/fon-kartlari/' + dosya).then(function(r){ return r.ok ? r.json() : []; });
+    return hazir.then(function(d){
+      veriler[yeni] = d || [];
+      tur = yeni;
+      try { history.replaceState(null, '', yeni === 'byf' ? '?tur=byf' : location.pathname); } catch(e){}
+      turKur();
+    }).catch(function(){ mesaj('Fon listesi yüklenemedi.'); });
+  }
+
   // Başlat
-  fetch('data/fon-kartlari/fon-listeleme.json')
-    .then(function(r){ return r.ok ? r.json() : []; })
-    .then(function(d){
-      tumFonlar = d || [];
-      var pysler = Array.from(new Set(tumFonlar.map(function(f){ return f.pys; }).filter(Boolean)));
-      pysler.sort(function(a, b){ return a.localeCompare(b, 'tr'); });
-      doldurDropdown('fl-pys', pysler);
-      var semler = Array.from(new Set(tumFonlar.map(function(f){ return f.semsiye; }).filter(Boolean)));
-      semler.sort(function(a, b){ return a.localeCompare(b, 'tr'); });
-      doldurDropdown('fl-semsiye', semler);
-      var katlar = Array.from(new Set(tumFonlar.map(function(f){ return f.kategori; }).filter(Boolean)));
-      katlar.sort(function(a, b){ return a.localeCompare(b, 'tr'); });
-      doldurDropdown('fl-kategori', katlar);
-      kolonSeciciKur();
+  var ilkTur = (new URLSearchParams(location.search).get('tur') === 'byf') ? 'byf' : 'yat';
+  Promise.resolve()
+    .then(function(){
       if(typeof FL_SON_TARIH === 'string'){
         $('fl-t2').value = FL_SON_TARIH;
         var d1 = new Date(FL_SON_TARIH); d1.setFullYear(d1.getFullYear() - 1);
@@ -2364,7 +2471,10 @@ FON_LISTELEME_JS = """
       });
       $('fl-hesapla').addEventListener('click', hesapla);
       $('fl-normal').addEventListener('click', normaleDon);
-      render();
+      document.querySelectorAll('#fl-tur button').forEach(function(b){
+        b.addEventListener('click', function(){ turSec(b.getAttribute('data-tur')); });
+      });
+      return turSec(ilkTur);
     })
     .catch(function(){ mesaj('Fon listesi yüklenemedi.'); });
 })();

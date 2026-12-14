@@ -5,6 +5,7 @@ Borsa yatırım fonları (BYF) için fon kartı JSON'larını üretir:
   docs/data/fon-kartlari/{TEFAS_KODU}.json   (yatırım fonu kartlarıyla aynı klasör;
                                                BYF ve yatırım fonu kodları çakışmıyor)
   docs/data/fon-kartlari/_byf_index.json     (BYF listesi: TEFAS kodu, BIST kodu, ad, tür)
+  docs/data/fon-kartlari/byf-listeleme.json  (Fon Listeleme sayfasının BYF görünümü)
 
 BYF listesi bilerek ayrı bir dosyada tutuluyor: _index.json'u okuyan sayfalar
 (Portföyüm, Kategori Özeti, En Son Eklenen Fonlar...) BYF'leri görmesin diye.
@@ -75,6 +76,7 @@ def main():
 
     os.makedirs(OUT_DIR, exist_ok=True)
     index_list = []
+    listeleme_list = []
 
     for kod, g in gecmis.groupby("Fon Kodu"):
         # Getiri/grafik serisi: borsa fiyatı. build_* fonksiyonları "Fiyat" kolonunu
@@ -143,9 +145,24 @@ def main():
             json.dump(card, f, ensure_ascii=False, default=str, allow_nan=False)
 
         index_list.append({"kod": kod, "bist": bist, "ad": ad, "tur": fon_turu})
+        # Fon Listeleme: yatırım fonu listesiyle aynı alan adları (kategori = TEFAS
+        # fon türü, pys = kurucu) — sayfadaki filtre/sıralama kodu ortak kalsın diye.
+        listeleme_list.append({
+            "kod": kod,
+            "bist": bist,
+            "byf": True,
+            "ad": ad,
+            "kategori": fon_turu,
+            "pys": card["kurucu"],
+            "risk": None if card["risk_degeri"] is None else int(card["risk_degeri"]),
+            "getiriler": card["getiriler"],
+        })
 
     with open(os.path.join(OUT_DIR, "_byf_index.json"), "w", encoding="utf-8") as f:
         json.dump(index_list, f, ensure_ascii=False)
+
+    with open(os.path.join(OUT_DIR, "byf-listeleme.json"), "w", encoding="utf-8") as f:
+        json.dump(listeleme_list, f, ensure_ascii=False, allow_nan=False)
 
     print(f"[byf-kart] {len(index_list)} BYF için kart JSON'u üretildi -> {OUT_DIR}/")
 
