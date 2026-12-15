@@ -15,6 +15,7 @@ env:
     tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
     docs/data/piyasa_fiyatlari.json docs/data/valor.json
     byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
+    emk_gecmis.parquet emk_dagilim.parquet emk_bilgileri.parquet
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -72,6 +73,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 60
         run: python scripts/update_byf.py
+      - name: Emeklilik fonu verilerini guncelle
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python scripts/update_emk.py
       - name: Puanlama sistemini calistir
         run: python scripts/score_funds.py
       - name: Skor gecmisi arsivini guncelle

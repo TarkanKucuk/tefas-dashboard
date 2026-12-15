@@ -1,10 +1,11 @@
-"""Yatırım fonlarının alış/satış valörünü (takas günü) ve işlem saatlerini TEFAS'tan toplar.
+"""Yatırım ve emeklilik fonlarının alış/satış valörünü (takas günü) ve işlem saatlerini TEFAS'tan toplar.
 
 Çıktı: docs/data/valor.json  (fon kartı bu dosyayı okur; robot "yayin" dalında saklar)
   {"fonlar": {"AK3": {"alis": 1, "satis": 2, "bas": "09:00", "son": "17:45", "tarih": "2026-12-15"}}}
   alis/satis: iş günü sayısı (0 = aynı gün). null = TEFAS bu fon için valör yayınlamıyor
               (TEFAS'a kapalı fonların çoğu böyledir; hangisinin dolu olduğu ancak sorunca anlaşılır).
   tarih: fonun en son sorulduğu gün.
+  Emeklilik fonlarında ayrıca faiz ("Faiz içerir" / "Faiz İçermez") ve risk (1-7) bulunur.
 
 TEFAS bu bilgiyi yalnızca fon fon veriyor ve hızlı sorulunca bağlantıyı kesiyor. Bu yüzden her
 çalıştırmada az sayıda fon, aralıklı olarak sorulur: önce hiç sorulmamışlar (büyük fondan küçüğe),
@@ -22,6 +23,8 @@ import requests
 CIKTI = "docs/data/valor.json"
 ACIK_PATH = "tefas_acik_fonlar.parquet"
 GECMIS_PATH = "tefas_gecmis_veri.parquet"
+EMK_GECMIS_PATH = "emk_gecmis.parquet"
+EMK_BILGI_PATH = "emk_bilgileri.parquet"
 URL = "https://www.tefas.gov.tr/api/funds/fonProfilBilgiGetir"
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
@@ -48,10 +51,10 @@ def yaz(fonlar):
     os.replace(CIKTI + ".tmp", CIKTI)
 
 
-def buyukluk_sirasi():
+def buyukluk_sirasi(yol=GECMIS_PATH):
     """{fon kodu: son toplam değer} — yalnızca ilk turda hangi fonun önce sorulacağını belirler."""
     try:
-        d = pd.read_parquet(GECMIS_PATH, columns=["Fon Kodu", "Tarih", "Fon Toplam Değer"])
+        d = pd.read_parquet(yol, columns=["Fon Kodu", "Tarih", "Fon Toplam Değer"])
         d = d[d["Tarih"] >= d["Tarih"].max() - pd.Timedelta(days=10)].sort_values("Tarih")
         return d.drop_duplicates("Fon Kodu", keep="last").set_index("Fon Kodu")["Fon Toplam Değer"].fillna(0).to_dict()
     except Exception as e:
@@ -59,8 +62,19 @@ def buyukluk_sirasi():
         return {}
 
 
-def siradakiler(acik, kapali, fonlar, buyukluk, bugun, adet=FON_SAYISI):
-    """1. etap TEFAS'a açık fonlar, 2. etap kapalı fonlar (yalnızca açıklardan yer kalırsa).
+def emeklilik_fonlari():
+    """(BEFAS'ta işlem gören, görmeyen) emeklilik fonu kodları; dosya yoksa boş."""
+    try:
+        d = pd.read_parquet(EMK_BILGI_PATH, columns=["Fon Kodu", "BEFAS"])
+    except Exception as e:
+        print(f"Emeklilik fonu listesi okunamadı, atlanıyor: {e}")
+        return [], []
+    acik = d["BEFAS"].fillna(False).astype(bool)
+    return d.loc[acik, "Fon Kodu"].tolist(), d.loc[~acik, "Fon Kodu"].tolist()
+
+
+def siradakiler(etaplar, fonlar, buyukluk, bugun, adet=FON_SAYISI):
+    """etaplar: [(fon kodları, işleme açık mı)], öncelik sırasıyla; sonraki etap yalnızca yer kalırsa sorulur.
     Her etapta önce hiç sorulmamışlar (büyükten küçüğe), sonra bilgisi eskiyenler."""
     def gun_once(n):
         return (datetime.strptime(bugun, "%Y-%m-%d") - timedelta(days=n)).strftime("%Y-%m-%d")
@@ -76,7 +90,7 @@ def siradakiler(acik, kapali, fonlar, buyukluk, bugun, adet=FON_SAYISI):
     def sirala(kodlar, acik_mi):
         return sorted((k for k in kodlar if bekliyor(k, acik_mi)),
                       key=lambda k: (fonlar.get(k, {}).get("tarih", ""), -buyukluk.get(k, 0), k))
-    return (sirala(acik, True) + sirala(kapali, False))[:adet]
+    return [k for kodlar, acik_mi in etaplar for k in sirala(kodlar, acik_mi)][:adet]
 
 
 def fon_sor(kod):
@@ -96,9 +110,14 @@ def main():
     buyukluk = buyukluk_sirasi()
     # Kapalı fonlar: son 10 günde fiyatı gelen ama TEFAS'a açık listesinde olmayanlar.
     kapali = sorted(set(buyukluk) - set(acik))
-    sira = siradakiler(acik, kapali, fonlar, buyukluk, bugun)
+    emk_acik, emk_kapali = emeklilik_fonlari()
+    emk = set(emk_acik) | set(emk_kapali)
+    if emk:
+        buyukluk = {**buyukluk_sirasi(EMK_GECMIS_PATH), **buyukluk}
+    gruplar = {"açık": acik, "emeklilik (BEFAS)": emk_acik, "emeklilik (diğer)": emk_kapali, "kapalı": kapali}
+    sira = siradakiler([(k, ad in ("açık", "emeklilik (BEFAS)")) for ad, k in gruplar.items()], fonlar, buyukluk, bugun)
     if not sira:
-        print(f"Valör: {len(acik)} açık + {len(kapali)} kapalı fonun bilgisi güncel, TEFAS'a sorulmadı.")
+        print(f"Valör: {sum(map(len, gruplar.values()))} fonun bilgisi güncel, TEFAS'a sorulmadı.")
         return
 
     hata = basarili = 0
@@ -121,11 +140,15 @@ def main():
             continue
         fonlar[kod] = {"alis": p.get("fonGeriAlisValor"), "satis": p.get("fonSatisValor"),
                        "bas": p.get("basIsSaat"), "son": p.get("sonIsSaat"), "tarih": bugun}
+        if kod in emk:
+            # Toplu listede bulunmayanlar: faiz içeriği ve BEFAS dışı fonların risk değeri
+            fonlar[kod]["faiz"] = p.get("faizIcerigi")
+            fonlar[kod]["risk"] = int(p["riskDegeri"]) if str(p.get("riskDegeri") or "").isdigit() else None
 
     if basarili:
         yaz(fonlar)
-    print(f"Valör: bu çalıştırmada {basarili}/{len(sira)} fon soruldu, hazır: açık {sum(k in fonlar for k in acik)}/{len(acik)}, "
-          f"kapalı {sum(k in fonlar for k in kapali)}/{len(kapali)}")
+    print(f"Valör: bu çalıştırmada {basarili}/{len(sira)} fon soruldu, hazır: "
+          + ", ".join(f"{ad} {sum(k in fonlar for k in g)}/{len(g)}" for ad, g in gruplar.items()))
 
 
 if __name__ == "__main__":

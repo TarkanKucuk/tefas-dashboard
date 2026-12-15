@@ -99,7 +99,7 @@ def dagilim_donustur(df):
 
 
 # ------------------------------------------------------------------ geçmiş veriler
-def gunluk_guncelle(yol, sutunlar, donustur, crawler):
+def gunluk_guncelle(yol, sutunlar, donustur, crawler, tur="BYF"):
     eski = oku(yol)
     son = bugun()
     bas = son - timedelta(days=ILK_GUN)
@@ -107,7 +107,7 @@ def gunluk_guncelle(yol, sutunlar, donustur, crawler):
         bas = max(bas, eski["Tarih"].max() - timedelta(days=GERI_GUN))
     while bas <= son:
         bit = min(bas + timedelta(days=PARCA_GUN - 1), son)
-        ham = crawler.fetch(start=bas, end=bit, kind="BYF", columns=sutunlar)
+        ham = crawler.fetch(start=bas, end=bit, kind=tur, columns=sutunlar)
         if not ham.empty:
             eski = birlestir(eski, donustur(ham))
             yaz(eski, yol)
@@ -119,10 +119,10 @@ def gunluk_guncelle(yol, sutunlar, donustur, crawler):
 
 
 # ------------------------------------------------------------------ fon bilgileri
-def tefas_liste(uc, ek=None, deneme=4):
+def tefas_liste(uc, ek=None, deneme=4, tur="BYF"):
     for n in range(deneme):
         try:
-            r = requests.post(API + uc, json={"fonTipi": "BYF", "dil": "TR", **(ek or {})},
+            r = requests.post(API + uc, json={"fonTipi": tur, "dil": "TR", **(ek or {})},
                               headers={**UA, "Accept": "application/json"}, timeout=60)
             r.raise_for_status()
             liste = r.json().get("resultList")
@@ -140,11 +140,15 @@ def sayi(seri):
     return pd.to_numeric(seri.astype("string").str.replace(",", ".", regex=False), errors="coerce").astype("float64")
 
 
+def risk_listesi(tur="BYF"):
+    return tefas_liste("fonGetiriBazliBilgiGetir", {
+        "islem": 1, "calismaTipi": 2, "getiriOrani": "1", "basSira": 1, "bitSira": 1000,
+        **{f"donemGetiri{d}": "1" for d in ("1a", "3a", "6a", "1y", "yb", "3y", "5y")}}, tur=tur)
+
+
 def bilgileri_cek():
     """TEFAS'taki tüm BYF'ler: ad, fon türü (TEFAS'ın kendi sınıflandırması), risk, azami gider oranı."""
-    risk = tefas_liste("fonGetiriBazliBilgiGetir", {
-        "islem": 1, "calismaTipi": 2, "getiriOrani": "1", "basSira": 1, "bitSira": 1000,
-        **{f"donemGetiri{d}": "1" for d in ("1a", "3a", "6a", "1y", "yb", "3y", "5y")}})
+    risk = risk_listesi()
     gider = tefas_liste("fonYonetimBazliBilgiGetir")
     ana = gider if len(gider) else risk
     if ana.empty:
