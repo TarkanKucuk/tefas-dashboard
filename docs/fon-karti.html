@@ -294,6 +294,9 @@
       <div class="stat"><span class="icon">🗂️</span><div><div class="num" id="stat-kategori">—</div><div class="lbl">Kategori</div></div></div>
       <div class="stat"><span class="icon">📅</span><div><div class="num" id="stat-tarih">—</div><div class="lbl">Veri Tarihi</div></div></div>
       <div class="stat"><span class="icon" id="stat-acik-icon">🟢</span><div><div class="num" id="stat-acik">—</div><div class="lbl">TEFAS Durumu</div></div></div>
+      <div class="stat"><span class="icon">🛒</span><div><div class="num" id="stat-valor-alis">—</div><div class="lbl">Alış Valörü</div></div></div>
+      <div class="stat"><span class="icon">💵</span><div><div class="num" id="stat-valor-satis">—</div><div class="lbl">Satış Valörü</div></div></div>
+      <div class="stat"><span class="icon">🕐</span><div><div class="num" id="stat-islem-saati">—</div><div class="lbl">TEFAS İşlem Saatleri</div></div></div>
     </div>
 
     <!-- RETURNS TABLE -->
@@ -659,6 +662,8 @@ function renderHeader(d){
   document.getElementById('stat-kategori').textContent = d.kategori || "—";
   document.getElementById('stat-tarih').textContent = trDate(d.veri_tarihi);
 
+  renderValor(d.fon_kodu || FUND_CODE, d.tefas_acik);
+
   const acikIcon = document.getElementById('stat-acik-icon');
   const acikNum = document.getElementById('stat-acik');
   if (d.tefas_acik === true){
@@ -675,6 +680,22 @@ function renderHeader(d){
   ["tt-investors","tt-totalvalue","tt-cashflow"].forEach(id => {
     document.getElementById(id).textContent = d.fon_kodu || FUND_CODE;
   });
+}
+
+/* Alış/satış valörü ve işlem saatleri: robot her gün fonların bir bölümünü sorar (scripts/update_valor.py),
+   bu yüzden kart JSON'undan ayrı bir dosyada durur ve kartın geri kalanını bekletmez. */
+function renderValor(kod, acik){
+  const yaz = (id, txt, ipucu) => { const e = document.getElementById(id); e.textContent = txt; e.title = ipucu; };
+  fetch('data/valor.json').then(r => r.ok ? r.json() : null).then(j => {
+    const v = j && j.fonlar && j.fonlar[kod];
+    const gun = n => n == null ? '—' : n === 0 ? 'Aynı gün' : `${n} iş günü`;
+    const ipucu = n => acik === false ? 'Fon TEFAS’ta işlem görmüyor, valör bilgisi yok' : !v ? 'Bu fonun valör bilgisi henüz alınmadı' : n == null ? 'TEFAS bu fon için valör yayınlamıyor'
+      : 'TEFAS’taki valör. İşlem saati bittikten sonra verilen talimatlarda süre uzayabilir.';
+    yaz('stat-valor-alis', gun(v && v.alis), ipucu(v && v.alis));
+    yaz('stat-valor-satis', gun(v && v.satis), ipucu(v && v.satis));
+    const saat = v && v.bas && v.son ? `${v.bas}–${v.son}` : '—';
+    yaz('stat-islem-saati', saat, saat === '—' ? 'TEFAS işlem saati bilgisi yok' : 'TEFAS’ta işlem başlama ve bitiş saati');
+  }).catch(() => {});
 }
 
 function renderByfHeader(d){

@@ -13,7 +13,7 @@ env:
   VERI_DOSYALARI: >-
     tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet
     tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
-    docs/data/piyasa_fiyatlari.json
+    docs/data/piyasa_fiyatlari.json docs/data/valor.json
     byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
 jobs:
   update:
@@ -83,6 +83,11 @@ jobs:
       - name: BYF fon karti JSON'larini uret
         continue-on-error: true
         run: python scripts/export_byf_kartlari.py
+      # En sonda ve az sayida fonla: TEFAS yanit vermezse gunluk guncelleme etkilenmez.
+      - name: Alis/satis valoru bilgisini topla (en fazla 35 fon; liste tamamsa bekler)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/update_valor.py
       - name: Yayin dalina gonder (gecmis tutulmaz, depo buyumez)
         run: |
           git config user.name "github-actions"
