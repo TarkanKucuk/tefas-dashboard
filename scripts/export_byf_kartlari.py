@@ -6,6 +6,7 @@ Borsa yatırım fonları (BYF) için fon kartı JSON'larını üretir:
                                                BYF ve yatırım fonu kodları çakışmıyor)
   docs/data/fon-kartlari/_byf_index.json     (BYF listesi: TEFAS kodu, BIST kodu, ad, tür)
   docs/data/fon-kartlari/byf-listeleme.json  (Fon Listeleme sayfasının BYF görünümü)
+  docs/data/piyasa_fiyatlari.json            (Portföyüm: yerli bölümüne BYF kapanışları eklenir)
 
 BYF listesi bilerek ayrı bir dosyada tutuluyor: _index.json'u okuyan sayfalar
 (Portföyüm, Kategori Özeti, En Son Eklenen Fonlar...) BYF'leri görmesin diye.
@@ -51,6 +52,7 @@ BILGI_PATH = "byf_bilgileri.parquet"
 BENCHMARK_PATH = "benchmarklar.parquet"
 YONETIM_UCRETI_PATH = "byf_yonetim_ucretleri.csv"
 OUT_DIR = "docs/data/fon-kartlari"
+PIYASA_PATH = "docs/data/piyasa_fiyatlari.json"
 
 
 def _sayi(v, hane=None):
@@ -68,6 +70,36 @@ def yonetim_ucretleri():
     return dict(zip(u["BIST"].str.strip(), pd.to_numeric(u["Yonetim_Ucreti_Yillik_%"], errors="coerce")))
 
 
+def portfoy_kapanisi(borsa, islem_gunleri):
+    """Portföyüm için son iki BIST kapanışı. TEFAS'ta T tarihli satırın borsa fiyatı, BIST'in bir
+    ÖNCEKİ işlem günündeki kapanışıdır; tarihler buna göre bir işlem günü geri alınır."""
+    def bist_gunu(t):
+        onceki = islem_gunleri[islem_gunleri < t]
+        return onceki[-1].strftime("%Y-%m-%d") if len(onceki) else None
+
+    s, o = borsa.iloc[-1], (borsa.iloc[-2] if len(borsa) > 1 else None)
+    return {
+        "kapanis": float(s["Fiyat"]), "tarih": bist_gunu(s["Tarih"]),
+        "onceki": None if o is None else float(o["Fiyat"]),
+        "onceki_tarih": None if o is None else bist_gunu(o["Tarih"]),
+        "kaynak": "TEFAS",
+    }
+
+
+def portfoy_fiyatlarina_ekle(fiyatlar):
+    """BYF kapanışlarını Portföyüm'ün okuduğu dosyaya yazar (dosyadaki diğer hisselere dokunmaz)."""
+    try:
+        with open(PIYASA_PATH, encoding="utf-8") as f:
+            p = json.load(f)
+    except (OSError, ValueError) as e:
+        print(f"::warning title=BYF fiyatları Portföyüm'e yazılamadı::{PIYASA_PATH}: {e}")
+        return
+    p["yerli"] = {**p.get("yerli", {}), **fiyatlar}
+    with open(PIYASA_PATH, "w", encoding="utf-8") as f:
+        json.dump(p, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    print(f"[byf-kart] {len(fiyatlar)} BYF kapanışı -> {PIYASA_PATH}")
+
+
 def main():
     if not os.path.exists(GECMIS_PATH) or not os.path.exists(BILGI_PATH):
         print(f"[byf-kart] {GECMIS_PATH} veya {BILGI_PATH} yok, BYF kartları üretilmedi.")
@@ -80,6 +112,8 @@ def main():
     bilgi = pd.read_parquet(BILGI_PATH).set_index("Fon Kodu")
     ucretler = yonetim_ucretleri()
     ucretsiz = []
+    portfoy_fiyat = {}
+    islem_gunleri = pd.DatetimeIndex(sorted(gecmis["Tarih"].unique()))
 
     dagilim = None
     if os.path.exists(DAGILIM_PATH):
@@ -165,6 +199,9 @@ def main():
         with open(os.path.join(OUT_DIR, f"{kod}.json"), "w", encoding="utf-8") as f:
             json.dump(card, f, ensure_ascii=False, default=str, allow_nan=False)
 
+        if bist:
+            portfoy_fiyat[bist] = {"ad": ad or bist, **portfoy_kapanisi(borsa, islem_gunleri)}
+
         index_list.append({"kod": kod, "bist": bist, "ad": ad, "tur": fon_turu})
         # Fon Listeleme: yatırım fonu listesiyle aynı alan adları (kategori = TEFAS
         # fon türü, pys = kurucu) — sayfadaki filtre/sıralama kodu ortak kalsın diye.
@@ -186,6 +223,7 @@ def main():
         json.dump(listeleme_list, f, ensure_ascii=False, allow_nan=False)
 
     print(f"[byf-kart] {len(index_list)} BYF için kart JSON'u üretildi -> {OUT_DIR}/")
+    portfoy_fiyatlarina_ekle(portfoy_fiyat)
     if ucretsiz:
         print(f"::warning title=BYF yönetim ücreti eksik::{', '.join(sorted(ucretsiz))} için "
               f"{YONETIM_UCRETI_PATH} listesinde yönetim ücreti yok; kurucunun sitesinden bulunup eklenmeli.")

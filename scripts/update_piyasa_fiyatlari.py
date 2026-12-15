@@ -2,10 +2,12 @@
 docs/data/piyasa_fiyatlari.json dosyasına yazar.
 
 - Sembol listesi: portfoy_semboller.txt ([yerli] ve [yabanci] bölümleri)
-- Yabancı (ABD) hisse/ETF: Finnhub /quote  (FINNHUB_API_KEY gerekir). Sadece resmi kapanış
+- Yabancı (ABD) hisse/ETF: ad ve kapanış TradingView tarayıcısından tek istekle alınır; orada
+  bulunamayan sembol için yedek Finnhub /quote (FINNHUB_API_KEY gerekir). Sadece resmi kapanış
   (16:00 New York) kabul edilir; seans sürerken veya after-market'te alınan fiyat KABUL EDİLMEZ,
   o sembolün önceki değeri korunur.
-- Yerli hisse/BYF: günlük kapanış serisi veren kaynaklar sırayla denenir (YERLI_KAYNAKLARI:
+- Yerli BYF'ler bu betikte ÇEKİLMEZ: export_byf_kartlari.py TEFAS'taki borsa fiyatını aynı dosyaya yazar.
+- Yerli hisse: günlük kapanış serisi veren kaynaklar sırayla denenir (YERLI_KAYNAKLARI:
   borsapy/TradingView -> Yahoo -> İş Yatırım; 4 Aralık 2026 canlı testinde ilk ikisi doğru ve aynı değerleri verdi);
   hisse adları TradingView tarayıcısından tek istekle alınır;
   "bir önceki iş günü kapanışı" = bugünden önceki son tamamlanmış seans (gün içinde çalışırsa bugünün
@@ -69,7 +71,42 @@ def oku_eski(yol=CIKTI):
         return {"yerli": {}, "yabanci": {}}
 
 
-# ----------------------------------------------------------------------------- yabancı: Finnhub
+# ----------------------------------------------------------------------------- yabancı: TradingView (ana kaynak)
+def tv_kapanis_sec(d, simdi_ny):
+    """d = [time, time[1], time[2], close, close[1], close[2]]. Son TAMAMLANMIŞ seansın kapanışı ve öncesi;
+    süren (ya da TradingView'in erkenden açtığı, henüz başlamamış) seansın fiyatı alınmaz."""
+    gun = [new_york_saati(t).date().isoformat() if t else None for t in d[:3]]
+    kap, bugun = d[3:6], simdi_ny.date().isoformat()
+    for i in (0, 1):
+        if gun[i] and (gun[i] < bugun or (gun[i] == bugun and (simdi_ny.hour, simdi_ny.minute) >= (16, 20))):
+            if kap[i] is None:
+                return None
+            return {"kapanis": float(kap[i]), "onceki": None if kap[i + 1] is None else float(kap[i + 1]), "tarih": gun[i]}
+    return None
+
+
+def tv_yabanci(semboller):
+    """{kod: {ad, kapanis, onceki, tarih}}; alınamazsa boş sözlük (Finnhub yedeği devreye girer)."""
+    try:
+        r = requests.post("https://scanner.tradingview.com/america/scan", headers=UA, timeout=30, json={
+            "columns": ["name", "description", "time", "time[1]", "time[2]", "close", "close[1]", "close[2]"],
+            "filter": [{"left": "name", "operation": "in_range", "right": list(semboller)}],
+            "range": [0, len(semboller) + 20],
+        })
+        r.raise_for_status()
+        out = {}
+        for x in r.json().get("data", []):
+            kod, ad = x["d"][0], x["d"][1]
+            k = tv_kapanis_sec(x["d"][2:], new_york_saati(time.time()))
+            if k and kod in semboller and kod not in out:
+                out[kod] = {"ad": semboller[kod] or ad or kod, **k}
+        return out
+    except Exception as e:
+        print(f"  [TradingView ABD] alınamadı: {type(e).__name__}: {str(e)[:120]}")
+        return {}
+
+
+# ----------------------------------------------------------------------------- yabancı: Finnhub (yedek)
 def finnhub_get(yol, params, anahtar, deneme=3):
     for d in range(deneme):
         r = requests.get("https://finnhub.io/api/v1/" + yol, params={**params, "token": anahtar}, timeout=30)
@@ -103,10 +140,15 @@ def finnhub_kapanis_degerlendir(q):
 
 
 def yabanci_cek(semboller, eski, anahtar):
-    sonuc, hatalar = {}, []
+    sonuc, hatalar = tv_yabanci(semboller), []
+    print(f"Yabancı: TradingView {len(sonuc)}/{len(semboller)}")
     for kod, ad in semboller.items():
+        if kod in sonuc:
+            continue
         onceki_kayit = eski.get(kod)
         try:
+            if not anahtar:
+                raise RuntimeError("TradingView'de yok, yedek için FINNHUB_API_KEY tanımlı değil")
             q = finnhub_get("quote", {"symbol": kod}, anahtar)
             kap, onc, tarih = finnhub_kapanis_degerlendir(q)
             if kap is None:
@@ -292,12 +334,11 @@ def main():
 
     yerli, yerli_hata = yerli_cek(semboller["yerli"], eski["yerli"], simdi) if semboller["yerli"] else ({}, [])
 
+    # TEFAS'tan yazılmış BYF fiyatları korunur (export_byf_kartlari.py bu betikten sonra tazeler)
+    yerli = {**{k: v for k, v in eski["yerli"].items() if v.get("kaynak") == "TEFAS"}, **yerli}
+
     anahtar = os.environ.get("FINNHUB_API_KEY", "")
-    if semboller["yabanci"] and not anahtar:
-        uyari("FINNHUB_API_KEY yok", "GitHub Secrets'a FINNHUB_API_KEY eklenmemiş; yabancı hisse fiyatları güncellenmedi.")
-        yabanci = {k: v for k, v in eski["yabanci"].items() if k in semboller["yabanci"]}
-        yabanci_hata = []
-    elif semboller["yabanci"]:
+    if semboller["yabanci"]:
         yabanci, yabanci_hata = yabanci_cek(semboller["yabanci"], eski["yabanci"], anahtar)
     else:
         yabanci, yabanci_hata = {}, []

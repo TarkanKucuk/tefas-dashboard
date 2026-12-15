@@ -1,13 +1,14 @@
 // FONLARCA fiyat sorgusu (Cloudflare Worker)
 // GET /api/fiyat?tip=yerli|yabanci&kod=THYAO
-//  - yabanci: Finnhub /quote (resmi kapanış, FINNHUB_API_KEY Cloudflare "Secret" olarak tanımlı olmalı)
-//  - yerli:   önce Yahoo günlük kapanış serisi (tarihli), olmazsa TradingView tarayıcısı
+//  - Ana kaynak TradingView tarayıcısı: ad + son TAMAMLANMIŞ seansın resmi kapanışı (seans tarihiyle)
+//  - Yedek: yabanci -> Finnhub /quote (FINNHUB_API_KEY Cloudflare "Secret" olarak tanımlı olmalı), yerli -> Yahoo
+//  - Yerli BYF'ler buraya gelmez: fiyatları TEFAS'tan, data/piyasa_fiyatlari.json içinde (scripts/export_byf_kartlari.py)
 // Dönen: {kod, ad, kapanis, onceki, tarih, onceki_tarih, kaynak}  (tarih: YYYY-MM-DD, bilinmiyorsa null)
 // Diğer tüm istekler (sayfalar, veriler) doğrudan statik dosya olarak sunulur.
 
 const TR_UTC = 3;                 // Türkiye UTC+3
 const BIST_KAPANIS = [18, 30];    // bu saatten sonra bugünün kapanışı da geçerli
-const BIST_ACILIS = [10, 0];
+const NY_KAPANIS = [16, 20];      // resmi kapanış 16:00; TradingView verisi 15 dk gecikmeli
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36' };
 const ONBELLEK_SN = 300;
 // Sitenin GitHub Pages kopyasında Worker yok; oradaki Portföyüm sayfası fiyatı buradan sorar.
@@ -34,7 +35,7 @@ export function trSimdi(ms = Date.now()) {
 }
 const gunEkle = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-// ---------------------------------------------------------------- yabancı: Finnhub
+// ---------------------------------------------------------------- yabancı: Finnhub (yedek)
 // Finnhub /quote: c = son işlem (regüler seans), pc = bir önceki kapanış, t = son işlem zamanı (unix)
 export function finnhubKapanis(q) {
   if (!q || !q.t || !q.c) return { hata: 'Finnhub boş yanıt döndürdü (kod yanlış olabilir)' };
@@ -61,7 +62,7 @@ async function yabanciFiyat(kod, env) {
   return { durum: 200, govde: { kod, ad, kapanis: k.kapanis, onceki: k.onceki, tarih: k.tarih, bilgi: k.bilgi || null, kaynak: 'Finnhub' } };
 }
 
-// ---------------------------------------------------------------- yerli
+// ---------------------------------------------------------------- yerli: Yahoo (yedek)
 // Seri: [[YYYY-MM-DD, kapanış], ...]. Son TAMAMLANMIŞ seansın kapanışı + ondan önceki kapanış.
 export function sonIkiKapanis(seri, simdi) {
   const sonGecerli = simdi.dk >= BIST_KAPANIS[0] * 60 + BIST_KAPANIS[1] ? simdi.tarih : gunEkle(simdi.tarih, -1);
@@ -82,39 +83,35 @@ async function yahooYerli(kod) {
   return { seri, ad: j.meta && (j.meta.longName || j.meta.shortName) || null };
 }
 
-// TradingView tarayıcısı: close = güncel/son bar, close[1] bir önceki bar, close[2] ondan önceki.
-// Tarih bilgisi yok; seans durumu saatten çıkarılır (resmi tatiller bilinmez -> tahmini, "tarih" null döner).
-export function tarayiciKapanis(d, simdi) {
-  const [c0, c1, c2] = d;
-  const seansAcik = !simdi.haftaSonu && simdi.dk >= BIST_ACILIS[0] * 60 + BIST_ACILIS[1] && simdi.dk < BIST_KAPANIS[0] * 60 + BIST_KAPANIS[1];
-  const k = seansAcik ? [c1, c2] : [c0, c1];
-  if (k[0] == null) return null;
-  return { kapanis: k[0], onceki: k[1] ?? null, tarih: null, onceki_tarih: null };
+// ---------------------------------------------------------------- TradingView tarayıcısı (ana kaynak)
+// d = [ad, time, time[1], time[2], close, close[1], close[2]]; ilk bar seans sürüyorsa yarım, bazen de
+// henüz başlamamış seansa ait olabilir -> tamamlanmamışsa bir önceki bara geçilir.
+const isoGun = (tip, ts) => ts == null ? null : (tip === 'yerli' ? trSimdi(ts * 1000).tarih : nyParcalar(ts).tarih);
+export function tarayiciKapanis(tip, d, ms = Date.now()) {
+  const simdi = tip === 'yerli' ? trSimdi(ms) : nyParcalar(ms / 1000);
+  const [sa, dk] = tip === 'yerli' ? BIST_KAPANIS : NY_KAPANIS;
+  const t = d.slice(1, 4).map(x => isoGun(tip, x)), c = d.slice(4, 7);
+  const bitti = i => t[i] && (t[i] < simdi.tarih || (t[i] === simdi.tarih && simdi.dk >= sa * 60 + dk));
+  const i = [0, 1].find(bitti);
+  if (i === undefined || c[i] == null) return null;
+  return { kapanis: c[i], tarih: t[i], onceki: c[i + 1] ?? null, onceki_tarih: c[i + 1] != null ? t[i + 1] ?? null : null };
 }
-async function tarayiciYerli(kod) {
-  const r = await fetch('https://scanner.tradingview.com/turkey/scan', {
+async function tarayiciFiyat(tip, kod) {
+  const r = await fetch(`https://scanner.tradingview.com/${tip === 'yerli' ? 'turkey' : 'america'}/scan`, {
     method: 'POST', headers: { ...UA, 'content-type': 'application/json' },
-    body: JSON.stringify({ columns: ['name', 'description', 'close', 'close[1]', 'close[2]'], filter: [{ left: 'name', operation: 'in_range', right: [kod] }], range: [0, 5] }),
+    body: JSON.stringify({ columns: ['description', 'time', 'time[1]', 'time[2]', 'close', 'close[1]', 'close[2]'], filter: [{ left: 'name', operation: 'in_range', right: [kod] }], range: [0, 5] }),
   });
   if (!r.ok) throw new Error('TradingView ' + r.status);
   const x = ((await r.json()).data || [])[0];
-  if (!x) return null;
-  return { ad: x.d[1], d: [x.d[2], x.d[3], x.d[4]] };
+  const k = x && tarayiciKapanis(tip, x.d);
+  return k ? { kod, ad: x.d[0] || kod, ...k, kaynak: 'TradingView' } : null;
 }
 
 async function yerliFiyat(kod) {
-  const simdi = trSimdi();
-  let ad = null, sonuc = null, kaynak = null;
-  try {
-    const y = await yahooYerli(kod);
-    sonuc = sonIkiKapanis(y.seri, simdi); ad = y.ad; kaynak = 'Yahoo';
-  } catch (e) { /* tarayıcıya geç */ }
-  let tv = null;
-  try { tv = await tarayiciYerli(kod); } catch (e) { /* ad için de yedek */ }
-  if (tv && tv.ad) ad = tv.ad;
-  if (!sonuc && tv) { sonuc = tarayiciKapanis(tv.d, simdi); kaynak = 'TradingView'; }
+  const y = await yahooYerli(kod).catch(() => null);
+  const sonuc = y && sonIkiKapanis(y.seri, trSimdi());
   if (!sonuc) return { durum: 404, govde: { hata: `${kod} için Borsa İstanbul fiyatı bulunamadı (kod yanlış olabilir)` } };
-  return { durum: 200, govde: { kod, ad: ad || kod, ...sonuc, kaynak } };
+  return { durum: 200, govde: { kod, ad: y.ad || kod, ...sonuc, kaynak: 'Yahoo' } };
 }
 
 // ---------------------------------------------------------------- yönlendirme
@@ -131,7 +128,10 @@ export async function fiyatIstegi(request, env, ctx) {
   if (onbellek) { const hit = await onbellek.match(anahtar); if (hit) return hit; }
 
   let s;
-  try { s = tip === 'yerli' ? await yerliFiyat(kod) : await yabanciFiyat(kod, env); }
+  try {
+    const tv = await tarayiciFiyat(tip, kod).catch(() => null);
+    s = tv ? { durum: 200, govde: tv } : (tip === 'yerli' ? await yerliFiyat(kod) : await yabanciFiyat(kod, env));
+  }
   catch (e) { s = { durum: 502, govde: { hata: 'Kaynak hatası: ' + String(e.message || e).slice(0, 120) } }; }
   const yanit = json(s.govde, s.durum, { 'cache-control': s.durum === 200 ? `public, max-age=${ONBELLEK_SN}` : 'no-store' });
   if (onbellek && s.durum === 200 && ctx && ctx.waitUntil) ctx.waitUntil(onbellek.put(anahtar, yanit.clone()));

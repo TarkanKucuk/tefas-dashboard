@@ -4,7 +4,7 @@
 # Bir satıra bir kod. (# ile başlayan satırlar yoksayılır.) İsteğe bağlı: THYAO ; Türk Hava Yolları
 
 [yerli]
-# Borsa İstanbul hisseleri ve BYF'ler (kodu .IS olmadan yazın)
+# Borsa İstanbul hisseleri (kodu .IS olmadan yazın). BYF eklemeyin: tüm BYF'ler TEFAS'tan otomatik gelir.
 AKBNK
 ARCLK
 ASELS
@@ -37,7 +37,7 @@ VAKBN
 YKBNK
 
 [yabanci]
-# ABD hisseleri ve ETF'ler (kapanış fiyatı Finnhub'dan alınır)
+# ABD hisseleri ve ETF'ler (ad ve kapanış TradingView'den, olmazsa Finnhub'dan alınır)
 AAOI
 AAPL
 AMD
