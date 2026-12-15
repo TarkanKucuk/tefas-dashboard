@@ -10,6 +10,8 @@ const BIST_KAPANIS = [18, 30];    // bu saatten sonra bugünün kapanışı da g
 const BIST_ACILIS = [10, 0];
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36' };
 const ONBELLEK_SN = 300;
+// Sitenin GitHub Pages kopyasında Worker yok; oradaki Portföyüm sayfası fiyatı buradan sorar.
+const IZINLI_SITELER = ['https://tarkankucuk.github.io'];
 
 const json = (obj, status = 200, ek = {}) => new Response(JSON.stringify(obj), {
   status,
@@ -119,7 +121,7 @@ async function yerliFiyat(kod) {
 export async function fiyatIstegi(request, env, ctx) {
   const url = new URL(request.url);
   const site = request.headers.get('sec-fetch-site');
-  if (site === 'cross-site') return json({ hata: 'İzin verilmeyen istek' }, 403);
+  if (site === 'cross-site' && !IZINLI_SITELER.includes(request.headers.get('origin'))) return json({ hata: 'İzin verilmeyen istek' }, 403);
   const tip = url.searchParams.get('tip');
   const kod = (url.searchParams.get('kod') || '').trim().toUpperCase().replace(/\.IS$/, '');
   if (!['yerli', 'yabanci'].includes(tip) || !/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(kod)) return json({ hata: 'Geçersiz tip veya kod' }, 400);

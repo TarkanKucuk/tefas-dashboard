@@ -143,8 +143,9 @@ function ozetKartlari(rows) {
     let h = '';
     h += kart('Net para akışı (' + (DURUM.tur === 'byf' ? 'tüm BYF\'ler' : 'tüm fonlar') + ')', fmtPara(t && akisDeger(t)), t && t.akis_oran != null ? 'dönem başı büyüklüğün ' + fmtYuzde(t.akis_oran) : '', sinif(t && akisDeger(t)));
     h += kart('Fiyat hareketi (ağırlıklı)', fmtYuzde(t && getiriDeger(t)), t && medyanDeger(t) != null ? 'medyan ' + fmtYuzde(medyanDeger(t)) : '', sinif(t && getiriDeger(t)));
-    if (enGiris) h += kart('En çok giriş', fmtPara(akisDeger(enGiris)), enGiris.ad, sinif(akisDeger(enGiris)));
-    if (enCikis) h += kart('En çok çıkış', fmtPara(akisDeger(enCikis)), enCikis.ad, sinif(akisDeger(enCikis)));
+    // Giriş/çıkış olmayan dönemde (BYF'lerde sık) 0'lık rastgele bir grup adı gösterilmez
+    if (enGiris) h += akisDeger(enGiris) > 0 ? kart('En çok giriş', fmtPara(akisDeger(enGiris)), enGiris.ad, 'pos') : kart('En çok giriş', '—', 'giriş yok');
+    if (enCikis) h += akisDeger(enCikis) < 0 ? kart('En çok çıkış', fmtPara(akisDeger(enCikis)), enCikis.ad, 'neg') : kart('En çok çıkış', '—', 'çıkış yok');
     h += kart(DURUM.tur === 'byf' ? 'BYF sayısı' : 'Fon sayısı', t ? String(t.n) : '—', m.gun_sayisi + ' işlem günü');
     el('ozet-kartlar').innerHTML = h;
 }

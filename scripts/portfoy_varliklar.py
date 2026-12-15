@@ -459,12 +459,14 @@ const fiyatBul = (sekme, kod) => FIYAT[sekme][kod] || LIVE[sekme][kod];
 const fiyatBirlesik = () => ({ yerli: Object.assign({}, LIVE.yerli, FIYAT.yerli), yabanci: Object.assign({}, LIVE.yabanci, FIYAT.yabanci) });
 
 // Günlük kayıtta olmayan bir sembol yazılınca Worker'dan (/api/fiyat) anında sorgulanır.
+// GitHub Pages'te Worker olmadığı için istek Cloudflare'deki kopyaya gönderilir (yalnızca sembol kodu gider).
+const API_KOK = location.hostname.endsWith('.github.io') ? 'https://tefas-dashboard.tarkankucuk.workers.dev/' : '';
 function canliAra(sekme, kod) {
     const k = sekme + ':' + kod;
     if (DENENDI[k]) return;
     DENENDI[k] = true; ARANIYOR[k] = true;
     const bitir = () => { delete ARANIYOR[k]; hesaplariGuncelle(sekme); ozetGuncelle(); setTimeout(() => { delete DENENDI[k]; }, 30000); };
-    fetch('api/fiyat?tip=' + sekme + '&kod=' + encodeURIComponent(kod))
+    fetch(API_KOK + 'api/fiyat?tip=' + sekme + '&kod=' + encodeURIComponent(kod))
         .then(r => r.json().then(j => ({ ok: r.ok, st: r.status, j: j })).catch(() => ({ ok: false, st: r.status, j: null })))
         .then(x => {
             if (x.ok && x.j && x.j.kapanis != null) LIVE[sekme][kod] = Object.assign({}, x.j, { canli: true });
