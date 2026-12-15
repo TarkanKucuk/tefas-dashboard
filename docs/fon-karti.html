@@ -689,7 +689,8 @@ function renderValor(kod, acik){
   fetch('data/valor.json').then(r => r.ok ? r.json() : null).then(j => {
     const v = j && j.fonlar && j.fonlar[kod];
     const gun = n => n == null ? '—' : n === 0 ? 'Aynı gün' : `${n} iş günü`;
-    const ipucu = n => acik === false ? 'Fon TEFAS’ta işlem görmüyor, valör bilgisi yok' : !v ? 'Bu fonun valör bilgisi henüz alınmadı' : n == null ? 'TEFAS bu fon için valör yayınlamıyor'
+    const ipucu = n => !v ? 'Bu fonun valör bilgisi henüz alınmadı' : n == null ? 'TEFAS bu fon için valör yayınlamıyor'
+      : acik === false ? 'TEFAS’ta yayınlanan valör. Fon şu anda TEFAS’ta alıma kapalı.'
       : 'TEFAS’taki valör. İşlem saati bittikten sonra verilen talimatlarda süre uzayabilir.';
     yaz('stat-valor-alis', gun(v && v.alis), ipucu(v && v.alis));
     yaz('stat-valor-satis', gun(v && v.satis), ipucu(v && v.satis));

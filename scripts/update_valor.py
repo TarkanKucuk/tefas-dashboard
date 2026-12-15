@@ -2,7 +2,8 @@
 
 Çıktı: docs/data/valor.json  (fon kartı bu dosyayı okur; robot "yayin" dalında saklar)
   {"fonlar": {"AK3": {"alis": 1, "satis": 2, "bas": "09:00", "son": "17:45", "tarih": "2026-12-15"}}}
-  alis/satis: iş günü sayısı (0 = aynı gün). null = TEFAS bu fon için valör yayınlamıyor.
+  alis/satis: iş günü sayısı (0 = aynı gün). null = TEFAS bu fon için valör yayınlamıyor
+              (TEFAS'a kapalı fonların çoğu böyledir; hangisinin dolu olduğu ancak sorunca anlaşılır).
   tarih: fonun en son sorulduğu gün.
 
 TEFAS bu bilgiyi yalnızca fon fon veriyor ve hızlı sorulunca bağlantıyı kesiyor. Bu yüzden her
@@ -24,8 +25,10 @@ GECMIS_PATH = "tefas_gecmis_veri.parquet"
 URL = "https://www.tefas.gov.tr/api/funds/fonProfilBilgiGetir"
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
-FON_SAYISI = 35      # çalıştırma başına (günde 3 çalıştırma -> ~970 fon yaklaşık 2 haftada tamamlanır)
+FON_SAYISI = 35      # çalıştırma başına (günde 3 çalıştırma -> ~970 fon yaklaşık 2 haftada,
+                     # ardından ~1040 kapalı fon 2 haftada tamamlanır)
 YENILEME_GUN = 90    # bilgisi bundan eski olan fon yeniden sorulur
+BOS_ACIK_GUN = 7     # TEFAS'a açık ama valörü boş görünen fon bu kadar günde bir yeniden sorulur
 BEKLEME_SN = 4       # iki istek arası
 EN_FAZLA_HATA = 2    # üst üste bu kadar hata gelirse dur
 
@@ -56,12 +59,24 @@ def buyukluk_sirasi():
         return {}
 
 
-def siradakiler(acik, fonlar, buyukluk, bugun, adet=FON_SAYISI):
-    """Önce hiç sorulmamış fonlar (büyükten küçüğe), sonra bilgisi eskiyenler (en eskiden başlayarak)."""
-    sinir = (datetime.strptime(bugun, "%Y-%m-%d") - timedelta(days=YENILEME_GUN)).strftime("%Y-%m-%d")
-    bekleyen = [k for k in acik if fonlar.get(k, {}).get("tarih", "") <= sinir]
-    bekleyen.sort(key=lambda k: (fonlar.get(k, {}).get("tarih", ""), -buyukluk.get(k, 0), k))
-    return bekleyen[:adet]
+def siradakiler(acik, kapali, fonlar, buyukluk, bugun, adet=FON_SAYISI):
+    """1. etap TEFAS'a açık fonlar, 2. etap kapalı fonlar (yalnızca açıklardan yer kalırsa).
+    Her etapta önce hiç sorulmamışlar (büyükten küçüğe), sonra bilgisi eskiyenler."""
+    def gun_once(n):
+        return (datetime.strptime(bugun, "%Y-%m-%d") - timedelta(days=n)).strftime("%Y-%m-%d")
+    sinir, bos_sinir = gun_once(YENILEME_GUN), gun_once(BOS_ACIK_GUN)
+
+    def bekliyor(k, acik_mi):
+        f = fonlar.get(k)
+        if not f:
+            return True
+        # Kapalıyken boş gelen fon sonradan TEFAS'a açılırsa 90 gün beklenmez.
+        return f["tarih"] <= (bos_sinir if acik_mi and f.get("alis") is None else sinir)
+
+    def sirala(kodlar, acik_mi):
+        return sorted((k for k in kodlar if bekliyor(k, acik_mi)),
+                      key=lambda k: (fonlar.get(k, {}).get("tarih", ""), -buyukluk.get(k, 0), k))
+    return (sirala(acik, True) + sirala(kapali, False))[:adet]
 
 
 def fon_sor(kod):
@@ -78,9 +93,12 @@ def main():
     bugun = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")
     acik = pd.read_parquet(ACIK_PATH)["Fon Kodu"].dropna().unique().tolist()
     fonlar = oku()
-    sira = siradakiler(acik, fonlar, buyukluk_sirasi(), bugun)
+    buyukluk = buyukluk_sirasi()
+    # Kapalı fonlar: son 10 günde fiyatı gelen ama TEFAS'a açık listesinde olmayanlar.
+    kapali = sorted(set(buyukluk) - set(acik))
+    sira = siradakiler(acik, kapali, fonlar, buyukluk, bugun)
     if not sira:
-        print(f"Valör: {len(acik)} fonun bilgisi güncel, TEFAS'a sorulmadı.")
+        print(f"Valör: {len(acik)} açık + {len(kapali)} kapalı fonun bilgisi güncel, TEFAS'a sorulmadı.")
         return
 
     hata = basarili = 0
@@ -106,7 +124,8 @@ def main():
 
     if basarili:
         yaz(fonlar)
-    print(f"Valör: bu çalıştırmada {basarili}/{len(sira)} fon soruldu, toplam {sum(k in fonlar for k in acik)}/{len(acik)} fon hazır")
+    print(f"Valör: bu çalıştırmada {basarili}/{len(sira)} fon soruldu, hazır: açık {sum(k in fonlar for k in acik)}/{len(acik)}, "
+          f"kapalı {sum(k in fonlar for k in kapali)}/{len(kapali)}")
 
 
 if __name__ == "__main__":
