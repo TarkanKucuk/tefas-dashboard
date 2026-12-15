@@ -450,7 +450,7 @@ const DATA_BASE = "data/fon-kartlari";
 // URL'deki kod: yatırım fonu kodu, BYF'nin TEFAS kodu ya da BYF'nin BIST kodu olabilir.
 // BIST kodu gelirse veri yüklenirken TEFAS koduna çevrilir (dosyalar TEFAS koduyla).
 let FUND_CODE = (new URLSearchParams(location.search).get("kod") || "PBR").trim().toUpperCase();
-let BYF_INDEX = [];
+let BYF_INDEX = [], EMK_INDEX = [];
 
 const PERIOD_LABELS = {"1H":"Haftalık","1A":"Aylık","3A":"3 Aylık","6A":"6 Aylık","YB":"Yılbaşından İtibaren","1Y":"1 Yıllık","3Y":"3 Yıllık","5Y":"5 Yıllık"};
 const PERIOD_MONTHS = {"1H":1,"1A":1,"3A":3,"6A":6,"YB":8,"1Y":12,"3Y":36,"5Y":60};
@@ -528,9 +528,11 @@ Promise.all([
   fetch(`${DATA_BASE}/_benchmarks.json`).then(r => r.ok ? r.json() : {}).catch(()=>({})),
   fetch(`${DATA_BASE}/_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
   fetch(`${DATA_BASE}/_byf_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
+  fetch(`${DATA_BASE}/_emk_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
 ])
-  .then(async ([data, benchmarks, index, byfIndex]) => {
+  .then(async ([data, benchmarks, index, byfIndex, emkIndex]) => {
     BYF_INDEX = byfIndex || [];
+    EMK_INDEX = emkIndex || [];
     if (!data){
       // BIST koduyla gelinmiş olabilir (örn. ?kod=ZPX30) -> TEFAS koduna çevir
       const m = BYF_INDEX.find(f => (f.bist || '').toUpperCase() === FUND_CODE);
@@ -546,9 +548,10 @@ Promise.all([
   });
 
 function renderCard(data, benchmarks, index){
-  const isByf = data.tur === 'BYF';
-  // Arama ve karşılaştırma listesi: yatırım fonları + BYF'ler
-  const tumListe = (index || []).concat(BYF_INDEX.map(f => ({kod:f.kod, ad:f.ad, bist:f.bist, byf:true})));
+  const isByf = data.tur === 'BYF', isEmk = data.tur === 'EMK';
+  // Arama ve karşılaştırma listesi: yatırım fonları + BYF'ler + emeklilik fonları
+  const tumListe = (index || []).concat(BYF_INDEX.map(f => ({kod:f.kod, ad:f.ad, bist:f.bist, byf:true})))
+    .concat(EMK_INDEX.map(f => ({kod:f.kod, ad:f.ad, emk:true})));
   const gorunenKod = isByf ? (data.bist_kodu || data.fon_kodu) : (data.fon_kodu || FUND_CODE);
   renderFavToggle();
   renderHeader(data);
@@ -559,6 +562,7 @@ function renderCard(data, benchmarks, index){
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
+  else if (isEmk) emkDuzeni(data);
   else renderScore(data.fonlarca_skoru || {}, data.skor_gecmisi || []);
   wireTabs(data);
   wirePageTabs();
@@ -577,13 +581,22 @@ function byfDuzeni(d){
     'Veriler TEFAS\'tan alınmaktadır.';
 }
 
+/* ---------- emeklilik fonu kartı: skor yok, yatırımcı sayısı var ---------- */
+function emkDuzeni(d){
+  document.getElementById('tab-skor').style.display = 'none';
+  document.getElementById('page-note').textContent =
+    'Getiriler fonun pay fiyatından hesaplanır; devlet katkısı ve emeklilik şirketinin sözleşme kesintileri dahil değildir. ' +
+    'BEFAS (Bireysel Emeklilik Fon Alım Satım Platformu): burada işlem gören fonları başka emeklilik şirketlerinin müşterileri de alabilir. ' +
+    'Veriler TEFAS\'tan alınmaktadır.';
+}
+
 /* Arama/karşılaştırma listesi yardımcıları — BYF'ler BIST koduyla gösterilir */
 function secenekHtml(f){
   if (f.byf){
     const b = f.bist || f.kod;
     return `<option value="${b}">${b} · TEFAS: ${f.kod} — ${f.ad || ''}</option>`;
   }
-  return `<option value="${f.kod}">${f.kod} — ${f.ad || ''}</option>`;
+  return `<option value="${f.kod}">${f.kod}${f.emk ? ' · BES' : ''} — ${f.ad || ''}</option>`;
 }
 function listedeBul(liste, yazilan){
   const k = yazilan.split(/[—·-]/)[0].trim().toUpperCase();
@@ -649,6 +662,7 @@ function renderHeader(d){
   document.getElementById('hdr-name').textContent = d.fon_adi || "—";
   document.title = `${d.fon_kodu || FUND_CODE} — ${d.fon_adi || ''} | Fon Kartı`;
   if (d.tur === 'BYF'){ renderByfHeader(d); return; }
+  if (d.tur === 'EMK'){ renderEmkHeader(d); return; }
   const score = d.fonlarca_skoru ? d.fonlarca_skoru.kategori_skoru : null;
   document.getElementById('hdr-score').textContent = score!=null ? trNum(score, 1) : "—";
   document.getElementById('score-badge').style.background = tierColor(score);
@@ -684,19 +698,51 @@ function renderHeader(d){
 
 /* Alış/satış valörü ve işlem saatleri: robot her gün fonların bir bölümünü sorar (scripts/update_valor.py),
    bu yüzden kart JSON'undan ayrı bir dosyada durur ve kartın geri kalanını bekletmez. */
-function renderValor(kod, acik){
+function renderValor(kod, acik, platform = 'TEFAS’ta'){
   const yaz = (id, txt, ipucu) => { const e = document.getElementById(id); e.textContent = txt; e.title = ipucu; };
   fetch('data/valor.json').then(r => r.ok ? r.json() : null).then(j => {
     const v = j && j.fonlar && j.fonlar[kod];
     const gun = n => n == null ? '—' : n === 0 ? 'Aynı gün' : `${n} iş günü`;
     const ipucu = n => !v ? 'Bu fonun valör bilgisi henüz alınmadı' : n == null ? 'TEFAS bu fon için valör yayınlamıyor'
-      : acik === false ? 'TEFAS’ta yayınlanan valör. Fon şu anda TEFAS’ta alıma kapalı.'
+      : acik === false ? `TEFAS’ta yayınlanan valör. Fon şu anda ${platform} alıma kapalı.`
       : 'TEFAS’taki valör. İşlem saati bittikten sonra verilen talimatlarda süre uzayabilir.';
     yaz('stat-valor-alis', gun(v && v.alis), ipucu(v && v.alis));
     yaz('stat-valor-satis', gun(v && v.satis), ipucu(v && v.satis));
     const saat = v && v.bas && v.son ? `${v.bas}–${v.son}` : '—';
-    yaz('stat-islem-saati', saat, saat === '—' ? 'TEFAS işlem saati bilgisi yok' : 'TEFAS’ta işlem başlama ve bitiş saati');
+    yaz('stat-islem-saati', saat, saat === '—' ? 'İşlem saati bilgisi yok' : `${platform} işlem başlama ve bitiş saati`);
+    if (!document.getElementById('stat-faiz')) return;         // yalnızca emeklilik fonu kartı
+    yaz('stat-faiz', (v && v.faiz) || '—', (v && v.faiz) || 'Bu bilgi henüz alınmadı');
+    if (!v) return;
+    const risk = document.getElementById('stat-risk');         // BEFAS dışı fonların riski yalnızca burada var
+    if (v.risk && risk.textContent === '—') risk.textContent = `${v.risk}/7`;
   }).catch(() => {});
+}
+
+const statKutu = (icon, num, lbl, id = '', iconId = '') =>
+  `<div class="stat"><span class="icon"${iconId && ` id="${iconId}"`}>${icon}</span><div><div class="num"${id && ` id="${id}"`} title="${num}">${num}</div><div class="lbl">${lbl}</div></div></div>`;
+
+function renderEmkHeader(d){
+  // Skor kutusunun yerinde Fon Çeşidi
+  document.getElementById('hdr-score-box').innerHTML = `<div class="tefas-kod">Emeklilik<br><b>${d.fon_cesidi}</b></div>`;
+  const befas = d.befas_acik === true ? ['🟢', 'İşlem görüyor'] : d.befas_acik === false ? ['🔴', 'İşlem görmüyor'] : ['⚪', '—'];
+  document.getElementById('stat-strip').innerHTML = [
+    statKutu('💰', trBigMoney(d.toplam_fon_degeri), 'Toplam Fon Değeri'),
+    statKutu('👥', trInt(d.yatirimci_sayisi), 'Yatırımcı Sayısı'),
+    statKutu('🎯', d.risk_degeri != null ? `${trInt(d.risk_degeri)}/7` : '—', 'Risk Değeri', 'stat-risk'),
+    statKutu('🏦', d.isletim_gideri != null ? '%' + d.isletim_gideri.toLocaleString('tr-TR', {maximumFractionDigits: 3}) : '—', 'Fon İşletim Gideri (Yıllık)'),
+    statKutu('👤', d.fon_cesidi || '—', 'Fon Çeşidi'),
+    statKutu('🗂️', d.fon_turu || '—', 'Fon Türü (TEFAS)'),
+    statKutu('🌱', '—', 'Faiz İçeriği', 'stat-faiz'),
+    statKutu('📅', trDate(d.veri_tarihi), 'Veri Tarihi'),
+    statKutu(befas[0], befas[1], 'BEFAS İşlem Durumu'),
+    statKutu('🛒', '—', 'Alış Valörü', 'stat-valor-alis'),
+    statKutu('💵', '—', 'Satış Valörü', 'stat-valor-satis'),
+    statKutu('🕐', '—', 'BEFAS İşlem Saatleri', 'stat-islem-saati'),
+  ].join('');
+  renderValor(d.fon_kodu, d.befas_acik, 'BEFAS’ta');
+  ["tt-investors","tt-totalvalue","tt-cashflow"].forEach(id => {
+    document.getElementById(id).textContent = d.fon_kodu;
+  });
 }
 
 function renderByfHeader(d){
@@ -706,8 +752,7 @@ function renderByfHeader(d){
   // Skor kutusunun yerinde TEFAS kodu
   document.getElementById('hdr-score-box').innerHTML = `<div class="tefas-kod">TEFAS<br><b>${d.fon_kodu}</b></div>`;
 
-  const stat = (icon, num, lbl) =>
-    `<div class="stat"><span class="icon">${icon}</span><div><div class="num" title="${num}">${num}</div><div class="lbl">${lbl}</div></div></div>`;
+  const stat = statKutu;
   let primTxt = '—';
   if (d.prim_iskonto != null){
     const p = d.prim_iskonto;
@@ -894,7 +939,7 @@ function renderPriceChart(series, benchmarks, fundCode, index){
     if (!rows.length){ tooltip.style.display = 'none'; return; }
 
     tooltip.innerHTML = `<div class="date">${param.time}</div>` + rows.map(r =>
-      `<div class="row"><span class="dot" style="background:${r.color}"></span>${r.label}: <b>${isPct ? trPct(r.value,2) : trNum(r.value,4)}</b></div>`
+      `<div class="row"><span class="dot" style="background:${r.color}"></span>${r.label}: <b>${isPct ? trPct(r.value,2) : trNum(r.value, kucukFiyat() ? 6 : 4)}</b></div>`
     ).join('');
     tooltip.style.display = 'block';
 
@@ -941,6 +986,8 @@ function rebaseComparePct(){
 /* Tüm görünümü (fiyat serisi + tüm aktif karşılaştırmalar) sıfırdan çizer.
    Temizlik HER ZAMAN plottedSeries listesinden yapılır — activeCompares o an ne
    içeriyor olursa olsun (çağrılma sırasına bağlı kalmadan) önceki tüm çizgiler silinir. */
+function kucukFiyat(){ return fundRawData.length > 0 && fundRawData[fundRawData.length-1].value < 1; }
+
 function drawChart(){
   plottedSeries.forEach(s => { try { priceChart.removeSeries(s); } catch(e){} });
   plottedSeries = [];
@@ -950,6 +997,8 @@ function drawChart(){
   if (activeCompares.length === 0){
     fundSeriesRef = priceChart.addAreaSeries({
       lineColor: FUND_COLOR, topColor:'rgba(74,127,224,0.35)', bottomColor:'rgba(74,127,224,0.02)', lineWidth:2,
+      // Fiyatı 1 TL'nin altındaki fonlarda (çoğu emeklilik fonu) 2 hane yetmez
+      ...(kucukFiyat() ? { priceFormat:{ type:'price', precision:4, minMove:0.0001 } } : {}),
     });
     fundSeriesRef.setData(fundRawData);
     plottedSeries.push(fundSeriesRef);

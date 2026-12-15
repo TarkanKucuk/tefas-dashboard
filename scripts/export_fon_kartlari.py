@@ -196,14 +196,14 @@ def pys_bul(mapping_pys, fon_adi):
     return None
 
 
-def build_price_history(fund_prices, max_points=1500):
+def build_price_history(fund_prices, max_points=1500, hane=4):
     """Lightweight Charts formatı: [{time, value}, ...]. Çok uzun serileri seyreltir."""
     df = fund_prices[["Tarih", "Fiyat"]].dropna().sort_values("Tarih")
     if len(df) > max_points:
         step = max(1, len(df) // max_points)
         df = df.iloc[::step]
     return [
-        {"time": d.strftime("%Y-%m-%d"), "value": round(float(v), 4)}
+        {"time": d.strftime("%Y-%m-%d"), "value": round(float(v), hane)}
         for d, v in zip(df["Tarih"], df["Fiyat"])
     ]
 

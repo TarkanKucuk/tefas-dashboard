@@ -468,20 +468,22 @@ FUND_SEARCH_SCRIPT = """
     function jsonAl(yol) {
         return fetch(yol).then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; });
     }
-    // Yatırım fonları + borsa yatırım fonları (BYF'ler BIST koduyla listelenir)
-    Promise.all([jsonAl('data/fon-kartlari/_index.json'), jsonAl('data/fon-kartlari/_byf_index.json')])
+    // Yatırım fonları + borsa yatırım fonları (BYF'ler BIST koduyla listelenir) + emeklilik fonları
+    Promise.all([jsonAl('data/fon-kartlari/_index.json'), jsonAl('data/fon-kartlari/_byf_index.json'),
+                 jsonAl('data/fon-kartlari/_emk_index.json')])
         .then(function(sonuc) {
             var byfler = (sonuc[1] || []).map(function(f) {
                 return {kod: f.kod, ad: f.ad, bist: f.bist, byf: true};
             });
-            funds = (sonuc[0] || []).concat(byfler);
+            var emkler = (sonuc[2] || []).map(function(f) { return {kod: f.kod, ad: f.ad, emk: true}; });
+            funds = (sonuc[0] || []).concat(byfler, emkler);
             list.innerHTML = funds.map(function(f) {
                 if (f.byf) {
                     var b = f.bist || f.kod;
                     return '<option value="' + b + '">' + b + ' · BYF (TEFAS: ' + f.kod + ') — ' + (f.ad || '') + '</option>';
                 }
                 var isaret = (f.acik === false) ? ' 🔴' : '';
-                return '<option value="' + f.kod + '">' + f.kod + ' — ' + (f.ad || '') + isaret + '</option>';
+                return '<option value="' + f.kod + '">' + f.kod + (f.emk ? ' · BES' : '') + ' — ' + (f.ad || '') + isaret + '</option>';
             }).join('');
         });
     function go(e) {
@@ -1433,8 +1435,9 @@ function renderTable(favsRaw) {{
         }}).join('');
         return '<tr>' +
             '<td><a href="fon-karti.html?kod=' + kod + '">' + etiket(kod) + '</a>' +
-                (d.tur === 'BYF' ? '<div style="color:var(--ink-dim);font-size:11px;">BYF · TEFAS: ' + kod + '</div>' : '') + '</td>' +
-            '<td class="fon-adi"><div class="fon-adi-inner">' + truncate(d.fon_adi, 40) + '</div></td>' + tds +
+                (d.tur === 'BYF' ? '<div style="color:var(--ink-dim);font-size:11px;">BYF · TEFAS: ' + kod + '</div>' : '') +
+                (d.tur === 'EMK' ? '<div style="color:var(--ink-dim);font-size:11px;">BES · ' + (d.fon_cesidi || '') + '</div>' : '') + '</td>' +
+            '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + (d.kisa_ad || truncate(d.fon_adi, 40)) + '</div></td>' + tds +
             '<td><button onclick="removeFavorite(\\'' + kod + '\\')" style="background:transparent;border:1px solid var(--line);color:var(--red);border-radius:6px;padding:3px 10px;cursor:pointer;">Kaldır</button></td>' +
             '</tr>';
     }}).join('');
@@ -2052,10 +2055,19 @@ function render() {{
     }});
 }}
 
-document.getElementById('pf-add-input').addEventListener('change', function() {{
+// Emeklilik fonları portföye eklenmez (favorilere eklenebilir)
+const emkKodlari = fetch('data/fon-kartlari/_emk_index.json').then(r => r.ok ? r.json() : [])
+    .then(l => new Set(l.map(f => f.kod))).catch(() => new Set());
+
+document.getElementById('pf-add-input').addEventListener('change', async function() {{
     const val = this.value.trim();
     if (!val) return;
-    const kod = val.split(' — ')[0].toUpperCase();
+    const kod = val.split(' — ')[0].trim().toUpperCase();
+    if ((await emkKodlari).has(kod)) {{
+        alert('Emeklilik fonları portföye eklenemez: ' + kod + '\\nBu fonu kartındaki ☆ ile favorilerinize ekleyebilirsiniz.');
+        this.value = '';
+        return;
+    }}
     const portfoy = getPortfoy();
     if (portfoy[kod] !== undefined) {{
         alert('Bu fon zaten portföyünüzde bulunuyor: ' + kod);

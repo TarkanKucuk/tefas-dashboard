@@ -88,6 +88,9 @@ jobs:
       - name: BYF fon karti JSON'larini uret
         continue-on-error: true
         run: python scripts/export_byf_kartlari.py
+      - name: Emeklilik fonu karti JSON'larini uret
+        continue-on-error: true
+        run: python scripts/export_emk_kartlari.py
       # En sonda ve az sayida fonla: TEFAS yanit vermezse gunluk guncelleme etkilenmez.
       - name: Alis/satis valoru bilgisini topla (en fazla 35 fon; liste tamamsa bekler)
         continue-on-error: true
