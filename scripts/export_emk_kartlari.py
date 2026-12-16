@@ -1,6 +1,7 @@
 """Emeklilik yatırım fonları için fon kartı JSON'larını üretir:
   docs/data/fon-kartlari/{KOD}.json       (yatırım fonu kartlarıyla aynı klasör; kodlar çakışmıyor)
   docs/data/fon-kartlari/_emk_index.json  (arama listesi: kod, ad, Fon Çeşidi, fon türü, BEFAS durumu)
+  docs/data/fon-kartlari/emk-listeleme.json  (Fon Listeleme sayfasının emeklilik görünümü)
 
 Liste bilerek ayrı dosyada: _index.json'u okuyan sayfalar (Portföyüm, Kategori Özeti...) emeklilik
 fonlarını görmesin. Portföyüm ayrıca _emk_index.json'a bakıp bu fonların eklenmesini engeller.
@@ -29,6 +30,10 @@ DAGILIM_PATH = "emk_dagilim.parquet"
 BILGI_PATH = "emk_bilgileri.parquet"
 BENCHMARK_PATH = "benchmarklar.parquet"
 OUT_DIR = "docs/data/fon-kartlari"
+VALOR_PATH = "docs/data/valor.json"
+
+# TEFAS bir AgeSA fonunun şirket adını ters yazmış; şirket filtresinde iki ayrı şirket görünmesin.
+KURUCU_DUZELT = {"AGESA EMEKLİLİK VE HAYAT A.Ş.": "AGESA HAYAT VE EMEKLİLİK A.Ş."}
 
 
 def _sayi(v, hane=None):
@@ -43,6 +48,15 @@ def kisa_ad(ad):
     -> 'KAMU BORÇLANMA ARAÇLARI (TÜRKİYE HAYAT VE EMEKLİLİK)'"""
     m = re.match(r"^(.*?)\s+A\.Ş\.?\s*(.+?)(?:\s+EMEKLİLİK YATIRIM FONU|\s+EYF)?$", ad)
     return f"{m.group(2)} ({m.group(1)})" if m else ad
+
+
+def valor_riskleri():
+    """BEFAS dışı fonların riski TEFAS listesinde yok; valör adımının fon fon topladığı değerler."""
+    try:
+        with open(VALOR_PATH, encoding="utf-8") as f:
+            return {k: v.get("risk") for k, v in json.load(f).get("fonlar", {}).items()}
+    except (OSError, ValueError):
+        return {}
 
 
 def oku(yol):
@@ -67,6 +81,8 @@ def main():
 
     os.makedirs(OUT_DIR, exist_ok=True)
     index_list = []
+    listeleme_list = []
+    ek_risk = valor_riskleri()
     for kod, g in gecmis.groupby("Fon Kodu"):
         if kod not in bilgi.index or g["Tarih"].max() < son_gun - pd.Timedelta(days=30):
             continue
@@ -103,7 +119,17 @@ def main():
             json.dump(card, f, ensure_ascii=False, allow_nan=False)
         index_list.append({"kod": kod, "ad": card["fon_adi"], "cesit": card["fon_cesidi"],
                            "tur": card["fon_turu"], "acik": acik})
+        # Yatırım fonu listesiyle aynı alan adları (kategori = fon türü, pys = emeklilik şirketi)
+        risk = card["risk_degeri"] if card["risk_degeri"] is not None else ek_risk.get(kod)
+        listeleme_list.append({
+            "kod": kod, "ad": card["kisa_ad"], "cesit": card["fon_cesidi"], "kategori": card["fon_turu"],
+            "pys": KURUCU_DUZELT.get(card["kurucu"], card["kurucu"]), "acik": acik,
+            "risk": int(risk) if risk else None, "gider": card["isletim_gideri"],
+            "getiriler": card["getiriler"],
+        })
 
+    with open(os.path.join(OUT_DIR, "emk-listeleme.json"), "w", encoding="utf-8") as f:
+        json.dump(listeleme_list, f, ensure_ascii=False, allow_nan=False)
     with open(os.path.join(OUT_DIR, "_emk_index.json"), "w", encoding="utf-8") as f:
         json.dump(index_list, f, ensure_ascii=False)
     print(f"[emk-kart] {len(index_list)} emeklilik fonu için kart JSON'u üretildi -> {OUT_DIR}/")

@@ -73,16 +73,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 60
         run: python scripts/update_byf.py
-      - name: Emeklilik fonu verilerini guncelle
-        continue-on-error: true
-        timeout-minutes: 60
-        run: python scripts/update_emk.py
       - name: Puanlama sistemini calistir
         run: python scripts/score_funds.py
       - name: Skor gecmisi arsivini guncelle
         run: python scripts/update_skor_gecmisi.py
       - name: Portfoy dagilim verisini guncelle
         run: python scripts/update_portfoy.py
+      # Yatirim fonlarinin TUM TEFAS islerinden sonra: TEFAS cok istekte baglantiyi kesiyor,
+      # kesilirse yalnizca emeklilik verisi (ve valor) sonraki calismaya kalsin.
+      - name: Emeklilik fonu verilerini guncelle
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python scripts/update_emk.py
       - name: Fon karti JSON'larini yeniden uret
         run: python scripts/export_fon_kartlari.py
       - name: BYF fon karti JSON'larini uret
