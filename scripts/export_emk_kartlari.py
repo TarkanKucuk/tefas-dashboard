@@ -42,12 +42,27 @@ def _sayi(v, hane=None):
     return round(float(v), hane) if hane is not None else float(v)
 
 
+# Yalnızca genel sözcükler ("HAYAT", "EMEKLİLİK"...) atılınca karışacak ya da anlamı kaybolacak
+# şirketler: iki ayrı Allianz var; "KATILIM" tek başına fon türü sanılır.
+SIRKET_KISA = {
+    "ALLIANZ YAŞAM VE EMEKLİLİK": "ALLIANZ YAŞAM",
+    "ALLIANZ HAYAT VE EMEKLİLİK": "ALLIANZ HAYAT",
+    "ANADOLU HAYAT EMEKLİLİK": "ANADOLU HAYAT",
+    "TÜRKİYE HAYAT VE EMEKLİLİK": "TÜRKİYE HAYAT",
+    "KATILIM EMEKLİLİK VE HAYAT": "KATILIM EMEKLİLİK",
+}
+
+
 def kisa_ad(ad):
-    """Dar tablolar için: ayırt edici kısım önce, şirket sonra.
-    'TÜRKİYE HAYAT VE EMEKLİLİK A.Ş. KAMU BORÇLANMA ARAÇLARI EMEKLİLİK YATIRIM FONU'
-    -> 'KAMU BORÇLANMA ARAÇLARI (TÜRKİYE HAYAT VE EMEKLİLİK)'"""
+    """Tablolar için kısa ad:
+    'AGESA HAYAT VE EMEKLİLİK A.Ş. BİRİNCİ PARA PİYASASI EMEKLİLİK YATIRIM FONU'
+    -> 'AGESA BİRİNCİ PARA PİYASASI EYF'"""
     m = re.match(r"^(.*?)\s+A\.Ş\.?\s*(.+?)(?:\s+EMEKLİLİK YATIRIM FONU|\s+EYF)?$", ad)
-    return f"{m.group(2)} ({m.group(1)})" if m else ad
+    if not m:
+        return ad
+    sirket = SIRKET_KISA.get(m.group(1)) or re.sub(
+        r"(\s+(SAĞLIK|HAYAT|YAŞAM|SİGORTA|EMEKLİLİK|VE))+$", "", m.group(1))
+    return f"{sirket} {m.group(2)} EYF"
 
 
 def valor_riskleri():
