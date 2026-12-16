@@ -744,12 +744,17 @@ function renderValor(kod, acik, platform = 'TEFAS’ta'){
 /* KAP'ta yalnızca bu fonun Portföy Dağılım Raporlarını listeleyen sayfa (en yenisi üstte).
    Fonun KAP numarası scripts/update_kap_fonlar.py ile toplanır; numarası yoksa bağlantı görünmez. */
 const KAP_RAPOR_KONUSU = '8aca490d502e34b801502e380044002b';   // KAP'ta "Portföy Dağılım Raporu" konusu
+/* KAP bu adreste ya son rapordan geriye 30 günü ya da (yr) bir rapor yılının tamamını listeler.
+   Yılın ilk aylarında yıllık liste boş/kısa kalacağı için 10 Nisan'a (Mart raporları) kadar yıl verilmez. */
+function kapRaporYili(bugun = new Date()){
+  return bugun >= new Date(bugun.getFullYear(), 3, 10) ? `&yr=${bugun.getFullYear()}` : '';
+}
 function renderKapRapor(kod){
   fetch('data/kap_fonlar.json').then(r => r.ok ? r.json() : null).then(j => {
     const no = j && j.fonlar && j.fonlar[kod];
     if (!no) return;
     const url = 'https://www.kap.org.tr/tr/bildirim-sorgu-sonuc?srcbar=Y&cmp=N&cat=3' +
-      `&m=${no}&t=${kod}&s=${KAP_RAPOR_KONUSU}&st=${encodeURIComponent('Portföy Dağılım Raporu')}&kw=${kod}&slf=ALL`;
+      `&m=${no}&t=${kod}&s=${KAP_RAPOR_KONUSU}&st=${encodeURIComponent('Portföy Dağılım Raporu')}${kapRaporYili()}&kw=${kod}&slf=ALL`;
     document.querySelectorAll('.kap-rapor').forEach(a => { a.href = url; a.hidden = false; });
   }).catch(() => {});
 }
