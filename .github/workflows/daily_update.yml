@@ -13,7 +13,7 @@ env:
   VERI_DOSYALARI: >-
     tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet
     tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
-    docs/data/piyasa_fiyatlari.json docs/data/valor.json
+    docs/data/piyasa_fiyatlari.json docs/data/valor.json docs/data/kap_fonlar.json
     byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
     emk_gecmis.parquet emk_dagilim.parquet emk_bilgileri.parquet
 jobs:
@@ -99,6 +99,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/update_valor.py
+      - name: Yatirim fonlarinin KAP numaralarini guncelle (haftada bir, tek sayfa)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/update_kap_fonlar.py
       - name: Yayin dalina gonder (gecmis tutulmaz, depo buyumez)
         run: |
           git config user.name "github-actions"

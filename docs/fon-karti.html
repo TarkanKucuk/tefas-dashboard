@@ -90,6 +90,16 @@
   .stat .icon{font-size:28px;opacity:.9;flex-shrink:0;}
   .stat .num{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .stat .lbl{font-size:12.5px;color:var(--ink-dim);}
+  .kap-rapor{
+    display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;
+  }
+  .kap-rapor[hidden]{display:none;}
+  .kap-rapor:hover{border-color:var(--blue);}
+  .kap-rapor .icon{font-size:24px;flex-shrink:0;}
+  .kap-rapor b{display:block;font-size:15px;}
+  .kap-rapor small{font-size:12.5px;color:var(--ink-dim);}
+  .kap-rapor .ok{margin-left:auto;font-size:18px;color:var(--ink-dim);}
 
   /* Sayfa üstü ana sekmeler */
   .page-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
@@ -299,6 +309,13 @@
       <div class="stat"><span class="icon">🕐</span><div><div class="num" id="stat-islem-saati">—</div><div class="lbl">TEFAS İşlem Saatleri</div></div></div>
     </div>
 
+    <!-- KAP bağlantısı (yalnızca yatırım fonları; renderKapRapor doldurur) -->
+    <a class="kap-rapor" target="_blank" rel="noopener" hidden>
+      <span class="icon">📄</span>
+      <span><b>Portföy Dağılım Raporları (KAP)</b><small>Fonun KAP’ta yayınlanan raporları yeni sekmede açılır</small></span>
+      <span class="ok">↗</span>
+    </a>
+
     <!-- RETURNS TABLE -->
     <div class="returns" id="returns-table"></div>
 
@@ -347,6 +364,11 @@
 
   <!-- PANEL: VARLIK DAĞILIMI -->
   <div class="page-panel" id="panel-dagilim">
+    <a class="kap-rapor" target="_blank" rel="noopener" hidden>
+      <span class="icon">📄</span>
+      <span><b>Portföy Dağılım Raporları (KAP)</b><small>Fonun KAP’ta yayınlanan raporları yeni sekmede açılır</small></span>
+      <span class="ok">↗</span>
+    </a>
     <div class="card bos-not" id="alloc-empty" style="display:none;">TEFAS bu fon için varlık dağılımı bilgisi yayınlamıyor.</div>
     <div class="card" id="alloc-latest-card">
       <h3>Son Tarihli Varlık Dağılımı</h3>
@@ -677,6 +699,7 @@ function renderHeader(d){
   document.getElementById('stat-tarih').textContent = trDate(d.veri_tarihi);
 
   renderValor(d.fon_kodu || FUND_CODE, d.tefas_acik);
+  renderKapRapor(d.fon_kodu || FUND_CODE);
 
   const acikIcon = document.getElementById('stat-acik-icon');
   const acikNum = document.getElementById('stat-acik');
@@ -715,6 +738,19 @@ function renderValor(kod, acik, platform = 'TEFAS’ta'){
     if (!v) return;
     const risk = document.getElementById('stat-risk');         // BEFAS dışı fonların riski yalnızca burada var
     if (v.risk && risk.textContent === '—') risk.textContent = `${v.risk}/7`;
+  }).catch(() => {});
+}
+
+/* KAP'ta yalnızca bu fonun Portföy Dağılım Raporlarını listeleyen sayfa (en yenisi üstte).
+   Fonun KAP numarası scripts/update_kap_fonlar.py ile toplanır; numarası yoksa bağlantı görünmez. */
+const KAP_RAPOR_KONUSU = '8aca490d502e34b801502e380044002b';   // KAP'ta "Portföy Dağılım Raporu" konusu
+function renderKapRapor(kod){
+  fetch('data/kap_fonlar.json').then(r => r.ok ? r.json() : null).then(j => {
+    const no = j && j.fonlar && j.fonlar[kod];
+    if (!no) return;
+    const url = 'https://www.kap.org.tr/tr/bildirim-sorgu-sonuc?srcbar=Y&cmp=N&cat=3' +
+      `&m=${no}&t=${kod}&s=${KAP_RAPOR_KONUSU}&st=${encodeURIComponent('Portföy Dağılım Raporu')}&kw=${kod}&slf=ALL`;
+    document.querySelectorAll('.kap-rapor').forEach(a => { a.href = url; a.hidden = false; });
   }).catch(() => {});
 }
 
