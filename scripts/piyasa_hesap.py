@@ -86,11 +86,12 @@ def _usd_serisi(usd: pd.Series | None, gunler: pd.DatetimeIndex):
 
 def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = None,
             acik_kodlar: set | None = None, getiri_kolon: str | None = None,
-            toplam_ad: str = "Tüm Fonlar") -> dict:
+            toplam_ad: str = "Tüm Fonlar", kapsam_kodlari: dict | None = None) -> dict:
     """Ana hesap. Dönüş: sayfaya gömülecek JSON'lanabilir sözlük.
 
     getiri_kolon: fiyat hareketi için Fiyat yerine kullanılacak kolon (BYF'de "Borsa Fiyatı").
-    Para akışı her zaman Fiyat (birim pay değeri) ile hesaplanır."""
+    Para akışı her zaman Fiyat (birim pay değeri) ile hesaplanır.
+    kapsam_kodlari: açık/tüm yerine kullanılacak kapsamlar, {ad: fon kodu kümesi}."""
     kolonlar = ["Fon Kodu", "Tarih", "Fiyat", "Tedavüldeki Pay Sayısı", "Fon Toplam Değer"]
     h = hist[kolonlar + ([getiri_kolon] if getiri_kolon else [])].copy()
     h["gfiyat"] = h[getiri_kolon] if getiri_kolon else h["Fiyat"]
@@ -132,6 +133,8 @@ def hesapla(hist: pd.DataFrame, mapping: pd.DataFrame, usd: pd.Series | None = N
 
     donemler = donemleri_belirle(gunler)
     kapsamlar = {"acik": h["acik"], "tum": pd.Series(True, index=h.index)}
+    if kapsam_kodlari is not None:
+        kapsamlar = {ad: h["Fon Kodu"].isin(kodlar) for ad, kodlar in kapsam_kodlari.items()}
     kirilimlar = {"semsiye": "Şemsiye Fon Türü", "alt": "Alt Kategori"}
 
     sonuc = {"veri": {}, "seri": {}}
@@ -230,6 +233,20 @@ def hesapla_byf(byf_hist: pd.DataFrame, byf_bilgi: pd.DataFrame, usd: pd.Series 
     m = m.assign(**{"Şemsiye Fon Türü": m["Fon Türü"], "Alt Kategori": m["Fon Türü"]})
     return hesapla(byf_hist, m, usd, acik_kodlar=set(m["Fon Kodu"]),
                    getiri_kolon="Borsa Fiyatı", toplam_ad="Tüm BYF'ler")
+
+
+EMK_KAPSAMLARI = {"gonullu": "Gönüllü", "oks": "Zorunlu (OKS)", "katki": "Devlet Katkısı"}
+
+
+def hesapla_emk(emk_hist: pd.DataFrame, emk_bilgi: pd.DataFrame, usd: pd.Series | None = None) -> dict:
+    """Emeklilik fonları için aynı hesap: "semsiye" kırılımı Fon Çeşidi, "alt" kırılımı TEFAS fon türü.
+    Kapsamlar: tüm fonlar ve her Fon Çeşidi ayrı ayrı. Yatırım fonlarına eklenmez."""
+    m = emk_bilgi[["Fon Kodu", "Fon Çeşidi", "Fon Türü"]].dropna().drop_duplicates("Fon Kodu")
+    m = m.rename(columns={"Fon Çeşidi": "Şemsiye Fon Türü", "Fon Türü": "Alt Kategori"})
+    kapsamlar = {"tum": set(m["Fon Kodu"])}
+    for anahtar, cesit in EMK_KAPSAMLARI.items():
+        kapsamlar[anahtar] = set(m.loc[m["Şemsiye Fon Türü"] == cesit, "Fon Kodu"])
+    return hesapla(emk_hist, m, usd, toplam_ad="Toplam", kapsam_kodlari=kapsamlar)
 
 
 def _f(x):

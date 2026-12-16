@@ -13,7 +13,7 @@ RISK_FREE_RATE = 0.3999  # yedek (fallback) — TLREF verisi yoksa kullanılır
 # "Hareketler" ve "Puanlama - Kategori Özeti" sayfalarında gösterilen uyarı:
 # bu iki sayfanın hesaplamaları yalnızca TEFAS'a açık fonları baz alır.
 ACIK_FON_UYARISI = (
-    '<div style="background:rgba(120,140,180,0.12); border:1px solid var(--line); '
+    '<div id="acik-fon-uyarisi" style="background:rgba(120,140,180,0.12); border:1px solid var(--line); '
     'border-radius:8px; padding:10px 14px; margin-bottom:16px; color:var(--ink-dim); font-size:13px;">'
     "ℹ️ Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır."
     '</div>'
@@ -272,6 +272,7 @@ function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxIn
 
 from piyasa_hesap import hesapla as piyasa_hesapla
 from piyasa_hesap import hesapla_byf as piyasa_hesapla_byf
+from piyasa_hesap import hesapla_emk as piyasa_hesapla_emk
 from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
 from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 
@@ -879,8 +880,58 @@ def byf_hareketleri_hesapla(gecmis_path="byf_gecmis.parquet", bilgi_path="byf_bi
     return sonuc, turler
 
 
+def emk_hareketleri_hesapla(gecmis_path="emk_gecmis.parquet", bilgi_path="emk_bilgileri.parquet",
+                            periods=(('gunluk', 1), ('haftalik', 7), ('aylik', 30))):
+    """Emeklilik fonları için Hareketler verisi: fiyat, yatırımcı sayısı ve net para akışı.
+    Kategori = TEFAS'ın fon türü; "cesit" = Gönüllü / Zorunlu (OKS) / Devlet Katkısı.
+    BEFAS dışındakiler de dahildir (Devlet Katkısı fonlarının hiçbiri BEFAS'ta değil).
+    Dosyalar yoksa ya da hata olursa boş döner (sayfa emeklilik seçimini gizler)."""
+    bos = {key: [] for key, _ in periods}
+    if not (os.path.exists(gecmis_path) and os.path.exists(bilgi_path)):
+        return bos
+    try:
+        # Dosya başında olamaz: export modülleri de score_funds'ı import ediyor
+        from export_emk_kartlari import kisa_ad as emk_kisa_ad
+
+        g_all = pd.read_parquet(gecmis_path)
+        g_all["Tarih"] = pd.to_datetime(g_all["Tarih"]).dt.normalize()
+        son_gun = g_all["Tarih"].max()
+        g_all = g_all[(g_all["Tarih"] >= son_gun - pd.Timedelta(days=60)) & (g_all["Fiyat"] > 0)]
+        g_all = g_all.sort_values(["Fon Kodu", "Tarih"])
+        bilgi = pd.read_parquet(bilgi_path).set_index("Fon Kodu")
+
+        sonuc = bos
+        for kod, g in g_all.groupby("Fon Kodu"):
+            son = g.iloc[-1]
+            if kod not in bilgi.index or son["Tarih"] < son_gun - pd.Timedelta(days=10):
+                continue  # artık yayınlanmayan fon
+            b = bilgi.loc[kod]
+            for key, days in periods:
+                gecmis = g[g["Tarih"] <= son["Tarih"] - pd.Timedelta(days=days)]
+                if gecmis.empty:
+                    continue
+                ilk = gecmis.iloc[-1]
+                # Yatırımcı sayısı 0 = TEFAS'ta veri yok
+                kisi = (int(son["Kişi Sayısı"] - ilk["Kişi Sayısı"])
+                        if son["Kişi Sayısı"] > 0 and ilk["Kişi Sayısı"] > 0 else None)
+                pay0, pay1 = ilk["Tedavüldeki Pay Sayısı"], son["Tedavüldeki Pay Sayısı"]
+                akis = round(float((pay1 - pay0) * son["Fiyat"]), 2) if pay0 > 0 and pay1 > 0 else None
+                sonuc[key].append({
+                    "kod": kod, "ad": emk_kisa_ad(b["Fon Adı"]), "kat": b["Fon Türü"], "cesit": b["Fon Çeşidi"],
+                    "fiyat": round(float((son["Fiyat"] / ilk["Fiyat"] - 1) * 100), 4),
+                    "kisi": kisi, "akis": akis,
+                })
+        return sonuc
+    except Exception as e:
+        traceback.print_exc()
+        print(f"::warning title=Emeklilik fonu hareketleri hesaplanamadı::{str(e)[:300]}")
+        return {key: [] for key, _ in periods}
+
+
 def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=None):
     import json
+
+    emk_json = json.dumps(emk_hareketleri_hesapla(), ensure_ascii=False)
 
     byf_movers, byf_turleri = byf_hareketleri_hesapla()
     byf_json = json.dumps(byf_movers, ensure_ascii=False)
@@ -941,13 +992,21 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
 <div class="tur-secim" id="tur-secim">
     <button data-tur="yat" class="aktif" onclick="turSec('yat')">Yatırım Fonları</button>
     <button data-tur="byf" onclick="turSec('byf')">Borsa Yatırım Fonları (BYF)</button>
+    <button data-tur="emk" onclick="turSec('emk')">Emeklilik Fonları</button>
 </div>
 <div id="byf-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
     BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez.
 </div>
+<div id="emk-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
+    BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. Emeklilik fonları puanlanmadığından skor bölümü gösterilmez.
+</div>
 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
     <div class="period-tabs" id="ana-period-tabs" style="margin-bottom:0;">{''.join(tab_buttons)}</div>
     <div>
+        <span id="cesit-kutu" style="display:none;">
+        <label for="cesitSelect" style="font-size:13px; color:var(--ink-dim); margin-right:8px;">Fon Çeşidi:</label>
+        <select id="cesitSelect" onchange="onCesitChange()" style="margin-right:14px;"><option value="">Tümü</option><option>Gönüllü</option><option>Zorunlu (OKS)</option><option>Devlet Katkısı</option></select>
+        </span>
         <label for="categorySelect" id="categoryLabel" style="font-size:13px; color:var(--ink-dim); margin-right:8px;">Kategori:</label>
         <select id="categorySelect" onchange="onCategoryChange()">{category_options}</select>
     </div>
@@ -960,6 +1019,7 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
 const YAT_DATA = __DATA__;
 const BYF_DATA = __BYF_DATA__;
 const BYF_TURLERI = __BYF_TURLERI__;
+const EMK_DATA = __EMK_DATA__;
 const SKOR_HAREKETLERI = __SKOR_DATA__;
 let MOVERS_DATA = YAT_DATA;
 let tur = 'yat';
@@ -982,23 +1042,42 @@ let METRICS = TUM_METRICS;
 function turSec(yeni) {
     if (yeni === tur) return;
     tur = yeni;
-    const byf = (tur === 'byf');
+    const byf = (tur === 'byf'), emk = (tur === 'emk');
     document.querySelectorAll('#tur-secim button').forEach(b => b.classList.toggle('aktif', b.dataset.tur === tur));
-    MOVERS_DATA = byf ? BYF_DATA : YAT_DATA;
+    MOVERS_DATA = byf ? BYF_DATA : (emk ? EMK_DATA : YAT_DATA);
     METRICS = byf ? TUM_METRICS.filter(m => m.key !== 'kisi') : TUM_METRICS;
     document.getElementById('byf-not').style.display = byf ? '' : 'none';
-    document.getElementById('tab-skor').style.display = byf ? 'none' : '';
+    document.getElementById('emk-not').style.display = emk ? '' : 'none';
+    document.getElementById('cesit-kutu').style.display = emk ? '' : 'none';
+    document.getElementById('cesitSelect').value = '';
+    // TEFAS'a açıklık uyarısı yalnızca yatırım fonları için geçerli
+    document.getElementById('acik-fon-uyarisi').style.display = (tur === 'yat') ? '' : 'none';
+    document.getElementById('tab-skor').style.display = (byf || emk) ? 'none' : '';
     const sel = document.getElementById('categorySelect');
     if (yatKategoriHtml === null) yatKategoriHtml = sel.innerHTML;
-    sel.innerHTML = byf
-        ? '<option value="">Tüm Fon Türleri</option>' + BYF_TURLERI.map(k => '<option value="' + k + '">' + k + '</option>').join('')
-        : yatKategoriHtml;
+    sel.innerHTML = byf ? turSecenekleri(BYF_TURLERI) : (emk ? turSecenekleri(emkTurleri('')) : yatKategoriHtml);
     sel.value = '';
-    document.getElementById('categoryLabel').textContent = byf ? 'Fon Türü (TEFAS):' : 'Kategori:';
-    try { history.replaceState(null, '', byf ? '?tur=byf' : location.pathname); } catch (e) {}
+    document.getElementById('categoryLabel').textContent = (byf || emk) ? 'Fon Türü (TEFAS):' : 'Kategori:';
+    try { history.replaceState(null, '', tur === 'yat' ? location.pathname : '?tur=' + tur); } catch (e) {}
     const aktif = document.querySelector('.period-panel.active');
     const key = aktif ? aktif.id.replace('panel-', '') : 'gunluk';
-    showPeriod(byf && key === 'skor' ? 'gunluk' : key);
+    showPeriod((byf || emk) && key === 'skor' ? 'gunluk' : key);
+}
+
+function turSecenekleri(turler) {
+    return '<option value="">Tüm Fon Türleri</option>' + turler.map(k => '<option value="' + k + '">' + k + '</option>').join('');
+}
+// Seçili Fon Çeşidi'nde bulunan fon türleri
+function emkTurleri(cesit) {
+    const t = new Set(EMK_DATA.gunluk.filter(r => r.kat && (!cesit || r.cesit === cesit)).map(r => r.kat));
+    return [...t].sort((a, b) => a.localeCompare(b, 'tr'));
+}
+function onCesitChange() {
+    const sel = document.getElementById('categorySelect'), eski = sel.value;
+    const turler = emkTurleri(document.getElementById('cesitSelect').value);
+    sel.innerHTML = turSecenekleri(turler);
+    sel.value = turler.includes(eski) ? eski : '';
+    onCategoryChange();
 }
 
 function topBottom(data, key) {
@@ -1026,6 +1105,8 @@ function renderPanel(periodKey) {
     const cat = document.getElementById('categorySelect').value;
     let data = MOVERS_DATA[periodKey];
     if (cat) { data = data.filter(r => r.kat === cat); }
+    const cesit = document.getElementById('cesitSelect').value;
+    if (tur === 'emk' && cesit) { data = data.filter(r => r.cesit === cesit); }
     document.getElementById('panel-' + periodKey).innerHTML = METRICS.map(m => metricCardHtml(m, data)).join('');
 }
 
@@ -1088,18 +1169,22 @@ function onCategoryChange() {
 }
 
 renderPanel('gunluk');
-if (!BYF_DATA.gunluk || !BYF_DATA.gunluk.length) {
-    document.getElementById('tur-secim').style.display = 'none';  // BYF verisi yoksa seçim gizli
-} else if (new URLSearchParams(location.search).get('tur') === 'byf') {
-    turSec('byf');
-}
+// Verisi olmayan seçenek gizlenir; ikisi de yoksa seçim hiç görünmez
+const VAR_OLAN = {byf: !!(BYF_DATA.gunluk || []).length, emk: !!(EMK_DATA.gunluk || []).length};
+Object.keys(VAR_OLAN).forEach(t => {
+    if (!VAR_OLAN[t]) document.querySelector('#tur-secim [data-tur=' + t + ']').style.display = 'none';
+});
+if (!VAR_OLAN.byf && !VAR_OLAN.emk) document.getElementById('tur-secim').style.display = 'none';
+const ilkTur = new URLSearchParams(location.search).get('tur');
+if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 </script>"""
     script_js = (script_js.replace("__DATA__", data_json).replace("__SKOR_DATA__", skor_hareketleri_json)
-                 .replace("__BYF_DATA__", byf_json).replace("__BYF_TURLERI__", byf_turleri_json))
+                 .replace("__BYF_DATA__", byf_json).replace("__BYF_TURLERI__", byf_turleri_json)
+                 .replace("__EMK_DATA__", emk_json))
 
     extra_style = """
-#categorySelect { border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: var(--panel); color: var(--ink); }
-#categorySelect option { background: var(--panel); color: var(--ink); }
+#categorySelect, #cesitSelect { max-width:100%; box-sizing:border-box; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: var(--panel); color: var(--ink); }
+#categorySelect option, #cesitSelect option { background: var(--panel); color: var(--ink); }
 .tur-secim { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
 .tur-secim button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
 .tur-secim button + button { border-left:1px solid var(--line); }
@@ -2684,7 +2769,15 @@ def write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor):
         except Exception as e:
             traceback.print_exc()
             print(f"::warning title=Piyasa Görünümü BYF hesabı yapılamadı::{str(e)[:300]}")
-        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc)
+        emk_sonuc = None  # emeklilik fonları da ayrı hesaplanır; hata sayfayı durdurmaz
+        try:
+            if os.path.exists("emk_gecmis.parquet") and os.path.exists("emk_bilgileri.parquet"):
+                emk_sonuc = piyasa_hesapla_emk(pd.read_parquet("emk_gecmis.parquet"),
+                                               pd.read_parquet("emk_bilgileri.parquet"), usd)
+        except Exception as e:
+            traceback.print_exc()
+            print(f"::warning title=Piyasa Görünümü emeklilik hesabı yapılamadı::{str(e)[:300]}")
+        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc, emk_sonuc=emk_sonuc)
     except Exception as e:
         traceback.print_exc()
         print(f"::warning title=Piyasa Görünümü üretilemedi::{str(e)[:300]}")
