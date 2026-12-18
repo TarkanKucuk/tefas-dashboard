@@ -152,6 +152,12 @@
   .returns .cell .v.pos{color:var(--green);}
   .returns .cell .v.neg{color:var(--red);}
 
+  /* TL / USD seçici */
+  .para-secici{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:-8px;}
+  .para-secici .lbl{font-size:12.5px;color:var(--ink-dim);}
+  .para-secici .tab{min-width:52px;}
+  .para-secici .not{font-size:12px;color:var(--ink-dim);margin-right:auto;}
+
   /* Price chart */
   .card{
     background:#12141a;
@@ -315,6 +321,14 @@
       <span><b>Portföy Dağılım Raporları (KAP)</b><small>Fonun KAP’ta yayınlanan raporları yeni sekmede açılır</small></span>
       <span class="ok">↗</span>
     </a>
+
+    <!-- TL / USD seçici: getiriler, fiyat grafiği ve aylık getiriler -->
+    <div class="para-secici" id="para-secici">
+      <span class="not" id="para-not"></span>
+      <span class="lbl">Para birimi:</span>
+      <button class="tab active" data-para="TL">TL</button>
+      <button class="tab" data-para="USD">USD</button>
+    </div>
 
     <!-- RETURNS TABLE -->
     <div class="returns" id="returns-table"></div>
@@ -578,9 +592,12 @@ function renderCard(data, benchmarks, index){
   renderFavToggle();
   renderHeader(data);
   renderFundSearch(tumListe);
+  KART_TL = { getiriler: data.getiriler || {}, seri: data.fiyat_grafigi || [], baslik: isByf ? 'Borsa Fiyatı Grafiği' : 'Fiyat Grafiği' };
+  USD_KUR = ((benchmarks || {}).USD || []).filter(p => p.value > 0);
   renderReturns(data.getiriler || {});
   renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
+  paraSeciciKur();
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
@@ -816,6 +833,85 @@ function renderByfHeader(d){
   });
 }
 
+/* ---------- TL / USD seçici ----------
+   USD karşılığı: her günün fiyatı o günün (yoksa önceki en yakın günün) TCMB döviz alış kuruna bölünür.
+   Kur verisinin başladığı günden önceki fiyatlar USD görünümünde yer almaz. */
+let PARA = 'TL', KART_TL = null, USD_KUR = [];
+
+function usdSerisi(seri){
+  const out = [];
+  let j = -1;
+  for (const p of seri){
+    while (j + 1 < USD_KUR.length && USD_KUR[j + 1].time <= p.time) j++;
+    if (j < 0 || p.value == null) continue;
+    out.push({ time: p.time, value: p.value / USD_KUR[j].value });
+  }
+  return out;
+}
+function paraSerisi(seri){ return PARA === 'USD' ? usdSerisi(seri) : seri; }
+
+/* export_fon_kartlari.py'deki period_return ile aynı kural (takvim ayı/yılı; yılbaşı = yılın ilk kaydı) */
+function donemGetirisi(pts, ay, gun){
+  if (pts.length < 2) return null;
+  const son = pts[pts.length - 1], d = new Date(son.time + 'T00:00:00Z');
+  let geri;
+  if (ay == null && gun == null){
+    const yb = `${son.time.slice(0, 4)}-01-01`;
+    if (new Date(pts[0].time) - new Date(yb) > 10 * 864e5) return null;
+    geri = pts.find(p => p.time >= yb);
+  } else {
+    let c;
+    if (gun) c = new Date(d.getTime() - gun * 864e5);
+    else {
+      const y = d.getUTCFullYear(), m = d.getUTCMonth() - ay;
+      const ayinSonGunu = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      c = new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), ayinSonGunu)));
+    }
+    const kesim = c.toISOString().slice(0, 10);
+    for (let i = pts.length - 1; i >= 0; i--) if (pts[i].time <= kesim){ geri = pts[i]; break; }
+  }
+  if (!geri || !geri.value) return null;
+  return Math.round((son.value / geri.value - 1) * 10000) / 100;
+}
+function getirilerHesapla(pts){
+  const n = pts.length;
+  return {
+    'Günlük': n >= 2 && pts[n-2].value ? (pts[n-1].value / pts[n-2].value - 1) * 100 : null,
+    'Haftalık': donemGetirisi(pts, null, 7), 'Aylık': donemGetirisi(pts, 1), '3 Ay': donemGetirisi(pts, 3),
+    '6 Ay': donemGetirisi(pts, 6), 'Yılbaşı': donemGetirisi(pts), '1 Yıl': donemGetirisi(pts, 12), '3 Yıl': donemGetirisi(pts, 36),
+  };
+}
+
+function paraSeciciKur(){
+  const kutu = document.getElementById('para-secici');
+  if (!USD_KUR.length || !KART_TL.seri.length){ kutu.style.display = 'none'; return; }
+  kutu.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => paraDegistir(b.dataset.para)));
+}
+
+function paraDegistir(para){
+  if (para === PARA) return;
+  PARA = para;
+  document.querySelectorAll('#para-secici .tab').forEach(b => b.classList.toggle('active', b.dataset.para === para));
+  const usd = para === 'USD';
+  const seri = paraSerisi(KART_TL.seri);
+  renderReturns(usd ? getirilerHesapla(seri) : KART_TL.getiriler);
+  renderMonthlyReturnsTable(seri);
+  document.getElementById('price-chart-title').textContent = KART_TL.baslik + (usd ? ' (USD)' : '');
+  document.getElementById('para-not').textContent = usd
+    ? `USD karşılığı: fon fiyatı, aynı günün TCMB döviz alış kuruna bölünür (kur verisi ${trDate(USD_KUR[0].time)} tarihinden itibaren).`
+    : '';
+  // Grafik: fon ve karşılaştırmalar aynı para biriminde. USD görünümünde "USD" karşılaştırması anlamsız (düz çizgi).
+  fundRawData = seri;
+  const usdBtn = document.querySelector('#chart-mode-tabs .tab[data-bench="USD"]');
+  if (usdBtn){
+    usdBtn.style.display = usd ? 'none' : '';
+    if (usd) { activeCompares = activeCompares.filter(c => !(c.type === 'bench' && c.key === 'USD')); usdBtn.classList.remove('active'); }
+  }
+  activeCompares.forEach(c => { c.rawSeries = paraSerisi(c.rawTL); });
+  drawChart();
+  zamanAraligiUygula(aktifZamanAraligi);
+}
+
 /* ---------- getiri tablosu ---------- */
 function renderReturns(getiriler){
   const order = ["Günlük","Haftalık","Aylık","3 Ay","6 Ay","Yılbaşı","1 Yıl","3 Yıl"];
@@ -1028,6 +1124,7 @@ function rebaseComparePct(){
    Temizlik HER ZAMAN plottedSeries listesinden yapılır — activeCompares o an ne
    içeriyor olursa olsun (çağrılma sırasına bağlı kalmadan) önceki tüm çizgiler silinir. */
 function kucukFiyat(){ return fundRawData.length > 0 && fundRawData[fundRawData.length-1].value < 1; }
+function cokKucukFiyat(){ return fundRawData.length > 0 && fundRawData[fundRawData.length-1].value < 0.1; }
 
 function drawChart(){
   plottedSeries.forEach(s => { try { priceChart.removeSeries(s); } catch(e){} });
@@ -1039,7 +1136,8 @@ function drawChart(){
     fundSeriesRef = priceChart.addAreaSeries({
       lineColor: FUND_COLOR, topColor:'rgba(74,127,224,0.35)', bottomColor:'rgba(74,127,224,0.02)', lineWidth:2,
       // Fiyatı 1 TL'nin altındaki fonlarda (çoğu emeklilik fonu) 2 hane yetmez
-      ...(kucukFiyat() ? { priceFormat:{ type:'price', precision:4, minMove:0.0001 } } : {}),
+      ...(cokKucukFiyat() ? { priceFormat:{ type:'price', precision:6, minMove:0.000001 } }
+        : kucukFiyat() ? { priceFormat:{ type:'price', precision:4, minMove:0.0001 } } : {}),
     });
     fundSeriesRef.setData(fundRawData);
     plottedSeries.push(fundSeriesRef);
@@ -1131,7 +1229,7 @@ function toggleBenchmark(key, btn){
     showFundCompareError(`En fazla ${MAX_COMPARES} varlık aynı anda karşılaştırılabilir.`);
     return;
   }
-  activeCompares.push({type:'bench', key, label: BENCH_NAMES[key], color: BENCH_COLORS[key], rawSeries: series, series:null});
+  activeCompares.push({type:'bench', key, label: BENCH_NAMES[key], color: BENCH_COLORS[key], rawTL: series, rawSeries: paraSerisi(series), series:null});
   btn.classList.add('active');
   drawChart();
 }
@@ -1189,7 +1287,7 @@ function runFundCompare(){
     .then(otherData => {
       const series = otherData.fiyat_grafigi || [];
       if (!series.length){ showFundCompareError('Bu fon için karşılaştırılacak veri yok.'); return; }
-      activeCompares.push({type:'fund', key: match.kod, label: (match.byf && match.bist) || match.kod, color: nextFundColor(), rawSeries: series, series:null});
+      activeCompares.push({type:'fund', key: match.kod, label: (match.byf && match.bist) || match.kod, color: nextFundColor(), rawTL: series, rawSeries: paraSerisi(series), series:null});
       document.getElementById('fund-compare-input').value = '';
       drawChart();
     })

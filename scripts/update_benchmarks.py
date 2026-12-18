@@ -9,6 +9,9 @@ import urllib3
 DATA_PATH = "benchmarklar.parquet"
 # İlk çalıştırmada (dosya hiç yoksa) kaç yıl geriye gidilsin
 ILK_CALISTIRMA_YIL = 3
+# Tablo bu tarihten başlamalı (fon kartındaki 5 yıllık grafik ve USD görünümü için).
+# Daha geç başlıyorsa eksik geçmiş bir kerelik, yıl yıl tamamlanır.
+GECMIS_BASLANGIC = pd.Timestamp("2021-01-01")
 # Her çalıştırmada, son dolu tarihten kaç gün geriye gidip yeniden kontrol edilsin
 YENIDEN_KONTROL_GUN = 10
 
@@ -143,12 +146,56 @@ def baslangic_tarihi_hesapla(hist, bugun):
     return min(adaylar) - timedelta(days=YENIDEN_KONTROL_GUN)
 
 
+def kaydet(new, hist):
+    """Yeni çekimde dolu gelen değerler eskinin üzerine yazar; bir kaynak boş/başarısız gelirse
+    eski değerler SİLİNMEZ (combine_first)."""
+    new = new.drop_duplicates(subset=["Tarih"], keep="last").set_index("Tarih")
+    old = hist.drop_duplicates(subset=["Tarih"], keep="last").set_index("Tarih")
+    combined = new.combine_first(old)
+    for c in TUM_KOLONLAR[1:]:
+        if c not in combined.columns:
+            combined[c] = float("nan")
+    combined = combined[TUM_KOLONLAR[1:]].astype("float64").sort_index().reset_index()
+    combined.to_parquet(DATA_PATH, index=False)
+    return combined
+
+
+def gecmisi_tamamla(hist):
+    """USD (ve diğer seriler) GECMIS_BASLANGIC'tan geç başlıyorsa eksik kısmı yıl yıl çeker.
+    Hata olursa eldekiler korunur, sonraki çalıştırmada yeniden denenir."""
+    dolu = hist.loc[hist["USD_Alis"].notna(), "Tarih"] if "USD_Alis" in hist.columns else pd.Series(dtype="datetime64[ns]")
+    if dolu.empty or dolu.min() <= GECMIS_BASLANGIC + timedelta(days=7):
+        return hist
+    bitis = dolu.min() - timedelta(days=1)
+    print(f"Geçmiş tamamlanıyor: {GECMIS_BASLANGIC.date()} -> {bitis.date()}")
+    parcalar = []
+    bas = GECMIS_BASLANGIC
+    try:
+        while bas <= bitis:
+            son = min(bas + pd.DateOffset(years=1) - timedelta(days=1), bitis)
+            e = fetch_evds_usd_eur_bist(bas, son)
+            try:
+                g = fetch_gold(bas, son)
+            except Exception as ex:
+                print("Geçmiş altın verisi çekilemedi:", ex)
+                g = pd.DataFrame(columns=["Tarih", "Altin_Gram"])
+            parcalar.append(pd.merge(e, g, on="Tarih", how="outer"))
+            print(f"  {bas.date()} - {son.date()}: {len(e)} EVDS satırı")
+            bas = son + timedelta(days=1)
+    except Exception as ex:
+        print(f"::warning title=Geçmiş kur verisi tamamlanamadı::{str(ex)[:300]}")
+        return hist
+    return kaydet(pd.concat(parcalar, ignore_index=True), hist)
+
+
 def main():
     if os.path.exists(DATA_PATH):
         hist = pd.read_parquet(DATA_PATH)
         hist["Tarih"] = pd.to_datetime(hist["Tarih"]).dt.normalize()
     else:
         hist = pd.DataFrame(columns=TUM_KOLONLAR)
+    if not hist.empty:
+        hist = gecmisi_tamamla(hist)
 
     end = pd.Timestamp(datetime.today().date())
     start = baslangic_tarihi_hesapla(hist, end)
@@ -178,16 +225,7 @@ def main():
         print("Bu aralıkta yeni veri yok (hafta sonu/tatil olabilir).")
         return
 
-    # Yeni çekimde dolu gelen değerler eskinin üzerine yazar; bir kaynak boş/başarısız gelirse
-    # eski değerler SİLİNMEZ (combine_first).
-    new = new.drop_duplicates(subset=["Tarih"], keep="last").set_index("Tarih")
-    old = hist.drop_duplicates(subset=["Tarih"], keep="last").set_index("Tarih")
-    combined = new.combine_first(old)
-    for c in TUM_KOLONLAR[1:]:
-        if c not in combined.columns:
-            combined[c] = float("nan")
-    combined = combined[TUM_KOLONLAR[1:]].astype("float64").sort_index().reset_index()
-    combined.to_parquet(DATA_PATH, index=False)
+    combined = kaydet(new, hist)
 
     son = {c: combined.loc[combined[c].notna(), "Tarih"].max() for c in TUM_KOLONLAR[1:]}
     print(f"Güncellendi. Toplam satır: {len(combined)}")
