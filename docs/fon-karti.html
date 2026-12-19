@@ -772,7 +772,9 @@ function renderKapRapor(kod){
     if (!no) return;
     const url = 'https://www.kap.org.tr/tr/bildirim-sorgu-sonuc?srcbar=Y&cmp=N&cat=3' +
       `&m=${no}&t=${kod}&s=${KAP_RAPOR_KONUSU}&st=${encodeURIComponent('Portföy Dağılım Raporu')}${kapRaporYili()}&kw=${kod}&slf=ALL`;
-    document.querySelectorAll('.kap-rapor').forEach(a => { a.href = url; a.hidden = false; });
+    // Ara sayfa (kap.html): telefonda KAP uygulaması bağlantıyı yakalayıp ana sayfasını açmasın diye
+    const ara = 'kap.html?u=' + encodeURIComponent(url);
+    document.querySelectorAll('.kap-rapor').forEach(a => { a.href = ara; a.hidden = false; });
   }).catch(() => {});
 }
 
