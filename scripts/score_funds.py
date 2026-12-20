@@ -20,6 +20,7 @@ from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
 from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
 from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
+from ana_sayfa import yaz as ana_sayfa_yaz
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
@@ -77,7 +78,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti.html ve kap.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 1
+TEMA_SURUM = 2
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -232,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 # ------------------------------------------------------------------
-# Sayfa 3: Hareketler (Günlük / Haftalık / Aylık sekmeler) — açılış sayfası
+# Sayfa 3: Hareketler (Günlük / Haftalık / Aylık sekmeler)
 # ------------------------------------------------------------------
 
 def skor_hareketleri_hesapla(skor_df, mapping, pencereler=(3, 5, 10)):
@@ -442,7 +443,8 @@ def emk_hareketleri_hesapla(gecmis_path="emk_gecmis.parquet", bilgi_path="emk_bi
 
 def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=None):
 
-    emk_json = json.dumps(emk_hareketleri_hesapla(), ensure_ascii=False)
+    emk_movers = emk_hareketleri_hesapla()
+    emk_json = json.dumps(emk_movers, ensure_ascii=False)
 
     byf_movers, byf_turleri = byf_hareketleri_hesapla()
     byf_json = json.dumps(byf_movers, ensure_ascii=False)
@@ -702,15 +704,16 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 #categorySelect option, #cesitSelect option { background: var(--panel); color: var(--ink); }
 """
 
-    body = f"""{page_header('index.html', 'Hareketler', anchor)}
+    body = f"""{page_header('hareketler.html', 'Hareketler', anchor)}
 {ACIK_FON_UYARISI}
 {controls}
 {''.join(panels)}
 {script_js}"""
 
-    with open("docs/index.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Hareketler", "index.html", body, extra_style))
-    print("Hareketler sayfası (açılış sayfası) oluşturuldu: docs/index.html")
+    with open("docs/hareketler.html", "w", encoding="utf-8") as f:
+        f.write(page_shell("FONLARCA — Hareketler", "hareketler.html", body, extra_style))
+    print("Hareketler sayfası oluşturuldu: docs/hareketler.html")
+    return {"yat": movers_json['gunluk'], "byf": byf_movers['gunluk'], "emk": emk_movers['gunluk']}  # ana sayfa için
 
 
 # ------------------------------------------------------------------
@@ -2168,9 +2171,23 @@ def write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor):
             traceback.print_exc()
             print(f"::warning title=Piyasa Görünümü emeklilik hesabı yapılamadı::{str(e)[:300]}")
         piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc, emk_sonuc=emk_sonuc)
+        return sonuc  # ana sayfa için
     except Exception as e:
         traceback.print_exc()
         print(f"::warning title=Piyasa Görünümü üretilemedi::{str(e)[:300]}")
+
+
+def son_buyuklukler():
+    """Ana sayfa için {tür: {fon kodu: son toplam değer}}; okunamayan tür boş kalır."""
+    sonuc = {}
+    for tur, yol in (("yat", DATA_PATH), ("byf", "byf_gecmis.parquet"), ("emk", "emk_gecmis.parquet")):
+        try:
+            d = pd.read_parquet(yol, columns=["Fon Kodu", "Tarih", "Fon Toplam Değer"]).dropna()
+            sonuc[tur] = d.sort_values("Tarih").groupby("Fon Kodu")["Fon Toplam Değer"].last().to_dict()
+        except Exception as e:
+            print(f"[ana sayfa] {yol} okunamadı: {e}")
+            sonuc[tur] = {}
+    return sonuc
 
 
 def main():
@@ -2212,15 +2229,19 @@ def main():
             print(f"[skor] {SKOR_GECMISI_PATH} okunamadı ({e}), Skor Hareketleri boş gösterilecek.")
 
     os.makedirs("docs", exist_ok=True)
-    write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
+    hareketler = write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
     write_fon_listeleme_page(anchor)
     karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
     optimizasyon_sayfasi_yaz(anchor, page_shell, page_header)
-    write_category_summary(puanli_fonlar(), anchor)
-    write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
+    puanli = puanli_fonlar()
+    write_category_summary(puanli, anchor)
+    piyasa = write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)
     write_favoriler_page(anchor)
     write_portfoyum_page(anchor)
+    buyukluk = son_buyuklukler()
+    ana_sayfa_yaz(anchor, page_shell, AYLAR, bench=bench_df, hareketler=hareketler, buyukluk=buyukluk, piyasa=piyasa,
+                  puanli=puanli, fon_sayisi=len({k for k in mapping['Fon Kodu'] if k in buyukluk['yat']}) + len(buyukluk['byf']) + len(buyukluk['emk']))
 
 
 if __name__ == "__main__":

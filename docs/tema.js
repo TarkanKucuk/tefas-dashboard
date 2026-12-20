@@ -20,6 +20,7 @@ Object.defineProperty(window, 'Chart', { configurable: true, get: () => undefine
 } });
 
 const IK = {
+    ev: '<path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/>', belge: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
     hareket: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>', piyasa: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     fon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/>', byf: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l3-4 3 2 4-5"/>',
     emk: '<path d="M3 13a9 9 0 0 1 18 0zM12 13v6a2 2 0 0 0 4 0M12 4V3"/>', skor: '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/>',
@@ -33,10 +34,12 @@ const IK = {
     gunes: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
 };
 const ik = (ad, sinif = '') => `<svg class="ik ${sinif}" viewBox="0 0 24 24" aria-hidden="true">${IK[ad]}</svg>`;
+window.ikon = ik;
 
 /* Menü: [ikon, ad, açıklama, adres]; adresi olmayan satır "Yakında" olarak görünür */
 const MENU = {
-    Piyasa: [['hareket', 'Hareketler', 'En çok artan, azalan ve ilgi gören fonlar', 'index.html'],
+    Piyasa: [['ev', 'Ana sayfa', 'Günün özeti', 'index.html'],
+             ['hareket', 'Hareketler', 'En çok artan, azalan ve ilgi gören fonlar', 'hareketler.html'],
              ['piyasa', 'Piyasa görünümü', 'Getiri ve para akışı, fon türüne göre', 'piyasa-gorunumu.html']],
     Fonlar: [['fon', 'Yatırım fonları', 'Filtreleyin, sıralayın, inceleyin', 'fon-listeleme.html?tur=yat'],
              ['byf', 'Borsa yatırım fonları', 'Borsada işlem gören fonlar (BYF)', 'fon-listeleme.html?tur=byf'],
