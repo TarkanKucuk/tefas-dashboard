@@ -275,6 +275,7 @@ from piyasa_hesap import hesapla_byf as piyasa_hesapla_byf
 from piyasa_hesap import hesapla_emk as piyasa_hesapla_emk
 from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
 from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
+from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
@@ -295,6 +296,7 @@ NAV_PAGES = [
     ('index.html', 'Hareketler'),
     ('piyasa-gorunumu.html', '📊 Piyasa Görünümü'),
     ('fon-listeleme.html', 'Fon Listeleme'),
+    ('karsilastirma.html', '⚖️ Fon Karşılaştırma'),
     ('favoriler.html', '★ Favorilerim'),
     ('portfoyum.html', '💼 Portföyüm'),
     ('kategori-ozeti.html', 'Puanlama - Kategori Özeti'),
@@ -2838,6 +2840,7 @@ def main():
     os.makedirs("docs", exist_ok=True)
     write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
     write_fon_listeleme_page(anchor)
+    karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
     write_category_summary(res, anchor)
     write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)

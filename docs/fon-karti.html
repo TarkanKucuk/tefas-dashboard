@@ -271,7 +271,7 @@
   <!-- HEADER -->
   <div class="top-links">
     <a href="index.html" class="back-home">← Anasayfa</a>
-    <a href="favoriler.html" class="fav-link">★ Favorilerim</a>
+    <span><a class="fav-link" id="karsilastir-link" href="karsilastirma.html" style="margin-right:16px;">⚖️ Karşılaştır</a><a href="favoriler.html" class="fav-link">★ Favorilerim</a></span>
   </div>
   <div class="header">
     <div class="score-badge" id="score-badge">
@@ -590,6 +590,7 @@ function renderCard(data, benchmarks, index){
     .concat(EMK_INDEX.map(f => ({kod:f.kod, ad:f.ad, emk:true})));
   const gorunenKod = isByf ? (data.bist_kodu || data.fon_kodu) : (data.fon_kodu || FUND_CODE);
   renderFavToggle();
+  document.getElementById('karsilastir-link').href = `karsilastirma.html?kodlar=${FUND_CODE}`;
   renderHeader(data);
   renderFundSearch(tumListe);
   KART_TL = { getiriler: data.getiriler || {}, seri: data.fiyat_grafigi || [], baslik: isByf ? 'Borsa Fiyatı Grafiği' : 'Fiyat Grafiği' };
