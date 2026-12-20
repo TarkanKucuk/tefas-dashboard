@@ -6,9 +6,8 @@ import traceback
 # "Hareketler" ve "Puanlama - Kategori Özeti" sayfalarında gösterilen uyarı:
 # bu iki sayfanın hesaplamaları yalnızca TEFAS'a açık fonları baz alır.
 ACIK_FON_UYARISI = (
-    '<div id="acik-fon-uyarisi" style="background:rgba(120,140,180,0.12); border:1px solid var(--line); '
-    'border-radius:8px; padding:10px 14px; margin-bottom:16px; color:var(--ink-dim); font-size:13px;">'
-    "ℹ️ Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır."
+    '<div id="acik-fon-uyarisi" class="bilgi">'
+    "Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır."
     '</div>'
 )
 
@@ -25,101 +24,6 @@ from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
 BENCHMARK_PATH = "benchmarklar.parquet"
-
-NAV_PAGES = [
-    ('index.html', 'Hareketler'),
-    ('piyasa-gorunumu.html', '📊 Piyasa Görünümü'),
-    ('fon-listeleme.html', 'Fon Listeleme'),
-    ('karsilastirma.html', '⚖️ Fon Karşılaştırma'),
-    ('optimizasyon.html', '🎯 Portföy Optimizasyonu'),
-    ('favoriler.html', '★ Favorilerim'),
-    ('portfoyum.html', '💼 Portföyüm'),
-    ('kategori-ozeti.html', 'Puanlama - Kategori Özeti'),
-    ('yeni-fonlar.html', 'En Son Eklenen Fonlar'),
-]
-
-BASE_STYLE = """
-:root {
-    --bg: #23252d;
-    --panel: #2c2f39;
-    --card: #12141a;
-    --ink: #eef0f4;
-    --ink-dim: #9aa0ac;
-    --line: #3a3d48;
-    --teal: #2f7c7a;
-    --teal-bright: #3fb6ab;
-    --green: #4cbb6d;
-    --red: #e05a5a;
-    --blue: #4a7fe0;
-}
-* { box-sizing: border-box; }
-body {
-    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    margin: 0; padding: 32px 40px 60px; background: var(--bg); color: var(--ink);
-}
-.header {
-    background: linear-gradient(135deg, #1a3a5c 0%, #2f7c7a 100%);
-    color: white; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.35);
-}
-.header h1 { margin: 0; font-size: 26px; font-weight: 600; }
-.header .meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-.header .meta span { font-size: 13px; white-space: nowrap; opacity: 0.9; }
-.header .meta span:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.25); padding-right: 16px; }
-.nav-bar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.nav-bar a { color: white; text-decoration: none; padding: 5px 14px; border-radius: 20px; font-size: 13px; white-space: nowrap; }
-@media (max-width: 640px) {
-    body { padding: 14px 12px 40px; }
-    .header { padding: 14px 16px; margin-bottom: 14px; }
-    .header h1 { font-size: 17px; line-height: 1.3; }
-    .header h1 span { display: block; font-size: 12px; margin-top: 2px; }
-    .header img { height: 28px !important; width: 28px !important; }
-    .header .meta { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-    .nav-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; padding-bottom: 2px; }
-    .card { padding: 12px 12px 16px; }
-}
-.card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px 24px 24px; margin-bottom: 18px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-}
-.kat-card h2 { margin: 0 0 4px 0; color: var(--teal-bright); font-size: 18px; }
-.kat-count { color: var(--ink-dim); font-size: 13px; font-weight: 400; }
-.kat-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-@media (max-width: 800px) { .kat-cols { grid-template-columns: 1fr; } }
-h3 { font-size: 13px; margin: 0 0 8px 0; color: var(--ink); }
-h3.up { color: var(--green); }
-h3.down { color: var(--red); }
-table.mini { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.mini th { text-align: left; color: var(--ink-dim); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--line); }
-table.mini td { padding: 5px 6px; border-bottom: 1px solid #1c1e26; color: var(--ink); }
-table.mini td a { color: var(--teal-bright); font-weight: 600; text-decoration: underline; text-decoration-color: #3a6b68; }
-table.mini td a:hover { color: #6fd8cd; text-decoration-color: #6fd8cd; }
-.score-badge { display: inline-block; min-width: 50px; padding: 2px 7px; border-radius: 6px; font-weight: 600; text-align: center; }
-.score-badge.good { background: rgba(76,187,109,0.18); color: var(--green); }
-.score-badge.bad { background: rgba(224,90,90,0.18); color: var(--red); }
-.period-tabs { display: flex; gap: 6px; margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-.period-tab {
-    padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
-    background: var(--panel); color: var(--ink-dim); border: 1px solid var(--line); white-space: nowrap; flex-shrink: 0;
-}
-.period-tab.active { background: var(--blue); color: white; border-color: var(--blue); }
-.period-panel { display: none; }
-.period-panel.active { display: block; }
-footer { text-align: center; color: var(--ink-dim); font-size: 12px; margin-top: 24px; }
-.pos { color: var(--green); font-weight: 600; }
-.neg { color: var(--red); font-weight: 600; }
-"""
-
-
-# Yatırım / BYF / Emeklilik seçim düğmeleri (Hareketler ve Kategori Özeti)
-TUR_SECIM_STYLE = """
-.tur-secim { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
-.tur-secim button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
-.tur-secim button + button { border-left:1px solid var(--line); }
-.tur-secim button.aktif { background:var(--blue); color:#fff; }
-"""
-
 
 def fonlarca_link(kod):
     return f'<a href="fon-karti.html?kod={kod}" target="_blank">{kod}</a>'
@@ -169,95 +73,23 @@ def load_acik_fon_kodlari():
     print(f"[acik_fon] {len(kodlar)} açık fon kodu yüklendi. KSP içeriyor mu: {'KSP' in kodlar}")
     return kodlar
 
-def nav_bar(active):
-    parts = []
-    for href, label in NAV_PAGES:
-        style = ("background:rgba(255,255,255,0.28); font-weight:600;" if href == active
-                 else "background:rgba(255,255,255,0.12);")
-        parts.append(f'<a href="{href}" style="{style}">{label}</a>')
-    return '<div class="nav-bar">' + ''.join(parts) + '</div>'
+AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+
+# docs/tema.css veya docs/tema.js değişince artırılır (fon-karti.html ve kap.html içindeki ?v= ile birlikte);
+# yoksa tarayıcılar bir süre eski görünümü kullanabilir.
+TEMA_SURUM = 1
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
-    return f"""<div class="header">
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px; flex-wrap:wrap;">
-        <img src="logo.jpg" alt="Fonlarca" style="height:36px; width:36px; border-radius:8px; object-fit:cover;">
-        <h1>FONLARCA <span style="font-weight:400; opacity:0.75; font-size:16px;">— {subtitle}</span></h1>
-        <div class="fund-search-wrap">
-            <input type="text" id="fundSearchInput" list="fundSearchList" placeholder="🔍 Fon ara (kod veya isim)…" autocomplete="off">
-            <datalist id="fundSearchList"></datalist>
-        </div>
-    </div>
-    <div class="meta"><span>Son güncelleme: {anchor.date()}</span>{extra_meta}</div>
-    {nav_bar(active)}
+    """Sayfa başlığı ve veri tarihi. Üst menüyü page_shell ekler."""
+    return f"""<div class="sayfa-bas">
+    <h1>{subtitle}</h1>
+    <p>Son güncelleme: {anchor.day} {AYLAR[anchor.month - 1]} {anchor.year}{extra_meta}</p>
 </div>"""
 
 
-FUND_SEARCH_STYLE = """
-.fund-search-wrap { margin-left: auto; flex: 1; min-width: 200px; max-width: 340px; }
-.fund-search-wrap input {
-    width: 100%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-    color: white; border-radius: 8px; padding: 8px 12px; font-size: 13px;
-}
-.fund-search-wrap input::placeholder { color: rgba(255,255,255,0.7); }
-@media (max-width: 640px) {
-    .fund-search-wrap { margin-left: 0; max-width: none; width: 100%; }
-}
-"""
-
-FUND_SEARCH_SCRIPT = """
-<script>
-(function() {
-    var input = document.getElementById('fundSearchInput');
-    var list = document.getElementById('fundSearchList');
-    if (!input || !list) return;
-    var funds = [];
-    function jsonAl(yol) {
-        return fetch(yol).then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; });
-    }
-    // Yatırım fonları + borsa yatırım fonları (BYF'ler BIST koduyla listelenir) + emeklilik fonları
-    Promise.all([jsonAl('data/fon-kartlari/_index.json'), jsonAl('data/fon-kartlari/_byf_index.json'),
-                 jsonAl('data/fon-kartlari/_emk_index.json')])
-        .then(function(sonuc) {
-            var byfler = (sonuc[1] || []).map(function(f) {
-                return {kod: f.kod, ad: f.ad, bist: f.bist, byf: true};
-            });
-            var emkler = (sonuc[2] || []).map(function(f) { return {kod: f.kod, ad: f.ad, emk: true}; });
-            funds = (sonuc[0] || []).concat(byfler, emkler);
-            list.innerHTML = funds.map(function(f) {
-                if (f.byf) {
-                    var b = f.bist || f.kod;
-                    return '<option value="' + b + '">' + b + ' · BYF (TEFAS: ' + f.kod + ') — ' + (f.ad || '') + '</option>';
-                }
-                var isaret = (f.acik === false) ? ' 🔴' : '';
-                return '<option value="' + f.kod + '">' + f.kod + (f.emk ? ' · BES' : '') + ' — ' + (f.ad || '') + isaret + '</option>';
-            }).join('');
-        });
-    function go(e) {
-        var raw = input.value.trim();
-        if (!raw) return;
-        var kod = raw.split(/[—·-]/)[0].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-        // Yazarken: daha uzun bir BIST kodunun başıysa (örn. "OPX" -> "OPX30") bekle
-        if (e && e.type === 'input' && funds.some(function(f) {
-            var b = (f.bist || '').toUpperCase();
-            return b.length > kod.length && b.indexOf(kod) === 0;
-        })) return;
-        var match = funds.find(function(f) { return f.kod.toUpperCase() === kod; })
-                 || funds.find(function(f) { return f.byf && (f.bist || '').toUpperCase() === kod; });
-        if (match) window.location.href = 'fon-karti.html?kod=' + match.kod;
-    }
-    // 'change' olayı, datalist'ten fareyle seçim yapıldığında bazı tarayıcılarda
-    // güvenilir şekilde tetiklenmiyor (input odaktan çıkmadığı sürece). 'input'
-    // olayı seçimde de yazarken de tetiklenir; go() zaten TAM eşleşme aradığı
-    // için yazarken hiçbir şey olmaz, sadece tam kod yazılınca/seçilince çalışır.
-    input.addEventListener('input', go);
-    input.addEventListener('change', go);
-    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-})();
-</script>"""
-
-
 def page_shell(title, active, body, extra_style="", extra_head=""):
+    """Ortak sayfa iskeleti. Renkler docs/tema.css'te, üst menü ve fon araması docs/tema.js'de."""
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -265,15 +97,20 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#12141a">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v={TEMA_SURUM}">
+<script src="tema.js?v={TEMA_SURUM}"></script>
 {extra_head}
-<style>{BASE_STYLE}{FUND_SEARCH_STYLE}{extra_style}</style>
+<style>{extra_style}</style>
 </head>
 <body>
+<script>ustMenu('{active}')</script>
+<main class="sayfa">
 {body}
-{FUND_SEARCH_SCRIPT}
+</main>
 </body>
 </html>"""
 
@@ -384,13 +221,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>""".replace("__KATEGORILER__", json.dumps(secenekler, ensure_ascii=False))
 
-    body = f"""{page_header('kategori-ozeti.html', 'Kategori Özeti', anchor)}
+    body = f"""{page_header('kategori-ozeti.html', 'Fonlarca Skoru', anchor)}
 {ACIK_FON_UYARISI}
 {filtre_kutusu}
 {''.join(sections)}"""
 
     with open("docs/kategori-ozeti.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Kategori Özeti", "kategori-ozeti.html", body, TUR_SECIM_STYLE))
+        f.write(page_shell("FONLARCA — Fonlarca Skoru", "kategori-ozeti.html", body))
     print("Kategori özeti oluşturuldu: docs/kategori-ozeti.html")
 
 
@@ -863,7 +700,7 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
     extra_style = """
 #categorySelect, #cesitSelect { max-width:100%; box-sizing:border-box; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: var(--panel); color: var(--ink); }
 #categorySelect option, #cesitSelect option { background: var(--panel); color: var(--ink); }
-""" + TUR_SECIM_STYLE
+"""
 
     body = f"""{page_header('index.html', 'Hareketler', anchor)}
 {ACIK_FON_UYARISI}
@@ -919,14 +756,14 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
 {rows if rows else '<tr><td colspan="4" style="color:var(--ink-dim); padding:16px;">Son 30 günde yeni eklenen fon bulunamadı.</td></tr>'}
 </table>"""
 
-    body = f"""{page_header('yeni-fonlar.html', 'En Son Eklenen Fonlar', anchor)}
+    body = f"""{page_header('yeni-fonlar.html', 'Yeni Fonlar', anchor)}
 <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">Son 30 Günde TEFAS'a Açılan Fonlar <span class="kat-count">({len(yeni)} fon)</span></h2>
+    <h2>Son 30 Günde TEFAS'a Açılan Fonlar <span class="kat-count">({len(yeni)} fon)</span></h2>
     {table_html}
 </div>"""
 
     with open("docs/yeni-fonlar.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — En Son Eklenen Fonlar", "yeni-fonlar.html", body))
+        f.write(page_shell("FONLARCA — Yeni Fonlar", "yeni-fonlar.html", body))
     print("En Son Eklenen Fonlar sayfası oluşturuldu: docs/yeni-fonlar.html")
 
 
@@ -938,7 +775,6 @@ def write_favoriler_page(anchor):
     body = f"""{page_header('favoriler.html', 'Favorilerim', anchor)}
 
 <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">★ Favorilerim</h2>
     <div id="fav-empty" style="display:none; color:var(--ink-dim); padding:16px 0;">
         Henüz favori fon eklemediniz. Bir fon kartında ☆ butonuna basarak ekleyebilirsiniz.
     </div>
@@ -1178,8 +1014,8 @@ function valueLabelPlugin(fmt) {{
                     const v = ds.data[i];
                     if (v == null) return;
                     ctx.save();
-                    ctx.fillStyle = '#c9cdd6';
-                    ctx.font = '600 10px -apple-system,Segoe UI,Arial,sans-serif';
+                    ctx.fillStyle = renk('--ink');
+                    ctx.font = '600 10px "IBM Plex Sans",Segoe UI,Arial,sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = v >= 0 ? 'bottom' : 'top';
                     ctx.fillText(fmt(v), bar.x, bar.y + (v >= 0 ? -4 : 4));
@@ -1197,7 +1033,7 @@ function makeChart(canvasId, tooltipFmt, labelFmt) {{
             maintainAspectRatio: false,
             layout: {{ padding: {{ top: 16, bottom: 16 }} }},
             plugins: {{ legend: {{ display: false }}, tooltip: {{ callbacks: {{ label: c => tooltipFmt(c.raw) }} }} }},
-            scales: {{ x: {{ ticks: {{ color: '#9aa0ac', font: {{ size: 11 }} }}, grid: {{ display: false }} }},
+            scales: {{ x: {{ ticks: {{ color: renk('--ink-dim'), font: {{ size: 11 }} }}, grid: {{ display: false }} }},
                        y: {{ display: false, grid: {{ display: false }} }} }}
         }},
         plugins: [valueLabelPlugin(labelFmt)]
@@ -1207,16 +1043,16 @@ function makeChart(canvasId, tooltipFmt, labelFmt) {{
 function updateCharts(favs) {{
     const cfVals = favs.map(kod => fundsData[kod] ? cashflowFor(fundsData[kod], currentPeriod) : null);
     const ivVals = favs.map(kod => fundsData[kod] ? investorChangeFor(fundsData[kod], currentPeriod) : null);
-    const posColor = 'rgba(76,187,109,0.75)', negColor = 'rgba(224,90,90,0.75)';
+    const posColor = renk('--green'), negColor = renk('--red');
 
     cashflowChart.data.labels = favs.map(etiket);
     cashflowChart.data.datasets[0].data = cfVals;
-    cashflowChart.data.datasets[0].backgroundColor = cfVals.map(v => v == null ? '#3a3d48' : (v >= 0 ? posColor : negColor));
+    cashflowChart.data.datasets[0].backgroundColor = cfVals.map(v => v == null ? renk('--line') : (v >= 0 ? posColor : negColor));
     cashflowChart.update();
 
     investorChart.data.labels = favs.map(etiket);
     investorChart.data.datasets[0].data = ivVals;
-    investorChart.data.datasets[0].backgroundColor = ivVals.map(v => v == null ? '#3a3d48' : (v >= 0 ? posColor : negColor));
+    investorChart.data.datasets[0].backgroundColor = ivVals.map(v => v == null ? renk('--line') : (v >= 0 ? posColor : negColor));
     investorChart.update();
 }}
 
@@ -1277,9 +1113,9 @@ def write_portfoyum_page(anchor):
     body = f"""{page_header('portfoyum.html', 'Portföyüm', anchor)}
 
 <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">💼 Portföyüm</h2>
+    <h2>Portföyüm</h2>
     <div class="fund-search-wrap" style="max-width:420px; margin-left:0;">
-        <input type="text" id="pf-add-input" list="pf-add-list" placeholder="🔍 Fon ekle (kod veya isim)…" autocomplete="off">
+        <input type="text" id="pf-add-input" list="pf-add-list" placeholder="Fon ekle (kod veya isim)…" autocomplete="off">
         <datalist id="pf-add-list"></datalist>
     </div>
     <div id="pf-empty" style="display:none; color:var(--ink-dim); padding:16px 0;">
@@ -1508,7 +1344,7 @@ function renderDailyPnlChart(portfoy) {{
     const fx = fxRateFor(bugunTarihi || '9999-99-99');
     const labels = veriler.map(v => v.kod);
     const data = veriler.map(v => (fx && currency !== 'TL') ? v.pnlTL / fx : v.pnlTL);
-    const posColor = 'rgba(76,187,109,0.75)', negColor = 'rgba(224,90,90,0.75)';
+    const posColor = renk('--green'), negColor = renk('--red');
     if (dailyPnlChart) {{ dailyPnlChart.destroy(); }}
     dailyPnlChart = new Chart(document.getElementById('pf-daily-pnl-chart'), {{
         type: 'bar',
@@ -1521,7 +1357,7 @@ function renderDailyPnlChart(portfoy) {{
                 tooltip: {{ callbacks: {{ label: c => fmtMoney(c.raw) }} }}
             }},
             scales: {{
-                x: {{ ticks: {{ color: '#9aa0ac', font: {{ size: 11 }} }}, grid: {{ display: false }} }},
+                x: {{ ticks: {{ color: renk('--ink-dim'), font: {{ size: 11 }} }}, grid: {{ display: false }} }},
                 y: {{ display: false, grid: {{ display: false }} }}
             }}
         }},
@@ -1532,8 +1368,8 @@ function renderDailyPnlChart(portfoy) {{
                 const meta = chart.getDatasetMeta(0);
                 meta.data.forEach((bar, i) => {{
                     ctx.save();
-                    ctx.fillStyle = '#c9cdd6';
-                    ctx.font = '600 10px -apple-system,Segoe UI,Arial,sans-serif';
+                    ctx.fillStyle = renk('--ink');
+                    ctx.font = '600 10px "IBM Plex Sans",Segoe UI,Arial,sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = data[i] >= 0 ? 'bottom' : 'top';
                     ctx.fillText(fmtMoney(data[i]), bar.x, bar.y + (data[i] >= 0 ? -4 : 4));
@@ -1550,7 +1386,7 @@ function renderAllocChart(dagilim) {{
     const entries = Object.entries(dagilim).sort((a, b) => b[1] - a[1]).filter(e => e[1] > 0);
     const labels = entries.map(e => e[0]);
     const data = entries.map(e => Math.round(e[1] * 100) / 100);
-    const colors = ['#4a90d9','#e0b23f','#4cbb6d','#a06fd0','#e07a5f','#4cbbb0','#d94a6f','#8ea04a','#d97a4a','#6f8ed0'];
+    const colors = SERI;
     if (allocChart) {{ allocChart.destroy(); }}
     allocChart = new Chart(document.getElementById('pf-alloc-chart'), {{
         type: 'bar',
@@ -1561,7 +1397,7 @@ function renderAllocChart(dagilim) {{
             plugins: {{ legend: {{ display: false }}, tooltip: {{ callbacks: {{ label: c => '%' + fmtNum(c.raw, 2) }} }} }},
             scales: {{
                 x: {{ display: false, grid: {{ display: false }} }},
-                y: {{ ticks: {{ color: '#c9cdd6', font: {{ size: 11 }} }}, grid: {{ display: false }} }}
+                y: {{ ticks: {{ color: renk('--ink'), font: {{ size: 11 }} }}, grid: {{ display: false }} }}
             }}
         }},
         plugins: [{{
@@ -1571,8 +1407,8 @@ function renderAllocChart(dagilim) {{
                 const meta = chart.getDatasetMeta(0);
                 meta.data.forEach((bar, i) => {{
                     ctx.save();
-                    ctx.fillStyle = '#c9cdd6';
-                    ctx.font = '600 11px -apple-system,Segoe UI,Arial,sans-serif';
+                    ctx.fillStyle = renk('--ink');
+                    ctx.font = '600 11px "IBM Plex Sans",Segoe UI,Arial,sans-serif';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
                     ctx.fillText('%' + fmtNum(data[i], 2), bar.x + 6, bar.y);
@@ -1588,7 +1424,7 @@ function renderRiskGauge(risk) {{
     if (risk == null) {{ box.innerHTML = '<p style="color:var(--ink-dim);">Veri yok</p>'; return; }}
     const rounded = Math.round(risk);
     const label = rounded <= 2 ? 'Düşük Riskli' : (rounded <= 5 ? 'Orta Riskli' : 'Yüksek Riskli');
-    const color = rounded <= 2 ? 'var(--green)' : (rounded <= 5 ? '#e0b23f' : 'var(--red)');
+    const color = rounded <= 2 ? 'var(--green)' : (rounded <= 5 ? 'var(--amber)' : 'var(--red)');
     // Yarım daire gösterge: 1..7 değeri -180..0 derece arasına eşlenir
     const angle = -180 + ((rounded - 1) / 6) * 180;
     const rad = angle * Math.PI / 180;
@@ -1596,11 +1432,11 @@ function renderRiskGauge(risk) {{
     const nx = cx + r * 0.85 * Math.cos(rad), ny = cy + r * 0.85 * Math.sin(rad);
     box.innerHTML = `
         <svg viewBox="0 0 220 130" style="max-width:260px;">
-            <path d="M 30 100 A 80 80 0 0 1 71 27" stroke="#4cbb6d" stroke-width="16" fill="none" />
-            <path d="M 71 27 A 80 80 0 0 1 149 27" stroke="#e0b23f" stroke-width="16" fill="none" />
-            <path d="M 149 27 A 80 80 0 0 1 190 100" stroke="#e05a5a" stroke-width="16" fill="none" />
-            <line x1="${{cx}}" y1="${{cy}}" x2="${{nx}}" y2="${{ny}}" stroke="#c9cdd6" stroke-width="4" />
-            <circle cx="${{cx}}" cy="${{cy}}" r="7" fill="#c9cdd6" />
+            <path d="M 30 100 A 80 80 0 0 1 71 27" stroke="var(--green)" stroke-width="16" fill="none" />
+            <path d="M 71 27 A 80 80 0 0 1 149 27" stroke="var(--amber)" stroke-width="16" fill="none" />
+            <path d="M 149 27 A 80 80 0 0 1 190 100" stroke="var(--red)" stroke-width="16" fill="none" />
+            <line x1="${{cx}}" y1="${{cy}}" x2="${{nx}}" y2="${{ny}}" stroke="var(--ink)" stroke-width="4" />
+            <circle cx="${{cx}}" cy="${{cy}}" r="7" fill="var(--ink)" />
         </svg>
         <div style="font-size:34px; font-weight:700; color:var(--ink); margin-top:-6px;">${{rounded}}/7</div>
         <div style="font-size:22px; font-weight:600; color:${{color}};">${{label}}</div>
@@ -1751,12 +1587,8 @@ FON_LISTELEME_STYLE = """
   background:var(--panel); color:var(--ink); border:1px solid var(--line);
   border-radius:8px; padding:8px 10px; font-size:14px; min-width:150px; max-width:100%;
 }
-.fl-tur { display:flex; gap:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; align-self:flex-start; }
-.fl-tur button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
-.fl-tur button + button { border-left:1px solid var(--line); }
-.fl-tur button.aktif { background:var(--blue); color:#fff; }
 .fl-tefas-kod { color:var(--ink-dim); font-size:12px; }
-.fl-btn { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; font-size:14px; }
+.fl-btn { background:var(--blue); color:var(--ana-yazi); border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; font-size:14px; }
 .fl-btn.sec { background:var(--panel); color:var(--ink); border:1px solid var(--line); }
 .fl-kolonlar-kutu { margin-top:2px; }
 .fl-kolonlar-kutu summary { cursor:pointer; color:var(--ink-dim); font-size:13px; }
@@ -1769,10 +1601,10 @@ FON_LISTELEME_STYLE = """
 #fl-tablo .fl-right { text-align:right; }
 #fl-tablo td.fl-ad { white-space:normal; font-size:11px; max-width:160px; line-height:1.3; }
 #fl-tablo td.fl-emk-tur { white-space:normal; max-width:170px; line-height:1.3; }
-#fl-tablo th { color:var(--ink-dim); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; background:var(--bg); box-shadow:inset 0 -1px 0 var(--line); }
+#fl-tablo th { color:var(--ink-dim); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; background:var(--card); box-shadow:inset 0 -1px 0 var(--line); }
 #fl-tablo th.nosort { cursor:default; }
-#fl-tablo tbody tr:hover { background:rgba(255,255,255,0.03); }
-.fl-yildiz { cursor:pointer; font-size:16px; color:var(--amber, #e0b23f); }
+#fl-tablo tbody tr:hover { background:var(--panel); }
+.fl-yildiz { cursor:pointer; font-size:16px; color:var(--amber); }
 .fl-badge { display:inline-block; min-width:40px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
 .fl-kod-link { color:var(--blue); text-decoration:none; font-weight:600; }
 .fl-mesaj { color:var(--ink-dim); font-size:13px; min-height:18px; margin:6px 2px; }
@@ -1967,14 +1799,14 @@ FON_LISTELEME_JS = """
     return (v < 0 ? '-' : '') + '%' + trNum(Math.abs(v), 2);
   }
   function skorRenk(v){
-    if(v >= 75) return ['rgba(76,187,109,0.22)', '#4cbb6d'];
-    if(v >= 50) return ['rgba(224,178,63,0.22)', '#e0b23f'];
-    return ['rgba(224,90,90,0.22)', '#e05a5a'];
+    if(v >= 75) return ['var(--green-z)', 'var(--green)'];
+    if(v >= 50) return ['var(--amber-z)', 'var(--amber)'];
+    return ['var(--red-z)', 'var(--red)'];
   }
   function riskRenk(v){
-    if(v <= 2) return ['rgba(76,187,109,0.22)', '#4cbb6d'];
-    if(v <= 5) return ['rgba(224,178,63,0.22)', '#e0b23f'];
-    return ['rgba(224,90,90,0.22)', '#e05a5a'];
+    if(v <= 2) return ['var(--green-z)', 'var(--green)'];
+    if(v <= 5) return ['var(--amber-z)', 'var(--amber)'];
+    return ['var(--red-z)', 'var(--red)'];
   }
 
   function deger(f, key){
@@ -2295,15 +2127,16 @@ FON_LISTELEME_JS = """
 def write_fon_listeleme_page(anchor):
     flatpickr_head = (
         '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">'
-        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">'
+        '<link rel="stylesheet" id="fp-koyu" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">'
+        "<script>if (document.documentElement.dataset.tema !== 'koyu') document.getElementById('fp-koyu').remove()</script>"
         '<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>'
     )
-    body = (page_header('fon-listeleme.html', 'Fon Listeleme', anchor)
+    body = (page_header('fon-listeleme.html', 'Fonlar', anchor)
             + FON_LISTELEME_HTML
             + f'<script>const FL_SON_TARIH="{anchor.date()}";</script>'
             + FON_LISTELEME_JS)
     with open("docs/fon-listeleme.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Fon Listeleme", "fon-listeleme.html", body,
+        f.write(page_shell("FONLARCA — Fonlar", "fon-listeleme.html", body,
                            FON_LISTELEME_STYLE, flatpickr_head))
     print("Fon Listeleme sayfası oluşturuldu: docs/fon-listeleme.html")
 

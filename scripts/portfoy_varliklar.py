@@ -43,9 +43,9 @@ CSS = """
 .vk-buyuk .pb { font-size:22px; font-weight:600; color:var(--ink-dim); margin-left:4px; }
 .vk-degisim { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .vk-rozet { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:4px 11px; font-size:14px;
-    font-weight:600; font-variant-numeric:tabular-nums; background:rgba(154,160,172,.14); color:var(--ink-dim); }
-.vk-rozet.art { background:rgba(76,187,109,.15); color:var(--green); }
-.vk-rozet.eks { background:rgba(224,90,90,.15); color:var(--red); }
+    font-weight:600; font-variant-numeric:tabular-nums; background:var(--panel); color:var(--ink-dim); }
+.vk-rozet.art { background:var(--green-z); color:var(--green); }
+.vk-rozet.eks { background:var(--red-z); color:var(--red); }
 .vk-degisim .ne { color:var(--ink-dim); font-size:13px; }
 .vk-esdeger { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
     color:var(--ink-dim); font-size:13px; }
@@ -60,7 +60,7 @@ CSS = """
 .vk-pb-tutar { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; font-size:14px; overflow-wrap:anywhere; }
 .vk-pb-tutar small { display:block; color:var(--ink-dim); font-weight:400; font-size:12px; }
 .vk-pb-yuzde { text-align:right; color:var(--ink-dim); font-size:13px; font-variant-numeric:tabular-nums; min-width:48px; }
-.vk-pb-bar { grid-column:1 / -1; height:4px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden; }
+.vk-pb-bar { grid-column:1 / -1; height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
 .vk-pb-bar span { display:block; height:100%; border-radius:2px; }
 @media (max-width: 760px) {
     .vk-ozet { grid-template-columns:minmax(0,1fr); }
@@ -85,20 +85,20 @@ CSS = """
 .vk-tw { position:relative; display:inline-flex; align-items:center; gap:3px; }
 .vk-in.vk-tarih { width:92px; }
 .vk-tk { font-size:12px; padding:3px 7px; }
-.vk-in.vk-bad { border-color:#e5484d; }
-.vk-cal { background:none; border:none; cursor:pointer; font-size:14px; padding:0 2px; color:var(--muted, #8a97a8); }
+.vk-in.vk-bad { border-color:var(--red); }
+.vk-cal { background:none; border:none; cursor:pointer; font-size:14px; padding:0 2px; color:var(--ink-dim); }
 .vk-cal-i { position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
 .vk-in:disabled { opacity:.35; }
 .vk-table td, .vk-table th { white-space:nowrap; }
 .vk-table td.n { text-align:right; font-variant-numeric:tabular-nums; }
-.vk-btn { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 16px; font-weight:600;
+.vk-btn { background:var(--blue); color:var(--ana-yazi); border:none; border-radius:8px; padding:8px 16px; font-weight:600;
     cursor:pointer; font-size:13px; margin-top:12px; }
 .vk-btn.ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
 .vk-x { background:transparent; border:1px solid var(--line); color:var(--red); border-radius:6px; padding:3px 10px; cursor:pointer; }
 .vk-not { color:var(--ink-dim); font-size:13px; margin:2px 0 12px; line-height:1.5; }
 .vk-alt { color:var(--ink-dim); font-size:13px; margin-top:12px; line-height:1.7; }
 .vk-alt b { color:var(--ink); }
-.vk-uyari { background:rgba(224,178,63,0.10); border:1px solid rgba(224,178,63,0.4); color:#e0b23f; border-radius:8px;
+.vk-uyari { background:var(--amber-z); border:1px solid var(--amber-c); color:var(--amber); border-radius:8px;
     padding:8px 12px; font-size:13px; margin-top:10px; display:none; }
 .vk-pos { color:var(--green); } .vk-neg { color:var(--red); }
 .vk-bos { color:var(--ink-dim); padding:14px 0; font-size:14px; }
@@ -107,7 +107,7 @@ CSS = """
 
 HTML_UST = """
 <div class="card" id="vk-toplam">
-    <h2 style="color:var(--teal-bright); margin-top:0;">💼 Toplam Portföy</h2>
+    <h2>Toplam Portföy</h2>
     <div class="vk-ozet">
         <div class="vk-ana">
             <div class="vk-etiket">Toplam değer</div>
@@ -156,7 +156,7 @@ HTML_ALT = """
 
 <div id="sek-mevduat" class="vk-sek" style="display:none;">
   <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">🏦 Vadeli Mevduat</h2>
+    <h2>Vadeli Mevduat</h2>
     <p class="vk-not">Ana para, para cinsi, yıllık brüt faiz ve vade tarihlerini girin; faiz, stopaj ve vade sonu bakiyesi otomatik hesaplanır
         (ana para × faiz × gün / 365). Stopaj oranı, hesabın açılış tarihine ve vadesine göre otomatik seçilir;
         farklıysa "Stopaj %" kutusuna kendiniz yazabilirsiniz.</p>
@@ -168,7 +168,7 @@ HTML_ALT = """
 
 <div id="sek-tahvil" class="vk-sek" style="display:none;">
   <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">📜 Tahvil / Bono</h2>
+    <h2>Tahvil / Bono</h2>
     <p class="vk-not">Şu üç bilgiden herhangi ikisini girmeniz yeter, üçüncüsü hesaplanır: nominal (adet), ödediğiniz toplam tutar (aracı kurumun işlem onayında yazan tutar), ortalama maliyet (100 nominal başına fiyat, örn. 96,8666).
         Kuponlu tahvilde yıllık kupon oranını ve kupon sıklığını da girin. Hesaplar, vadeye kadar elde tutulacağı varsayımıyla
         yapılır; "tahakkuk değeri", maliyetten vade sonuna doğrusal ilerleyen değerdir (piyasa fiyatı değildir).
@@ -181,7 +181,7 @@ HTML_ALT = """
 
 <div id="sek-yerli" class="vk-sek" style="display:none;">
   <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">🇹🇷 Yerli Hisse / BYF</h2>
+    <h2>Yerli Hisse / BYF</h2>
     <p class="vk-not">Hisse kodunu ve adedi girin. Kapanış, bir önceki iş gününün Borsa İstanbul kapanış fiyatıdır.
         Ortalama maliyet (birim alış fiyatı) isteğe bağlıdır; girerseniz kâr/zarar hesaplanır.</p>
     <div class="mini-table-wrap" style="overflow-x:auto;"><table class="mini vk-table" id="vk-tablo-yerli"></table></div>
@@ -193,7 +193,7 @@ HTML_ALT = """
 
 <div id="sek-yabanci" class="vk-sek" style="display:none;">
   <div class="card">
-    <h2 style="color:var(--teal-bright); margin-top:0;">🌍 Yabancı Hisse / ETF</h2>
+    <h2>Yabancı Hisse / ETF</h2>
     <p class="vk-not">Hisse kodunu ve adedi girin. Kapanış, son tamamlanan ABD seansının resmi kapanış fiyatıdır (after-market değil).
         Ortalama maliyet ($) isteğe bağlıdır; girerseniz kâr/zarar hesaplanır. TL karşılığı güncel TCMB döviz alış kuruyla bulunur.</p>
     <div class="mini-table-wrap" style="overflow-x:auto;"><table class="mini vk-table" id="vk-tablo-yabanci"></table></div>
@@ -655,19 +655,19 @@ function hesaplariGuncelle(sekme) {
 // ============================================================ TOPLAM KARTI
 let chSinif = null, chPara = null;
 const chGunluk = { TL: null, YP: null };
-const RENK = ['#4a90d9', '#e0b23f', '#4cbb6d', '#a06fd0', '#e07a5f', '#4cbbb0'];
-const PB_RENK = { TL: '#4a90d9', USD: '#e0b23f', EUR: '#4cbb6d' };
+const RENK = SERI;
+const PB_RENK = { TL: SERI[0], USD: SERI[1], EUR: SERI[2] };
 
 function pasta(mevcut, canvasId, etiketler, degerler, toplamTL, renkler) {
     if (mevcut) mevcut.destroy();
     if (typeof Chart === 'undefined') return null;
     return new Chart(document.getElementById(canvasId), {
         type: 'doughnut',
-        data: { labels: etiketler, datasets: [{ data: degerler, backgroundColor: renkler || RENK, borderColor: '#12141a', borderWidth: 2 }] },
+        data: { labels: etiketler, datasets: [{ data: degerler, backgroundColor: renkler || RENK, borderColor: renk('--card'), borderWidth: 2 }] },
         options: {
             maintainAspectRatio: false, cutout: '58%',
             plugins: {
-                legend: { position: 'bottom', labels: { color: '#c9cdd6', boxWidth: 12, font: { size: 11 } } },
+                legend: { position: 'bottom', labels: { color: renk('--ink'), boxWidth: 12, font: { size: 11 } } },
                 tooltip: { callbacks: { label: x => ' ' + x.label + ': ' + fmt(x.raw, 0) + ' ₺ (%' + fmt(x.raw / toplamTL * 100, 1) + ')' } },
             },
         },
@@ -679,10 +679,10 @@ function pasta(mevcut, canvasId, etiketler, degerler, toplamTL, renkler) {
 function cubuk(mevcut, canvasId, satirlar) {
     if (mevcut) mevcut.destroy();
     if (typeof Chart === 'undefined') return null;
-    const renk = satirlar.map(r => r.kz >= 0 ? '#4cbb6d' : '#e05a5a');
+    const cubukRenk = satirlar.map(r => r.kz >= 0 ? renk('--green') : renk('--red'));
     return new Chart(document.getElementById(canvasId), {
         type: 'bar',
-        data: { labels: satirlar.map(r => r.ad), datasets: [{ data: satirlar.map(r => Math.round(r.kz)), backgroundColor: renk, borderRadius: 4, maxBarThickness: 46 }] },
+        data: { labels: satirlar.map(r => r.ad), datasets: [{ data: satirlar.map(r => Math.round(r.kz)), backgroundColor: cubukRenk, borderRadius: 4, maxBarThickness: 46 }] },
         options: {
             maintainAspectRatio: false, indexAxis: 'y',
             plugins: {
@@ -693,9 +693,9 @@ function cubuk(mevcut, canvasId, satirlar) {
                 } } },
             },
             scales: {
-                x: { ticks: { color: '#8a97a8', font: { size: 11 }, maxTicksLimit: 6, callback: v => fmt(v, 0) + ' ₺' },
-                     grid: { color: c => c.tick && c.tick.value === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.06)' } },
-                y: { ticks: { color: '#c9cdd6', font: { size: 11 } }, grid: { display: false } },
+                x: { ticks: { color: renk('--ink-dim'), font: { size: 11 }, maxTicksLimit: 6, callback: v => fmt(v, 0) + ' ₺' },
+                     grid: { color: c => c.tick && c.tick.value === 0 ? renk('--ink-dim') : renk('--satir') } },
+                y: { ticks: { color: renk('--ink'), font: { size: 11 } }, grid: { display: false } },
             },
         },
     });
@@ -904,7 +904,7 @@ def _js():
 
 
 # Mevcut Portföyüm sayfasının (score_funds.py) üretilmiş HTML'inde bu iki yer bulunur:
-ANCHOR_UST = '<div class="card">\n    <h2 style="color:var(--teal-bright); margin-top:0;">💼 Portföyüm</h2>'
+ANCHOR_UST = '<div class="card">\n    <h2>Portföyüm</h2>'
 ANCHOR_ALT = '<p style="color:var(--ink-dim); font-size:13px;">\n    Bu portföy sadece bu cihazda'
 ANCHOR_SON = "</script>"
 

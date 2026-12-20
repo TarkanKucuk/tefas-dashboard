@@ -23,23 +23,21 @@ SAYFA_STIL = """
 .ks-yuva label { display:block; font-size:12px; color:var(--ink-dim); margin-bottom:7px; }
 .ks-yuva input { width:100%; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:10px 12px; font-size:14px; }
 .ks-yuva input::placeholder { color:var(--ink-dim); }
-.ks-liste { position:absolute; left:0; right:0; top:100%; margin-top:4px; z-index:30; max-height:300px; overflow-y:auto; background:#1c1e26;
-            border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+.ks-liste { position:absolute; left:0; right:0; top:100%; margin-top:4px; z-index:30; max-height:300px; overflow-y:auto; background:var(--card);
+            border:1px solid var(--line); border-radius:10px; box-shadow:var(--golge); }
 .ks-liste button { display:block; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line);
                    color:var(--ink); padding:9px 12px; font-size:13px; cursor:pointer; font-family:inherit; }
-.ks-liste button:hover, .ks-liste button.sec { background:rgba(74,127,224,.25); }
+.ks-liste button:hover, .ks-liste button.sec { background:var(--ana-z); }
 .ks-liste small { display:block; color:var(--ink-dim); font-size:11.5px; margin-top:2px; line-height:1.35; }
 .ks-liste .yok { padding:11px 12px; color:var(--ink-dim); font-size:13px; }
-.ks-mesaj { color:#e8c26a; font-size:13px; margin-top:10px; }
+.ks-mesaj { color:var(--amber); font-size:13px; margin-top:10px; }
 .ks-mesaj:empty { display:none; }
 .ks-ornek { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; font-size:13px; color:var(--ink-dim); }
-.ks-ornek button, .ks-btn { background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); border-radius:8px; padding:7px 13px;
-                            font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.ks-btn, .ks-ornek button { font-size:13px; padding:7px 13px; }
+.ks-ornek button { background:var(--card); border:1px solid var(--line); border-radius:8px; cursor:pointer; font-weight:500; }
 .ks-ornek button { color:var(--ink); }
-.ks-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
-.ks-uyari { background:rgba(224,170,60,.12); border:1px solid rgba(224,170,60,.45); color:#e8c26a; border-radius:10px; padding:11px 14px;
+.ks-uyari { background:var(--amber-z); border:1px solid var(--amber-c); color:var(--amber); border-radius:10px; padding:11px 14px;
             font-size:13px; line-height:1.5; margin-bottom:18px; }
-.ks h2 { margin:0 0 4px; color:var(--teal-bright); font-size:18px; }
 .ks .alt { color:var(--ink-dim); font-size:12.5px; line-height:1.5; margin-bottom:12px; }
 .ks-arac { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center; }
 .ks-arac .bosluk { flex:1; }
@@ -54,10 +52,10 @@ SAYFA_STIL = """
 .ks-tablo th { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); font-size:14px; font-weight:800; }
 .ks-tablo th:first-child { width:34%; }
 .ks-tablo th i { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--renk); margin-right:6px; }
-.ks-tablo td { text-align:right; padding:9px 10px; border-bottom:1px solid #1c1e26; overflow-wrap:anywhere; }
+.ks-tablo td { text-align:right; padding:9px 10px; border-bottom:1px solid var(--satir); overflow-wrap:anywhere; }
 .ks-tablo td:first-child { text-align:left; color:var(--ink-dim); }
 .ks-tablo td:first-child small { display:block; font-size:11.5px; opacity:.8; line-height:1.35; margin-top:2px; }
-.ks-tablo .iyi { display:inline-block; background:rgba(63,182,171,.2); box-shadow:0 0 0 1px rgba(63,182,171,.55); border-radius:6px; padding:2px 7px; margin:-2px -7px -2px 0; font-weight:700; }
+.ks-tablo .iyi { display:inline-block; background:var(--ana-z); box-shadow:0 0 0 1px var(--blue); border-radius:6px; padding:2px 7px; margin:-2px -7px -2px 0; font-weight:700; }
 .ks-bar { margin-bottom:12px; }
 .ks-bar .b { font-size:12.5px; font-weight:700; margin-bottom:4px; }
 .ks-bar .s { display:flex; height:22px; border-radius:6px; overflow:hidden; background:var(--panel); }
@@ -77,7 +75,7 @@ SAYFA_STIL = """
     #ks-grafik { height:270px; }
     .ks-arac .bosluk { display:none; }
     .ks-tablo, .ks-tablo tbody { display:block; }
-    .ks-tablo tr { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); border-bottom:1px solid #1c1e26; padding:7px 0; }
+    .ks-tablo tr { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); border-bottom:1px solid var(--satir); padding:7px 0; }
     .ks-tablo th, .ks-tablo td { border:0; text-align:center; padding:3px 4px; }
     .ks-tablo th:first-child { display:none; }
     .ks-tablo td:first-child { grid-column:1/-1; text-align:center; font-size:12px; }
@@ -160,9 +158,9 @@ SAYFA_JS = r"""
 (function () {
 const VERI = 'data/fon-kartlari/';
 const EN_FAZLA = 3, ANAPARA = 100000;
-const RENK = ['#4a7fe0', '#f2b134', '#e05ac0'];
-const OLCUT = { BIST100: ['BIST 100', '#8fa3b8'], TLREF: ['TLREF', '#4fb8a0'], Altin: ['Gram Altın', '#c9a35b'], USD: ['USD', '#a58ad1'] };
-const VARLIK_RENK = ['#5b9bd5', '#f2b134', '#79c26a', '#a58ad1', '#e0806b', '#4fb8a0', '#e05ac0', '#9b8cff', '#5dd5d0', '#ff8c42', '#8d99ae', '#c9a35b'];
+const RENK = SERI;
+const OLCUT = { BIST100: ['BIST 100', renk('--ink-dim')], TLREF: ['TLREF', SERI[5]], Altin: ['Gram Altın', SERI[3]], USD: ['USD', SERI[6]] };
+const VARLIK_RENK = SERI;
 const ORNEK = [['Altın: yatırım fonu / BYF / emeklilik', __ORNEK__]];
 const $ = id => document.getElementById(id);
 const kacir = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -484,8 +482,8 @@ function grafikCiz() {
     if (!window.LightweightCharts) { $('ks-grafik').textContent = 'Grafik yüklenemedi.'; return; }
     const tl = v => Math.round(v).toLocaleString('tr-TR');
     grafik = LightweightCharts.createChart($('ks-grafik'), {
-        layout: { background: { color: '#0b0c11' }, textColor: '#9aa0ac' }, grid: { vertLines: { color: '#1c1e26' }, horzLines: { color: '#1c1e26' } },
-        rightPriceScale: { borderColor: '#2a2d36' }, timeScale: { borderColor: '#2a2d36' }, localization: { locale: 'tr-TR', priceFormatter: tl },
+        layout: { background: { color: renk('--card') }, textColor: renk('--ink-dim') }, grid: { vertLines: { color: renk('--satir') }, horzLines: { color: renk('--satir') } },
+        rightPriceScale: { borderColor: renk('--line') }, timeScale: { borderColor: renk('--line') }, localization: { locale: 'tr-TR', priceFormatter: tl },
         autoSize: true, handleScroll: false, handleScale: false,
     });
     seriler.forEach(s => grafik.addLineSeries({ color: s.renk, lineWidth: s.fon ? 2 : 1, lineStyle: s.fon ? 0 : 2, priceLineVisible: false }).setData(s.cizim));

@@ -11,23 +11,15 @@ SAYFA_STIL = """
 .pg-kontrol { display:flex; flex-wrap:wrap; gap:18px 28px; align-items:flex-start; }
 .pg-grup { display:flex; flex-direction:column; gap:6px; }
 .pg-grup > label { font-size:12px; color:var(--ink-dim); }
-.seg { display:flex; gap:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.seg button { background:var(--panel); color:var(--ink-dim); border:0; padding:7px 14px; font-size:13px;
-              font-weight:600; cursor:pointer; white-space:nowrap; border-right:1px solid var(--line); }
-.seg button:last-child { border-right:0; }
 @media (max-width: 600px) { .pg-grup { max-width:100%; } .seg button { white-space:normal; padding:7px 9px; } }
-.seg button.active { background:var(--blue); color:white; }
 .donem-tabs { display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px; margin-top:4px; }
-.donem-tab { padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; flex-shrink:0;
-             background:var(--panel); color:var(--ink-dim); border:1px solid var(--line); text-align:center; }
+.donem-tab { padding:8px 16px; font-size:14px; text-align:center; }
 .donem-tab small { display:block; font-weight:400; font-size:11px; opacity:.8; margin-top:2px; }
-.donem-tab.active { background:var(--blue); color:white; border-color:var(--blue); }
 .ozet-kartlar { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
 .ozet { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
 .ozet .e { font-size:12px; color:var(--ink-dim); margin-bottom:4px; }
 .ozet .d { font-size:20px; font-weight:700; }
 .ozet .a { font-size:12px; color:var(--ink-dim); margin-top:3px; }
-.pg-card h2 { margin:0 0 4px 0; color:var(--teal-bright); font-size:18px; }
 .pg-card .alt { color:var(--ink-dim); font-size:12px; margin-bottom:12px; }
 .pg-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
 @media (max-width: 900px) { .pg-grid { grid-template-columns:minmax(0,1fr); } }
@@ -35,11 +27,11 @@ SAYFA_STIL = """
 table.pg { width:100%; border-collapse:collapse; font-size:13px; }
 table.pg th { text-align:right; color:var(--ink-dim); font-weight:500; padding:5px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
 table.pg th:first-child, table.pg td:first-child { text-align:left; }
-table.pg td { text-align:right; padding:6px 8px; border-bottom:1px solid #1c1e26; white-space:nowrap; }
-table.pg tr.toplam td { font-weight:700; border-top:1px solid var(--line); background:rgba(255,255,255,0.03); }
+table.pg td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--satir); white-space:nowrap; }
+table.pg tr.toplam td { font-weight:700; border-top:1px solid var(--line); background:var(--panel); }
 .tablo-sar { overflow-x:auto; }
 .isi td.h { text-align:center; font-weight:600; min-width:84px; }
-.uyari { background:rgba(224,170,60,0.12); border:1px solid rgba(224,170,60,0.45); color:#e8c26a; border-radius:8px;
+.uyari { background:var(--amber-z); border:1px solid var(--amber-c); color:var(--amber); border-radius:8px;
          padding:9px 12px; font-size:12.5px; margin-bottom:14px; display:none; }
 .dipnot { color:var(--ink-dim); font-size:12px; line-height:1.55; }
 """
@@ -101,9 +93,7 @@ function kapsamAdi() {
 }
 const DONEM_SIRASI = ['gun', 'hafta', 'ay', 'gecen_hafta', 'gecen_ay'];
 let akisGrafik = null, getiriGrafik = null, seriGrafik = null;
-const RENKLER = ['#4a7fe0','#3fb6ab','#e0a33c','#e05a5a','#9a6fe0','#4cbb6d','#e07fb0','#7fb8e0','#c4d14a','#e08a4a',
-                 '#5ac8c8','#a0a6b4','#d96f6f','#6f9ae0','#8ed16f','#d1a24a','#b07fe0','#4ab0a0','#e0c74a','#d14a8a',
-                 '#4a8fd1','#9ad14a','#d1704a','#7a7fe0','#d1d14a'];
+const RENKLER = SERI;
 
 function el(id) { return document.getElementById(id); }
 function tr(v, d) { return v.toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d}); }
@@ -179,12 +169,12 @@ function yatayBar(canvasId, eski, etiketler, degerler, fmt) {
     return new Chart(el(canvasId), {
         type: 'bar',
         data: { labels: etiketler, datasets: [{ data: degerler,
-            backgroundColor: degerler.map(v => v == null ? '#555' : (v >= 0 ? 'rgba(76,187,109,0.8)' : 'rgba(224,90,90,0.8)')),
+            backgroundColor: degerler.map(v => v == null ? renk('--line') : (v >= 0 ? renk('--green') : renk('--red'))),
             borderRadius: 3 }] },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fmt(c.parsed.x) } } },
-            scales: { x: { ticks: { color: '#9aa0ac', callback: v => fmt(v) }, grid: { color: '#2a2d37' } },
-                      y: { ticks: { color: '#eef0f4', font: { size: 11 } }, grid: { display: false } } } }
+            scales: { x: { ticks: { color: renk('--ink-dim'), callback: v => fmt(v) }, grid: { color: renk('--satir') } },
+                      y: { ticks: { color: renk('--ink'), font: { size: 11 } }, grid: { display: false } } } }
     });
 }
 
@@ -218,17 +208,17 @@ function isiHaritasi() {
     const gruplar = grupSatirlari(satirlar('gun')).map(r => r.ad);
     const donemler = DONEM_SIRASI.filter(k => META.donemler[k]);
     let h = '<tr><th>' + grupBasligi() + '</th>' + donemler.map(k => '<th style="text-align:center">' + META.donemler[k].etiket + '</th>').join('') + '</tr>';
-    const renk = v => {
+    const isiRenk = v => {
         if (v == null) return 'transparent';
-        const a = Math.min(Math.abs(v) / 5, 1) * 0.65 + 0.08;
-        return v >= 0 ? 'rgba(76,187,109,' + a + ')' : 'rgba(224,90,90,' + a + ')';
+        const a = Math.min(Math.abs(v) / 5, 1) * 0.4 + 0.06;
+        return v >= 0 ? 'rgba(' + window.renk('--green-rgb') + ',' + a + ')' : 'rgba(' + window.renk('--red-rgb') + ',' + a + ')';
     };
     const tum = [TOPLAM].concat(gruplar);
     tum.forEach(ad => {
         h += '<tr class="' + (ad === TOPLAM ? 'toplam' : '') + '"><td>' + ad + '</td>';
         donemler.forEach(k => {
             const r = satirlar(k).find(x => x.ad === ad); const v = r ? getiriDeger(r) : null;
-            h += '<td class="h" style="background:' + renk(v) + '">' + fmtYuzde(v) + '</td>';
+            h += '<td class="h" style="background:' + isiRenk(v) + '">' + fmtYuzde(v) + '</td>';
         });
         h += '</tr>';
     });
@@ -242,17 +232,17 @@ function seriBolumu() {
     const toplamlar = s.tarihler.map((_, i) => adlar.reduce((a, ad) => a + (s.gruplar[ad][anahtar][i] || 0), 0));
     const datasets = adlar.map((ad, i) => ({ type: 'bar', label: ad, data: s.gruplar[ad][anahtar], stack: 'a',
         backgroundColor: RENKLER[i % RENKLER.length], borderWidth: 0, order: 2 }));
-    datasets.push({ type: 'line', label: 'Net toplam', data: toplamlar, borderColor: '#ffffff', backgroundColor: '#ffffff',
+    datasets.push({ type: 'line', label: 'Net toplam', data: toplamlar, borderColor: renk('--ink'), backgroundColor: renk('--ink'),
         borderWidth: 2, pointRadius: 2, tension: 0.2, order: 1 });
     if (seriGrafik) seriGrafik.destroy();
     seriGrafik = new Chart(el('seri-chart'), {
         data: { labels: s.tarihler.map(tarihTR), datasets: datasets },
         options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { position: 'bottom', labels: { color: '#9aa0ac', boxWidth: 12, font: { size: 11 } } },
+            plugins: { legend: { position: 'bottom', labels: { color: renk('--ink-dim'), boxWidth: 12, font: { size: 11 } } },
                        tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fmtPara(c.parsed.y) },
                                   filter: i => i.parsed.y != null && Math.abs(i.parsed.y) > 0 } },
-            scales: { x: { stacked: true, ticks: { color: '#9aa0ac', maxRotation: 60, autoSkip: true }, grid: { display: false } },
-                      y: { stacked: true, ticks: { color: '#9aa0ac', callback: v => fmtPara(v).replace('+', '') }, grid: { color: '#2a2d37' } } } }
+            scales: { x: { stacked: true, ticks: { color: renk('--ink-dim'), maxRotation: 60, autoSkip: true }, grid: { display: false } },
+                      y: { stacked: true, ticks: { color: renk('--ink-dim'), callback: v => fmtPara(v).replace('+', '') }, grid: { color: renk('--satir') } } } }
     });
 }
 
@@ -360,7 +350,7 @@ SAYFA_GOVDE = """
 
 <div class="card pg-card">
     <h2>Günlük net para akışı — son 60 işlem günü</h2>
-    <div class="alt">Çubuklar kategorilere göre, beyaz çizgi net toplam. Alttaki isimlere tıklayarak kategorileri gizleyebilirsiniz.</div>
+    <div class="alt">Çubuklar kategorilere göre, çizgi net toplam. Alttaki isimlere tıklayarak kategorileri gizleyebilirsiniz.</div>
     <div class="chart-kutu" style="height:380px;"><canvas id="seri-chart"></canvas></div>
 </div>
 

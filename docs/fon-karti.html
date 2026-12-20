@@ -2,82 +2,50 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fon Kartı</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v=1">
+<script src="tema.js?v=1"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-  :root{
-    --bg: #23252d;
-    --panel: #2c2f39;
-    --panel-light: #f3f5f8;
-    --ink: #eef0f4;
-    --ink-dim: #9aa0ac;
-    --line: #3a3d48;
-    --teal: #2f7c7a;
-    --teal-bright: #3fb6ab;
-    --green: #4cbb6d;
-    --red: #e05a5a;
-    --blue: #4a7fe0;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family: "Inter","Segoe UI",Arial,sans-serif;
-    padding:24px;
-  }
-  .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
+  .wrap{display:flex;flex-direction:column;gap:18px;}
 
-  /* Header */
-  .back-home{
-    display:inline-block; color:var(--ink-dim); text-decoration:none; font-size:13px;
-    font-weight:600; padding:4px 2px; margin-bottom:-10px;
-  }
-  .back-home:hover{ color:var(--ink); }
-  .top-links{ display:flex; justify-content:space-between; align-items:center; margin-bottom:-10px; }
-  .fav-link{ color:var(--ink-dim); text-decoration:none; font-size:13px; font-weight:600; padding:4px 2px; }
-  .fav-link:hover{ color:#e0b23f; }
   .fav-toggle{
-    background:transparent; border:1px solid var(--line); color:#e0b23f; font-size:20px;
+    background:transparent; border:1px solid var(--line); color:var(--amber); font-size:20px;
     width:38px; height:38px; border-radius:10px; cursor:pointer; flex-shrink:0; line-height:1;
   }
-  .fav-toggle.active{ background:rgba(224,178,63,0.15); border-color:#e0b23f; }
-  .fav-toggle:hover{ background:rgba(224,178,63,0.1); }
+  .fav-toggle.active{ background:var(--amber-z); border-color:var(--amber); }
+  .fav-toggle:hover{ background:var(--amber-z); }
   .header{
-    background:var(--panel);
-    border-radius:14px;
+    background:var(--card);
+    border-radius:12px;
     padding:18px 22px;
     display:flex;
     align-items:center;
     gap:18px;
     border:1px solid var(--line);
   }
-  .score-badge{
-    background:var(--teal);
-    border-radius:10px;
-    padding:8px 16px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex-shrink:0;
-  }
-  .score-badge .code{font-size:26px;font-weight:800;letter-spacing:.5px;}
-  .score-badge .score-box{text-align:center;line-height:1.1;}
-  .score-badge .score-box .label{font-size:10px;color:#d8f2ef;text-transform:uppercase;}
-  .score-badge .score-box .val{
-    background:var(--green);color:#0d2b18;font-weight:800;font-size:16px;
-    border-radius:6px;padding:2px 8px;margin-top:2px;display:inline-block;
-  }
+  .score-badge{background:var(--ana-z);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+  .score-badge .code{font-size:24px;font-weight:700;color:var(--blue);}
+  .score-badge .score-box{text-align:center;line-height:1.15;}
+  .score-badge .score-box .label{font-size:12px;color:var(--ink-dim);}
+  .score-badge .score-box .val{font-weight:700;font-size:18px;display:inline-block;}
+  .karsilastir{margin-left:auto;text-decoration:none;}
   .header .fund-name{font-size:22px;font-weight:700;}
-  .score-badge .tefas-kod{font-size:11px;color:#d8f2ef;font-weight:600;line-height:1.2;}
-  .score-badge .tefas-kod b{font-size:13px;color:#fff;}
+  .score-badge .tefas-kod{font-size:12px;color:var(--ink-dim);font-weight:500;line-height:1.2;}
+  .score-badge .tefas-kod b{font-size:14px;color:var(--ink);}
   .row-2.tek{grid-template-columns:1fr;}
   .bos-not{color:var(--ink-dim);font-size:13px;padding:18px 6px;text-align:center;}
 
   .stat-strip{
-    background:var(--panel);
-    border-radius:14px;
+    background:var(--card);
+    border-radius:12px;
     border:1px solid var(--line);
     padding:14px 20px;
     display:grid;
@@ -91,8 +59,8 @@
   .stat .num{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .stat .lbl{font-size:12.5px;color:var(--ink-dim);}
   .kap-rapor{
-    display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
-    border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;
+    display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 22px;color:var(--ink);text-decoration:none;
   }
   .kap-rapor[hidden]{display:none;}
   .kap-rapor:hover{border-color:var(--blue);}
@@ -104,28 +72,21 @@
   /* Sayfa üstü ana sekmeler */
   .page-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
   .page-tab{
-    background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);
+    background:var(--card);border:1px solid var(--line);color:var(--ink-dim);
     padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;flex:1;text-align:center;
   }
-  .page-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .page-tab.active{background:var(--blue);color:var(--ana-yazi);border-color:var(--blue);}
   .page-panel{display:none;flex-direction:column;gap:18px;}
   .page-panel.active{display:flex;}
   @media (max-width:600px){ .page-tab{font-size:11.5px;padding:9px 8px;} }
 
-  /* Fon arama kutusu */
-  .fund-search-wrap{position:relative;flex:1;min-width:180px;}
-  .fund-search-wrap input{
-    width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--ink);
-    border-radius:8px;padding:8px 12px;font-size:13px;
-  }
-  .fund-search-wrap input::placeholder{color:var(--ink-dim);}
   .header{flex-wrap:wrap;}
 
   /* Nakit akışı listesi */
   .flow-list{display:flex;flex-direction:column;gap:8px;}
   .flow-row{display:grid;grid-template-columns:70px 1fr 110px;align-items:center;gap:10px;font-size:12.5px;}
   .flow-row .ay{color:var(--ink-dim);}
-  .flow-row .bar-track{background:#1c1e26;border-radius:4px;height:16px;position:relative;overflow:hidden;}
+  .flow-row .bar-track{background:var(--satir);border-radius:4px;height:16px;position:relative;overflow:hidden;}
   .flow-row .bar-fill{position:absolute;top:0;bottom:0;border-radius:4px;}
   .flow-row .bar-fill.pos{background:var(--green);left:50%;}
   .flow-row .bar-fill.neg{background:var(--red);right:50%;}
@@ -140,6 +101,9 @@
     grid-template-columns:repeat(8,1fr);
     gap:8px;
   }
+  .page-panel > *{min-width:0;}
+  @media (max-width:820px){ .returns{grid-template-columns:repeat(4,minmax(0,1fr));} .page-panel .returns .cell .v{font-size:15px;} .page-panel .returns .cell{padding:9px 2px;}
+    .header{padding:14px;gap:12px;} .header .fund-name{font-size:18px;order:3;width:100%;} .karsilastir{order:2;} .stat-strip{padding:14px;gap:14px 12px;} }
   .returns .cell{
     background:var(--panel);
     border:1px solid var(--line);
@@ -160,9 +124,9 @@
 
   /* Price chart */
   .card{
-    background:#12141a;
+    background:var(--card);
     border:1px solid var(--line);
-    border-radius:14px;
+    border-radius:12px;
     padding:16px;
   }
   .card h3{margin:0 0 12px 4px;font-size:14px;font-weight:700;letter-spacing:.3px;}
@@ -181,7 +145,7 @@
 
   .chart-tooltip{
     position:absolute; display:none; pointer-events:none; z-index:5;
-    background:rgba(18,20,26,0.95); border:1px solid var(--line); border-radius:8px;
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
     padding:8px 10px; font-size:12px; color:var(--ink); white-space:nowrap;
     box-shadow:0 4px 14px rgba(0,0,0,.35);
   }
@@ -203,22 +167,18 @@
   .monthly-table th{color:var(--ink-dim); font-weight:600; text-align:center; padding:2px 10px; font-size:11.5px;}
   .monthly-table th:first-child, .monthly-table td:first-child{text-align:left;}
   .monthly-table th:last-child, .monthly-table td:last-child{text-align:right; padding-right:6px;}
-  .monthly-table td{text-align:center; padding:7px 11px; border-radius:7px; background:#1c1e26; color:var(--ink-dim); font-weight:600;}
+  .monthly-table td{text-align:center; padding:7px 11px; border-radius:7px; background:var(--satir); color:var(--ink-dim); font-weight:600;}
   .monthly-table td.yil{background:transparent; color:var(--ink); font-weight:800; font-size:13.5px; padding-left:2px;}
-  .monthly-table td.pos{background:rgba(76,187,109,0.16); color:#4cbb6d;}
-  .monthly-table td.neg{background:rgba(224,90,90,0.16); color:#e05a5a;}
+  .monthly-table td.pos{background:var(--green-z); color:var(--green);}
+  .monthly-table td.neg{background:var(--red-z); color:var(--red);}
   .monthly-table td.toplam{background:transparent; font-weight:800; font-size:13.5px;}
 
-  .tab-clear{border-color:var(--red); color:#e8a3a3;}
-  .tab-clear:hover{background:rgba(224,90,90,0.12);}
+  .tab-clear{border-color:var(--red); color:var(--red);}
+  .tab-clear:hover{background:var(--red-z);}
 
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
   .mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-  .tab{
-    background:transparent;border:1px solid var(--line);color:var(--ink-dim);
-    padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;
-  }
-  .tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .tab{font-size:13px;padding:6px 12px;}
 
   .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
@@ -227,7 +187,7 @@
   canvas{max-height:280px;}
 
   /* Score details — v2: gauge + rank ribbon + radar */
-  .score-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
+  .score-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;}
   .score-panel h2{font-size:14px;margin:0 0 2px;letter-spacing:.5px;color:var(--ink-dim);text-transform:uppercase;}
   .score-panel .sub{font-size:16px;font-weight:700;margin-bottom:18px;}
 
@@ -245,14 +205,12 @@
 
   .rank-ribbon{
     display:flex;align-items:center;gap:10px;
-    background:linear-gradient(135deg,#3a8f6c,#2f7c7a);
+    background:var(--ana-z);
     border-radius:999px;padding:8px 18px 8px 10px;
-    box-shadow:0 4px 14px rgba(0,0,0,.25);
   }
   .rank-ribbon .medal{
-    width:34px;height:34px;border-radius:50%;background:#ffd257;color:#3a2c00;
+    width:34px;height:34px;border-radius:50%;background:var(--card);
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
-    box-shadow:inset 0 -2px 4px rgba(0,0,0,.25);
   }
   .rank-ribbon .txt{font-size:12px;line-height:1.25;}
   .rank-ribbon .txt b{font-size:13px;}
@@ -273,13 +231,10 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<script>ustMenu('fon-karti.html')</script>
+<div class="sayfa wrap">
 
   <!-- HEADER -->
-  <div class="top-links">
-    <a href="index.html" class="back-home">← Anasayfa</a>
-    <span><a class="fav-link" id="karsilastir-link" href="karsilastirma.html" style="margin-right:16px;">⚖️ Karşılaştır</a><a href="favoriler.html" class="fav-link">★ Favorilerim</a></span>
-  </div>
   <div class="header">
     <div class="score-badge" id="score-badge">
       <div class="code" id="hdr-code">PBR</div>
@@ -290,10 +245,7 @@
     </div>
     <button id="fav-toggle-btn" class="fav-toggle" title="Favorilere ekle/çıkar">☆</button>
     <div class="fund-name" id="hdr-name">Yükleniyor…</div>
-    <div class="fund-search-wrap">
-      <input type="text" id="fund-search-input" list="fund-search-list" placeholder="🔍 Fon ara (kod veya isim)…" autocomplete="off">
-      <datalist id="fund-search-list"></datalist>
-    </div>
+    <a class="tab karsilastir" id="karsilastir-link" href="karsilastirma.html">Karşılaştır</a>
   </div>
 
   <!-- ANA SEKMELER -->
@@ -464,9 +416,9 @@
         <div class="radar-col">
           <canvas id="score-radar"></canvas>
           <div class="radar-legend">
-            <span><span class="dot" style="background:#4cbb6d;"></span>Güçlü (≥80)</span>
-            <span><span class="dot" style="background:#e0b23f;"></span>Orta (50–79)</span>
-            <span><span class="dot" style="background:#e05a5a;"></span>Zayıf (&lt;50)</span>
+            <span><span class="dot" style="background:var(--green);"></span>Güçlü (≥80)</span>
+            <span><span class="dot" style="background:var(--amber);"></span>Orta (50–79)</span>
+            <span><span class="dot" style="background:var(--red);"></span>Zayıf (&lt;50)</span>
           </div>
         </div>
       </div>
@@ -539,7 +491,7 @@ function trDate(iso){
   const [y,m,d] = iso.split("-");
   return `${d}-${m}-${y.slice(2)}`;
 }
-function tierColor(v){ return v===null||v===undefined ? '#6b7280' : v>=80 ? '#4cbb6d' : v>=50 ? '#e0b23f' : '#e05a5a'; }
+function tierColor(v){ return v===null||v===undefined ? renk('--ink-dim') : v>=80 ? renk('--green') : v>=50 ? renk('--amber') : renk('--red'); }
 
 /* Bar grafiklerin üzerine/yanına değer yazan hafif, tekrar kullanılabilir Chart.js eklentisi
    (harici kütüphane gerektirmiyor) — her chart'a ayrı, izole bir kopya olarak verilir. */
@@ -557,7 +509,7 @@ function makeValueLabelPlugin(formatter, color){
           const label = formatter(value, i);
           if (label == null) return;
           ctx.save();
-          ctx.fillStyle = color || '#c9cdd6';
+          ctx.fillStyle = color || renk('--ink');
           ctx.font = '600 11px -apple-system,Segoe UI,Arial,sans-serif';
           if (horizontal){
             ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -572,7 +524,7 @@ function makeValueLabelPlugin(formatter, color){
     }
   };
 }
-const ALLOC_BAR_COLORS = ["#5b9bd5","#f2b134","#79c26a","#a58ad1","#e0806b","#4fb8a0","#e05ac0","#9b8cff","#5dd5d0","#ff8c42"];
+const ALLOC_BAR_COLORS = SERI;
 
 /* ---------- ana akış ---------- */
 function kartGetir(kod){
@@ -614,7 +566,6 @@ function renderCard(data, benchmarks, index){
   renderFavToggle();
   document.getElementById('karsilastir-link').href = `karsilastirma.html?kodlar=${FUND_CODE}`;
   renderHeader(data);
-  renderFundSearch(tumListe);
   KART_TL = { getiriler: data.getiriler || {}, seri: data.fiyat_grafigi || [], baslik: isByf ? 'Borsa Fiyatı Grafiği' : 'Fiyat Grafiği' };
   USD_KUR = ((benchmarks || {}).USD || []).filter(p => p.value > 0);
   renderReturns(data.getiriler || {});
@@ -668,21 +619,6 @@ function listedeBul(liste, yazilan){
       || liste.find(f => f.byf && (f.bist || '').toUpperCase() === k) || null;
 }
 
-/* ---------- fon arama (başlıkta) ---------- */
-function renderFundSearch(index){
-  const list = document.getElementById('fund-search-list');
-  list.innerHTML = index.map(secenekHtml).join('');
-  const input = document.getElementById('fund-search-input');
-  function goToFund(){
-    const raw = input.value.trim();
-    if (!raw) return;
-    const match = listedeBul(index, raw);
-    if (match) window.location.href = `fon-karti.html?kod=${match.kod}`;
-  }
-  input.addEventListener('change', goToFund);
-  input.addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); goToFund(); } });
-}
-
 /* ---------- sayfa ana sekmeleri ---------- */
 function wirePageTabs(){
   document.querySelectorAll('#page-tabs .page-tab').forEach(btn=>{
@@ -724,7 +660,7 @@ function baslikSkoru(d){
   const s = d.fonlarca_skoru || {}, kutu = document.getElementById('hdr-score');
   kutu.textContent = s.kategori_skoru != null ? trNum(s.kategori_skoru, 1) : s.durum === 'yeni' ? 'Yeni fon' : '—';
   if (s.durum === 'yeni'){ kutu.style.fontSize = '13px'; kutu.title = '12 aylık geçmişi dolmadığı için henüz puanlanmıyor'; }
-  document.getElementById('score-badge').style.background = tierColor(s.kategori_skoru);
+  kutu.style.color = tierColor(s.kategori_skoru);
 }
 
 function renderHeader(d){
@@ -1035,9 +971,9 @@ function renderMonthlyReturnsTable(series){
 
 /* ---------- fiyat grafiği + çoklu benchmark / fon karşılaştırma ---------- */
 const BENCH_NAMES = {USD:"USD", EUR:"EUR", BIST100:"BIST 100", TLREF:"TLREF", Altin:"Gram Altın"};
-const BENCH_COLORS = {USD:"#e0b23f", EUR:"#a58ad1", BIST100:"#e08a8a", TLREF:"#4fb8a0", Altin:"#f2c94c"};
-const FUND_COLOR = "#4a7fe0";
-const FUND_COMPARE_PALETTE = ["#e05ac0", "#6bcf7f", "#ff8c42", "#9b8cff", "#ff6b81", "#5dd5d0"];
+const BENCH_COLORS = {USD:SERI[1], EUR:SERI[6], BIST100:SERI[7], TLREF:SERI[5], Altin:SERI[3]};
+const FUND_COLOR = renk('--blue');
+const FUND_COMPARE_PALETTE = [SERI[0], SERI[4], SERI[2], SERI[9], SERI[13], SERI[14]];
 const MAX_COMPARES = 6; // grafik okunaklı kalsın diye üst sınır
 
 let priceChart, fundSeriesRef;
@@ -1061,14 +997,16 @@ function renderPriceChart(series, benchmarks, fundCode, index){
     .join('');
 
   priceChart = LightweightCharts.createChart(document.getElementById('price-chart'), {
-    layout:{ background:{color:'#0b0c11'}, textColor:'#9aa0ac' },
-    grid:{ vertLines:{color:'#1c1e26'}, horzLines:{color:'#1c1e26'} },
-    rightPriceScale:{ borderColor:'#2a2d36' },
-    timeScale:{ borderColor:'#2a2d36' },
-    crosshair:{ mode: LightweightCharts.CrosshairMode.Normal },
+    layout:{ background:{color:renk('--card')}, textColor:renk('--ink-dim') },
+    grid:{ vertLines:{color:renk('--satir')}, horzLines:{color:renk('--satir')} },
+    rightPriceScale:{ borderColor:renk('--line') },
+    timeScale:{ borderColor:renk('--line') },
+    crosshair:{ mode: LightweightCharts.CrosshairMode.Normal }, localization:{ locale:'tr-TR' },
     autoSize:true,
     handleScroll:true, handleScale:true,
   });
+  // Grafik gerçek genişliğini ilk çizimden sonra alır; aralık o zaman yeniden uygulanmazsa "1 Yıl" eksik görünür
+  priceChart.timeScale().subscribeSizeChange(() => setTimeout(() => zamanAraligiUygula(aktifZamanAraligi)));
 
   drawChart();
 
@@ -1165,7 +1103,7 @@ function drawChart(){
 
   if (activeCompares.length === 0){
     fundSeriesRef = priceChart.addAreaSeries({
-      lineColor: FUND_COLOR, topColor:'rgba(74,127,224,0.35)', bottomColor:'rgba(74,127,224,0.02)', lineWidth:2,
+      lineColor: FUND_COLOR, topColor:FUND_COLOR+'30', bottomColor:FUND_COLOR+'05', lineWidth:2,
       // Fiyatı 1 TL'nin altındaki fonlarda (çoğu emeklilik fonu) 2 hane yetmez
       ...(cokKucukFiyat() ? { priceFormat:{ type:'price', precision:6, minMove:0.000001 } }
         : kucukFiyat() ? { priceFormat:{ type:'price', precision:4, minMove:0.0001 } } : {}),
@@ -1347,7 +1285,7 @@ function renderAllocation(alloc){
     type:'bar',
     data:{ labels, datasets:[{
       data: values,
-      backgroundColor: labels.map((l,i)=> latest[l] < 0 ? '#e05a5a' : ALLOC_BAR_COLORS[i % ALLOC_BAR_COLORS.length]),
+      backgroundColor: labels.map((l,i)=> latest[l] < 0 ? renk('--red') : ALLOC_BAR_COLORS[i % ALLOC_BAR_COLORS.length]),
       borderRadius:4, barPercentage:0.7,
     }] },
     options:{
@@ -1355,7 +1293,7 @@ function renderAllocation(alloc){
       layout:{padding:{right:40}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>yuzdeEtiket(c.raw)}}},
       scales:{ x:{display:false, grid:{display:false}},
-               y:{ticks:{color:'#c9cdd6', font:{size:11}}, grid:{display:false}} }
+               y:{ticks:{color:renk('--ink'), font:{size:11}}, grid:{display:false}} }
     },
     plugins:[makeValueLabelPlugin(yuzdeEtiket)]
   });
@@ -1368,12 +1306,12 @@ function renderAllocation(alloc){
     options:{
       interaction:{ mode:'index', intersect:false },
       plugins:{
-        legend:{position:'bottom', labels:{color:'#c9cdd6', boxWidth:12, font:{size:10}}},
+        legend:{position:'bottom', labels:{color:renk('--ink'), boxWidth:12, font:{size:10}}},
         tooltip:{ mode:'index', intersect:false, callbacks:{ label:c=>`${c.dataset.label}: %${trNum(c.raw,2)}` } },
       },
       scales:{
-        x:{ticks:{color:'#9aa0ac', maxTicksLimit:8}, grid:{color:'#1c1e26'}},
-        y:{stacked:true, min:0, max:100, ticks:{color:'#9aa0ac', callback:v=>'%'+v}, grid:{color:'#1c1e26'}}
+        x:{ticks:{color:renk('--ink-dim'), maxTicksLimit:8}, grid:{color:renk('--satir')}},
+        y:{stacked:true, min:0, max:100, ticks:{color:renk('--ink-dim'), callback:v=>'%'+v}, grid:{color:renk('--satir')}}
       },
       elements:{point:{radius:0, hitRadius:12, hoverRadius:4}}
     }
@@ -1438,11 +1376,11 @@ function renderFlows(akislar){
 function makeBar(canvasId, fmt){
   return new Chart(document.getElementById(canvasId), {
     type:'bar',
-    data:{ labels:[], datasets:[{data:[], backgroundColor:'#3fb6ab', borderRadius:4, barPercentage:0.6}] },
+    data:{ labels:[], datasets:[{data:[], backgroundColor:renk('--blue'), borderRadius:4, barPercentage:0.6}] },
     options:{
       layout:{padding:{top:22}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmt(c.raw)}}},
-      scales:{ x:{ticks:{color:'#9aa0ac', font:{size:11}}, grid:{display:false}},
+      scales:{ x:{ticks:{color:renk('--ink-dim'), font:{size:11}}, grid:{display:false}},
                y:{display:false, grid:{display:false}} }
     },
     plugins:[makeValueLabelPlugin(fmt)]
@@ -1556,7 +1494,7 @@ function renderScore(skor, skorGecmisi, isEmk){
 
   new Chart(document.getElementById('score-gauge'), {
     type:'doughnut',
-    data:{ datasets:[{ data:[score||0, 100-(score||0)], backgroundColor:[tierColor(score), '#3a3d48'], borderWidth:0 }] },
+    data:{ datasets:[{ data:[score||0, 100-(score||0)], backgroundColor:[tierColor(score), renk('--line')], borderWidth:0 }] },
     options:{ cutout:'78%', circumference:360, rotation:-90, plugins:{legend:{display:false}, tooltip:{enabled:false}} }
   });
 
@@ -1568,15 +1506,15 @@ function renderScore(skor, skorGecmisi, isEmk){
       labels: keys.map(k=>SKOR_OLCUT[k][0]),
       datasets:[{
         data: keys.map(k=>alt[k]),
-        backgroundColor:'rgba(63,182,171,0.22)', borderColor:'#3fb6ab', borderWidth:2,
-        pointBackgroundColor: keys.map(k=>tierColor(alt[k])), pointBorderColor:'#12141a',
+        backgroundColor:renk('--blue')+'33', borderColor:renk('--blue'), borderWidth:2,
+        pointBackgroundColor: keys.map(k=>tierColor(alt[k])), pointBorderColor:renk('--card'),
         pointRadius:5, pointHoverRadius:7,
       }]
     },
     options:{
       plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=> c.label + ': ' + trNum(c.raw,1)}} },
-      scales:{ r:{ min:0, max:100, angleLines:{color:'#565c6b'}, grid:{color:'#565c6b'},
-                   pointLabels:{color:'#c9cdd6', font:{size:11, weight:'600'}}, ticks:{display:false} } }
+      scales:{ r:{ min:0, max:100, angleLines:{color:renk('--line')}, grid:{color:renk('--line')},
+                   pointLabels:{color:renk('--ink'), font:{size:11, weight:'600'}}, ticks:{display:false} } }
     }
   });
 
@@ -1594,9 +1532,9 @@ function renderScore(skor, skorGecmisi, isEmk){
       labels: skorGecmisi.map(p => p.time),
       datasets:[{
         data: skorGecmisi.map(p => p.value),
-        borderColor:'#3fb6ab', backgroundColor:'rgba(63,182,171,0.12)',
-        fill:true, tension:0.15, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:'#3fb6ab',
-        pointHoverBorderColor:'#12141a', pointHoverBorderWidth:2, borderWidth:2,
+        borderColor:renk('--blue'), backgroundColor:renk('--blue')+'1f',
+        fill:true, tension:0.15, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:renk('--blue'),
+        pointHoverBorderColor:renk('--card'), pointHoverBorderWidth:2, borderWidth:2,
       }]
     },
     options:{
@@ -1604,8 +1542,8 @@ function renderScore(skor, skorGecmisi, isEmk){
       interaction:{ mode:'index', intersect:false },
       plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=> 'Skor: ' + trNum(c.raw,1)}} },
       scales:{
-        x:{ ticks:{color:'#9aa0ac', maxRotation:0, autoSkip:true, font:{size:10}}, grid:{display:false} },
-        y:{ min:0, max:100, ticks:{color:'#9aa0ac', font:{size:10}}, grid:{color:'#232631'} }
+        x:{ ticks:{color:renk('--ink-dim'), maxRotation:0, autoSkip:true, font:{size:10}}, grid:{display:false} },
+        y:{ min:0, max:100, ticks:{color:renk('--ink-dim'), font:{size:10}}, grid:{color:renk('--satir')} }
       }
     }
   });

@@ -1,0 +1,131 @@
+/* Bütün sayfaların ortak görünümü: renkler, yazı tipi, üst menü, düğmeler, kartlar, tablolar.
+   Renkler yalnızca burada tanımlanır; sayfalar var(--ad), grafikler tema.js'deki renk('--ad') ile kullanır. */
+:root {
+    --bg:#f4f6f8; --card:#ffffff; --panel:#f3f6f8; --line:#dde3e8; --satir:#e9edf1;
+    --ink:#14232e; --ink-dim:#586874;
+    --blue:#0b5563; --ana-yazi:#ffffff; --ana-z:#e2eff1; --teal:#0b5563; --teal-bright:#0b5563;
+    --green:#11773d; --green-z:#e3f3e9; --green-rgb:17,119,61;
+    --red:#bd2c2c; --red-z:#fbe8e7; --red-rgb:189,44,44;
+    --amber:#8a5a00; --amber-z:#fdf2d8; --amber-c:#e8cf94;
+    --golge:0 12px 32px rgba(20,35,46,.16);
+    color-scheme:light;
+}
+:root[data-tema=koyu] {
+    --bg:#0d141a; --card:#151f27; --panel:#1d2a34; --line:#2b3a45; --satir:#22303a;
+    --ink:#e9eff2; --ink-dim:#9aaab5;
+    --blue:#4fb9c6; --ana-yazi:#08191d; --ana-z:#17353c; --teal:#4fb9c6; --teal-bright:#4fb9c6;
+    --green:#4cc481; --green-z:#153226; --green-rgb:76,196,129;
+    --red:#f07f79; --red-z:#3a2023; --red-rgb:240,127,121;
+    --amber:#e5b65a; --amber-z:#332a17; --amber-c:#5b4a22;
+    --golge:0 12px 32px rgba(0,0,0,.5);
+    color-scheme:dark;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body {
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.45;
+    font-family:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif; font-variant-numeric:tabular-nums;
+}
+button, input, select { font-family:inherit; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.sayfa { max-width:1280px; margin:0 auto; padding:30px 24px 60px; }
+.sayfa-bas { margin-bottom:22px; }
+.sayfa-bas h1 { margin:0; font-size:30px; line-height:1.2; font-weight:600; letter-spacing:-.015em; }
+.sayfa-bas p { margin:6px 0 0; color:var(--ink-dim); font-size:15px; }
+
+/* --- üst menü --- */
+svg.ik { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.ust-bar { background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:100; font-size:15px; }
+.ust-ic { max-width:1280px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:4px; }
+.ust-bar a { color:inherit; text-decoration:none; }
+.ust-logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; letter-spacing:.02em; margin-right:16px; }
+.ust-logo img { width:32px; height:32px; border-radius:8px; }
+.ust-grup { position:relative; }
+.ust-d { display:flex; align-items:center; gap:6px; background:none; border:0; border-radius:8px; padding:9px 12px; font-size:15px;
+         font-weight:500; color:var(--ink-dim); white-space:nowrap; cursor:pointer; }
+.ust-bar a.ust-d { color:var(--ink-dim); }
+.ust-bar .ust-d:hover, .ust-bar .ust-d[aria-expanded=true] { color:var(--ink); background:var(--panel); }
+.ust-bar .ust-d.etkin { color:var(--ink); background:linear-gradient(var(--blue),var(--blue)) 12px 100%/calc(100% - 24px) 2px no-repeat; }
+.ust-d .ok { width:14px; height:14px; }
+.acilir { background:var(--card); color:var(--ink); padding:8px; }
+.ust-bar .acilir { position:absolute; top:calc(100% + 8px); left:0; width:330px; border:1px solid var(--line); border-radius:12px; box-shadow:var(--golge); }
+.acilir > * { display:flex; gap:12px; padding:10px 12px; border-radius:8px; color:var(--ink); text-decoration:none; }
+.acilir a:hover { background:var(--panel); }
+.acilir .ik { color:var(--blue); margin-top:2px; }
+.acilir b { display:block; font-weight:600; font-size:15px; }
+.acilir a[aria-current] b { color:var(--blue); }
+.acilir small { display:block; color:var(--ink-dim); font-size:13px; line-height:1.35; }
+.acilir .yakin { opacity:.65; }
+.acilir em { font-style:normal; font-size:12px; font-weight:600; background:var(--ana-z); color:var(--blue); border-radius:5px; padding:1px 7px; margin-left:6px; }
+.ust-ara { position:relative; flex:1; max-width:340px; margin-left:auto; }
+.ust-ara .ik { position:absolute; left:12px; top:10px; color:var(--ink-dim); pointer-events:none; }
+.ust-ara input { width:100%; height:40px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); font-size:15px; padding:0 12px 0 40px; }
+.ust-ara input::placeholder { color:var(--ink-dim); opacity:1; }
+.ust-sonuc { position:absolute; top:calc(100% + 8px); right:0; width:max(100%,420px); max-width:calc(100vw - 32px); max-height:70vh; overflow-y:auto;
+             background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--golge); padding:6px; }
+.ust-sonuc a, .ust-sonuc p { display:block; margin:0; padding:9px 12px; border-radius:8px; }
+.ust-sonuc a:hover, .ust-sonuc a[aria-selected=true] { background:var(--panel); }
+.ust-sonuc b { color:var(--blue); font-weight:600; }
+.ust-sonuc i { font-style:normal; color:var(--ink-dim); font-size:13px; margin-left:8px; }
+.ust-sonuc small { display:block; font-size:13px; line-height:1.35; color:var(--ink-dim); }
+.ust-sonuc p { color:var(--ink-dim); font-size:14px; }
+.alt-menu, .alt-acilir { display:none; }
+@media (max-width:1060px) { .ust-bar .yz { display:none; } }
+@media (max-width:820px) {
+    .sayfa { padding:20px 14px 96px; }
+    .sayfa-bas { margin-bottom:16px; } .sayfa-bas h1 { font-size:24px; } .sayfa-bas p { font-size:14px; }
+    .ust-ic { height:58px; padding:0 12px; gap:8px; }
+    .ust-logo { margin:0; } .ust-logo span, .ust-grup, .ust-bar a.ust-d { display:none; }
+    .ust-ara { max-width:none; } .ust-ara input { font-size:16px; }
+    .ust-sonuc { left:-48px; right:auto; width:calc(100vw - 24px); max-width:none; }
+    .alt-menu { display:grid; grid-template-columns:repeat(5,1fr); position:fixed; bottom:0; left:0; right:0; z-index:102; background:var(--card);
+                border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); }
+    .alt-menu > * { display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:0; padding:4px 0; font-size:12px;
+                    font-weight:500; color:var(--ink-dim); text-decoration:none; cursor:pointer; }
+    .alt-menu .etkin { color:var(--blue); }
+    .alt-acilir { display:block; position:fixed; left:0; right:0; bottom:calc(59px + env(safe-area-inset-bottom)); z-index:101; background:var(--card);
+                  border-top:1px solid var(--line); border-radius:16px 16px 0 0; box-shadow:var(--golge); padding:6px; }
+}
+
+/* --- ortak parçalar --- */
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px 24px; margin-bottom:18px; }
+.card h2 { margin:0 0 4px; color:var(--ink); font-size:18px; font-weight:600; }
+.kat-count { color:var(--ink-dim); font-size:13px; font-weight:400; }
+.kat-cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+h3 { font-size:14px; font-weight:600; margin:0 0 8px; color:var(--ink); }
+h3.up { color:var(--green); } h3.down { color:var(--red); }
+table.mini { width:100%; border-collapse:collapse; font-size:14px; }
+table.mini th { text-align:left; color:var(--ink-dim); font-weight:500; font-size:13px; padding:6px; border-bottom:1px solid var(--line); }
+table.mini td { padding:8px 6px; border-bottom:1px solid var(--satir); color:var(--ink); }
+table.mini tr:last-child td { border-bottom:0; }
+table.mini td a { color:var(--blue); font-weight:600; text-decoration:none; }
+table.mini td a:hover { text-decoration:underline; }
+.score-badge { display:inline-block; min-width:50px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
+.score-badge.good { background:var(--green-z); color:var(--green); }
+.score-badge.bad { background:var(--red-z); color:var(--red); }
+.pos { color:var(--green); font-weight:600; } .neg { color:var(--red); font-weight:600; }
+.bilgi { background:var(--ana-z); border-radius:8px; padding:10px 14px; margin-bottom:16px; color:var(--ink); font-size:14px; }
+
+/* fon türü gibi "birini seç" düğmeleri */
+.tur-secim, .fl-tur, .seg, .op-tur { display:inline-flex; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:3px; gap:2px; max-width:100%; overflow-x:auto; }
+.tur-secim, .op-tur { margin-bottom:16px; } .fl-tur { align-self:flex-start; }
+.tur-secim button, .fl-tur button, .seg button, .op-tur button.ks-btn { border:0; background:none; color:var(--ink-dim); font-size:14px; font-weight:500; padding:8px 15px; border-radius:7px; cursor:pointer; white-space:nowrap; }
+.seg button { padding:6px 12px; }
+.tur-secim button.aktif, .fl-tur button.aktif, .seg button.active, .op-tur button.ks-btn.active { background:var(--blue); color:var(--ana-yazi); }
+/* dönem ve seçenek düğmeleri */
+.period-tabs { display:flex; gap:6px; margin-bottom:18px; overflow-x:auto; padding-bottom:2px; }
+.period-tab, .donem-tab, .ks-btn, .tab { background:var(--card); border:1px solid var(--line); color:var(--ink-dim); border-radius:8px; font-weight:500; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+.period-tab { font-size:14px; padding:8px 16px; }
+.period-tab:hover, .donem-tab:hover, .ks-btn:hover, .tab:hover { color:var(--ink); border-color:var(--ink-dim); }
+.period-tab.active, .donem-tab.active, .ks-btn.active, .tab.active { background:var(--blue); border-color:var(--blue); color:var(--ana-yazi); }
+.fl-satir input { height:37px; padding:0 10px; font-size:14px; }
+.period-panel { display:none; } .period-panel.active { display:block; }
+select, input[type=date], .fl-satir input { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; }
+.fund-search-wrap input { width:100%; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:10px 12px; font-size:14px; }
+.fund-search-wrap input::placeholder { color:var(--ink-dim); opacity:1; }
+@media (max-width:820px) {
+    .kat-cols { grid-template-columns:minmax(0,1fr); } .card { padding:16px 14px; }
+    .tur-secim, .fl-tur, .op-tur, .seg { display:flex; }
+    .tur-secim button, .fl-tur button, .op-tur button.ks-btn, .seg button { flex:1 1 auto; white-space:normal; line-height:1.25; padding:8px 7px; font-size:13.5px; }
+    .period-tabs, .donem-tabs { scrollbar-width:none; } .period-tab { padding:8px 12px; }
+}

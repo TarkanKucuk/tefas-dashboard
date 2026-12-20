@@ -14,10 +14,8 @@ from karsilastirma_sayfasi import SAYFA_STIL as ORTAK_STIL
 
 SAYFA_STIL = ORTAK_STIL + """
 .ks-secim { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
-.op-tur { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-.op-tur .ks-btn { font-size:14px; padding:9px 16px; }
 .op-bar { display:flex; height:34px; border-radius:8px; overflow:hidden; background:var(--panel); margin:14px 0 8px; }
-.op-satir { display:flex; align-items:center; gap:12px; padding:13px 4px; border-bottom:1px solid #1c1e26; }
+.op-satir { display:flex; align-items:center; gap:12px; padding:13px 4px; border-bottom:1px solid var(--satir); }
 .op-satir:last-child { border-bottom:0; }
 .op-satir i { flex:none; width:12px; height:12px; border-radius:4px; }
 .op-satir div { flex:1; min-width:0; }
@@ -63,7 +61,7 @@ SAYFA_JS = r"""
 const VERI = 'data/fon-kartlari/';
 const EN_FAZLA = 5, EN_FAZLA_PAY = 0.8;
 const SON_VERI = '__SON_VERI__';
-const RENK = ['#5b9bd5', '#f2b134', '#79c26a', '#e07ac8', '#4fb8a0'];
+const RENK = SERI;
 const TURLER = { yat: ['_index.json', 'yatırım fonu'], byf: ['_byf_index.json', 'BYF'], emk: ['_emk_index.json', 'emeklilik fonu'] };
 const $ = id => document.getElementById(id);
 const kacir = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
