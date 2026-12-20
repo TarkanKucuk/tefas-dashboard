@@ -52,6 +52,7 @@ SAYFA_GOVDE = """
 
 <div class="card ks-dip">
     Oranlar, risk fonlar arasında dengeli dağılsın diye hesaplanır: son 1 yılda fiyatı çok dalgalanan fona daha az, sakin fona daha çok pay verilir.
+    Bir fona en fazla %80 pay verilir.
     Fonların ne kadar kazandırdığı dikkate alınmaz. Geçmiş veriler geleceğin göstergesi değildir. <b>Yatırım tavsiyesi değildir.</b>
 </div>
 </div>
@@ -60,7 +61,7 @@ SAYFA_GOVDE = """
 SAYFA_JS = r"""
 (function () {
 const VERI = 'data/fon-kartlari/';
-const EN_FAZLA = 5;
+const EN_FAZLA = 5, EN_FAZLA_PAY = 0.8;
 const SON_VERI = '__SON_VERI__';
 const RENK = ['#5b9bd5', '#f2b134', '#79c26a', '#e07ac8', '#4fb8a0'];
 const TURLER = { yat: ['_index.json', 'yatırım fonu'], byf: ['_byf_index.json', 'BYF'], emk: ['_emk_index.json', 'emeklilik fonu'] };
@@ -237,8 +238,7 @@ function sonucCiz() {
     if (!p) { mesaj('Bu fonların ortak fiyat günleri hesap için yeterli değil.'); return false; }
     const k = kovaryans(p.R), sabit = F.filter((f, i) => !(k.S[i][i] > 0));
     if (sabit.length) { mesaj(`${sabit.map(etiket).join(', ')}: fiyatı son 1 yılda hiç değişmediği için hesap yapılamıyor.`); return false; }
-    const ust = F.length === 2 ? 0.8 : 0.5;     // 2 fonda %50 sınırı her zaman yarı yarıya sonuç verirdi
-    const w = yuvarla(sinirla(riskEsitligi(ledoitWolf(k)), ust), ust);
+    const w = yuvarla(sinirla(riskEsitligi(ledoitWolf(k)), EN_FAZLA_PAY), EN_FAZLA_PAY);
     const sira = F.map((f, i) => ({ ...f, pay: Math.round(w[i] * 100) })).sort((a, b) => b.pay - a.pay);
     $('op-bar').innerHTML = sira.map(f => `<span style="width:${f.pay}%;background:${f.renk}"></span>`).join('');
     $('op-liste').innerHTML = sira.map(f => `<div class="op-satir"><i style="background:${f.renk}"></i>
