@@ -3,10 +3,10 @@
 Model: Risk Eşitliği (equal risk contribution). Fonların son 1 yıllık günlük getirilerinden
 Ledoit-Wolf ile düzeltilmiş kovaryans bulunur; her fonun toplam riske katkısını eşitleyen paylar
 hesaplanır. Üst sınırı aşan pay sınıra çekilir, kalanı diğer fonlara orantılı dağıtılır.
-Geçmiş getiri paylara girmez. Yatırım fonu, BYF ve emeklilik fonu sepetleri birbirine karışmaz.
+Geçmiş getiri paylara girmez. Ekranda yalnızca seçilen fonların payları gösterilir. Yatırım fonu, BYF ve emeklilik fonu sepetleri birbirine karışmaz.
 
 Sayfa kendi verisini tarayıcıda fon kartı JSON'larından okur; burada hesap yapılmaz.
-Adres: optimizasyon.html?tur=yat|byf|emk&kodlar=TTE,TTA,BGP&sinir=50"""
+Adres: optimizasyon.html?tur=yat|byf|emk&kodlar=TTE,TTA,BGP"""
 
 from __future__ import annotations
 
@@ -16,27 +16,17 @@ SAYFA_STIL = ORTAK_STIL + """
 .ks-secim { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
 .op-tur { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
 .op-tur .ks-btn { font-size:14px; padding:9px 16px; }
-.op-tablo { width:100%; border-collapse:collapse; font-size:14px; }
-.op-tablo th, .op-tablo td { text-align:right; padding:9px 10px; border-bottom:1px solid #1c1e26; }
-.op-tablo th { color:var(--ink-dim); font-size:12.5px; font-weight:600; }
-.op-tablo th:first-child, .op-tablo td:first-child { text-align:left; }
-.op-tablo th.grup { text-align:center; color:var(--ink); border-bottom:0; padding-bottom:2px; }
-.op-tablo .yeni { background:rgba(63,182,171,.09); }
-.op-tablo td.yeni.pay { font-weight:800; font-size:15.5px; }
-.op-tablo td a { color:var(--ink); font-weight:700; text-decoration:none; }
-.op-tablo td a:hover { text-decoration:underline; }
-.op-tablo td small { display:block; color:var(--ink-dim); font-size:11.5px; margin-top:2px; }
-.op-bar { margin-bottom:12px; }
-.op-bar .b { font-size:12.5px; color:var(--ink-dim); margin-bottom:4px; }
-.op-bar .s { display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--panel); }
-.op-bar .s span { min-width:0; overflow:hidden; white-space:nowrap; text-align:center; font-size:11.5px; line-height:26px; font-weight:700; color:#12141a; }
-.op-cift { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:4px 26px; }
-.op-cift h3 { margin:0 0 8px; font-size:14px; color:var(--ink); }
-.op-not { margin:0; padding-left:18px; color:#e8c26a; font-size:13px; line-height:1.6; }
+.op-bar { display:flex; height:34px; border-radius:8px; overflow:hidden; background:var(--panel); margin:14px 0 8px; }
+.op-satir { display:flex; align-items:center; gap:12px; padding:13px 4px; border-bottom:1px solid #1c1e26; }
+.op-satir:last-child { border-bottom:0; }
+.op-satir i { flex:none; width:12px; height:12px; border-radius:4px; }
+.op-satir div { flex:1; min-width:0; }
+.op-satir a { color:var(--ink); font-size:16px; font-weight:700; text-decoration:none; }
+.op-satir a:hover { text-decoration:underline; }
+.op-satir small { display:block; color:var(--ink-dim); font-size:12px; line-height:1.4; margin-top:2px; }
+.op-satir b { font-size:25px; font-weight:800; }
 @media (max-width:760px) {
     .ks-secim { grid-template-columns:minmax(0,1fr); }
-    .op-tablo th, .op-tablo td { padding:8px 5px; }
-    .op-tablo { font-size:13px; }
 }
 """
 
@@ -44,7 +34,7 @@ SAYFA_GOVDE = """
 <div class="ks">
 <div class="card">
     <h2>Fonları seçin</h2>
-    <div class="alt">2 ile 5 arasında fon seçin. Her fon türü kendi içinde hesaplanır.</div>
+    <div class="alt">2 ile 5 arasında fon seçin, portföyünüzü hangi oranlarda dağıtabileceğinizi görün.</div>
     <div class="op-tur" id="op-tur">
         <button class="ks-btn" data-tur="yat">Yatırım Fonları</button>
         <button class="ks-btn" data-tur="byf">Borsa Yatırım Fonları (BYF)</button>
@@ -52,38 +42,17 @@ SAYFA_GOVDE = """
     </div>
     <div class="ks-secim" id="op-secim"></div>
     <div class="ks-mesaj" id="op-mesaj" role="status"></div>
-    <div class="ks-arac" id="op-sinir" style="margin:16px 0 0;">
-        <span class="et">Bir fonun en fazla payı:</span>
-        <button class="ks-btn" data-sinir="40">%40</button><button class="ks-btn" data-sinir="50">%50</button>
-        <button class="ks-btn" data-sinir="60">%60</button><button class="ks-btn" data-sinir="80">%80</button>
-        <button class="ks-btn" data-sinir="100">Sınır yok</button>
-    </div>
 </div>
 
-<div id="op-sonuc" hidden>
-    <div class="card"><h2>Dağılım</h2>
-        <div class="alt"><b>Pay:</b> paranın yüzde kaçı o fonda. <b>Risk:</b> portföydeki dalgalanmanın yüzde kaçı o fondan geliyor.</div>
-        <table class="op-tablo" id="op-dagilim"></table>
-        <ul class="op-not" id="op-not" style="margin-top:12px;" hidden></ul>
-    </div>
-
-    <div class="card"><h2>Para ve risk nerede?</h2>
-        <div class="alt">Alttaki çubukta renkler ne kadar eşitse risk o kadar dengeli dağılmıştır.</div>
-        <div class="op-cift" id="op-barlar"></div></div>
-
-    <div class="card"><h2>Bu dağılımlar son 1 yılda ne yapardı?</h2>
-        <div class="alt" id="op-donem"></div>
-        <table class="op-tablo" id="op-ozet"></table></div>
+<div class="card" id="op-sonuc" hidden>
+    <h2>Portföy dağılımı</h2>
+    <div class="op-bar" id="op-bar"></div>
+    <div id="op-liste"></div>
 </div>
 
 <div class="card ks-dip">
-    <b>Nasıl çalışır?</b><br>
-    • <b>Risk Eşitliği</b> modeli parayı değil riski eşit bölmeye çalışır. Dalgalı fon daha az, sakin fon daha çok pay alır.<br>
-    • Fonların birlikte hareket edip etmediğine de bakar: diğerlerinden farklı davranan fonun payı artabilir.<br>
-    • Fonların geçmişte ne kadar kazandırdığı payları <b>etkilemez</b>. Model en çok kazandıracak dağılımı aramaz, kötü bir fonu da ayıklamaz.<br>
-    • Hesap son 1 yılın günlük fiyatlarıyla yapılır, bu yüzden en az 1 yıllık geçmişi olan fonlar seçilebilir. Vergi ve işlem masrafı dahil değildir.<br>
-    • BYF'lerde borsa fiyatı, diğer fonlarda açıklanan pay fiyatı kullanılır.<br>
-    • Fonların dalgalanması ve birbirleriyle ilişkisi zamanla değişir. Geçmiş veriler geleceğin göstergesi değildir. <b>Bu sayfa yatırım tavsiyesi değildir.</b>
+    Oranlar, risk fonlar arasında dengeli dağılsın diye hesaplanır: son 1 yılda fiyatı çok dalgalanan fona daha az, sakin fona daha çok pay verilir.
+    Fonların ne kadar kazandırdığı dikkate alınmaz. Geçmiş veriler geleceğin göstergesi değildir. <b>Yatırım tavsiyesi değildir.</b>
 </div>
 </div>
 """
@@ -97,13 +66,11 @@ const RENK = ['#5b9bd5', '#f2b134', '#79c26a', '#e07ac8', '#4fb8a0'];
 const TURLER = { yat: ['_index.json', 'yatırım fonu'], byf: ['_byf_index.json', 'BYF'], emk: ['_emk_index.json', 'emeklilik fonu'] };
 const $ = id => document.getElementById(id);
 const kacir = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const sayi = (v, h) => v.toLocaleString('tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h });
-const yuzde = (v, h = 1) => { const m = sayi(Math.abs(v * 100), h); return (v < 0 && /[1-9]/.test(m) ? '-%' : '%') + m; };
 const tarih = iso => iso.split('-').reverse().join('.');
 
 const listeler = { yat: [], byf: [], emk: [] };
 const secimler = { yat: [], byf: [], emk: [] };      // her tür kendi sepetini korur
-let tur = 'yat', sinirSecimi = null;                 // null: fon sayısına göre kendiliğinden
+let tur = 'yat';
 const secili = () => secimler[tur];
 const etiket = s => s.bist || s.kod;
 
@@ -189,17 +156,6 @@ function yuvarla(w, ust) {
     }
     return y.map(x => x / 100);
 }
-function olc(w, R, S) {                // sepet yıl başında bu paylarla alınıp tutulsaydı
-    const m = carp(S, w), v = w.reduce((t, x, i) => t + x * m[i], 0);
-    const deger = w.slice();
-    let tepe = 1, dusus = 0, top = 1;
-    for (let k = 0; k < R[0].length; k++) {
-        top = 0;
-        for (let i = 0; i < w.length; i++) { deger[i] *= 1 + R[i][k]; top += deger[i]; }
-        tepe = Math.max(tepe, top); dusus = Math.min(dusus, top / tepe - 1);
-    }
-    return { w, risk: w.map((x, i) => v > 0 ? x * m[i] / v : 1 / w.length), oynaklik: Math.sqrt(v * 252), dusus, getiri: top - 1 };
-}
 
 /* ---------- fon seçimi ---------- */
 const sade = s => (s || '').toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, c => ({ 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i' }[c]));
@@ -276,74 +232,34 @@ function aramaKur(girdi, kutu) {
 }
 
 /* ---------- sonuç ---------- */
-// Sınır fon sayısıyla uyuşmalı: 2 fonda %50 her zaman yarı yarıya sonuç verir
-const sinirUygun = (s, n) => s * n > 100;
-function sinir() {
-    const n = Math.max(2, secili().length);
-    return sinirSecimi && sinirUygun(sinirSecimi, n) ? sinirSecimi : n === 2 ? 80 : 50;
-}
 function sonucCiz() {
     const F = secili(), p = pencere(F);
     if (!p) { mesaj('Bu fonların ortak fiyat günleri hesap için yeterli değil.'); return false; }
     const k = kovaryans(p.R), sabit = F.filter((f, i) => !(k.S[i][i] > 0));
     if (sabit.length) { mesaj(`${sabit.map(etiket).join(', ')}: fiyatı son 1 yılda hiç değişmediği için hesap yapılamıyor.`); return false; }
-    const ust = sinir() / 100, model = riskEsitligi(ledoitWolf(k));
-    const esit = olc(F.map(() => 1 / F.length), p.R, k.S), yeni = olc(yuvarla(sinirla(model, ust), ust), p.R, k.S);
-
-    const oynak = i => Math.sqrt(k.S[i][i] * 252), tam = v => yuzde(v, 0);
-    const sira = F.map((f, i) => i).sort((a, b) => yeni.w[b] - yeni.w[a]);
-    $('op-dagilim').innerHTML = `<tr><th></th><th class="grup" colspan="2">Eşit dağılım</th><th class="grup yeni" colspan="2">Risk Eşitliği</th></tr>
-        <tr><th>Fon</th><th>Pay</th><th>Risk</th><th class="yeni">Pay</th><th class="yeni">Risk</th></tr>` + sira.map(i =>
-        `<tr><td><span class="ks-nokta" style="background:${F[i].renk}"></span><a href="fon-karti.html?kod=${F[i].kod}">${kacir(etiket(F[i]))}</a><small>Dalgalanma ${yuzde(oynak(i))}</small></td>
-        <td>${tam(esit.w[i])}</td><td>${tam(esit.risk[i])}</td><td class="yeni pay">${tam(yeni.w[i])}</td><td class="yeni">${tam(yeni.risk[i])}</td></tr>`).join('');
-
-    const cubuk = (ad, d) => `<div class="op-bar"><div class="b">${ad}</div><div class="s">${sira.map(i => {
-        const v = Math.max(0, d[i]);
-        return `<span style="width:${v * 100}%;background:${F[i].renk}" title="${kacir(etiket(F[i]))}: ${tam(d[i])}">${v >= 0.14 ? kacir(etiket(F[i])) : ''}</span>`; }).join('')}</div></div>`;
-    $('op-barlar').innerHTML = `<div><h3>Eşit dağılım</h3>${cubuk('Para', esit.w)}${cubuk('Risk', esit.risk)}</div><div><h3>Risk Eşitliği</h3>${cubuk('Para', yeni.w)}${cubuk('Risk', yeni.risk)}</div>`;
-
-    $('op-donem').textContent = `${tarih(p.bas)} – ${tarih(p.son)}. Paylar da aynı dönemin verisiyle hesaplandığı için bu sonuçlar geleceğe dair bir tahmin değildir.`;
-    $('op-ozet').innerHTML = '<tr><th></th><th>Eşit dağılım</th><th class="yeni">Risk Eşitliği</th></tr>' + [
-        ['Dalgalanma (yıllık)', 'düşük olması daha sakin', 'oynaklik'], ['En büyük düşüş', 'tepeden dibe kayıp', 'dusus'], ['Getiri', 'son 1 yıl', 'getiri'],
-    ].map(([ad, not, a]) => `<tr><td>${ad}<small>${not}</small></td><td>${yuzde(esit[a])}</td><td class="yeni">${yuzde(yeni[a])}</td></tr>`).join('');
-
-    const not = [], enOynak = Math.max(...F.map((f, i) => oynak(i)));
-    const sakin = F.map((f, i) => i).filter(i => oynak(i) < 0.05 && oynak(i) < enOynak / 3), sakinPay = sakin.reduce((t, i) => t + yeni.w[i], 0);
-    if (sakin.length && sakin.length < F.length && sakinPay >= 0.5)
-        not.push(`Paranın ${tam(sakinPay)} kadarı ${sakin.map(i => kacir(etiket(F[i]))).join(' ve ')} fonuna gitti, çünkü fiyatı diğerlerine göre çok az dalgalanıyor. Bu, riski düşürür ama yükselen piyasada geride kalmaya yol açabilir.`);
-    const sinirda = F.filter((f, i) => model[i] > ust + 1e-9);
-    if (sinirda.length) not.push(`${sinirda.map(f => kacir(etiket(f))).join(' ve ')} ${tam(ust)} sınırına takıldı.`);
-    const neden = [sinirda.length && 'pay sınırı', sakin.length && 'modelin çok sakin fonlara temkinli pay vermesi'].filter(Boolean);
-    if (neden.length && Math.max(...yeni.risk) - Math.min(...yeni.risk) > 0.1)
-        not.push(`Risk payları tam eşit çıkmadı. Nedeni: ${neden.join(' ve ')}.`);
-    if (new Set(F.map(f => f.cesit)).size > 1)
-        not.push('Seçtiğiniz emeklilik fonlarının çeşidi farklı (gönüllü, OKS, devlet katkısı). Bunlar aynı sözleşmede birlikte tutulamayabilir.');
-    $('op-not').hidden = !not.length;
-    $('op-not').innerHTML = not.map(t => `<li>${t}</li>`).join('');
+    const ust = F.length === 2 ? 0.8 : 0.5;     // 2 fonda %50 sınırı her zaman yarı yarıya sonuç verirdi
+    const w = yuvarla(sinirla(riskEsitligi(ledoitWolf(k)), ust), ust);
+    const sira = F.map((f, i) => ({ ...f, pay: Math.round(w[i] * 100) })).sort((a, b) => b.pay - a.pay);
+    $('op-bar').innerHTML = sira.map(f => `<span style="width:${f.pay}%;background:${f.renk}"></span>`).join('');
+    $('op-liste').innerHTML = sira.map(f => `<div class="op-satir"><i style="background:${f.renk}"></i>
+        <div><a href="fon-karti.html?kod=${f.kod}">${kacir(etiket(f))}</a><small>${kacir(f.ad)}</small></div><b>%${f.pay}</b></div>`).join('');
     return true;
 }
 function yenile(uyari) {
-    const F = secili(), n = Math.max(2, F.length), s = sinir();
+    const F = secili();
     const q = new URLSearchParams({ tur });
     if (F.length) q.set('kodlar', F.map(f => f.kod).join(','));
-    if (sinirSecimi) q.set('sinir', sinirSecimi);
     history.replaceState(null, '', '?' + q.toString().replace(/%2C/g, ','));
     document.querySelectorAll('#op-tur button').forEach(b => b.classList.toggle('active', b.dataset.tur === tur));
-    document.querySelectorAll('#op-sinir button').forEach(b => {
-        b.classList.toggle('active', +b.dataset.sinir === s);
-        b.hidden = !sinirUygun(+b.dataset.sinir, n);
-    });
     secimCiz();
     mesaj(uyari || (F.length === 1 ? 'Hesap için en az bir fon daha ekleyin.' : ''));
     $('op-sonuc').hidden = F.length < 2 || !sonucCiz();
 }
 
 document.querySelectorAll('#op-tur button').forEach(b => b.onclick = () => { tur = b.dataset.tur; yenile(); });
-document.querySelectorAll('#op-sinir button').forEach(b => b.onclick = () => { sinirSecimi = +b.dataset.sinir; yenile(); });
 
 const adres = new URLSearchParams(location.search);
 if (TURLER[adres.get('tur')]) tur = adres.get('tur');
-if ([40, 50, 60, 80, 100].includes(+adres.get('sinir'))) sinirSecimi = +adres.get('sinir');
 Promise.all(Object.keys(TURLER).map(t => fetch(VERI + TURLER[t][0]).then(r => r.ok ? r.json() : []).catch(() => []).then(d => {
     listeler[t] = d.map(f => {
         const bist = (f.bist || '').toUpperCase();
