@@ -262,6 +262,13 @@
   .radar-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
   /* not: radar ızgara/eksen çizgi renkleri JS'de #5b6070 olarak ayarlandı (item 11 — daha açık ton) */
 
+  .skor-tablo{width:100%;border-collapse:collapse;font-size:13px;}
+  .skor-tablo th{color:var(--ink-dim);font-size:11px;font-weight:600;text-align:right;padding:6px 8px;}
+  .skor-tablo td{padding:9px 8px;border-top:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;}
+  .skor-tablo th:first-child,.skor-tablo td:first-child{text-align:left;white-space:normal;}
+  .skor-tablo .acik{display:block;color:var(--ink-dim);font-size:11.5px;line-height:1.4;margin-top:2px;}
+  .skor-notu{color:var(--ink-dim);font-size:12px;line-height:1.6;margin:14px 0 0;}
+
   .note{font-size:11.5px;color:var(--ink-dim);padding:2px 6px;}
 </style>
 </head>
@@ -277,7 +284,7 @@
     <div class="score-badge" id="score-badge">
       <div class="code" id="hdr-code">PBR</div>
       <div class="score-box" id="hdr-score-box">
-        <div class="label">Kategori Skoru</div>
+        <div class="label" id="hdr-score-lbl">Kategori Skoru</div>
         <div class="val" id="hdr-score">—</div>
       </div>
     </div>
@@ -438,13 +445,14 @@
       <h2>Fonlarca Skoru Detayları</h2>
       <div class="sub" id="score-sub">—</div>
 
-      <div class="score-grid">
+      <div id="skor-yeni" hidden style="font-size:14px;line-height:1.6;"></div>
+      <div class="score-grid" id="score-grid">
         <div class="gauge-col">
           <div class="gauge-wrap">
             <canvas id="score-gauge"></canvas>
             <div class="gauge-center">
               <div class="num" id="gauge-num">—</div>
-              <div class="lbl">Kategori Skoru</div>
+              <div class="lbl" id="gauge-lbl">Kategori Skoru</div>
             </div>
           </div>
           <div class="rank-ribbon">
@@ -461,6 +469,12 @@
             <span><span class="dot" style="background:#e05a5a;"></span>Zayıf (&lt;50)</span>
           </div>
         </div>
+      </div>
+
+      <div class="card" id="skor-detay-card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Skor Nasıl Oluştu?</h3>
+        <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
+        <p class="skor-notu" id="skor-bilgi"></p>
       </div>
 
       <div class="card" id="score-history-card" style="display:none; margin-top:20px;">
@@ -490,7 +504,15 @@ let BYF_INDEX = [], EMK_INDEX = [];
 
 const PERIOD_LABELS = {"1H":"Haftalık","1A":"Aylık","3A":"3 Aylık","6A":"6 Aylık","YB":"Yılbaşından İtibaren","1Y":"1 Yıllık","3Y":"3 Yıllık","5Y":"5 Yıllık"};
 const PERIOD_MONTHS = {"1H":1,"1A":1,"3A":3,"6A":6,"YB":8,"1Y":12,"3Y":36,"5Y":60};
-const SUBSCORE_LABELS = {Momentum:"MOMENTUM", Getiri:"GETİRİ", "ParaAkışı":"PARA AKIŞI", Sharpe:"SHARPE", StdDev:"STD SAPMA"};
+// Fonlarca Skoru ölçütleri (hesap: scripts/puanlama.py). [radar etiketi, ad, açıklama]
+const SKOR_OLCUT = {
+  RiskGetiri1Y: ["RİSKE GÖRE GETİRİ 1Y", "Riske göre getiri (1 yıl)", "TLREF faizine göre yıllık getiri; kötü aylar daha ağır sayılır"],
+  RiskGetiri3Y: ["RİSKE GÖRE GETİRİ 3Y", "Riske göre getiri (3 yıl)", "Aynı hesap, son 36 ay"],
+  Istikrar: ["İSTİKRAR", "İstikrar", "Son 3 yılda grubunun ortasındaki fonu geçtiği ayların oranı"],
+  Getiri6A: ["6 AY GETİRİ", "Son 6 ay getirisi", ""],
+  Dusus: ["DÜŞÜŞE DAYANIM", "En büyük düşüş", "Son 1 yılda zirveden dibe en büyük kayıp"],
+  Ucret: ["ÜCRET", "Yıllık ücret", "Düşük ücret yüksek puan alır"],
+};
 
 /* ---------- format yardımcıları ---------- */
 function trNum(v, decimals=2){
@@ -602,8 +624,10 @@ function renderCard(data, benchmarks, index){
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
-  else if (isEmk) emkDuzeni(data);
-  else renderScore(data.fonlarca_skoru || {}, data.skor_gecmisi || []);
+  else {
+    if (isEmk) emkDuzeni(data);
+    renderScore(data.fonlarca_skoru, data.skor_gecmisi || [], isEmk);
+  }
   wireTabs(data);
   wirePageTabs();
 }
@@ -621,9 +645,8 @@ function byfDuzeni(d){
     'Veriler TEFAS\'tan alınmaktadır.';
 }
 
-/* ---------- emeklilik fonu kartı: skor yok, yatırımcı sayısı var ---------- */
+/* ---------- emeklilik fonu kartı ---------- */
 function emkDuzeni(d){
-  document.getElementById('tab-skor').style.display = 'none';
   document.getElementById('page-note').textContent =
     'Getiriler fonun pay fiyatından hesaplanır; devlet katkısı ve emeklilik şirketinin sözleşme kesintileri dahil değildir. ' +
     'BEFAS (Bireysel Emeklilik Fon Alım Satım Platformu): burada işlem gören fonları başka emeklilik şirketlerinin müşterileri de alabilir. ' +
@@ -697,15 +720,20 @@ document.getElementById('fav-toggle-btn').addEventListener('click', () => {
   renderFavToggle();
 });
 
+function baslikSkoru(d){
+  const s = d.fonlarca_skoru || {}, kutu = document.getElementById('hdr-score');
+  kutu.textContent = s.kategori_skoru != null ? trNum(s.kategori_skoru, 1) : s.durum === 'yeni' ? 'Yeni fon' : '—';
+  if (s.durum === 'yeni'){ kutu.style.fontSize = '13px'; kutu.title = '12 aylık geçmişi dolmadığı için henüz puanlanmıyor'; }
+  document.getElementById('score-badge').style.background = tierColor(s.kategori_skoru);
+}
+
 function renderHeader(d){
   document.getElementById('hdr-code').textContent = d.fon_kodu || FUND_CODE;
   document.getElementById('hdr-name').textContent = d.fon_adi || "—";
   document.title = `${d.fon_kodu || FUND_CODE} — ${d.fon_adi || ''} | Fon Kartı`;
   if (d.tur === 'BYF'){ renderByfHeader(d); return; }
   if (d.tur === 'EMK'){ renderEmkHeader(d); return; }
-  const score = d.fonlarca_skoru ? d.fonlarca_skoru.kategori_skoru : null;
-  document.getElementById('hdr-score').textContent = score!=null ? trNum(score, 1) : "—";
-  document.getElementById('score-badge').style.background = tierColor(score);
+  baslikSkoru(d);
 
   document.getElementById('stat-toplam').textContent = trBigMoney(d.toplam_fon_degeri);
   document.getElementById('stat-yatirimci').textContent = trInt(d.yatirimci_sayisi);
@@ -783,8 +811,8 @@ const statKutu = (icon, num, lbl, id = '', iconId = '') =>
   `<div class="stat"><span class="icon"${iconId && ` id="${iconId}"`}>${icon}</span><div><div class="num"${id && ` id="${id}"`} title="${num}">${num}</div><div class="lbl">${lbl}</div></div></div>`;
 
 function renderEmkHeader(d){
-  // Skor kutusunun yerinde Fon Çeşidi
-  document.getElementById('hdr-score-box').innerHTML = `<div class="tefas-kod">Emeklilik<br><b>${d.fon_cesidi}</b></div>`;
+  document.getElementById('hdr-score-lbl').textContent = 'Grup Skoru';
+  baslikSkoru(d);
   const befas = d.befas_acik === true ? ['🟢', 'İşlem görüyor'] : d.befas_acik === false ? ['🔴', 'İşlem görmüyor'] : ['⚪', '—'];
   document.getElementById('stat-strip').innerHTML = [
     statKutu('💰', trBigMoney(d.toplam_fon_degeri), 'Toplam Fon Değeri'),
@@ -1494,13 +1522,37 @@ function renderCashflowList(values, labels){
 }
 
 /* ---------- fonlarca skoru: gauge + radar ---------- */
-function renderScore(skor, skorGecmisi){
-  document.getElementById('score-sub').textContent = `${FUND_CODE} — ${document.getElementById('hdr-name').textContent}`;
+function renderScore(skor, skorGecmisi, isEmk){
+  const el = id => document.getElementById(id);
+  skor = skor || {};
+  el('score-sub').textContent = `${FUND_CODE} — ${el('hdr-name').textContent}`;
   const score = skor.kategori_skoru;
-  document.getElementById('gauge-num').textContent = score!=null ? trNum(score,1) : "—";
-  document.getElementById('rank-txt').innerHTML = skor.kategori_sirasi!=null
-    ? `Kategorisinde<br><b>${skor.kategori_sirasi}. sırada</b>`
-    : "Sıralama bilgisi yok";
+  if (isEmk) el('gauge-lbl').textContent = 'Grup Skoru';
+  if (score == null){
+    el('score-grid').style.display = 'none';
+    el('skor-detay-card').style.display = 'none';
+    el('score-history-card').style.display = 'none';
+    el('skor-yeni').hidden = false;
+    el('skor-yeni').textContent = skor.durum === 'yeni'
+      ? 'Bu fonun 12 aylık geçmişi henüz dolmadı. Kısa bir dönem yanıltıcı olabileceği için Fonlarca Skoru, fon 12 ayını doldurunca hesaplanacak.'
+      : isEmk ? 'Bu fon için yeterli sayıda benzer fon (en az 6) olmadığından Fonlarca Skoru hesaplanmıyor.'
+      : 'Bu fon için Fonlarca Skoru hesaplanmıyor. Yalnızca TEFAS\'ta alım satıma açık fonlar puanlanır.';
+    return;
+  }
+  el('gauge-num').textContent = trNum(score, 1);
+  el('rank-txt').innerHTML = `${isEmk ? 'Grubunda' : 'Kategorisinde'} ${skor.kategori_fon_sayisi} fon içinde<br><b>${skor.kategori_sirasi}. sırada</b>`;
+
+  const olcutler = Object.keys(SKOR_OLCUT), yuzde = v => v == null ? '—' : (v < 0 ? '-' : '') + '%' + trNum(Math.abs(v), 2);
+  el('skor-detay').innerHTML = '<tr><th>Ölçüt</th><th>Fonun değeri</th><th>Puan</th><th>Ağırlık</th></tr>' + olcutler.map(k => {
+    const p = skor.alt_skorlar[k];
+    return `<tr><td>${SKOR_OLCUT[k][1]}<span class="acik">${SKOR_OLCUT[k][2]}</span></td><td>${yuzde(skor.degerler[k])}</td>` +
+      `<td style="color:${tierColor(p)};font-weight:700;">${p == null ? '—' : trNum(p, 1)}</td><td>%${skor.agirliklar[k]}</td></tr>`;
+  }).join('');
+  const eksik = olcutler.some(k => skor.alt_skorlar[k] == null);
+  el('skor-bilgi').innerHTML = `Puan, fonun ${isEmk ? `<b>${skor.grup}</b> grubundaki` : 'kendi kategorisindeki'} fonlar arasındaki yerini gösterir (100 = en iyi).` +
+    (eksik ? ' “—” olan ölçütün verisi henüz yok; ağırlığı diğerlerine dağıtılır.' : '') +
+    `<br>Puana girmeyen bilgiler (son 1 yıl): oynaklık ${yuzde(skor.bilgi.Oynaklik)}, Sharpe oranı ${trNum(skor.bilgi.Sharpe)}.` +
+    '<br>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.';
 
   new Chart(document.getElementById('score-gauge'), {
     type:'doughnut',
@@ -1509,11 +1561,11 @@ function renderScore(skor, skorGecmisi){
   });
 
   const alt = skor.alt_skorlar || {};
-  const keys = Object.keys(SUBSCORE_LABELS).filter(k => k in alt);
+  const keys = olcutler.filter(k => alt[k] != null);
   new Chart(document.getElementById('score-radar'), {
     type:'radar',
     data:{
-      labels: keys.map(k=>SUBSCORE_LABELS[k]),
+      labels: keys.map(k=>SKOR_OLCUT[k][0]),
       datasets:[{
         data: keys.map(k=>alt[k]),
         backgroundColor:'rgba(63,182,171,0.22)', borderColor:'#3fb6ab', borderWidth:2,
@@ -1530,7 +1582,7 @@ function renderScore(skor, skorGecmisi){
 
   // Skor Geçmişi — TEFAS'a kapalı fonlarda (puanlanmadıkları için) hiç veri
   // gelmez; bu durumda kartı hiç göstermiyoruz ("hata var" izlenimi vermesin).
-  const historyCard = document.getElementById('score-history-card');
+  const historyCard = el('score-history-card');
   if (!skorGecmisi || !skorGecmisi.length){
     historyCard.style.display = 'none';
     return;

@@ -1,6 +1,6 @@
-import pandas as pd
-import numpy as np
+import json
 import os
+import pandas as pd
 import traceback
 
 # ============================================================
@@ -281,17 +281,6 @@ DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
 BENCHMARK_PATH = "benchmarklar.parquet"
 
-WEIGHTS = {
-    'Skor_Momentum': 0.35,
-    'Skor_Getiri': 0.25,
-    'Skor_ParaAkışı': 0.15,
-    'Skor_Sharpe': 0.15,
-    'Skor_StdDev': 0.10,
-}
-RETURN_SUBWEIGHTS = {'Getiri_3A_%': 0.20, 'Getiri_6A_%': 0.35, 'Getiri_1Y_%': 0.45}
-LABEL_MAP = {'Skor_Momentum': 'Momentum', 'Skor_Getiri': 'Getiri',
-             'Skor_ParaAkışı': 'ParaAkışı', 'Skor_Sharpe': 'Sharpe', 'Skor_StdDev': 'StdDev'}
-
 NAV_PAGES = [
     ('index.html', 'Hareketler'),
     ('piyasa-gorunumu.html', '📊 Piyasa Görünümü'),
@@ -374,6 +363,15 @@ table.mini td a:hover { color: #6fd8cd; text-decoration-color: #6fd8cd; }
 footer { text-align: center; color: var(--ink-dim); font-size: 12px; margin-top: 24px; }
 .pos { color: var(--green); font-weight: 600; }
 .neg { color: var(--red); font-weight: 600; }
+"""
+
+
+# Yatırım / BYF / Emeklilik seçim düğmeleri (Hareketler ve Kategori Özeti)
+TUR_SECIM_STYLE = """
+.tur-secim { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
+.tur-secim button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+.tur-secim button + button { border-left:1px solid var(--line); }
+.tur-secim button.aktif { background:var(--blue); color:#fff; }
 """
 
 
@@ -538,19 +536,6 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 # Puanlama hesapları
 # ------------------------------------------------------------------
 
-def pct_rank_within(df, col, ascending=True):
-    """Alt Kategori içinde percentile (0-100) hesaplar."""
-    out = pd.Series(np.nan, index=df.index)
-    for _, idx in df.groupby('Alt Kategori').groups.items():
-        sub = df.loc[idx, col]
-        valid = sub.dropna()
-        if len(valid) < 2:
-            out.loc[valid.index] = 50.0
-            continue
-        out.loc[valid.index] = valid.rank(pct=True, ascending=ascending) * 100
-    return out
-
-
 def tlref_yillik_oran(bench_df, anchor):
     """TLREF endeksinin, anchor tarihine kadarki son 1 yıllık getirisini (risksiz
     oran, kesir olarak; örn. 0.42 = %42) döndürür. Bu, o gün itibarıyla TLREF'te
@@ -573,135 +558,56 @@ def tlref_yillik_oran(bench_df, anchor):
     return son_deger / onceki_deger - 1
 
 
-def build_fund_metrics(df, bench_df=None):
-    anchor = df['Tarih'].max()
-    # Sharpe risksiz oranı: TLREF endeksinin anchor'a kadarki son 1 yıllık getirisi.
-    # bench_df verilmezse (veya TLREF verisi yoksa) yedek sabit kullanılır.
-    risk_free = tlref_yillik_oran(bench_df, anchor)
-    records = []
-
-    for fon_kodu, g in df.groupby('Fon Kodu'):
-        g = g.sort_values('Tarih')
-        latest = g.iloc[-1]
-        first_date = g['Tarih'].iloc[0]
-        history_days = (anchor - first_date).days
-
-        rec = {
-            'Fon Kodu': fon_kodu,
-            'Son Tarih': latest['Tarih'],
-            'Veri Geçmişi (gün)': history_days,
-            'Fon Toplam Değer': latest['Fon Toplam Değer'],
-            'Kişi Sayısı': latest['Kişi Sayısı'],
-        }
-
-        # Momentum + Para Akışı (1 ay)
-        cutoff = anchor - pd.Timedelta(days=30)
-        past = g[g['Tarih'] <= cutoff]
-        if not past.empty and past.iloc[-1]['Fiyat'] > 0:
-            past_row = past.iloc[-1]
-            rec['Getiri_1A_%'] = (latest['Fiyat'] / past_row['Fiyat'] - 1) * 100
-            units_start = past_row['Tedavüldeki Pay Sayısı']
-            units_end = latest['Tedavüldeki Pay Sayısı']
-            if pd.notna(units_start) and units_start != 0:
-                rec['Net_Akış_TL'] = (units_end - units_start) * latest['Fiyat']
-        else:
-            rec['Getiri_1A_%'] = np.nan
-
-        # Getiri dönemleri
-        for label, days in [('3A', 90), ('6A', 180), ('1Y', 365)]:
-            cutoff = anchor - pd.Timedelta(days=days)
-            past = g[g['Tarih'] <= cutoff]
-            if not past.empty and past.iloc[-1]['Fiyat'] > 0 and history_days >= days - 15:
-                rec[f'Getiri_{label}_%'] = (latest['Fiyat'] / past.iloc[-1]['Fiyat'] - 1) * 100
-            else:
-                rec[f'Getiri_{label}_%'] = np.nan
-
-        # Sharpe & StdDev (son 1 yıl)
-        if history_days >= 300:
-            window = g[g['Tarih'] >= (anchor - pd.Timedelta(days=365))].copy()
-            window['gunluk_getiri'] = window['Fiyat'].pct_change()
-            daily_rets = window['gunluk_getiri'].dropna()
-            if len(daily_rets) >= 100:
-                ann_return = (1 + daily_rets.mean()) ** 252 - 1
-                ann_vol = daily_rets.std() * np.sqrt(252)
-                rec['StdDev_1Y_%'] = ann_vol * 100
-                rec['Sharpe_1Y'] = (ann_return - risk_free) / ann_vol if ann_vol > 0 else np.nan
-
-        records.append(rec)
-
-    return pd.DataFrame(records), anchor
-
-
-def compute_scores(res):
-    kat_toplam = res.groupby('Alt Kategori')['Net_Akış_TL'].apply(lambda x: x.abs().sum())
-    res['Kategori_Toplam_Akış_Hareketi_TL'] = res['Alt Kategori'].map(kat_toplam)
-    res['Fon_Payı_%'] = np.where(
-        res['Kategori_Toplam_Akış_Hareketi_TL'] > 0,
-        res['Net_Akış_TL'] / res['Kategori_Toplam_Akış_Hareketi_TL'] * 100,
-        0.0,
-    )
-
-    res['Skor_Momentum'] = pct_rank_within(res, 'Getiri_1A_%', ascending=True)
-    res['Skor_ParaAkışı'] = pct_rank_within(res, 'Fon_Payı_%', ascending=True)
-    res['Skor_Sharpe'] = pct_rank_within(res, 'Sharpe_1Y', ascending=True)
-    res['Skor_StdDev'] = pct_rank_within(res, 'StdDev_1Y_%', ascending=False)
-
-    period_pct = {c: pct_rank_within(res, c, ascending=True) for c in RETURN_SUBWEIGHTS}
-    return_scores = []
-    for i in res.index:
-        available = {c: period_pct[c].loc[i] for c in RETURN_SUBWEIGHTS if not pd.isna(period_pct[c].loc[i])}
-        if not available:
-            return_scores.append(np.nan)
-            continue
-        total_w = sum(RETURN_SUBWEIGHTS[c] for c in available)
-        weighted_avg = sum(RETURN_SUBWEIGHTS[c] / total_w * v for c, v in available.items())
-        penalty = (np.std(list(available.values())) * 0.15) if len(available) >= 2 else 0.0
-        return_scores.append(np.clip(weighted_avg - penalty, 0, 100))
-    res['Skor_Getiri'] = return_scores
-
-    final_scores, components_used = [], []
-    for i in res.index:
-        available = {c: res.loc[i, c] for c in WEIGHTS if not pd.isna(res.loc[i, c])}
-        if 'Skor_Momentum' not in available:
-            final_scores.append(np.nan)
-            components_used.append("Yetersiz veri")
-            continue
-        total_w = sum(WEIGHTS[c] for c in available)
-        score = sum(WEIGHTS[c] / total_w * v for c, v in available.items())
-        final_scores.append(round(score, 2))
-        components_used.append("+".join(LABEL_MAP[c] for c in available))
-
-    res['TEFAS_Skoru'] = final_scores
-    res['Kullanılan_Bileşenler'] = components_used
-    res['Kategori_Sırası'] = res.groupby('Alt Kategori')['TEFAS_Skoru'].rank(ascending=False, method='min')
-    return res
-
-
 # ------------------------------------------------------------------
 # Sayfa 2: Kategori Özeti
 # ------------------------------------------------------------------
 
-def write_category_summary(res, anchor):
-    plot_df = res[res['TEFAS_Skoru'].notna()]
-    sections = []
-    kategori_listesi = []
-    for kat, g in plot_df.groupby('Alt Kategori', sort=True):
-        if len(g) < 3:
-            continue
-        kategori_listesi.append(kat)
-        g_sorted = g.sort_values('TEFAS_Skoru', ascending=False)
-        top5 = g_sorted.head(5)
-        bottom5 = g_sorted.tail(5).sort_values('TEFAS_Skoru')
+def puanli_fonlar():
+    """Kategori Özeti için iki liste: [(tür, tablo)]; tablo = puanla() çıktısı + Fon Adı.
+    Emeklilik verisi okunamazsa yalnızca yatırım fonları döner."""
+    import puanlama
+    from export_emk_kartlari import kisa_ad as emk_kisa_ad
 
-        def rows(sub, cls):
-            out = ""
-            for _, r in sub.iterrows():
-                out += (f"<tr><td>{fonlarca_link(r['Fon Kodu'])}</td><td>{kisalt_unvan(r['Fon Adı'])}</td>"
-                        f"<td><span class='score-badge {cls}'>{r['TEFAS_Skoru']:.1f}</span></td></tr>")
-            return out
+    veri, grup, ucret = puanlama.yatirim_girdileri(acik_kodlar=load_acik_fon_kodlari())
+    yat = puanlama.puanla(veri, grup, ucret)
+    adlar = pd.read_excel(MAPPING_PATH).drop_duplicates('Fon Kodu').set_index('Fon Kodu')['Fon Adı']
+    yat['Fon Adı'] = [kisalt_unvan(x) for x in
+                      pd.Series(load_fon_adlari() or {}, dtype=object).reindex(yat.index)
+                      .combine_first(adlar.reindex(yat.index))]
+    print(f"[skor] Yatırım fonları: {yat['Durum'].value_counts().to_dict()}")
+    sonuc = [('yat', yat)]
+    try:
+        veri, grup, ucret = puanlama.emeklilik_girdileri()
+        emk = puanlama.puanla(veri, grup, ucret)
+        ad = pd.read_parquet("emk_bilgileri.parquet").drop_duplicates('Fon Kodu').set_index('Fon Kodu')['Fon Adı']
+        emk['Fon Adı'] = [emk_kisa_ad(x) for x in ad.reindex(emk.index)]
+        print(f"[skor] Emeklilik fonları: {emk['Durum'].value_counts().to_dict()}")
+        sonuc.append(('emk', emk))
+    except Exception as e:
+        traceback.print_exc()
+        print(f"::warning title=Emeklilik fonları puanlanamadı::{str(e)[:300]}")
+    return sonuc
 
-        sections.append(f"""
-<div class="card kat-card" data-kategori="{kat}">
+
+def write_category_summary(listeler, anchor):
+    sections, secenekler = [], {}
+    for tur, res in listeler:
+        secenekler[tur] = []
+        for kat, g in res[res['TEFAS_Skoru'].notna()].groupby('Grup', sort=True):
+            if len(g) < 3:
+                continue
+            secenekler[tur].append(kat)
+            g_sorted = g.sort_values('TEFAS_Skoru', ascending=False)
+            top5 = g_sorted.head(5)
+            bottom5 = g_sorted.tail(5).sort_values('TEFAS_Skoru')
+
+            def rows(sub, cls):
+                return "".join(f"<tr><td>{fonlarca_link(kod)}</td><td>{r['Fon Adı']}</td>"
+                               f"<td><span class='score-badge {cls}'>{r['TEFAS_Skoru']:.1f}</span></td></tr>"
+                               for kod, r in sub.iterrows())
+
+            sections.append(f"""
+<div class="card kat-card" data-tur="{tur}" data-kategori="{kat}"{' style="display:none;"' if tur != 'yat' else ''}>
     <h2>{kat} <span class="kat-count">({len(g)} fon)</span></h2>
     <div class="kat-cols">
         <div>
@@ -715,23 +621,48 @@ def write_category_summary(res, anchor):
     </div>
 </div>""")
 
-    kategori_secenekleri = "".join(f'<option value="{k}">{k}</option>' for k in kategori_listesi)
-    filtre_kutusu = f"""
+    tur_secim = "" if len(listeler) < 2 else """
+<div class="tur-secim" id="tur-secim">
+    <button data-tur="yat" class="aktif">Yatırım Fonları</button>
+    <button data-tur="emk">Emeklilik Fonları</button>
+</div>"""
+    filtre_kutusu = tur_secim + """
 <div class="card">
     <label for="kategori-filter" style="color:var(--ink-dim); font-size:13px; margin-right:8px;">Kategori:</label>
-    <select id="kategori-filter" style="background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; min-width:220px;">
-        <option value="">Tümü</option>
-        {kategori_secenekleri}
-    </select>
+    <select id="kategori-filter" style="background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; min-width:220px; max-width:100%;"></select>
 </div>
+<details class="card" style="color:var(--ink-dim); font-size:13px; line-height:1.6;">
+    <summary style="cursor:pointer; color:var(--ink);">Fonlarca Skoru nasıl hesaplanıyor?</summary>
+    <p>Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; 100'e yakın skor, grubunun en iyileri arasında olduğunu gösterir.
+    Ağırlıklar: riske göre düzeltilmiş getiri %45 (1 yıl %35, 3 yıl %10), istikrar %20, son 6 ay getirisi %20, en büyük düşüş %10, ücret %5.</p>
+    <p>12 aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur.</p>
+    <p>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.</p>
+</details>
 <script>
-document.getElementById('kategori-filter').addEventListener('change', function(){{
-    const secili = this.value;
-    document.querySelectorAll('.kat-card').forEach(function(kart){{
-        kart.style.display = (!secili || kart.dataset.kategori === secili) ? '' : 'none';
-    }});
-}});
-</script>"""
+const KATEGORILER = __KATEGORILER__;
+let ozetTur = 'yat';
+const katSec = document.getElementById('kategori-filter');
+function ozetGoster() {
+    document.querySelectorAll('.kat-card').forEach(k => {
+        k.style.display = (k.dataset.tur === ozetTur && (!katSec.value || k.dataset.kategori === katSec.value)) ? '' : 'none';
+    });
+}
+function ozetTurSec(tur) {
+    ozetTur = tur;
+    document.querySelectorAll('#tur-secim button').forEach(b => b.classList.toggle('aktif', b.dataset.tur === tur));
+    document.getElementById('acik-fon-uyarisi').style.display = tur === 'yat' ? '' : 'none';
+    katSec.replaceChildren(new Option('Tümü', ''), ...KATEGORILER[tur].map(k => new Option(k, k)));
+    ozetGoster();
+}
+document.addEventListener('DOMContentLoaded', () => {
+    katSec.addEventListener('change', ozetGoster);
+    document.querySelectorAll('#tur-secim button').forEach(b => b.addEventListener('click', () => {
+        ozetTurSec(b.dataset.tur);
+        try { history.replaceState(null, '', b.dataset.tur === 'yat' ? location.pathname : '?tur=' + b.dataset.tur); } catch (e) {}
+    }));
+    ozetTurSec(new URLSearchParams(location.search).get('tur') === 'emk' && KATEGORILER.emk ? 'emk' : 'yat');
+});
+</script>""".replace("__KATEGORILER__", json.dumps(secenekler, ensure_ascii=False))
 
     body = f"""{page_header('kategori-ozeti.html', 'Kategori Özeti', anchor)}
 {ACIK_FON_UYARISI}
@@ -739,7 +670,7 @@ document.getElementById('kategori-filter').addEventListener('change', function()
 {''.join(sections)}"""
 
     with open("docs/kategori-ozeti.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Kategori Özeti", "kategori-ozeti.html", body))
+        f.write(page_shell("FONLARCA — Kategori Özeti", "kategori-ozeti.html", body, TUR_SECIM_STYLE))
     print("Kategori özeti oluşturuldu: docs/kategori-ozeti.html")
 
 
@@ -792,6 +723,28 @@ def skor_hareketleri_hesapla(skor_df, mapping, pencereler=(3, 5, 10)):
             })
         sonuc[str(pencere)] = kayitlar
     return sonuc
+
+
+def emk_skor_hareketleri(skor_yolu="emk_skor_gecmisi.parquet", bilgi_yolu="emk_bilgileri.parquet"):
+    """Emeklilik fonlarının skor hareketleri. "kat" = TEFAS fon türü (sayfadaki filtre için),
+    "grup" = puanın hesaplandığı karşılaştırma grubu. Dosya yoksa/okunamazsa boş döner."""
+    if not (os.path.exists(skor_yolu) and os.path.exists(bilgi_yolu)):
+        return {}
+    try:
+        from export_emk_kartlari import kisa_ad as emk_kisa_ad
+
+        bilgi = pd.read_parquet(bilgi_yolu).drop_duplicates("Fon Kodu").set_index("Fon Kodu")
+        sonuc = skor_hareketleri_hesapla(pd.read_parquet(skor_yolu), None)
+        for pencere, kayitlar in sonuc.items():
+            sonuc[pencere] = [
+                {**r, "ad": emk_kisa_ad(bilgi.at[r["kod"], "Fon Adı"]), "grup": r["kat"],
+                 "kat": bilgi.at[r["kod"], "Fon Türü"], "cesit": bilgi.at[r["kod"], "Fon Çeşidi"]}
+                for r in kayitlar if r["kod"] in bilgi.index]
+        return sonuc
+    except Exception as e:
+        traceback.print_exc()
+        print(f"::warning title=Emeklilik skor hareketleri hesaplanamadı::{str(e)[:300]}")
+        return {}
 
 
 def build_movers(df, mapping, days, acik_fon_kodlari=None):
@@ -931,7 +884,6 @@ def emk_hareketleri_hesapla(gecmis_path="emk_gecmis.parquet", bilgi_path="emk_bi
 
 
 def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=None):
-    import json
 
     emk_json = json.dumps(emk_hareketleri_hesapla(), ensure_ascii=False)
 
@@ -940,7 +892,7 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     byf_turleri_json = json.dumps(byf_turleri, ensure_ascii=False)
 
     skor_hareketleri = skor_hareketleri_hesapla(skor_gecmisi_df, mapping)
-    skor_hareketleri_json = json.dumps(skor_hareketleri, ensure_ascii=False)
+    skor_hareketleri_json = json.dumps({"yat": skor_hareketleri, "emk": emk_skor_hareketleri()}, ensure_ascii=False)
 
     periods = [('gunluk', 1, 'Günlük'), ('haftalik', 7, 'Haftalık'), ('aylik', 30, 'Aylık')]
     movers_by_key = {key: build_movers(df, mapping, days, acik_fon_kodlari) for key, days, _ in periods}
@@ -1000,7 +952,7 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez.
 </div>
 <div id="emk-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
-    BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. Emeklilik fonları puanlanmadığından skor bölümü gösterilmez.
+    BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. Skor hareketlerindeki grup, fonun puanlanırken kıyaslandığı benzer fonlardır.
 </div>
 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
     <div class="period-tabs" id="ana-period-tabs" style="margin-bottom:0;">{''.join(tab_buttons)}</div>
@@ -1041,6 +993,8 @@ const TUM_METRICS = [
 ];
 let METRICS = TUM_METRICS;
 
+const skorVar = t => Object.values(SKOR_HAREKETLERI[t] || {}).some(l => l.length) || t === 'yat';
+
 function turSec(yeni) {
     if (yeni === tur) return;
     tur = yeni;
@@ -1054,7 +1008,7 @@ function turSec(yeni) {
     document.getElementById('cesitSelect').value = '';
     // TEFAS'a açıklık uyarısı yalnızca yatırım fonları için geçerli
     document.getElementById('acik-fon-uyarisi').style.display = (tur === 'yat') ? '' : 'none';
-    document.getElementById('tab-skor').style.display = (byf || emk) ? 'none' : '';
+    document.getElementById('tab-skor').style.display = skorVar(tur) ? '' : 'none';
     const sel = document.getElementById('categorySelect');
     if (yatKategoriHtml === null) yatKategoriHtml = sel.innerHTML;
     sel.innerHTML = byf ? turSecenekleri(BYF_TURLERI) : (emk ? turSecenekleri(emkTurleri('')) : yatKategoriHtml);
@@ -1063,7 +1017,7 @@ function turSec(yeni) {
     try { history.replaceState(null, '', tur === 'yat' ? location.pathname : '?tur=' + tur); } catch (e) {}
     const aktif = document.querySelector('.period-panel.active');
     const key = aktif ? aktif.id.replace('panel-', '') : 'gunluk';
-    showPeriod((byf || emk) && key === 'skor' ? 'gunluk' : key);
+    showPeriod(!skorVar(tur) && key === 'skor' ? 'gunluk' : key);
 }
 
 function turSecenekleri(turler) {
@@ -1119,7 +1073,7 @@ function skorTopBottom(data, n) {
 }
 
 function skorRowsHtml(list, cls) {
-    return list.map(r => '<tr><td>' + fonLink(r.kod) + '</td><td>' + r.ad + '</td><td>' + r.kat + '</td>' +
+    return list.map(r => '<tr><td>' + fonLink(r.kod) + '</td><td>' + r.ad + '</td><td>' + (r.grup || r.kat) + '</td>' +
         '<td>' + r.onceki.toFixed(1) + '</td><td>' + r.simdiki.toFixed(1) + '</td>' +
         '<td><span class="score-badge ' + cls + '">' + fmtSkor(r.degisim) + '</span></td>' +
         '<td>' + r.tutarliPay + '/' + r.tutarliPayda + '</td></tr>').join('');
@@ -1131,8 +1085,10 @@ function renderSkorPanel(pencere) {
     document.getElementById('skor-tab-' + pencere).classList.add('active');
 
     const cat = document.getElementById('categorySelect').value;
-    let data = SKOR_HAREKETLERI[pencere] || [];
+    let data = (SKOR_HAREKETLERI[tur] || {})[pencere] || [];
     if (cat) { data = data.filter(r => r.kat === cat); }
+    const cesit = document.getElementById('cesitSelect').value;
+    if (tur === 'emk' && cesit) { data = data.filter(r => r.cesit === cesit); }
 
     if (!data.length) {
         document.getElementById('skor-panel-content').innerHTML =
@@ -1141,7 +1097,7 @@ function renderSkorPanel(pencere) {
     }
 
     const bt = skorTopBottom(data, 25);
-    const baslik = '<tr><th>Kod</th><th>Fon Adı</th><th>Kategori</th><th>Önceki Skor</th><th>Şimdiki Skor</th><th>Değişim</th><th>Tutarlılık</th></tr>';
+    const baslik = '<tr><th>Kod</th><th>Fon Adı</th><th>' + (tur === 'emk' ? 'Grup' : 'Kategori') + '</th><th>Önceki Skor</th><th>Şimdiki Skor</th><th>Değişim</th><th>Tutarlılık</th></tr>';
     document.getElementById('skor-panel-content').innerHTML =
         '<div class="kat-cols">' +
         '<div><h3 class="up">▲ En Çok Yükselen 25</h3><div style="overflow-x:auto;"><table class="mini">' + baslik +
@@ -1187,11 +1143,7 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
     extra_style = """
 #categorySelect, #cesitSelect { max-width:100%; box-sizing:border-box; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: var(--panel); color: var(--ink); }
 #categorySelect option, #cesitSelect option { background: var(--panel); color: var(--ink); }
-.tur-secim { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
-.tur-secim button { background:var(--panel); color:var(--ink-dim); border:none; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
-.tur-secim button + button { border-left:1px solid var(--line); }
-.tur-secim button.aktif { background:var(--blue); color:#fff; }
-"""
+""" + TUR_SECIM_STYLE
 
     body = f"""{page_header('index.html', 'Hareketler', anchor)}
 {ACIK_FON_UYARISI}
@@ -2352,11 +2304,12 @@ FON_LISTELEME_JS = """
     {key:'risk', label:'Fon Risk Değeri', hizala:'right', tip:'risk'},
     {key:'ikitarih', label:'İki Tarih Arası Getiri (%)', hizala:'right', tip:'pct'}
   ];
-  // Emeklilik görünümü: kategori = TEFAS fon türü; bu fonlar da puanlanmıyor.
+  // Emeklilik görünümü: kategori = TEFAS fon türü; skor ve sıra, benzer fonlardan oluşan gruba göre.
   function emkKolon(liste){
     var s = [];
     liste.forEach(function(k){
-      if(k.key === 'skor' || k.key === 'sira') return;
+      if(k.key === 'skor'){ s.push({key:'skor', label:'Grup Skoru', hizala:'right', tip:'skor'}); return; }
+      if(k.key === 'sira'){ s.push({key:'sira', label:'Grup Sırası', hizala:'right', tip:'num'}); return; }
       if(k.key === 'kategori'){
         s.push({key:'cesit', label:'Fon Çeşidi', hizala:'left', tip:'text'});
         s.push({key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'});
@@ -2376,7 +2329,7 @@ FON_LISTELEME_JS = """
     byf: {dosya:'byf-listeleme.json', pys:'Kurucu', kategori:'Fon Türü (TEFAS)',
           mesaj:'BYF getirileri, TEFAS’ın da kullandığı gibi borsa fiyatından hesaplanır.'},
     emk: {dosya:'emk-listeleme.json', pys:'Emeklilik Şirketi', kategori:'Fon Türü (TEFAS)',
-          mesaj:'🔴 işaretli fonlar BEFAS’ta işlem görmüyor.',
+          mesaj:'🔴 işaretli fonlar BEFAS’ta işlem görmüyor. Grup skoru ve sırası benzer fonlar arasındadır (grup adı: sıranın üzerine gelin ya da fon kartına bakın).',
           durum:{etiket:'BEFAS İşlem Durumu', acik:'İşlem görüyor', kapali:'İşlem görmüyor', ilk:'tumu'}}
   };
   var METIN_KOLON = {kod:1, tefas:1, ad:1, kategori:1, cesit:1};
@@ -2493,11 +2446,11 @@ FON_LISTELEME_JS = """
     }
     if(k.tip === 'skor'){
       var sv = f.skor;
-      if(sv === null || sv === undefined) return '<td class="' + cls + '">—</td>';
+      if(sv === null || sv === undefined) return '<td class="' + cls + '">' + (f.yeni ? '<span title="12 aylık geçmişi dolmadığı için henüz puanlanmıyor" style="color:var(--ink-dim);">Yeni fon</span>' : '—') + '</td>';
       var sr = skorRenk(sv);
       return '<td class="' + cls + '"><span class="fl-badge" style="background:' + sr[0] + ';color:' + sr[1] + '">' + trNum(sv, 1) + '</span></td>';
     }
-    if(k.key === 'sira') return '<td class="' + cls + '">' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
+    if(k.key === 'sira') return '<td class="' + cls + '"' + (f.grup ? ' title="' + f.grup + '"' : '') + '>' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
     if(k.tip === 'pct') return '<td class="' + cls + '">' + yuzde(deger(f, k.key)) + '</td>';
     var dv = deger(f, k.key);
     return '<td class="' + cls + '">' + (dv === null || dv === undefined ? '—' : dv) + '</td>';
@@ -2804,28 +2757,17 @@ def main():
         mapping['Fon Adı'] = mapping['Fon Kodu'].map(fon_adlari).combine_first(mapping['Fon Adı'])
     acik_fon_kodlari = load_acik_fon_kodlari()
 
-    # TLREF endeksi (Sharpe risksiz oranı için). Yoksa build_fund_metrics yedek sabite düşer.
+    # TLREF endeksi (portföy optimizasyonunun risksiz oranı için). Yoksa yedek sabite düşülür.
     bench_df = None
     if os.path.exists(BENCHMARK_PATH):
         bench_df = pd.read_parquet(BENCHMARK_PATH)
         bench_df['Tarih'] = pd.to_datetime(bench_df['Tarih']).dt.normalize()
         bench_df = bench_df.sort_values('Tarih').reset_index(drop=True)
 
-    res, anchor = build_fund_metrics(df, bench_df)
+    anchor = df['Tarih'].max()
     # Tarayıcı tarafı portföy optimizasyonuna enjekte edilecek GÜNCEL risksiz oran
     guncel_risk_free = tlref_yillik_oran(bench_df, anchor)
     print(f"[skor] Sharpe risksiz oranı (TLREF son 1 yıl): %{guncel_risk_free*100:.2f}")
-    res = res.merge(mapping, on='Fon Kodu', how='left')
-    res = res[res['Alt Kategori'].notna()]
-    # Kapalı (TEFAS'a alım-satıma kapalı) fonlar puanlamaya HİÇ girmez: ne kendileri
-    # skor alır, ne de kategori içi yüzdelik sıralamayı (pct_rank_within) etkiler.
-    # Liste henüz toplanmadıysa (acik_fon_kodlari None) filtre uygulanmaz.
-    if acik_fon_kodlari is not None:
-        onceki = len(res)
-        res = res[res['Fon Kodu'].isin(acik_fon_kodlari)]
-        print(f"[skor] Kapalı fonlar puanlamadan çıkarıldı: {onceki - len(res)} fon "
-              f"(kalan {len(res)} açık fon puanlanacak).")
-    res = compute_scores(res)
 
     # Skor Hareketleri (erken uyarı) için geçmiş skor arşivi — dosya henüz
     # yoksa (ilk çalıştırma öncesi) None kalır, ilgili panel boş gösterilir.
@@ -2841,7 +2783,7 @@ def main():
     write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
     write_fon_listeleme_page(anchor)
     karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
-    write_category_summary(res, anchor)
+    write_category_summary(puanli_fonlar(), anchor)
     write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)
     write_favoriler_page(anchor, guncel_risk_free)

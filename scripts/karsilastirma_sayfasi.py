@@ -409,7 +409,9 @@ function tablolarCiz() {
         { ad: 'Prim / iskonto', not: 'borsa fiyatının pay değerinden farkı', deger: al(v => v.tur === 'BYF' ? v.prim_iskonto : null), yaz: yuzde },
     ]);
 
-    const ayniKategori = V.every(v => v.kategori && v.kategori === V[0].kategori);
+    // Skorlar yalnızca aynı grupta puanlanan fonlar arasında kıyaslanabilir
+    const skorGrubu = v => v.fonlarca_skoru ? (v.tur || 'YAT') + v.fonlarca_skoru.grup : null;
+    const ayniKategori = V.every(v => skorGrubu(v) && skorGrubu(v) === skorGrubu(V[0]));
     const ak = v => v.akislar || {};
     tablo('ks-buyukluk', [
         { ad: 'Tür / kategori', deger: al(v => v.kategori || v.fon_turu) },
@@ -418,7 +420,7 @@ function tablolarCiz() {
         { ad: 'Yatırımcı sayısı', deger: al(v => v.yatirimci_sayisi), yaz: v => sayi(v, 0) },
         { ad: 'Net para girişi', not: 'son 3 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 3)), yaz: buyukPara, isaret: true },
         { ad: 'Net para girişi', not: 'son 12 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 12)), yaz: buyukPara, isaret: true },
-        { ad: 'Fonlarca skoru', not: 'kendi kategorisi içinde, 100 üzerinden', deger: al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null), yaz: v => sayi(v, 1), iyi: ayniKategori ? 'yuksek' : null },
+        { ad: 'Fonlarca skoru', not: 'kendi grubundaki fonlar arasında, 100 üzerinden', deger: al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null), yaz: v => sayi(v, 1), iyi: ayniKategori ? 'yuksek' : null },
         { ad: 'Veri tarihi', deger: al(v => tarih(v.veri_tarihi)) },
     ]);
 }

@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import traceback
 
 import pandas as pd
 
@@ -23,7 +24,9 @@ from export_fon_kartlari import (  # noqa: E402
     build_flows_history,
     build_price_history,
     build_returns_table,
+    skor_gecmisi_oku,
 )
+import puanlama  # noqa: E402
 
 GECMIS_PATH = "emk_gecmis.parquet"
 DAGILIM_PATH = "emk_dagilim.parquet"
@@ -98,6 +101,13 @@ def main():
     index_list = []
     listeleme_list = []
     ek_risk = valor_riskleri()
+    skor_gecmisi = skor_gecmisi_oku("emk_skor_gecmisi.parquet")
+    try:
+        skorlar = puanlama.puanla(*puanlama.emeklilik_girdileri(gecmis, bench_df))
+    except Exception as e:
+        traceback.print_exc()
+        print(f"::warning title=Emeklilik fonları puanlanamadı, kartlar skorsuz::{str(e)[:300]}")
+        skorlar = pd.DataFrame()
     for kod, g in gecmis.groupby("Fon Kodu"):
         if kod not in bilgi.index or g["Tarih"].max() < son_gun - pd.Timedelta(days=30):
             continue
@@ -127,8 +137,8 @@ def main():
             "akislar": build_flows_history(g),
             "varlik_dagilimi": build_allocation(dagilim[kod]) if kod in dagilim else None,
 
-            "fonlarca_skoru": None,
-            "skor_gecmisi": [],
+            "fonlarca_skoru": puanlama.kart_skoru(skorlar.loc[kod] if kod in skorlar.index else None),
+            "skor_gecmisi": skor_gecmisi.get(kod, []),
         }
         with open(os.path.join(OUT_DIR, f"{kod}.json"), "w", encoding="utf-8") as f:
             json.dump(card, f, ensure_ascii=False, allow_nan=False)
@@ -141,6 +151,10 @@ def main():
             "pys": KURUCU_DUZELT.get(card["kurucu"], card["kurucu"]), "acik": acik,
             "risk": int(risk) if risk else None, "gider": card["isletim_gideri"],
             "getiriler": card["getiriler"],
+            "skor": (card["fonlarca_skoru"] or {}).get("kategori_skoru"),
+            "sira": (card["fonlarca_skoru"] or {}).get("kategori_sirasi"),
+            "grup": (card["fonlarca_skoru"] or {}).get("grup"),
+            "yeni": (card["fonlarca_skoru"] or {}).get("durum") == "yeni",
         })
 
     with open(os.path.join(OUT_DIR, "emk-listeleme.json"), "w", encoding="utf-8") as f:

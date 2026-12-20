@@ -20,8 +20,7 @@ Varsayımlar / DOĞRULA:
   * fon_kategori_eslestirme.xlsx içindeki kolon adları: "Fon Kodu", "Fon Adı",
     "Şemsiye Fon Türü", "Alt Kategori". Gerçek adlar farklıysa aşağıdaki
     MAPPING_COLS sözlüğünü güncelle.
-  * Fonlarca Skoru + alt skorlar score_funds.py'deki build_fund_metrics/compute_scores
-    fonksiyonlarından import edilir (aynı klasörde olmaları gerekir).
+  * Fonlarca Skoru puanlama.py'de hesaplanır (aynı klasörde olmalı).
 """
 
 import json
@@ -32,7 +31,7 @@ import numpy as np
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from score_funds import build_fund_metrics, compute_scores  # noqa: E402
+import puanlama  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Yol tanımları
@@ -308,6 +307,23 @@ def build_allocation(alloc_df):
     return {"son_tarihli": latest, "gecmis": history}
 
 
+def skor_gecmisi_oku(yol):
+    """Skor arşivi -> {kod: [{"time", "value"}]} (karttaki Skor Geçmişi grafiği). Dosya yoksa boş."""
+    if not os.path.exists(yol):
+        return {}
+    try:
+        d = pd.read_parquet(yol).dropna(subset=["Kategori Skoru"])
+        d["Tarih"] = pd.to_datetime(d["Tarih"]).dt.strftime("%Y-%m-%d")
+        d = d.sort_values(["Fon Kodu", "Tarih"])
+        sonuc = {kod: [{"time": t, "value": round(float(v), 1)} for t, v in zip(g["Tarih"], g["Kategori Skoru"])]
+                 for kod, g in d.groupby("Fon Kodu")}
+        print(f"[export] {len(sonuc)} fon için skor geçmişi yüklendi ({yol}).")
+        return sonuc
+    except Exception as e:
+        print(f"[export] {yol} okunamadı ({e}), skor grafiği boş kalacak.")
+        return {}
+
+
 # ---------------------------------------------------------------------------
 # Ana akış
 # ---------------------------------------------------------------------------
@@ -336,22 +352,7 @@ def main():
     # Fonlarca Skoru geçmişi — fon kartındaki skor grafiği için. Kapalı fonlar
     # zaten skor_gecmisi.parquet'e hiç girmiyor (puanlanmıyorlar), bu yüzden
     # onlar için sözlükte doğal olarak bir kayıt olmayacak.
-    skor_gecmisi_by_kod = {}
-    SKOR_GECMISI_PATH = "skor_gecmisi.parquet"
-    if os.path.exists(SKOR_GECMISI_PATH):
-        try:
-            sg_df = pd.read_parquet(SKOR_GECMISI_PATH)
-            if not sg_df.empty:
-                sg_df["Tarih"] = pd.to_datetime(sg_df["Tarih"]).dt.normalize()
-                sg_df = sg_df.sort_values(["Fon Kodu", "Tarih"])
-                for kod_g, g in sg_df.groupby("Fon Kodu"):
-                    skor_gecmisi_by_kod[kod_g] = [
-                        {"time": t.strftime("%Y-%m-%d"), "value": round(float(v), 1)}
-                        for t, v in zip(g["Tarih"], g["Kategori Skoru"]) if pd.notna(v)
-                    ]
-                print(f"[export] {len(skor_gecmisi_by_kod)} fon için skor geçmişi yüklendi.")
-        except Exception as e:
-            print(f"[export] {SKOR_GECMISI_PATH} okunamadı ({e}), skor grafiği boş kalacak.")
+    skor_gecmisi_by_kod = skor_gecmisi_oku("skor_gecmisi.parquet")
 
     alloc_all = None
     fon_adlari = {}  # TEFAS'ın kendi 'Fon Unvanı' verisinden isim haritası —
@@ -375,17 +376,8 @@ def main():
     with open(os.path.join(OUT_DIR, "_benchmarks.json"), "w", encoding="utf-8") as f:
         json.dump(build_benchmark_series(bench_df), f, ensure_ascii=False, allow_nan=False)
 
-    # Fonlarca Skoru + alt skorlar (score_funds.py'deki aynı hesap)
-    res, anchor = build_fund_metrics(price_df, bench_df)
-    res = res.merge(mapping, on=MAPPING_COLS["kod"], how="left")
-    res = res[res[MAPPING_COLS["kategori"]].notna()]
-    # Kapalı fonlar puanlamaya girmez — score_funds.py ile birebir tutarlı olsun diye
-    # skor hesabından önce çıkarılır; kartlarında skor "None" olur (aşağıda skor_row
-    # bulunamayınca zaten fonlarca_skoru=None yazılıyor).
-    if acik_fon_kodlari is not None:
-        res = res[res[MAPPING_COLS["kod"]].isin(acik_fon_kodlari)]
-    res = compute_scores(res)
-    res_by_kod = res.set_index("Fon Kodu")
+    # Fonlarca Skoru: kapalı fonlar puanlanmaz (kartlarında skor None olur)
+    skorlar = puanlama.puanla(*puanlama.yatirim_girdileri(price_df, bench_df, acik_fon_kodlari))
 
     index_list = []
     listeleme_list = []
@@ -400,7 +392,7 @@ def main():
             if not match.empty:
                 bilgi_row = match.iloc[0]
 
-        skor_row = res_by_kod.loc[kod] if kod in res_by_kod.index else None
+        skor_row = skorlar.loc[kod] if kod in skorlar.index else None
 
         fund_alloc = None
         if alloc_all is not None:
@@ -435,17 +427,7 @@ def main():
             "akislar": build_flows_history(fund_prices),
             "varlik_dagilimi": build_allocation(fund_alloc),
 
-            "fonlarca_skoru": None if skor_row is None else {
-                "kategori_skoru": None if pd.isna(skor_row.get("TEFAS_Skoru")) else round(float(skor_row["TEFAS_Skoru"]), 1),
-                "kategori_sirasi": None if pd.isna(skor_row.get("Kategori_Sırası")) else int(skor_row["Kategori_Sırası"]),
-                "alt_skorlar": {
-                    "Momentum": _rnd(skor_row.get("Skor_Momentum")),
-                    "Getiri": _rnd(skor_row.get("Skor_Getiri")),
-                    "ParaAkışı": _rnd(skor_row.get("Skor_ParaAkışı")),
-                    "Sharpe": _rnd(skor_row.get("Skor_Sharpe")),
-                    "StdDev": _rnd(skor_row.get("Skor_StdDev")),
-                },
-            },
+            "fonlarca_skoru": puanlama.kart_skoru(skor_row),
             "skor_gecmisi": skor_gecmisi_by_kod.get(kod, []),
         }
 
@@ -468,6 +450,7 @@ def main():
             "getiriler": card["getiriler"],
             "skor": None if skor_obj is None else skor_obj["kategori_skoru"],
             "sira": None if skor_obj is None else skor_obj["kategori_sirasi"],
+            "yeni": skor_obj is not None and skor_obj["durum"] == "yeni",
         })
 
     with open(os.path.join(OUT_DIR, "_index.json"), "w", encoding="utf-8") as f:
@@ -478,10 +461,6 @@ def main():
 
     print(f"{len(index_list)} fon için kart JSON'u üretildi -> {OUT_DIR}/")
     print(f"Fon Listeleme veri dosyası yazıldı: {len(listeleme_list)} fon -> {OUT_DIR}/fon-listeleme.json")
-
-
-def _rnd(v):
-    return None if v is None or pd.isna(v) else round(float(v), 1)
 
 
 if __name__ == "__main__":

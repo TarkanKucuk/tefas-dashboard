@@ -16,6 +16,7 @@ env:
     docs/data/piyasa_fiyatlari.json docs/data/valor.json docs/data/kap_fonlar.json
     byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
     emk_gecmis.parquet emk_dagilim.parquet emk_bilgileri.parquet
+    emk_skor_gecmisi.parquet
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -82,10 +83,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 60
         run: python scripts/update_emk.py
-      - name: Puanlama sistemini calistir
-        run: python scripts/score_funds.py
+      # Sayfalardan once: Skor Hareketleri bugunun skorunu da gostersin.
       - name: Skor gecmisi arsivini guncelle
         run: python scripts/update_skor_gecmisi.py
+      - name: Puanlama ve sayfalari olustur
+        run: python scripts/score_funds.py
       - name: Fon karti JSON'larini yeniden uret
         run: python scripts/export_fon_kartlari.py
       - name: BYF fon karti JSON'larini uret
