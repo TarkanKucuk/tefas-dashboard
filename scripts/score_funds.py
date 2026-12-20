@@ -3,13 +3,6 @@ import os
 import pandas as pd
 import traceback
 
-# ============================================================
-# TLREF (Borsa İstanbul TL Referans Faiz Endeksi) — Sharpe için risksiz oran.
-# Artık otomatik: benchmarklar.parquet'teki TLREF_Endeks'in son 1 yıllık getirisi
-# kullanılır (bkz. tlref_yillik_oran). Aşağıdaki sabit yalnızca TLREF verisi hiç
-# yoksa/yetersizse devreye giren YEDEK değerdir.
-RISK_FREE_RATE = 0.3999  # yedek (fallback) — TLREF verisi yoksa kullanılır
-
 # "Hareketler" ve "Puanlama - Kategori Özeti" sayfalarında gösterilen uyarı:
 # bu iki sayfanın hesaplamaları yalnızca TEFAS'a açık fonları baz alır.
 ACIK_FON_UYARISI = (
@@ -19,255 +12,6 @@ ACIK_FON_UYARISI = (
     '</div>'
 )
 
-# Portföyüm ve Favorilerim sayfalarında ORTAK kullanılan Sharpe optimizasyonu JS
-# mantığı — kod tekrarını önlemek için tek yerde tanımlanıp iki sayfaya da f-string
-# içinde {SHARPE_OPT_JS} olarak enjekte edilir. Bu DÜZ bir string (f-string DEĞİL),
-# bu yüzden içindeki { } karakterleri kaçışsız, olduğu gibi kalır.
-SHARPE_OPT_JS = '''
-/* ---------- Sharpe Optimizasyonu ---------- */
-
-function gunlukGetiriSerisi(fiyatGrafigi) {
-    // Basit ardışık-nokta getirisi (pct_change) — score_funds.py'nin resmi
-    // Sharpe_1Y hesabıyla BİREBİR aynı yöntem. Önceden buradaki "gün farkına
-    // göre normalize etme" mantığı, normal hafta sonu/tatil boşluklarını
-    // (Cuma→Pazartesi gibi, her fonda her hafta olan gayet normal bir durum)
-    // yanlışlıkla "seyreltilmiş veri" sayıp getiriyi günlere bölüyordu — bu,
-    // volatiliteyi yapay olarak çok küçültüp Sharpe'ı anlamsız uç değerlere
-    // (örn. BGP için -39) savuruyordu. Basit fark, doğru ve script'le tutarlı.
-    if (!fiyatGrafigi || fiyatGrafigi.length < 2) return [];
-    const sonuc = [];
-    for (let i = 1; i < fiyatGrafigi.length; i++) {
-        const onceki = fiyatGrafigi[i - 1], simdi = fiyatGrafigi[i];
-        if (!(onceki.value > 0) || !(simdi.value > 0)) continue;
-        sonuc.push({ date: simdi.time, getiri: simdi.value / onceki.value - 1 });
-    }
-    return sonuc;
-}
-
-function ortakTarihleriBul(serilerObj) {
-    const kodlar = Object.keys(serilerObj);
-    if (!kodlar.length) return [];
-    let ortak = new Set(serilerObj[kodlar[0]].map(x => x.date));
-    for (let i = 1; i < kodlar.length; i++) {
-        const buSeri = new Set(serilerObj[kodlar[i]].map(x => x.date));
-        ortak = new Set([...ortak].filter(t => buSeri.has(t)));
-    }
-    return [...ortak].sort();
-}
-
-function ortalama(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
-
-function kovaryansHesapla(a, b) {
-    const ma = ortalama(a), mb = ortalama(b);
-    let toplam = 0;
-    for (let i = 0; i < a.length; i++) toplam += (a[i] - ma) * (b[i] - mb);
-    return toplam / Math.max(1, a.length - 1);
-}
-
-/**
- * Ledoit-Wolf shrinkage (Ledoit & Wolf, 2004 — "Honey, I Shrunk the Sample
- * Covariance Matrix", ölçekli birim matris hedefi). Ham örneklem kovaryans
- * matrisi (S), özellikle az gözlem/çok fon olduğunda gürültülü ve tahmin
- * hatasına aşırı duyarlı olabiliyor — bu, Monte Carlo optimizasyonunun
- * gürültüyü "gerçek sinyal" sanıp aşırı yoğunlaşmış ağırlıklar üretmesine
- * yol açabilir. Bu fonksiyon S'yi, kapalı-form (matris tersi gerektirmeyen)
- * bir formülle, "ortalama varyans × birim matris" hedefine doğru optimal
- * oranda büzerek daha sağlam/istikrarlı bir tahmin üretir:
- *   m_n = iz(S)/p,  d_n² = ‖S - m_n·I‖²_F,
- *   b_n² = min((1/n²)·Σ_k ‖x_k·x_kᵀ - S‖²_F, d_n²),  a_n² = d_n² - b_n²
- *   S* = (b_n²/d_n²)·m_n·I + (a_n²/d_n²)·S
- * getiriMatrisi: {kod: [günlük getiri, ...]}; ortGetiriler ve kovMatris
- * (S) zaten hesaplanmış olarak gelir — sadece S'yi büzülmüş haliyle geri döner.
- */
-function ledoitWolfShrinkage(getiriMatrisi, kodlar, ortGetiriler, kovMatris) {
-    const p = kodlar.length;
-    const n = getiriMatrisi[kodlar[0]].length;
-    if (p < 2 || n < 2) return kovMatris;
-
-    let iz = 0;
-    for (let i = 0; i < p; i++) iz += kovMatris[i][i];
-    const m_n = iz / p;
-
-    let d_n2 = 0;
-    for (let i = 0; i < p; i++) {
-        for (let j = 0; j < p; j++) {
-            const hedef = (i === j) ? m_n : 0;
-            const fark = kovMatris[i][j] - hedef;
-            d_n2 += fark * fark;
-        }
-    }
-    if (d_n2 <= 0) return kovMatris; // hedefle zaten örtüşüyor, büzmeye gerek yok
-
-    let b_n2_toplam = 0;
-    for (let k = 0; k < n; k++) {
-        const x_k = kodlar.map((kod, i) => getiriMatrisi[kod][k] - ortGetiriler[i]);
-        for (let i = 0; i < p; i++) {
-            for (let j = 0; j < p; j++) {
-                const fark = (x_k[i] * x_k[j]) - kovMatris[i][j];
-                b_n2_toplam += fark * fark;
-            }
-        }
-    }
-    const b_n2 = Math.min(b_n2_toplam / (n * n), d_n2);
-    const delta = b_n2 / d_n2; // optimal büzme yoğunluğu, 0-1 arası
-
-    return kodlar.map((_, i) => kodlar.map((_, j) => {
-        const hedef = (i === j) ? m_n : 0;
-        return delta * hedef + (1 - delta) * kovMatris[i][j];
-    }));
-}
-
-function portfoyGetiriVeRisk(agirliklar, ortGetiriler, kovMatris) {
-    const n = agirliklar.length;
-    let getiri = 0;
-    for (let i = 0; i < n; i++) getiri += agirliklar[i] * ortGetiriler[i];
-    let varyans = 0;
-    for (let i = 0; i < n; i++)
-        for (let j = 0; j < n; j++)
-            varyans += agirliklar[i] * agirliklar[j] * kovMatris[i][j];
-    return { getiri, risk: Math.sqrt(Math.max(0, varyans)) };
-}
-
-function yillikSharpe(gunlukGetiri, gunlukRisk, gunlukRiskFree) {
-    if (!(gunlukRisk > 0)) return null;
-    // Bileşik (geometrik) yıllıklandırma — score_funds.py'nin resmi Sharpe_1Y
-    // hesaplamasıyla (ann_return = (1+ort)^252 - 1) birebir aynı yöntem.
-    const yillikGetiri = Math.pow(1 + gunlukGetiri, 252) - 1;
-    const yillikRisk = gunlukRisk * Math.sqrt(252);
-    const yillikRiskFree = Math.pow(1 + gunlukRiskFree, 252) - 1;
-    return (yillikGetiri - yillikRiskFree) / yillikRisk;
-}
-
-function rastgeleAgirlikUret(n, minA, maxA) {
-    for (let deneme = 0; deneme < 5000; deneme++) {
-        const ham = Array.from({ length: n }, () => Math.random());
-        const toplam = ham.reduce((a, b) => a + b, 0);
-        const agirliklar = ham.map(x => x / toplam);
-        if (agirliklar.every(w => w >= minA - 1e-9 && w <= maxA + 1e-9)) return agirliklar;
-    }
-    return null;
-}
-
-function monteCarloOptimize(ortGetiriler, kovMatris, minA, maxA, gunlukRiskFree, denemeSayisi) {
-    const n = ortGetiriler.length;
-    let enIyiAgirlik = null, enIyiSharpe = -Infinity;
-    let basarili = 0;
-    for (let i = 0; i < denemeSayisi; i++) {
-        const agirliklar = rastgeleAgirlikUret(n, minA, maxA);
-        if (!agirliklar) continue;
-        basarili++;
-        const { getiri, risk } = portfoyGetiriVeRisk(agirliklar, ortGetiriler, kovMatris);
-        const sharpe = yillikSharpe(getiri, risk, gunlukRiskFree);
-        if (sharpe != null && sharpe > enIyiSharpe) {
-            enIyiSharpe = sharpe;
-            enIyiAgirlik = agirliklar;
-        }
-    }
-    return { agirliklar: enIyiAgirlik, sharpe: enIyiAgirlik ? enIyiSharpe : null, basarili };
-}
-
-/**
- * Ortak optimizasyon çalıştırıcı. `kodlar`: fon kod listesi (fundsData'da mevcut
- * olmalı). `mevcutAgirliklar`: {kod: agirlik(0-1)} — Portföyüm için gerçek pay
- * bazlı ağırlıklar, Favoriler için eşit ağırlık (1/N) varsayımı geçirilir.
- * `sonucElementIdleri`: {durum, sonuc, mevcutSharpe, onerilenSharpe, tablo} DOM id'leri.
- */
-function sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, minInputId, maxInputId, elementIdleri) {
-    const durumEl = document.getElementById(elementIdleri.durum);
-    const sonucEl = document.getElementById(elementIdleri.sonuc);
-    sonucEl.style.display = 'none';
-    durumEl.textContent = '';
-
-    const gecerliKodlar = kodlar.filter(k => fundsData[k] && fundsData[k].fiyat_grafigi && fundsData[k].fiyat_grafigi.length > 1);
-    if (gecerliKodlar.length < 2) {
-        durumEl.textContent = 'Optimizasyon için en az 2 fon (fiyat verisi olan) gerekiyor.';
-        return;
-    }
-
-    const minA = (parseFloat(document.getElementById(minInputId).value) || 0) / 100;
-    const maxA = (parseFloat(document.getElementById(maxInputId).value) || 100) / 100;
-    if (minA > maxA) {
-        durumEl.textContent = 'Min. ağırlık, Max. ağırlıktan büyük olamaz.';
-        return;
-    }
-    const n = gecerliKodlar.length;
-    if (minA * n > 1 + 1e-9 || maxA * n < 1 - 1e-9) {
-        durumEl.textContent = `Girilen Min/Max ağırlıklarla ${n} fonun toplamı %100 olacak bir dağılım matematiksel olarak mümkün değil.`;
-        return;
-    }
-
-    const serilerObj = {};
-    gecerliKodlar.forEach(k => { serilerObj[k] = gunlukGetiriSerisi(fundsData[k].fiyat_grafigi); });
-    const ortakTarihler = ortakTarihleriBul(serilerObj);
-    if (ortakTarihler.length < 30) {
-        durumEl.textContent = `Fonlar arasında yeterli ortak veri yok (sadece ${ortakTarihler.length} gün) — en az 30 gün gerekiyor.`;
-        return;
-    }
-
-    const getiriMatrisi = {};
-    gecerliKodlar.forEach(k => {
-        const harita = {};
-        serilerObj[k].forEach(x => { harita[x.date] = x.getiri; });
-        getiriMatrisi[k] = ortakTarihler.map(t => harita[t]);
-    });
-    const ortGetiriler = gecerliKodlar.map(k => ortalama(getiriMatrisi[k]));
-    const hamKovMatris = gecerliKodlar.map(ki => gecerliKodlar.map(kj => kovaryansHesapla(getiriMatrisi[ki], getiriMatrisi[kj])));
-    const kovMatris = ledoitWolfShrinkage(getiriMatrisi, gecerliKodlar, ortGetiriler, hamKovMatris);
-    const gunlukRiskFree = Math.pow(1 + RISK_FREE_RATE_YILLIK, 1 / 252) - 1;
-
-    const sonuc = monteCarloOptimize(ortGetiriler, kovMatris, minA, maxA, gunlukRiskFree, 20000);
-    if (!sonuc.agirliklar) {
-        durumEl.textContent = 'Girilen kısıtlara uyan bir ağırlık dağılımı bulunamadı — Min/Max aralığını genişletmeyi deneyin.';
-        return;
-    }
-
-    // Mevcut (gerçek ya da eşit varsayımlı) ağırlıklarla mevcut Sharpe'ı hesapla
-    const mevcutVektor = gecerliKodlar.map(k => mevcutAgirliklar[k] || 0);
-    const mevcutToplam = mevcutVektor.reduce((a, b) => a + b, 0);
-    const mevcutNormalize = mevcutToplam > 0 ? mevcutVektor.map(w => w / mevcutToplam) : gecerliKodlar.map(() => 1 / n);
-    const mevcutSonuc = portfoyGetiriVeRisk(mevcutNormalize, ortGetiriler, kovMatris);
-    const mevcutSharpe = yillikSharpe(mevcutSonuc.getiri, mevcutSonuc.risk, gunlukRiskFree);
-
-    document.getElementById(elementIdleri.mevcutSharpe).textContent = mevcutSharpe != null ? mevcutSharpe.toFixed(2) : '—';
-    document.getElementById(elementIdleri.onerilenSharpe).textContent = sonuc.sharpe.toFixed(2);
-
-    // Her fonun KENDİ Sharpe oranı — kullanıcı geri bildirimiyle düzeltildi:
-    // BUNU portföydeki fonların ORTAK (kesişen) tarih penceresinden DEĞİL, o
-    // fonun KENDİ TAM geçmişinden (en fazla son ~252 iş günü, yani ~1 yıl;
-    // daha kısa geçmişi varsa elindeki kadarıyla) hesaplıyoruz. Aksi halde,
-    // portföydeki en kısa ömürlü fon, TÜM fonların Sharpe'ını kendi kısa
-    // penceresine hapsedip yanlış/yanıltıcı sonuçlar üretiyordu.
-    const kendiSharpeler = gecerliKodlar.map(k => {
-        const tamSeri = serilerObj[k].map(x => x.getiri).slice(-252);
-        // Eşik: score_funds.py'nin resmi Sharpe_1Y hesabı, son 1 yıllık
-        // penceredeki gözlem sayısının en az 100 olmasını şart koşuyor
-        // (len(daily_rets) >= 100) — aynı eşiği burada da uyguluyoruz.
-        if (tamSeri.length < 100) return null;
-        const kendiOrt = ortalama(tamSeri);
-        const kendiRisk = Math.sqrt(tamSeri.reduce((s, x) => s + (x - kendiOrt) ** 2, 0) / Math.max(1, tamSeri.length - 1));
-        return yillikSharpe(kendiOrt, kendiRisk, gunlukRiskFree);
-    });
-
-    let satirlar = gecerliKodlar.map((k, i) => ({
-        kod: k,
-        kendiSharpe: kendiSharpeler[i],
-        mevcut: mevcutNormalize[i] * 100,
-        onerilen: sonuc.agirliklar[i] * 100,
-    }));
-    satirlar.sort((a, b) => b.onerilen - a.onerilen);
-    const mevcutBaslik = elementIdleri.mevcutEtiket || 'Mevcut Ağırlık';
-    const tabloHtml = '<tr><th>Kod</th><th>Fonun Sharpe Rasyosu</th><th style="text-align:right;">' + mevcutBaslik + '</th><th style="text-align:right;">Önerilen Ağırlık</th></tr>' +
-        satirlar.map(s => '<tr><td><a href="fon-karti.html?kod=' + s.kod + '">' + ((window.FON_ETIKET && window.FON_ETIKET[s.kod]) || s.kod) + '</a></td>' +
-            '<td>' + (s.kendiSharpe != null ? s.kendiSharpe.toFixed(2) : '—') + '</td>' +
-            '<td style="text-align:right;">' + s.mevcut.toFixed(1) + '%</td>' +
-            '<td style="text-align:right;"><strong>' + s.onerilen.toFixed(1) + '%</strong></td></tr>').join('');
-    document.getElementById(elementIdleri.tablo).innerHTML = tabloHtml;
-
-    durumEl.textContent = '';
-    sonucEl.style.display = 'block';
-}
-
-'''
 # ============================================================
 
 from piyasa_hesap import hesapla as piyasa_hesapla
@@ -276,6 +20,7 @@ from piyasa_hesap import hesapla_emk as piyasa_hesapla_emk
 from piyasa_sayfasi import yaz as piyasa_sayfasi_yaz
 from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
+from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
@@ -286,6 +31,7 @@ NAV_PAGES = [
     ('piyasa-gorunumu.html', '📊 Piyasa Görünümü'),
     ('fon-listeleme.html', 'Fon Listeleme'),
     ('karsilastirma.html', '⚖️ Fon Karşılaştırma'),
+    ('optimizasyon.html', '🎯 Portföy Optimizasyonu'),
     ('favoriler.html', '★ Favorilerim'),
     ('portfoyum.html', '💼 Portföyüm'),
     ('kategori-ozeti.html', 'Puanlama - Kategori Özeti'),
@@ -530,32 +276,6 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 {FUND_SEARCH_SCRIPT}
 </body>
 </html>"""
-
-
-# ------------------------------------------------------------------
-# Puanlama hesapları
-# ------------------------------------------------------------------
-
-def tlref_yillik_oran(bench_df, anchor):
-    """TLREF endeksinin, anchor tarihine kadarki son 1 yıllık getirisini (risksiz
-    oran, kesir olarak; örn. 0.42 = %42) döndürür. Bu, o gün itibarıyla TLREF'te
-    duran birinin son 1 yılda elde ettiği gerçekleşmiş getiridir. Veri yetersizse
-    yedek RISK_FREE_RATE sabitine düşer — böylece hiçbir durumda hesap kırılmaz."""
-    if bench_df is None or "TLREF_Endeks" not in getattr(bench_df, "columns", []):
-        return RISK_FREE_RATE
-    b = bench_df[["Tarih", "TLREF_Endeks"]].dropna()
-    b = b[b["Tarih"] <= anchor].sort_values("Tarih")
-    if len(b) < 2:
-        return RISK_FREE_RATE
-    son_deger = float(b.iloc[-1]["TLREF_Endeks"])
-    cutoff = anchor - pd.DateOffset(years=1)
-    gecmis = b[b["Tarih"] <= cutoff]
-    if gecmis.empty:
-        return RISK_FREE_RATE
-    onceki_deger = float(gecmis.iloc[-1]["TLREF_Endeks"])
-    if son_deger <= 0 or onceki_deger <= 0:
-        return RISK_FREE_RATE
-    return son_deger / onceki_deger - 1
 
 
 # ------------------------------------------------------------------
@@ -1214,7 +934,7 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
 # Sayfa 5: Favorilerim (cihaz-lokali, localStorage — sunucu tarafında veri yok)
 # ------------------------------------------------------------------
 
-def write_favoriler_page(anchor, risk_free=RISK_FREE_RATE):
+def write_favoriler_page(anchor):
     body = f"""{page_header('favoriler.html', 'Favorilerim', anchor)}
 
 <div class="card">
@@ -1253,45 +973,6 @@ def write_favoriler_page(anchor, risk_free=RISK_FREE_RATE):
         </div>
     </div>
 
-    <div class="card">
-        <h3 style="color:var(--ink); margin-top:0; font-size:20px;">🎯 Fon Dağılım Optimizasyonu</h3>
-        <p style="color:var(--ink-dim); font-size:14px; margin-top:-2px;">
-            Elinizdeki fonları hangi oranlarda tutarsanız, geçmiş verilere göre daha dengeli bir risk/getiri elde edebileceğinizi hesaplar.
-        </p>
-        <p style="color:var(--ink-dim); font-size:13px; margin-top:-8px;">
-            Bu bir yatırım tavsiyesi değildir — geçmiş fiyat verisine dayalı, istatistiksel bir araçtır.
-            "Mevcut" ağırlık burada eşit dağılım (1/N) varsayımıyla hesaplanır — favorilerinizde gerçek bir pay bilgisi tutulmaz.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; margin-bottom:14px;">
-            <div>
-                <label style="color:var(--ink-dim); font-size:13px; display:block; margin-bottom:6px;">Min. Ağırlık (%)</label>
-                <input type="number" id="opt-min-agirlik" value="0" min="0" max="100" step="1"
-                       style="width:90px; background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:7px 9px; font-size:14px;">
-            </div>
-            <div>
-                <label style="color:var(--ink-dim); font-size:13px; display:block; margin-bottom:6px;">Max. Ağırlık (%)</label>
-                <input type="number" id="opt-max-agirlik" value="50" min="0" max="100" step="1"
-                       style="width:90px; background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:7px 9px; font-size:14px;">
-            </div>
-            <button onclick="optimizasyonCalistir()" style="background:var(--blue); color:white; border:none; border-radius:8px; padding:9px 18px; font-weight:600; cursor:pointer; font-size:14px;">Optimize Et</button>
-        </div>
-        <div id="opt-durum" style="color:var(--ink-dim); font-size:13px;"></div>
-        <div id="opt-sonuc" style="display:none; margin-top:12px;">
-            <div style="display:flex; gap:28px; margin-bottom:12px;">
-                <div>
-                    <div style="color:var(--ink-dim); font-size:12px;">Eşit Ağırlıkta Sharpe (yıllık)</div>
-                    <div id="opt-mevcut-sharpe" style="font-size:20px; font-weight:700;">—</div>
-                </div>
-                <div>
-                    <div style="color:var(--ink-dim); font-size:12px;">Önerilen Sharpe (yıllık)</div>
-                    <div id="opt-onerilen-sharpe" style="font-size:20px; font-weight:700; color:var(--green);">—</div>
-                </div>
-            </div>
-            <div class="mini-table-wrap" style="overflow-x:auto;">
-                <table class="mini" id="opt-table" style="font-size:13px;"></table>
-            </div>
-        </div>
-    </div>
 </div>
 
 <p style="color:var(--ink-dim); font-size:13px;">
@@ -1314,7 +995,6 @@ def write_favoriler_page(anchor, risk_free=RISK_FREE_RATE):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const FAV_KEY = 'fonlarca_favoriler';
-const RISK_FREE_RATE_YILLIK = {risk_free:.6f};  // TLREF endeksinin son 1 yıllık getirisi (otomatik)
 function getFavorites() {{
     try {{ return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }}
     catch(e) {{ return []; }}
@@ -1572,21 +1252,6 @@ function loadAll() {{
     }});
 }}
 
-{SHARPE_OPT_JS}
-
-function optimizasyonCalistir() {{
-    const kodlar = getFavorites();
-    const n = kodlar.length;
-    const esitAgirliklar = {{}};
-    kodlar.forEach(k => {{ esitAgirliklar[k] = n > 0 ? 1 / n : 0; }});
-
-    sharpeOptimizasyonuCalistir(kodlar, esitAgirliklar, 'opt-min-agirlik', 'opt-max-agirlik', {{
-        durum: 'opt-durum', sonuc: 'opt-sonuc',
-        mevcutSharpe: 'opt-mevcut-sharpe', onerilenSharpe: 'opt-onerilen-sharpe', tablo: 'opt-table',
-        mevcutEtiket: 'Eşit Ağırlık',
-    }});
-}}
-
 document.getElementById('fav-period-tabs').querySelectorAll('.period-tab').forEach(btn => {{
     btn.addEventListener('click', () => {{
         document.querySelectorAll('#fav-period-tabs .period-tab').forEach(b => b.classList.remove('active'));
@@ -1608,7 +1273,7 @@ loadAll();
 # Sayfa 6: Portföyüm (cihaz-lokali, localStorage — sunucu tarafında veri yok)
 # ------------------------------------------------------------------
 
-def write_portfoyum_page(anchor, risk_free=RISK_FREE_RATE):
+def write_portfoyum_page(anchor):
     body = f"""{page_header('portfoyum.html', 'Portföyüm', anchor)}
 
 <div class="card">
@@ -1667,45 +1332,6 @@ def write_portfoyum_page(anchor, risk_free=RISK_FREE_RATE):
         </div>
     </div>
 
-    <div class="card">
-        <h3 style="color:var(--ink); margin-top:0; font-size:20px;">🎯 Fon Dağılım Optimizasyonu</h3>
-        <p style="color:var(--ink-dim); font-size:14px; margin-top:-2px;">
-            Elinizdeki fonları hangi oranlarda tutarsanız, geçmiş verilere göre daha dengeli bir risk/getiri elde edebileceğinizi hesaplar.
-        </p>
-        <p style="color:var(--ink-dim); font-size:13px; margin-top:-8px;">
-            Bu bir yatırım tavsiyesi değildir — geçmiş fiyat verisine dayalı, istatistiksel bir araçtır.
-            Geçmiş performans ve fonlar arası ilişkiler gelecekte aynı kalmayabilir.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; margin-bottom:14px;">
-            <div>
-                <label style="color:var(--ink-dim); font-size:13px; display:block; margin-bottom:6px;">Min. Ağırlık (%)</label>
-                <input type="number" id="opt-min-agirlik" value="0" min="0" max="100" step="1"
-                       style="width:90px; background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:7px 9px; font-size:14px;">
-            </div>
-            <div>
-                <label style="color:var(--ink-dim); font-size:13px; display:block; margin-bottom:6px;">Max. Ağırlık (%)</label>
-                <input type="number" id="opt-max-agirlik" value="50" min="0" max="100" step="1"
-                       style="width:90px; background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:7px 9px; font-size:14px;">
-            </div>
-            <button onclick="optimizasyonCalistir()" style="background:var(--blue); color:white; border:none; border-radius:8px; padding:9px 18px; font-weight:600; cursor:pointer; font-size:14px;">Optimize Et</button>
-        </div>
-        <div id="opt-durum" style="color:var(--ink-dim); font-size:13px;"></div>
-        <div id="opt-sonuc" style="display:none; margin-top:12px;">
-            <div style="display:flex; gap:28px; margin-bottom:12px;">
-                <div>
-                    <div style="color:var(--ink-dim); font-size:12px;">Mevcut Sharpe (yıllık)</div>
-                    <div id="opt-mevcut-sharpe" style="font-size:20px; font-weight:700;">—</div>
-                </div>
-                <div>
-                    <div style="color:var(--ink-dim); font-size:12px;">Önerilen Sharpe (yıllık)</div>
-                    <div id="opt-onerilen-sharpe" style="font-size:20px; font-weight:700; color:var(--green);">—</div>
-                </div>
-            </div>
-            <div class="mini-table-wrap" style="overflow-x:auto;">
-                <table class="mini" id="opt-table" style="font-size:13px;"></table>
-            </div>
-        </div>
-    </div>
 </div>
 
 <p style="color:var(--ink-dim); font-size:13px;">
@@ -1728,7 +1354,6 @@ def write_portfoyum_page(anchor, risk_free=RISK_FREE_RATE):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const PORTFOY_KEY = 'fonlarca_portfoy';
-const RISK_FREE_RATE_YILLIK = {risk_free:.6f};  // TLREF endeksinin son 1 yıllık getirisi (otomatik)
 function getPortfoy() {{
     try {{ return JSON.parse(localStorage.getItem(PORTFOY_KEY)) || {{}}; }}
     catch(e) {{ return {{}}; }}
@@ -1858,29 +1483,6 @@ function weightedRisk(portfoy) {{
     }});
     if (toplamTL <= 0) return null;
     return toplamRiskAgirlikli / toplamTL;
-}}
-
-{SHARPE_OPT_JS}
-
-function optimizasyonCalistir() {{
-    const portfoy = getPortfoy();
-    const kodlar = Object.keys(portfoy);
-    const toplamTL = {{}};
-    let genelToplam = 0;
-    kodlar.forEach(k => {{
-        const d = fundsData[k];
-        if (!d || d._sonFiyat == null) return;
-        const deger = d._sonFiyat * (portfoy[k] || 0);
-        toplamTL[k] = deger;
-        genelToplam += deger;
-    }});
-    const mevcutAgirliklar = {{}};
-    kodlar.forEach(k => {{ mevcutAgirliklar[k] = genelToplam > 0 ? (toplamTL[k] || 0) / genelToplam : 0; }});
-
-    sharpeOptimizasyonuCalistir(kodlar, mevcutAgirliklar, 'opt-min-agirlik', 'opt-max-agirlik', {{
-        durum: 'opt-durum', sonuc: 'opt-sonuc',
-        mevcutSharpe: 'opt-mevcut-sharpe', onerilenSharpe: 'opt-onerilen-sharpe', tablo: 'opt-table',
-    }});
 }}
 
 function fonBazindaGunlukPnl(portfoy) {{
@@ -2757,7 +2359,7 @@ def main():
         mapping['Fon Adı'] = mapping['Fon Kodu'].map(fon_adlari).combine_first(mapping['Fon Adı'])
     acik_fon_kodlari = load_acik_fon_kodlari()
 
-    # TLREF endeksi (portföy optimizasyonunun risksiz oranı için). Yoksa yedek sabite düşülür.
+    # Karşılaştırma ölçütleri (Piyasa Görünümü sayfası için)
     bench_df = None
     if os.path.exists(BENCHMARK_PATH):
         bench_df = pd.read_parquet(BENCHMARK_PATH)
@@ -2765,9 +2367,6 @@ def main():
         bench_df = bench_df.sort_values('Tarih').reset_index(drop=True)
 
     anchor = df['Tarih'].max()
-    # Tarayıcı tarafı portföy optimizasyonuna enjekte edilecek GÜNCEL risksiz oran
-    guncel_risk_free = tlref_yillik_oran(bench_df, anchor)
-    print(f"[skor] Sharpe risksiz oranı (TLREF son 1 yıl): %{guncel_risk_free*100:.2f}")
 
     # Skor Hareketleri (erken uyarı) için geçmiş skor arşivi — dosya henüz
     # yoksa (ilk çalıştırma öncesi) None kalır, ilgili panel boş gösterilir.
@@ -2783,11 +2382,12 @@ def main():
     write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
     write_fon_listeleme_page(anchor)
     karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
+    optimizasyon_sayfasi_yaz(anchor, page_shell, page_header)
     write_category_summary(puanli_fonlar(), anchor)
     write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)
-    write_favoriler_page(anchor, guncel_risk_free)
-    write_portfoyum_page(anchor, guncel_risk_free)
+    write_favoriler_page(anchor)
+    write_portfoyum_page(anchor)
 
 
 if __name__ == "__main__":
