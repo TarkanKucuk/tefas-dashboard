@@ -4,35 +4,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>KAP'a yönlendiriliyor…</title>
+<title>KAP – Portföy Dağılım Raporları</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-    background:#23252d;color:#eef0f4;font-family:"Inter","Segoe UI",Arial,sans-serif;padding:24px;box-sizing:border-box;}
-  .kutu{max-width:460px;text-align:center;line-height:1.5;}
-  .kutu b{font-size:17px;}
-  .kutu small{display:block;margin-top:14px;color:#9aa0ac;font-size:13px;}
-  a{color:#3fb6ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+    background:#23252d;color:#eef0f4;font-family:"Inter","Segoe UI",Arial,sans-serif;}
+  #mesaj{margin:auto;padding:24px;text-align:center;font-size:17px;font-weight:700;}
+  #ust{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #3a3d48;}
+  #ust span{flex:1;font-size:12.5px;line-height:1.4;color:#c3c8d2;}
+  #kopyala{flex-shrink:0;border:0;border-radius:8px;padding:11px 13px;background:#2f7c7a;color:#fff;
+    font-family:inherit;font-size:13.5px;font-weight:600;}
+  #liste{flex:1;width:100%;border:0;background:#fff;}
   [hidden]{display:none !important;}
 </style>
 </head>
 <body>
-<div class="kutu">
-  <b>📄 KAP'a yönlendiriliyorsunuz…</b>
-  <small id="yedek" hidden>Sayfa açılmadıysa <a id="el">buraya dokunun</a>.</small>
+<div id="mesaj">📄 KAP açılıyor…</div>
+<div id="ust" hidden>
+  <span id="not">Rapora dokununca KAP uygulaması açılırsa: bağlantıyı kopyalayın, tarayıcının adres çubuğuna yapıştırın.</span>
+  <button id="kopyala">Bağlantıyı kopyala</button>
 </div>
+<iframe id="liste" title="KAP Portföy Dağılım Raporları" hidden></iframe>
 <script>
-/* Fon kartındaki "Portföy Dağılım Raporları" bağlantısı buradan geçer.
-   Telefonda KAP uygulaması kurulu ise kap.org.tr bağlantısına doğrudan dokunmak uygulamayı
-   açar ve uygulama yalnızca ana sayfasını gösterir. Bağlantı bu ara sayfadan, dokunma
-   olmadan (kod ile) açıldığında telefon uygulamaya geçmez, rapor listesi tarayıcıda açılır.
-   Yalnızca KAP adresine yönlendirir. */
+/* Fon kartındaki "Portföy Dağılım Raporları" bağlantısı buradan geçer; yalnızca KAP adresi kabul edilir.
+   Bilgisayar: doğrudan KAP'a yönlendirir.
+   Telefon/tablet: KAP uygulaması kap.org.tr'ye her geçişi (yönlendirme dahil) yakalayıp ana sayfasını açıyor.
+   Bu yüzden KAP'ın kendi sayfası çerçeve içinde gösterilir. Adres çubuğuna yapıştırılan bağlantı da
+   uygulamayı açmaz; "Bağlantıyı kopyala" bunun içindir. */
+const $ = id => document.getElementById(id);
 const u = new URLSearchParams(location.search).get('u') || '';
-if (/^https:\/\/www\.kap\.org\.tr\//.test(u)) {
-  document.getElementById('el').href = u;
-  setTimeout(() => location.replace(u), 300);
-  setTimeout(() => { document.getElementById('yedek').hidden = false; }, 4000);
+if (!/^https:\/\/www\.kap\.org\.tr\//.test(u)) {
+  $('mesaj').textContent = 'Geçersiz bağlantı.';
+} else if (!matchMedia('(pointer: coarse)').matches && !/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+  location.replace(u);
 } else {
-  document.querySelector('.kutu b').textContent = 'Geçersiz bağlantı.';
+  $('mesaj').hidden = true;
+  $('ust').hidden = $('liste').hidden = false;
+  $('liste').src = u;
+  $('kopyala').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(u);
+      $('kopyala').textContent = 'Kopyalandı ✓';
+      $('not').textContent = 'Şimdi adres çubuğuna dokunup yapıştırın ve açın.';
+    } catch (e) {
+      prompt('Bağlantıyı buradan kopyalayın:', u);
+    }
+  };
 }
 </script>
 </body>
