@@ -36,6 +36,32 @@ const IK = {
 const ik = (ad, sinif = '') => `<svg class="ik ${sinif}" viewBox="0 0 24 24" aria-hidden="true">${IK[ad]}</svg>`;
 window.ikon = ik;
 
+/* --- ortak biçim (Python tarafı: scripts/bicim.py; ikisi birlikte değiştirilmeli) ---
+   Yüzde "+%1,54", tarih "18 Ara 2026", BYF unvanında "BORSA YATIRIM FONU" -> "BYF". */
+const AY_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+window.fSayi = (v, h = 2) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h });
+window.fYuzde = (v, h = 2) => v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '-' : '') + '%' + fSayi(Math.abs(v), h);
+window.fTarih = t => {
+    if (!t) return '—';
+    const d = typeof t === 'string' ? t.slice(0, 10).split('-').map(Number) : [t.getFullYear(), t.getMonth() + 1, t.getDate()];
+    return d[2] + ' ' + AY_KISA[d[1] - 1] + ' ' + d[0];
+};
+const BYF_RE = /\bBORSA\s+YATIRIM\s+FONU\b|\bBorsa\s+Yatırım\s+Fonu\b/gi;
+window.byfKisalt = ad => String(ad || '').replace(BYF_RE, 'BYF').replace(/\bBYF\s*\(BYF\)/g, 'BYF');
+const KISALTMA = new Set(['RE-PIE', 'BIST', 'BİST', 'HSYF', 'TLREF', 'TLREFK', 'HSBC', 'BBVA', 'ICBC', 'BYF']);
+const KISA_KELIME = new Set('FON İŞ AK PAY GÜN YIL TEK KAR NAR GÜL BAL RAY PİL HAS ZEN CAN ADA ALA ATA ARK ARZ EGE ECE DIŞ KOÇ KOR KOZ NEV NİL ÇİP SKY SU ÜNİ YAZ TAÇ THE ONE'.split(' '));
+const kucuk = s => s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR');
+/* Listelerde fon adı: 'İŞ PORTFÖY ALTIN FONU' -> 'İş Portföy Altın Fonu' (fon kartında özgün ad yazar) */
+window.fonAdi = ad => byfKisalt(ad).split(/\s+/).filter(Boolean).map(w => {
+    const y = w.replace(/^[().,']+|[().,']+$/g, '');
+    if (y === 'VE' || y === 'İLE') return kucuk(w);
+    if (KISALTMA.has(y) || /\d/.test(w) || !/[AEIİOÖUÜ]/.test(y)) return w;
+    if (y.length <= 3 && !KISA_KELIME.has(y)) return w;
+    let o = '', bas = true;
+    for (const c of w) { o += bas ? c : kucuk(c); bas = '(-/.'.includes(c); }
+    return o;
+}).join(' ');
+
 /* Menü: [ikon, ad, açıklama, adres]; adresi olmayan satır "Yakında" olarak görünür */
 const MENU = {
     Piyasa: [['ev', 'Ana sayfa', 'Günün özeti', 'index.html'],
@@ -113,7 +139,7 @@ window.ustMenu = function (etkin) {
     const yukle = () => fonlar || (fonlar = Promise.all([al('_index.json'), al('_byf_index.json'), al('_emk_index.json')]).then(l => {
         if (!l[0].length) fonlar = null;      // bağlantı koptuysa sonraki yazışta yeniden denenir
         return l.flatMap((liste, i) => liste.map(f => ({
-            kod: f.kod, goster: f.bist || f.kod, ad: f.ad || '',
+            kod: f.kod, goster: f.bist || f.kod, ad: fonAdi(f.ad),
             not: i === 1 ? 'BYF' : i === 2 ? 'Emeklilik' : f.acik === false ? 'TEFAS’a kapalı' : '',
             k: [sade(f.bist || f.kod), sade(f.kod)], a: ' ' + sade(f.ad).replace(/[^a-z0-9&]+/g, ' ') })));
     }));

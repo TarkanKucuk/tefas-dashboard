@@ -86,7 +86,7 @@ CSS = """
 .vk-in.vk-tarih { width:92px; }
 .vk-tk { font-size:12px; padding:3px 7px; }
 .vk-in.vk-bad { border-color:var(--red); }
-.vk-cal { background:none; border:none; cursor:pointer; font-size:14px; padding:0 2px; color:var(--ink-dim); }
+.vk-cal { background:none; border:none; cursor:pointer; padding:0 2px; color:var(--ink-dim); display:inline-flex; align-items:center; }
 .vk-cal-i { position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
 .vk-in:disabled { opacity:.35; }
 .vk-table td, .vk-table th { white-space:nowrap; }
@@ -508,7 +508,7 @@ const trTarih = s => { if (!s) return ''; const p = s.split('-'); return p[2] + 
 
 // ============================================================ TABLO İSKELETLERİ
 const SAYISAL = ['ana', 'faiz', 'stopaj', 'nominal', 'odenen', 'kupon', 'adet', 'maliyet'];
-const tarihInp = (f, v) => '<span class="vk-tw"><input class="vk-in vk-tarih" data-f="' + f + '" type="text" inputmode="numeric" maxlength="10" placeholder="gg.aa.yyyy" value="' + kapat(trTarih(v)) + '"><button type="button" class="vk-cal" data-cal="1" tabindex="-1" title="Takvimden seç">📅</button><input type="date" class="vk-cal-i" tabindex="-1" aria-hidden="true"></span>';
+const tarihInp = (f, v) => '<span class="vk-tw"><input class="vk-in vk-tarih" data-f="' + f + '" type="text" inputmode="numeric" maxlength="10" placeholder="gg.aa.yyyy" value="' + kapat(trTarih(v)) + '"><button type="button" class="vk-cal" data-cal="1" tabindex="-1" title="Takvimden seç" aria-label="Takvimden seç"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><input type="date" class="vk-cal-i" tabindex="-1" aria-hidden="true"></span>';
 function tarihCoz(t) {
     t = String(t || '').trim(); if (!t) return '';
     let m = t.match(/^(\d{1,2})[.\/\-](\d{1,2})[.\/\-](\d{4})$/) || t.match(/^(\d{2})(\d{2})(\d{4})$/);
@@ -522,7 +522,7 @@ const inp = (f, v, cls, ph, tip) => tip === 'date' ? tarihInp(f, v) : '<input cl
 const paraSec = v => '<select class="vk-sel" data-f="para">' + ['TL', 'USD', 'EUR'].map(p => '<option value="' + p + '"' + (v === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
 const c = k => '<td class="n" data-h="' + k + '">—</td>';
 const sil = '<td><button class="vk-x" data-sil="1">Kaldır</button></td>';
-const takvim = '<td><button class="vk-x vk-tk" data-takvim="ics" title="Vade gününü takvime ekle (iPhone, Outlook, Mac, Google)">📅 Takvime ekle</button> <button class="vk-x vk-tk" data-takvim="g" title="Google Takvim\'de aç">Google</button></td>';
+const takvim = '<td><button class="vk-x vk-tk" data-takvim="ics" title="Vade gününü takvime ekle (iPhone, Outlook, Mac, Google)">Takvime ekle</button> <button class="vk-x vk-tk" data-takvim="g" title="Google Takvim\'de aç">Google</button></td>';
 
 const TABLOLAR = {
     mevduat: {
@@ -615,16 +615,16 @@ function hesaplariGuncelle(sekme) {
             if (f && f.canli) canliVar = true;
             if (kod && !f && !ARANIYOR[k]) eksikFiyat++;
             if (h && f && h.kap != null) {
-                set(tr, 'kap', fmt(h.kap, 2) + (f.tarih ? ' <span style="color:var(--ink-dim); font-size:11px;">' + trTarih(f.tarih) + '</span>' : ''));
+                set(tr, 'kap', fmt(h.kap, 2) + (f.tarih ? ' <span style="color:var(--ink-dim); font-size:11px;">' + fTarih(f.tarih) + '</span>' : ''));
                 set(tr, 'deger', '<b>' + fmt(h.deger, 2) + '</b>');
                 if (sekme === 'yabanci') set(tr, 'degerTL', para(H.tlye(h.deger, 'USD', KUR), 'TL', 0));
-                set(tr, 'degisim', h.degisimPct == null ? '—' : renkli(h.degisimPct, (h.degisimPct > 0 ? '+' : '') + fmt(h.degisimPct, 2) + '%'));
+                set(tr, 'degisim', h.degisimPct == null ? '—' : renkli(h.degisimPct, fYuzde(h.degisimPct, 2)));
                 set(tr, 'gunlukKz', h.gunlukKz == null ? '—' : renkli(h.gunlukKz, (h.gunlukKz > 0 ? '+' : '') + fmt(h.gunlukKz, 2)));
                 topla(pb, 'deger', h.deger); topla(pb, 'gunlukKz', h.gunlukKz);
             } else ['kap', 'deger', 'degerTL', 'degisim', 'gunlukKz'].forEach(k => set(tr, k, '—'));
             set(tr, 'maliyetT', h && h.maliyetT != null ? fmt(h.maliyetT, 2) : '—');
             set(tr, 'kz', h && h.kz != null ? renkli(h.kz, (h.kz > 0 ? '+' : '') + fmt(h.kz, 2)) : '—');
-            set(tr, 'kzPct', h && h.kzPct != null ? renkli(h.kzPct, (h.kzPct > 0 ? '+' : '') + fmt(h.kzPct, 2) + '%') : '—');
+            set(tr, 'kzPct', h && h.kzPct != null ? renkli(h.kzPct, fYuzde(h.kzPct, 2)) : '—');
             if (h && h.kz != null) { topla(pb, 'kz', h.kz); topla(pb, 'kzMaliyet', h.maliyetT); }
         }
     });
@@ -638,16 +638,16 @@ function hesaplariGuncelle(sekme) {
         else if (sekme === 'tahvil') s += 'Ödenen ' + para(t.odenen, pb) + ' · Net kazanç ' + para(t.net, pb) + ' · Vade sonu net ' + para(t.vadeSonuNet, pb) + ' · Tahakkuk değeri <b>' + para(t.guncel, pb) + '</b>';
         else {
             s += 'Toplam değer <b>' + para(t.deger, pb) + '</b>' + (t.gunlukKz != null ? ' · Günlük ' + isaretli(t.gunlukKz, pb) : '');
-            if (t.kz != null) s += ' · Kâr/zarar ' + isaretli(t.kz, pb) + (t.kzMaliyet ? ' (' + (t.kz >= 0 ? '+' : '') + fmt(t.kz / t.kzMaliyet * 100, 2) + '%)' : '');
+            if (t.kz != null) s += ' · Kâr/zarar ' + isaretli(t.kz, pb) + (t.kzMaliyet ? ' (' + fYuzde(t.kz / t.kzMaliyet * 100, 2) + ')' : '');
         }
         satirlar.push(s);
     });
     let ek = '';
     if (sekme === 'yerli' || sekme === 'yabanci') {
         const m = FIYAT_META[sekme];
-        if (m && m.tarih) ek = '<br>Günlük kayıt: ' + trTarih(m.tarih) + ' kapanışı' + (m.guncelleme ? ' (son güncelleme: ' + m.guncelleme + ')' : '') + '.';
+        if (m && m.tarih) ek = '<br>Günlük kayıt: ' + fTarih(m.tarih) + ' kapanışı' + (m.guncelleme ? ' (son güncelleme: ' + m.guncelleme + ')' : '') + '.';
         if (canliVar) ek += '<br>Günlük kayıtta olmayan semboller yazıldığı anda sorgulanır; fiyatın tarihi satırda görünür.' + (sekme === 'yabanci' ? '' : ' (Tarihi görünmeyen fiyatlar, seans saatlerine göre hesaplanmış son tamamlanmış kapanıştır.)');
-        if (eksikFiyat) ek += '<br>⚠ ' + eksikFiyat + ' sembol için fiyat bulunamadı. Kodu kontrol edin.';
+        if (eksikFiyat) ek += '<br>Uyarı: ' + eksikFiyat + ' sembol için fiyat bulunamadı. Kodu kontrol edin.';
     }
     alt.innerHTML = satirlar.join('<br>') + ek;
 }
@@ -689,7 +689,7 @@ function cubuk(mevcut, canvasId, satirlar) {
                 legend: { display: false },
                 tooltip: { callbacks: { label: x => {
                     const r = satirlar[x.dataIndex];
-                    return ' ' + isaretli(r.kz, 'TL', 0) + (r.yuzde != null ? ' (' + (r.yuzde >= 0 ? '+' : '') + fmt(r.yuzde, 4) + '%)' : '');
+                    return ' ' + isaretli(r.kz, 'TL', 0) + (r.yuzde != null ? ' (' + fYuzde(r.yuzde, 4) + ')' : '');
                 } } },
             },
             scales: {
@@ -710,7 +710,7 @@ function ozetGuncelle() {
     const rz = q('vk-t-gun'), g = T.gunluk || 0;
     rz.className = 'vk-rozet' + (g > 0.5 ? ' art' : g < -0.5 ? ' eks' : '');
     rz.textContent = (g > 0.5 ? '▲ ' : g < -0.5 ? '▼ ' : '') + isaretli(Math.round(g), 'TL', 0)
-        + (T.gunlukPct != null ? '  ·  ' + (T.gunlukPct > 0 ? '+' : '') + fmt(T.gunlukPct, 4) + '%' : '');
+        + (T.gunlukPct != null ? '  ·  ' + fYuzde(T.gunlukPct, 4) : '');
     const pbSat = ['TL', 'USD', 'EUR'].filter(pb => T.paraTL[pb] > 0);
     q('vk-pb-liste').innerHTML = pbSat.length ? pbSat.map(pb => {
         const pay = T.toplamTL > 0 ? T.paraTL[pb] / T.toplamTL * 100 : 0;
@@ -748,7 +748,7 @@ function ozetGuncelle() {
     const u = q('vk-uyari'), msg = [];
     if (T.eksik.length) msg.push(T.eksik.join('/') + ' kuru bulunamadığı için bu para cinsindeki varlıklar toplama katılamadı.');
     if (msg.length) { u.style.display = 'block'; u.textContent = msg.join(' '); } else u.style.display = 'none';
-    q('vk-kur-bilgi').textContent = KUR.USD ? 'Kurlar (TCMB döviz alış, ' + trTarih(KUR.tarih) + '): 1 USD = ' + fmt(KUR.USD, 4) + ' ₺ · 1 EUR = ' + fmt(KUR.EUR, 4) + ' ₺. Fonlar, TEFAS son fiyatıyla (unvanında DÖVİZ geçen fonlar USD, avro/euro yazanlar EUR olarak gösterilir); mevduat ve tahvil, bugüne kadar tahakkuk eden net faizle değerlenir.' : '';
+    q('vk-kur-bilgi').textContent = KUR.USD ? 'Kurlar (TCMB döviz alış, ' + fTarih(KUR.tarih) + '): 1 USD = ' + fmt(KUR.USD, 4) + ' ₺ · 1 EUR = ' + fmt(KUR.EUR, 4) + ' ₺. Fonlar, TEFAS son fiyatıyla (unvanında DÖVİZ geçen fonlar USD, avro/euro yazanlar EUR olarak gösterilir); mevduat ve tahvil, bugüne kadar tahakkuk eden net faizle değerlenir.' : '';
 }
 
 window.fonOzetYayinla = function (bugunTL, dunTL, doviz) { FON = { bugun: bugunTL || 0, dun: dunTL || 0, doviz: doviz || null }; ozetGuncelle(); };

@@ -8,6 +8,8 @@ from html import escape
 
 import pandas as pd
 
+from bicim import AY_KISA, okunur_ad, sayi as _sayi, yuzde as _yuzde
+
 # Piyasa bülteni kartı. docs/bulten.html yayına girince True yapılır; o zamana kadar sayfada izi olmaz.
 # Beklenen dosya docs/bulten/latest.json:
 # {"tarih": "2027-01-11", "saat": "07:30", "cumle": "...", "haberler": [{"baslik": "...", "url": "https://..."}]}
@@ -15,45 +17,8 @@ BULTEN_ACIK = False
 
 EN_AZ_BUYUKLUK = 10_000_000          # hareketler: içi boşalmış fonların anlamsız değişimleri listeye girmesin
 SKOR_EN_AZ_BUYUKLUK = 500_000_000
-AY_KISA = ("Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara")
 TURLER = (("yat", "Yatırım"), ("byf", "BYF"), ("emk", "Emeklilik"))
 PIYASA = (("BIST100", "BIST 100"), ("USD_Alis", "Dolar/TL"), ("EUR_Alis", "Euro/TL"), ("Altin_Gram", "Gram altın"))
-
-# Fon adları bütünü büyük harfli gelir; okunur hale getirirken kısaltmalar korunur.
-KISALTMA = {"RE-PIE", "BIST", "BİST", "HSYF", "TLREF", "TLREFK", "HSBC", "BBVA", "ICBC"}
-KISA_KELIME = {"FON", "İŞ", "AK", "PAY", "GÜN", "YIL", "TEK", "KAR", "NAR", "GÜL", "BAL", "RAY", "PİL", "HAS", "ZEN",
-               "CAN", "ADA", "ALA", "ATA", "ARK", "ARZ", "EGE", "ECE", "DIŞ", "KOÇ", "KOR", "KOZ", "NEV", "NİL", "ÇİP",
-               "SKY", "SU", "ÜNİ", "YAZ", "TAÇ", "THE", "ONE"}
-
-
-def _kucult(s):
-    return s.replace("İ", "i").replace("I", "ı").lower()
-
-
-def okunur_ad(ad):
-    """'İŞ PORTFÖY ALTIN FONU' -> 'İş Portföy Altın Fonu' (yalnızca listeler için; fon kartında özgün ad yazar)."""
-    def kelime(w):
-        yalin = w.strip("().,'")
-        if yalin in ("VE", "İLE"):
-            return _kucult(w)
-        if yalin in KISALTMA or any(c.isdigit() for c in w) or not any(c in "AEIİOÖUÜ" for c in yalin):
-            return w
-        if len(yalin) <= 3 and yalin not in KISA_KELIME:
-            return w
-        out, bas = "", True
-        for c in w:
-            out += c if bas else _kucult(c)
-            bas = c in "(-/."
-        return out
-    return " ".join(kelime(w) for w in str(ad or "").split())
-
-
-def _sayi(v, hane=2):
-    return f"{v:,.{hane}f}".translate(str.maketrans(",.", ".,"))
-
-
-def _yuzde(v):
-    return ("+" if v > 0 else "-" if v < 0 else "") + "%" + _sayi(abs(v))
 
 
 def _para(v):

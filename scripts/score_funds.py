@@ -21,6 +21,7 @@ from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
 from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 from ana_sayfa import yaz as ana_sayfa_yaz
+from bicim import okunur_ad, sayi, tarih as tarih_kisa
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
@@ -34,7 +35,7 @@ def kisalt_unvan(ad):
     -> '... (HSYF)'."""
     if not ad:
         return ad
-    return ad.replace("(HİSSE SENEDİ YOĞUN FON)", "(HSYF)")
+    return okunur_ad(ad.replace("(HİSSE SENEDİ YOĞUN FON)", "(HSYF)"))
 
 
 def load_fon_adlari():
@@ -78,7 +79,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti.html ve kap.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 2
+TEMA_SURUM = 3
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -138,7 +139,7 @@ def puanli_fonlar():
         veri, grup, ucret = puanlama.emeklilik_girdileri()
         emk = puanlama.puanla(veri, grup, ucret)
         ad = pd.read_parquet("emk_bilgileri.parquet").drop_duplicates('Fon Kodu').set_index('Fon Kodu')['Fon Adı']
-        emk['Fon Adı'] = [emk_kisa_ad(x) for x in ad.reindex(emk.index)]
+        emk['Fon Adı'] = [okunur_ad(emk_kisa_ad(x)) for x in ad.reindex(emk.index)]
         print(f"[skor] Emeklilik fonları: {emk['Durum'].value_counts().to_dict()}")
         sonuc.append(('emk', emk))
     except Exception as e:
@@ -161,7 +162,7 @@ def write_category_summary(listeler, anchor):
 
             def rows(sub, cls):
                 return "".join(f"<tr><td>{fonlarca_link(kod)}</td><td>{r['Fon Adı']}</td>"
-                               f"<td><span class='score-badge {cls}'>{r['TEFAS_Skoru']:.1f}</span></td></tr>"
+                               f"<td><span class='score-badge {cls}'>{sayi(r['TEFAS_Skoru'], 1)}</span></td></tr>"
                                for kod, r in sub.iterrows())
 
             sections.append(f"""
@@ -295,7 +296,7 @@ def emk_skor_hareketleri(skor_yolu="emk_skor_gecmisi.parquet", bilgi_yolu="emk_b
         sonuc = skor_hareketleri_hesapla(pd.read_parquet(skor_yolu), None)
         for pencere, kayitlar in sonuc.items():
             sonuc[pencere] = [
-                {**r, "ad": emk_kisa_ad(bilgi.at[r["kod"], "Fon Adı"]), "grup": r["kat"],
+                {**r, "ad": okunur_ad(emk_kisa_ad(bilgi.at[r["kod"], "Fon Adı"])), "grup": r["kat"],
                  "kat": bilgi.at[r["kod"], "Fon Türü"], "cesit": bilgi.at[r["kod"], "Fon Çeşidi"]}
                 for r in kayitlar if r["kod"] in bilgi.index]
         return sonuc
@@ -430,7 +431,7 @@ def emk_hareketleri_hesapla(gecmis_path="emk_gecmis.parquet", bilgi_path="emk_bi
                 pay0, pay1 = ilk["Tedavüldeki Pay Sayısı"], son["Tedavüldeki Pay Sayısı"]
                 akis = round(float((pay1 - pay0) * son["Fiyat"]), 2) if pay0 > 0 and pay1 > 0 else None
                 sonuc[key].append({
-                    "kod": kod, "ad": emk_kisa_ad(b["Fon Adı"]), "kat": b["Fon Türü"], "cesit": b["Fon Çeşidi"],
+                    "kod": kod, "ad": okunur_ad(emk_kisa_ad(b["Fon Adı"])), "kat": b["Fon Türü"], "cesit": b["Fon Çeşidi"],
                     "fiyat": round(float((son["Fiyat"] / ilk["Fiyat"] - 1) * 100), 4),
                     "kisi": kisi, "akis": akis,
                 })
@@ -539,9 +540,9 @@ let tur = 'yat';
 let yatKategoriHtml = null;
 let aktifSkorPencere = '5';
 
-function fmtPct(v) { return (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; }
+function fmtPct(v) { return fYuzde(v); }
 function fmtNum(v) { return (v >= 0 ? '+' : '') + Math.round(v).toLocaleString('tr-TR'); }
-function fmtSkor(v) { return (v >= 0 ? '+' : '') + v.toFixed(1); }
+function fmtSkor(v) { return (v > 0 ? '+' : v < 0 ? '-' : '') + fSayi(Math.abs(v), 1); }
 // BYF'ler BIST koduyla gösterilir; kart bağlantısı TEFAS koduyla
 function fonLink(kod, bist) { return '<a href="fon-karti.html?kod=' + kod + '" target="_blank">' + (bist || kod) + '</a>'; }
 
@@ -633,7 +634,7 @@ function skorTopBottom(data, n) {
 
 function skorRowsHtml(list, cls) {
     return list.map(r => '<tr><td>' + fonLink(r.kod) + '</td><td>' + r.ad + '</td><td>' + (r.grup || r.kat) + '</td>' +
-        '<td>' + r.onceki.toFixed(1) + '</td><td>' + r.simdiki.toFixed(1) + '</td>' +
+        '<td>' + fSayi(r.onceki, 1) + '</td><td>' + fSayi(r.simdiki, 1) + '</td>' +
         '<td><span class="score-badge ' + cls + '">' + fmtSkor(r.degisim) + '</span></td>' +
         '<td>' + r.tutarliPay + '/' + r.tutarliPayda + '</td></tr>').join('');
 }
@@ -752,7 +753,7 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
         ad = kisalt_unvan(r['Fon Adı']) if pd.notna(r['Fon Adı']) else ''
         kat = r['Alt Kategori'] if pd.notna(r['Alt Kategori']) else ''
         rows += (f"<tr><td>{fonlarca_link(r['Fon Kodu'])}</td><td>{ad}</td>"
-                 f"<td>{kat}</td><td>{r['İlk İşlem Tarihi'].date()}</td></tr>")
+                 f"<td>{kat}</td><td style='white-space:nowrap'>{tarih_kisa(r['İlk İşlem Tarihi'])}</td></tr>")
 
     table_html = f"""<table class="mini" style="font-size:14px;">
 <tr><th>Kod</th><th>Fon Adı</th><th>Alt Kategori</th><th>İlk İşlem Tarihi</th></tr>
@@ -779,7 +780,7 @@ def write_favoriler_page(anchor):
 
 <div class="card">
     <div id="fav-empty" style="display:none; color:var(--ink-dim); padding:16px 0;">
-        Henüz favori fon eklemediniz. Bir fon kartında ☆ butonuna basarak ekleyebilirsiniz.
+        Henüz favori fon eklemediniz. Bir fon kartındaki “Favorilere ekle” düğmesiyle ya da Fonlar listesindeki yıldızla ekleyebilirsiniz.
     </div>
     <div id="fav-body" style="display:none;">
         <div class="mini-table-wrap" style="overflow-x:auto;">
@@ -822,10 +823,10 @@ def write_favoriler_page(anchor):
 .fav-table th {{ cursor: pointer; user-select: none; white-space: nowrap; }}
 .fav-table th:hover {{ color: var(--teal-bright); }}
 .fav-table th .sort-arrow {{ opacity: 0.5; font-size: 10px; margin-left: 3px; }}
-.fav-table td.fon-adi {{ min-width: 190px; max-width: 190px; }}
-.fav-table th.fon-adi {{ min-width: 190px; }}
+.fav-table td.fon-adi {{ min-width: 220px; max-width: 260px; }}
+.fav-table th.fon-adi {{ min-width: 220px; }}
 .fav-table .fon-adi-inner {{
-    font-size: 11px; line-height: 1.3;
+    font-size: 13px; line-height: 1.35;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
     overflow: hidden;
 }}
@@ -846,8 +847,7 @@ function removeFavorite(kod) {{
 
 function fmtPct(v, hane) {{
     if (v == null) return '—';
-    const h = hane == null ? 2 : hane;
-    return (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:h, maximumFractionDigits:h}}) + '%';
+    return fYuzde(v, hane == null ? 2 : hane);
 }}
 function fmtTL(v) {{
     if (v == null) return '—';
@@ -995,7 +995,7 @@ function renderTable(favsRaw) {{
             '<td><a href="fon-karti.html?kod=' + kod + '">' + etiket(kod) + '</a>' +
                 (d.tur === 'BYF' ? '<div style="color:var(--ink-dim);font-size:11px;">BYF · TEFAS: ' + kod + '</div>' : '') +
                 (d.tur === 'EMK' ? '<div style="color:var(--ink-dim);font-size:11px;">BES · ' + (d.fon_cesidi || '') + '</div>' : '') + '</td>' +
-            '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + (d.kisa_ad || truncate(d.fon_adi, 40)) + '</div></td>' + tds +
+            '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + fonAdi(d.kisa_ad || d.fon_adi) + '</div></td>' + tds +
             '<td><button onclick="removeFavorite(\\'' + kod + '\\')" style="background:transparent;border:1px solid var(--line);color:var(--red);border-radius:6px;padding:3px 10px;cursor:pointer;">Kaldır</button></td>' +
             '</tr>';
     }}).join('');
@@ -1151,7 +1151,6 @@ def write_portfoyum_page(anchor):
                 <div style="color:var(--ink-dim); font-size:13px;">Bir Önceki Güne Göre Değişim (%)</div>
                 <div id="pf-daily-change-pct" style="font-size:20px; font-weight:700;">—</div>
             </div>
-            <div id="pf-mood" style="font-size:40px;">—</div>
         </div>
     </div>
 
@@ -1179,9 +1178,9 @@ def write_portfoyum_page(anchor):
 </p>
 
 <style>
-.pf-table td.fon-adi {{ min-width: 170px; max-width: 170px; }}
+.pf-table td.fon-adi {{ min-width: 210px; max-width: 250px; }}
 .pf-table .fon-adi-inner {{
-    font-size: 11px; line-height: 1.3;
+    font-size: 13px; line-height: 1.35;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }}
 .pf-pay-input {{
@@ -1248,7 +1247,7 @@ function truncate(s, n) {{
 function gunlukDegisimHucre(v) {{
     if (v == null) return '—';
     const cls = v >= 0 ? 'good' : 'bad';
-    const txt = (v >= 0 ? '+' : '') + v.toLocaleString('tr-TR', {{minimumFractionDigits:4, maximumFractionDigits:4}}) + '%';
+    const txt = fYuzde(v, 4);
     return '<span class="score-badge ' + cls + '">' + txt + '</span>';
 }}
 
@@ -1273,13 +1272,13 @@ function renderTable(portfoy) {{
         const agirlik = (deger != null && toplamTL > 0) ? (deger / toplamTL * 100) : null;
         return '<tr>' +
             '<td><a href="fon-karti.html?kod=' + kod + '">' + kod + '</a></td>' +
-            '<td class="fon-adi"><div class="fon-adi-inner">' + truncate(d.fon_adi, 40) + '</div></td>' +
+            '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + fonAdi(d.kisa_ad || d.fon_adi) + '</div></td>' +
             '<td>' + (fiyat != null ? fiyat.toLocaleString('tr-TR', {{minimumFractionDigits:4, maximumFractionDigits:4}}) : '—') + '</td>' +
             '<td>' + gunlukDegisimHucre(d.getiriler && d.getiriler['Günlük']) + '</td>' +
             '<td>' + (d.risk_degeri != null ? Math.round(d.risk_degeri) + '/7' : '—') + '</td>' +
             '<td><input class="pf-pay-input" type="text" value="' + (pay || '') + '" placeholder="0" onchange="setPay(\\'' + kod + '\\', this.value)"></td>' +
             '<td>' + (deger != null ? fmtNum(deger, 2) : '—') + '</td>' +
-            '<td>' + (agirlik != null ? fmtNum(agirlik, 2) + '%' : '—') + '</td>' +
+            '<td>' + (agirlik != null ? '%' + fmtNum(agirlik, 2) : '—') + '</td>' +
             '<td><button onclick="removeFund(\\'' + kod + '\\')" style="background:transparent;border:1px solid var(--line);color:var(--red);border-radius:6px;padding:3px 10px;cursor:pointer;">Kaldır</button></td>' +
             '</tr>';
     }}).join('');
@@ -1494,18 +1493,12 @@ function recalcAndRender() {{
         const gosterilenDegisim = (fx && currency !== 'TL') ? degisimTL / fx : degisimTL;
         document.getElementById('pf-daily-change').textContent = (degisimTL >= 0 ? '+' : '') + fmtMoney(gosterilenDegisim);
         document.getElementById('pf-daily-change').style.color = degisimTL >= 0 ? 'var(--green)' : 'var(--red)';
-        document.getElementById('pf-daily-change-pct').textContent = (degisimPct >= 0 ? '+' : '') + fmtNum(degisimPct, 4) + '%';
+        document.getElementById('pf-daily-change-pct').textContent = fYuzde(degisimPct, 4);
         document.getElementById('pf-daily-change-pct').style.color = degisimPct >= 0 ? 'var(--green)' : 'var(--red)';
 
-        let mood = '😞';
-        if (degisimPct >= 0.5) mood = '🏆';
-        else if (degisimPct >= 0.25) mood = '🎉';
-        else if (degisimPct >= 0) mood = '😊';
-        document.getElementById('pf-mood').textContent = mood;
     }} else {{
         document.getElementById('pf-daily-change').textContent = '—';
         document.getElementById('pf-daily-change-pct').textContent = '—';
-        document.getElementById('pf-mood').textContent = '—';
     }}
 
     renderAllocChart(weightedAllocation(portfoy));
@@ -1544,7 +1537,7 @@ document.getElementById('pf-add-input').addEventListener('change', async functio
     if (!val) return;
     const kod = val.split(' — ')[0].trim().toUpperCase();
     if ((await emkKodlari).has(kod)) {{
-        alert('Emeklilik fonları portföye eklenemez: ' + kod + '\\nBu fonu kartındaki ☆ ile favorilerinize ekleyebilirsiniz.');
+        alert('Emeklilik fonları portföye eklenemez: ' + kod + '\\nBu fonu kartındaki “Favorilere ekle” düğmesiyle favorilerinize ekleyebilirsiniz.');
         this.value = '';
         return;
     }}
@@ -1602,12 +1595,16 @@ FON_LISTELEME_STYLE = """
 #fl-tablo th, #fl-tablo td { padding:7px 10px; border-bottom:1px solid var(--line); }
 #fl-tablo .fl-left { text-align:left; }
 #fl-tablo .fl-right { text-align:right; }
-#fl-tablo td.fl-ad { white-space:normal; font-size:11px; max-width:160px; line-height:1.3; }
+#fl-tablo td.fl-ad { white-space:normal; min-width:200px; max-width:280px; line-height:1.35; color:var(--ink); }
 #fl-tablo td.fl-emk-tur { white-space:normal; max-width:170px; line-height:1.3; }
 #fl-tablo th { color:var(--ink-dim); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; background:var(--card); box-shadow:inset 0 -1px 0 var(--line); }
 #fl-tablo th.nosort { cursor:default; }
 #fl-tablo tbody tr:hover { background:var(--panel); }
-.fl-yildiz { cursor:pointer; font-size:16px; color:var(--amber); }
+.fl-yildiz { cursor:pointer; color:var(--ink-dim); display:inline-flex; padding:2px; background:none; border:0; }
+.fl-yildiz .ik { width:17px; height:17px; }
+.fl-yildiz.favli { color:var(--amber); }
+.fl-yildiz.favli .ik { fill:currentColor; }
+.fl-kapali { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:600; background:var(--red-z); color:var(--red); }
 .fl-badge { display:inline-block; min-width:40px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
 .fl-kod-link { color:var(--blue); text-decoration:none; font-weight:600; }
 .fl-mesaj { color:var(--ink-dim); font-size:13px; min-height:18px; margin:6px 2px; }
@@ -1766,7 +1763,7 @@ FON_LISTELEME_JS = """
     byf: {dosya:'byf-listeleme.json', pys:'Kurucu', kategori:'Fon Türü (TEFAS)',
           mesaj:'BYF getirileri, TEFAS’ın da kullandığı gibi borsa fiyatından hesaplanır.'},
     emk: {dosya:'emk-listeleme.json', pys:'Emeklilik Şirketi', kategori:'Fon Türü (TEFAS)',
-          mesaj:'🔴 işaretli fonlar BEFAS’ta işlem görmüyor. Grup skoru ve sırası benzer fonlar arasındadır (grup adı: sıranın üzerine gelin ya da fon kartına bakın).',
+          mesaj:'“Kapalı” işaretli fonlar BEFAS’ta işlem görmüyor. Grup skoru ve sırası benzer fonlar arasındadır (grup adı: sıranın üzerine gelin ya da fon kartına bakın).',
           durum:{etiket:'BEFAS İşlem Durumu', acik:'İşlem görüyor', kapali:'İşlem görmüyor', ilk:'tumu'}}
   };
   var METIN_KOLON = {kod:1, tefas:1, ad:1, kategori:1, cesit:1};
@@ -1864,16 +1861,16 @@ FON_LISTELEME_JS = """
     var cls = (k.hizala === 'left') ? 'fl-left' : 'fl-right';
     if(k.key === 'fav'){
       var favli = favSet.has(f.kod);
-      return '<td class="' + cls + '"><span class="fl-yildiz" data-kod="' + f.kod + '">' + (favli ? '★' : '☆') + '</span></td>';
+      return '<td class="' + cls + '"><button type="button" class="fl-yildiz' + (favli ? ' favli' : '') + '" data-kod="' + f.kod + '" title="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '" aria-label="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + ikon('yildiz') + '</button></td>';
     }
     if(k.key === 'kod' && f.byf){
       return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + (f.bist || f.kod) + '</a></td>';
     }
     if(k.key === 'tefas') return '<td class="' + cls + ' fl-tefas-kod">' + f.kod + '</td>';
     if(k.key === 'kod'){
-      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + f.kod + '</a>' + (f.acik === false ? ' 🔴' : '') + '</td>';
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + f.kod + '</a>' + (f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
     }
-    if(k.key === 'ad') return '<td class="' + cls + ' fl-ad">' + (f.ad || '') + '</td>';
+    if(k.key === 'ad') return '<td class="' + cls + ' fl-ad" title="' + (f.ad || '') + '">' + fonAdi(f.ad) + '</td>';
     if(k.key === 'kategori') return '<td class="' + cls + (tur === 'emk' ? ' fl-emk-tur' : '') + '">' + (f.kategori || '—') + '</td>';
     if(k.tip === 'risk'){
       var rv = f.risk;
@@ -1888,7 +1885,11 @@ FON_LISTELEME_JS = """
       return '<td class="' + cls + '"><span class="fl-badge" style="background:' + sr[0] + ';color:' + sr[1] + '">' + trNum(sv, 1) + '</span></td>';
     }
     if(k.key === 'sira') return '<td class="' + cls + '"' + (f.grup ? ' title="' + f.grup + '"' : '') + '>' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
-    if(k.tip === 'pct') return '<td class="' + cls + '">' + yuzde(deger(f, k.key)) + '</td>';
+    if(k.tip === 'pct'){
+      var pv = deger(f, k.key);
+      if(k.key === 'gider') return '<td class="' + cls + '">' + (pv == null || isNaN(pv) ? '—' : '%' + trNum(pv, 2)) + '</td>';
+      return '<td class="' + cls + (pv > 0 ? ' pos' : pv < 0 ? ' neg' : '') + '">' + fYuzde(pv) + '</td>';
+    }
     var dv = deger(f, k.key);
     return '<td class="' + cls + '">' + (dv === null || dv === undefined ? '—' : dv) + '</td>';
   }

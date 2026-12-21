@@ -100,7 +100,7 @@ table.mini td { padding:8px 6px; border-bottom:1px solid var(--satir); color:var
 table.mini tr:last-child td { border-bottom:0; }
 table.mini td a { color:var(--blue); font-weight:600; text-decoration:none; }
 table.mini td a:hover { text-decoration:underline; }
-.score-badge { display:inline-block; min-width:50px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
+.score-badge { display:inline-block; white-space:nowrap; min-width:50px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
 .score-badge.good { background:var(--green-z); color:var(--green); }
 .score-badge.bad { background:var(--red-z); color:var(--red); }
 .pos { color:var(--green); font-weight:600; } .neg { color:var(--red); font-weight:600; }

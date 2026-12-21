@@ -175,7 +175,7 @@ let grafik = null;
 const sayi = (v, h = 2) => v.toLocaleString('tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h });
 const yuzde = v => (v < 0 ? '-%' : '%') + sayi(Math.abs(v));
 const oran = v => '%' + v.toLocaleString('tr-TR', { maximumFractionDigits: 3 });
-const tarih = iso => iso ? iso.split('-').reverse().join('.') : '—';
+const tarih = iso => fTarih(iso);
 function buyukPara(v) {
     const a = Math.abs(v), i = v < 0 ? '-' : '';
     return i + (a >= 1e9 ? sayi(a / 1e9) + ' Mlr' : a >= 1e6 ? sayi(a / 1e6) + ' Mn' : sayi(a, 0)) + ' TL';
@@ -304,7 +304,7 @@ function secimCiz() {
     kutu.innerHTML = secili.map(s => `<div class="ks-yuva" style="--renk:${s.renk}">
         <div class="ust"><a class="kod" href="fon-karti.html?kod=${s.kod}" title="Fon kartını aç">${kacir(etiket(s.veri))}</a>
         <span class="tur">${turAdi(s.veri)}</span><button class="sil" data-kod="${s.kod}" aria-label="${kacir(etiket(s.veri))} fonunu çıkar">×</button></div>
-        <div class="ad">${kacir(s.veri.fon_adi)}</div></div>`).join('');
+        <div class="ad">${kacir(fonAdi(s.veri.fon_adi))}</div></div>`).join('');
     kutu.querySelectorAll('.sil').forEach(b => b.onclick = () => cikar(b.dataset.kod));
     if (secili.length < EN_FAZLA) {
         const y = document.createElement('div');
@@ -326,7 +326,7 @@ function aramaKur(girdi, kutu) {
     function ciz() {
         sonuc = ara(girdi.value); sec = 0;
         kutu.hidden = !girdi.value.trim();
-        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(f.bist || f.kod)}</b> · ${f.tur}${f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(f.ad)}</small></button>`).join('')
+        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(f.bist || f.kod)}</b> · ${f.tur}${f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(fonAdi(f.ad))}</small></button>`).join('')
             : '<div class="yok">Eşleşen fon yok.</div>';
         isaretle();
     }
@@ -367,7 +367,7 @@ const topla = (d, n) => { const x = (d || []).slice(-n).filter(v => !yokMu(v)); 
 function tablolarCiz() {
     const V = secili.map(s => s.veri), al = f => V.map(f);
     const seri = V.map(v => paraSerisi(v.fiyat_grafigi));
-    const getiri = (ad, f) => ({ ad, deger: seri.map(f), yaz: yuzde, iyi: 'yuksek', isaret: true });
+    const getiri = (ad, f) => ({ ad, deger: seri.map(f), yaz: v => fYuzde(v), iyi: 'yuksek', isaret: true });
     // TL'de fon kartındaki hazır değerler kullanılır (grafik fiyatları yuvarlanmış olduğundan 0,01 fark edebiliyor)
     const donemli = (ad, hazir, ay) => ({ ...getiri(ad, s => donemGetirisi(s, ay)),
         ...(para === 'TL' ? { deger: V.map(hazir) } : {}) });
@@ -387,8 +387,8 @@ function tablolarCiz() {
         { ad: 'Dalgalanma (yıllık)', not: 'düşük olması daha sakin', deger: R.map(r => r.oynaklik), yaz: yuzde, iyi: 'dusuk' },
         { ad: 'En büyük düşüş', not: 'tepeden dibe kayıp', deger: R.map(r => r.dusus), yaz: yuzde, iyi: 'yuksek' },
         { ad: 'Sharpe oranı', not: 'riske göre getiri', deger: R.map(r => r.sharpe), yaz: v => sayi(v), iyi: 'yuksek' },
-        { ad: 'En kötü ay', deger: R.map(r => r.enKotu), yaz: yuzde, iyi: 'yuksek', isaret: true },
-        { ad: 'En iyi ay', deger: R.map(r => r.enIyi), yaz: yuzde, iyi: 'yuksek', isaret: true },
+        { ad: 'En kötü ay', deger: R.map(r => r.enKotu), yaz: v => fYuzde(v), iyi: 'yuksek', isaret: true },
+        { ad: 'En iyi ay', deger: R.map(r => r.enIyi), yaz: v => fYuzde(v), iyi: 'yuksek', isaret: true },
         { ad: 'Artıda kapanan ay', not: 'son 12 tam ay', deger: R.map(r => r.artida), yaz: v => `${v}/12`, iyi: 'yuksek' },
     ]);
 
@@ -476,7 +476,7 @@ function grafikCiz() {
     });
     $('ks-buyume').innerHTML = seriler.filter(s => s.cizim.length).map(s => {
         const v = s.cizim[s.cizim.length - 1].value, y = (v / ANAPARA - 1) * 100;
-        return `<div style="--renk:${s.renk}"><div class="k">${kacir(s.ad)}</div><div class="v">${sayi(v, 0)} ${para}</div><div class="p ${y >= 0 ? 'pos' : 'neg'}">${yuzde(y)}</div></div>`;
+        return `<div style="--renk:${s.renk}"><div class="k">${kacir(s.ad)}</div><div class="v">${sayi(v, 0)} ${para}</div><div class="p ${y >= 0 ? 'pos' : 'neg'}">${fYuzde(y)}</div></div>`;
     }).join('');
     if (grafik) { grafik.remove(); grafik = null; }
     if (!window.LightweightCharts) { $('ks-grafik').textContent = 'Grafik yüklenemedi.'; return; }
