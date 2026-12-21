@@ -714,7 +714,9 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
     with open("docs/hareketler.html", "w", encoding="utf-8") as f:
         f.write(page_shell("FONLARCA — Hareketler", "hareketler.html", body, extra_style))
     print("Hareketler sayfası oluşturuldu: docs/hareketler.html")
-    return {"yat": movers_json['gunluk'], "byf": byf_movers['gunluk'], "emk": emk_movers['gunluk']}  # ana sayfa için
+    # ana sayfa için: günlük listeler + yükselen/düşen sayıları için bütün dönemler
+    return {"yat": movers_json['gunluk'], "byf": byf_movers['gunluk'], "emk": emk_movers['gunluk'],
+            "donem": {"yat": movers_json, "byf": byf_movers, "emk": emk_movers}}
 
 
 # ------------------------------------------------------------------
@@ -2236,12 +2238,12 @@ def main():
     optimizasyon_sayfasi_yaz(anchor, page_shell, page_header)
     puanli = puanli_fonlar()
     write_category_summary(puanli, anchor)
-    piyasa = write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
+    write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor)
     write_yeni_fonlar_page(df, mapping, fon_adlari, acik_fon_kodlari)
     write_favoriler_page(anchor)
     write_portfoyum_page(anchor)
     buyukluk = son_buyuklukler()
-    ana_sayfa_yaz(anchor, page_shell, AYLAR, bench=bench_df, hareketler=hareketler, buyukluk=buyukluk, piyasa=piyasa,
+    ana_sayfa_yaz(anchor, page_shell, AYLAR, bench=bench_df, hareketler=hareketler, buyukluk=buyukluk,
                   puanli=puanli, fon_sayisi=len({k for k in mapping['Fon Kodu'] if k in buyukluk['yat']}) + len(buyukluk['byf']) + len(buyukluk['emk']))
 
 

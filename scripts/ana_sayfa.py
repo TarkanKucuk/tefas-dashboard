@@ -1,6 +1,6 @@
-"""Ana sayfa (docs/index.html): piyasa şeridi, günün hareketleri, para akışı, yüksek skorlu fonlar, araçlar.
+"""Ana sayfa (docs/index.html): piyasa şeridi, günün hareketleri, yükselen/düşen fon sayısı, yüksek skorlu fonlar, araçlar.
 
-Veriyi kendisi hesaplamaz; Hareketler, Piyasa Görünümü ve Fonlarca Skoru sayfalarının sonuçlarını özetler.
+Veriyi kendisi hesaplamaz; Hareketler ve Fonlarca Skoru sayfalarının sonuçlarını özetler.
 Bir bölümün verisi yoksa yalnızca o bölüm görünmez, sayfa yine üretilir.
 """
 
@@ -19,11 +19,6 @@ EN_AZ_BUYUKLUK = 10_000_000          # hareketler: içi boşalmış fonların an
 SKOR_EN_AZ_BUYUKLUK = 500_000_000
 TURLER = (("yat", "Yatırım"), ("byf", "BYF"), ("emk", "Emeklilik"))
 PIYASA = (("BIST100", "BIST 100"), ("USD_Alis", "Dolar/TL"), ("EUR_Alis", "Euro/TL"), ("Altin_Gram", "Gram altın"))
-
-
-def _para(v):
-    a = abs(v)
-    return ("-" if v < 0 else "+") + (f"{_sayi(a / 1e9, 1)} mlr" if a >= 1e9 else f"{_sayi(a / 1e6, 0)} mn") + " ₺"
 
 
 def _satir(kod, gorunen, kat, ad, deger):
@@ -83,25 +78,75 @@ def _hareketler(hareketler, buyukluk):
             '<p class="dip">Büyüklüğü 10 milyon TL’nin üzerindeki fonlar. <a class="baglan" id="har-tum" href="hareketler.html">Tüm hareketler</a></p></section>')
 
 
-def _akis(piyasa, ay_adi):
-    try:
-        veri = piyasa["veri"]["acik"]["alt"]["ay"]
-        toplam = piyasa["meta"]["toplam_ad"]
-    except (KeyError, TypeError):
-        return ""
-    s = sorted(((r["ad"], r["akis_tl"]) for r in veri if r["ad"] != toplam and r["akis_tl"]), key=lambda x: -x[1])
-    giren = [x for x in s[:4] if x[1] > 0]
-    sec = giren + [x for x in s[-(8 - len(giren)):] if x[1] < 0]
-    if not sec:
-        return ""
-    mx = max(abs(v) for _, v in sec)
+DONEMLER = (("gunluk", "Gün"), ("haftalik", "Hafta"), ("aylik", "Ay"))
+DONEM_ADI = {"gunluk": "günlük", "haftalik": "haftalık", "aylik": "aylık"}
+TUR_ADI = {"yat": "yatırım fonunun", "byf": "BYF’nin", "emk": "emeklilik fonunun"}
+SIRA_YARICAP = (62, 74, 86, 98, 110)          # yarım dairede 5 sıra, toplam 100 nokta (her nokta %1)
+SIRA_NOKTA = (14, 17, 20, 23, 26)
 
-    def satir(ad, v):
-        cubuk = f'<i class="{"g" if v > 0 else "c"}" style="width:{max(2, abs(v) / mx * 100):.0f}%"></i>'
-        return (f'<div class="ak"><span>{escape(ad)}</span><span class="cb"><span>{cubuk if v < 0 else ""}</span>'
-                f'<span>{cubuk if v > 0 else ""}</span></span><b>{_para(v)}</b></div>')
-    return (f'<section class="card"><div class="kb"><h2>Para nereye gidiyor?</h2><a class="baglan" href="piyasa-gorunumu.html">Tümünü gör</a></div>'
-            f'<p class="alt">{ay_adi} ayında yatırım fonlarına giren ve çıkan para (tahmini)</p>{"".join(satir(*x) for x in sec)}</section>')
+
+def _noktalar():
+    """Yarım dairedeki 100 noktanın yerleri; soldan sağa (açıya göre) sıralı."""
+    from math import cos, pi, sin
+    n = []
+    for r, adet in zip(SIRA_YARICAP, SIRA_NOKTA):
+        for k in range(adet):
+            a = pi - pi * k / (adet - 1)
+            n.append((-a, r, 120 + r * cos(a), 118 - r * sin(a)))
+    return [(x, y) for _, _, x, y in sorted(n)]
+
+
+def _yuzdeler(sayilar):
+    """Sayıları toplamı tam 100 olan yüzdelere böler (en büyük kalan yöntemi)."""
+    t = sum(sayilar)
+    ham = [v * 100 / t for v in sayilar]
+    tam = [int(h) for h in ham]
+    for i in sorted(range(len(ham)), key=lambda i: tam[i] - ham[i])[:100 - sum(tam)]:
+        tam[i] += 1
+    return tam
+
+
+def _yarim_daire(artan, azalan, sabit):
+    yuzde = _yuzdeler([artan, sabit, azalan])
+    renk = ["var(--green)"] * yuzde[0] + ["var(--ink-dim)"] * yuzde[1] + ["var(--red)"] * yuzde[2]
+    soluk = ' opacity=".35"'
+    daire = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.7" fill="{c}"{soluk if c == "var(--ink-dim)" else ""}/>'
+                    for (x, y), c in zip(_noktalar(), renk))
+    ust, ad = (yuzde[0], "Yükselen") if artan >= azalan else (yuzde[2], "Düşen")
+    return (f'<svg class="yd" viewBox="0 0 240 126" role="img" aria-label="%{ust} {ad.lower()}">{daire}'
+            f'<text x="120" y="98" text-anchor="middle" class="yd-b">%{ust}</text>'
+            f'<text x="120" y="116" text-anchor="middle" class="yd-k">{ad}</text></svg>')
+
+
+def _genislik(donem):
+    """Yükselen / düşen fon sayısı: tür (Yatırım, BYF, Emeklilik) ve dönem (gün, hafta, ay) seçmeli."""
+    tur_dugme, don_dugme, panel = [], [], []
+    for tur, etiket in TURLER:
+        for d, d_ad in DONEMLER:
+            kayit = [r["fiyat"] for r in (donem.get(tur) or {}).get(d) or [] if r.get("fiyat") is not None]
+            if not kayit:
+                continue
+            artan = sum(v > 0 for v in kayit)
+            azalan = sum(v < 0 for v in kayit)
+            sabit = len(kayit) - artan - azalan
+            yuzde = _yuzdeler([artan, sabit, azalan])
+            ilk = not panel
+            if not any(f'data-tur="{tur}"' in b for b in tur_dugme):
+                tur_dugme.append(f'<button type="button" data-tur="{tur}"{" class=active" if ilk else ""}>{etiket}</button>')
+            if not any(f'data-don="{d}"' in b for b in don_dugme):
+                don_dugme.append(f'<button type="button" data-don="{d}"{" class=active" if ilk else ""}>{d_ad}</button>')
+            lej = (f'<span><i class="g"></i>Yükselen <b>{_sayi(artan, 0)}</b> (%{yuzde[0]})</span>'
+                   f'<span><i class="c"></i>Düşen <b>{_sayi(azalan, 0)}</b> (%{yuzde[2]})</span>'
+                   + (f'<span><i class="s"></i>Değişmeyen <b>{_sayi(sabit, 0)}</b> (%{yuzde[1]})</span>' if sabit else ""))
+            panel.append(f'<div data-tur="{tur}" data-don="{d}"{"" if ilk else " hidden"}>{_yarim_daire(artan, azalan, sabit)}'
+                         f'<p class="yd-lej">{lej}</p><p class="dip">{_sayi(len(kayit), 0)} {TUR_ADI[tur]} {DONEM_ADI[d]} '
+                         f'fiyat değişimine göre.</p></div>')
+    if not panel:
+        return ""
+    return (f'<section class="card" id="gen"><div class="kb"><h2>Yükselen / düşen fon sayısı</h2></div>'
+            f'<div class="gen-sec"><div class="seg" id="gen-tur">{"".join(tur_dugme)}</div>'
+            f'<div class="seg" id="gen-don">{"".join(don_dugme)}</div></div>'
+            f'<div id="gen-panel">{"".join(panel)}</div></section>')
 
 
 def _skor(puanli, buyukluk):
@@ -153,6 +198,15 @@ document.querySelectorAll('#har-tur button').forEach(b => b.addEventListener('cl
     document.querySelectorAll('#har-panel > div').forEach(p => p.hidden = p.dataset.tur !== b.dataset.tur);
     document.getElementById('har-tum').href = 'hareketler.html' + (b.dataset.tur === 'yat' ? '' : '?tur=' + b.dataset.tur);
 }));
+// Yükselen / düşen: tür ve dönem birlikte seçilir; o tür için o dönem yoksa ilk var olan gösterilir
+document.querySelectorAll('#gen-tur button, #gen-don button').forEach(b => b.addEventListener('click', () => {
+    const grup = b.parentElement;
+    grup.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    const tur = document.querySelector('#gen-tur .active').dataset.tur, don = document.querySelector('#gen-don .active').dataset.don;
+    const paneller = [...document.querySelectorAll('#gen-panel > div')];
+    const sec = paneller.find(p => p.dataset.tur === tur && p.dataset.don === don) || paneller.find(p => p.dataset.tur === tur);
+    paneller.forEach(p => p.hidden = p !== sec);
+}));
 </script>"""
 
 STIL = """
@@ -171,8 +225,11 @@ STIL = """
 .sat .m { flex:1; min-width:0; } .sat b { color:var(--blue); font-weight:600; } .sat:hover b { text-decoration:underline; }
 .sat i { font-style:normal; color:var(--ink-dim); font-size:13px; margin-left:6px; } .sat small { display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sk { min-width:48px; text-align:center; border-radius:6px; background:var(--ana-z); color:var(--blue); font-weight:600; padding:2px 8px; }
-.ak { display:grid; grid-template-columns:minmax(90px,130px) 1fr 84px; gap:10px; align-items:center; padding:6px 0; font-size:14px; line-height:1.3; } .ak b { text-align:right; font-weight:600; white-space:nowrap; }
-.cb { display:grid; grid-template-columns:1fr 1fr; height:16px; } .cb i { display:block; height:100%; border-radius:3px; } .cb .g { background:var(--green); } .cb .c { background:var(--red); margin-left:auto; }
+.gen-sec { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.yd { display:block; width:100%; max-width:340px; margin:4px auto 0; } .yd-b { font-size:24px; font-weight:600; fill:var(--ink); } .yd-k { font-size:12px; fill:var(--ink-dim); }
+.yd-lej { display:flex; justify-content:center; gap:6px 18px; flex-wrap:wrap; margin:10px 0 0; font-size:14px; color:var(--ink-dim); } .yd-lej b { color:var(--ink); font-weight:600; }
+.yd-lej i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; } .yd-lej .g { background:var(--green); } .yd-lej .c { background:var(--red); } .yd-lej .s { background:var(--ink-dim); opacity:.35; }
+#gen .dip { text-align:center; }
 .araclar { display:grid; gap:14px; align-content:stretch; }
 .sayfa .arac { display:flex; gap:14px; align-items:center; color:var(--ink); text-decoration:none; } .arac:hover { border-color:var(--blue); } .arac svg.ik { width:24px; height:24px; color:var(--blue); }
 .arac b { font-weight:600; font-size:16px; } .arac small { display:block; color:var(--ink-dim); font-size:14px; margin-top:2px; }
@@ -183,7 +240,7 @@ STIL = """
 """
 
 
-def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, piyasa=None, puanli=None, fon_sayisi=None,
+def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, puanli=None, fon_sayisi=None,
         yol="docs/index.html"):
     buyukluk = buyukluk or {}
 
@@ -198,7 +255,7 @@ def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, p
     govde = f"""<div class="sayfa-bas"><h1>Günün fon piyasası</h1><p>{anchor.day} {aylar[anchor.month - 1]} {anchor.year} verileri{sayi}</p></div>
 {bolum(_piyasa, bench)}
 {BULTEN if BULTEN_ACIK else ''}
-<div class="izgara">{bolum(_hareketler, hareketler or {}, buyukluk)}{bolum(_akis, piyasa, aylar[anchor.month - 1])}</div>
+<div class="izgara">{bolum(_hareketler, hareketler or {}, buyukluk)}{bolum(_genislik, (hareketler or {}).get('donem') or {})}</div>
 <div class="izgara">{bolum(_skor, puanli, buyukluk)}{ARACLAR}</div>
 <p class="yasal">Bu sayfadaki bilgiler geçmiş verilerin özetidir, yatırım tavsiyesi değildir.</p>
 {JS}"""
