@@ -327,10 +327,22 @@ def skor_gecmisi_oku(yol):
 # ---------------------------------------------------------------------------
 # Ana akış
 # ---------------------------------------------------------------------------
+def yorumlari_oku(yol="fon_yorumlari.json"):
+    """Elle yazılan fon yorumları (strateji, hangi koşullarda, kime göre): {kod: {...}}. Yoksa boş döner."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+    except Exception as e:
+        print(f"::warning title=Fon yorumları okunamadı::{str(e)[:200]}")
+        return {}
+
+
 def main():
     price_df = pd.read_parquet(PRICE_PATH)
     price_df["Tarih"] = pd.to_datetime(price_df["Tarih"]).dt.normalize()
-    price_df = price_df[price_df["Fiyat"] > 0].sort_values(["Fon Kodu", "Tarih"])
+    price_df = puanlama.bolunme_duzelt(price_df[price_df["Fiyat"] > 0])
 
     mapping = pd.read_excel(MAPPING_PATH)
 
@@ -379,6 +391,7 @@ def main():
     # Fonlarca Skoru: kapalı fonlar puanlanmaz (kartlarında skor None olur)
     skorlar = puanlama.puanla(*puanlama.yatirim_girdileri(price_df, bench_df, acik_fon_kodlari))
 
+    yorumlar = yorumlari_oku()
     index_list = []
     listeleme_list = []
 
@@ -422,7 +435,8 @@ def main():
                                  else float(bilgi_row.get("Uygulanan_Yonetim_Ucreti_%"))),
 
             "getiriler": build_returns_table(fund_prices),
-            "fiyat_grafigi": build_price_history(fund_prices),
+            # 6 hane: fiyatı 1 TL'nin çok altındaki fonlarda (ör. TI4) aylık getiriler yuvarlamadan bozulmasın
+            "fiyat_grafigi": build_price_history(fund_prices, hane=6),
             "karsilastirma": build_compare_table(fund_prices, bench_df),
             "akislar": build_flows_history(fund_prices),
             "varlik_dagilimi": build_allocation(fund_alloc),
@@ -430,6 +444,8 @@ def main():
             "fonlarca_skoru": puanlama.kart_skoru(skor_row),
             "skor_gecmisi": skor_gecmisi_by_kod.get(kod, []),
         }
+        if kod in yorumlar:
+            card["yorum"] = yorumlar[kod]
 
         with open(os.path.join(OUT_DIR, f"{kod}.json"), "w", encoding="utf-8") as f:
             json.dump(card, f, ensure_ascii=False, indent=None, default=str, allow_nan=False)

@@ -36,6 +36,29 @@ GAMMA = 2
 EN_ESKI_FIYAT_GUN = 30
 
 
+def bolunme_duzelt(df):
+    """Pay bölünmesi/birleşmesinden önceki fiyat ve pay sayılarını bugünkü paya göre ölçekler (son fiyat değişmez).
+    Yalnızca fiyatın ±%40'tan fazla oynadığı ve pay sayısının bunu ters yönde karşıladığı günler bölünme sayılır;
+    pay sayısı değişmeden yaşanan çöküşler gerçek kayıptır, onlara dokunulmaz. Toplam değer en fazla %20 oynamış olmalı (_temiz_getiri'den sıkı)."""
+    df = df.sort_values(["Fon Kodu", "Tarih"]).copy()
+    grup = df["Fon Kodu"]
+    fiyat_orani = df["Fiyat"] / df.groupby(grup)["Fiyat"].shift()
+    pay = df.groupby(grup)["Tedavüldeki Pay Sayısı"].ffill()
+    onceki = pay.groupby(grup).shift()
+    pay_orani = (pay / onceki).where(onceki > 0)
+    bolunme = ((fiyat_orani - 1).abs() > 0.4) & ((pay_orani - 1).abs() > 0.4) & ((fiyat_orani * pay_orani - 1).abs() < 0.2)
+    if not bolunme.any():
+        return df
+    # Her satırın katsayısı: o tarihten SONRAKİ bölünmelerin fiyat oranlarının çarpımı
+    oran = fiyat_orani.where(bolunme, 1.0)
+    toplam = oran.groupby(grup).cumprod()
+    kat = toplam.groupby(grup).transform("last") / toplam
+    df["Fiyat"] = df["Fiyat"] * kat
+    df["Tedavüldeki Pay Sayısı"] = df["Tedavüldeki Pay Sayısı"] / kat
+    print(f"[bölünme] {int(bolunme.sum())} pay bölünmesi düzeltildi: {', '.join(sorted(grup[bolunme].unique()))}")
+    return df
+
+
 class FiyatVerisi:
     """Fiyatlardan, pay bölünmesi ve kayıt hatalarından arındırılmış günlük getiri endeksi."""
 

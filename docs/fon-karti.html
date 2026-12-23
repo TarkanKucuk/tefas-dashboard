@@ -44,6 +44,15 @@
   .kap-rapor:not(.btn):hover{border-color:var(--blue);} .kap-rapor:not(.btn) .ik{color:var(--blue);}
   .kap-rapor b{display:block;font-size:15px;font-weight:600;} .kap-rapor small{font-size:13px;color:var(--ink-dim);}
 
+  /* Fonu tanıyalım */
+  .card.tani{padding:20px 22px;font-size:15.5px;line-height:1.65;} .tani h2{margin:0 0 6px;} .card.tani h3{margin:18px 0 4px;font-size:15.5px;font-weight:600;}
+  .tani p{margin:0 0 8px;max-width:75ch;} .tani .tani-ozet{font-size:17px;line-height:1.5;}
+  .tani-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;}
+  .tani ul{margin:0;padding:0;list-style:none;} .tani li{position:relative;padding:4px 0 4px 20px;}
+  .tani li::before{position:absolute;left:2px;font-weight:700;} .tani .iyi li::before{content:"+";color:var(--green);} .tani .zor li::before{content:"–";color:var(--red);}
+  .tani .tani-not{margin:16px 0 0;font-size:13px;line-height:1.5;color:var(--ink-dim);}
+  @media (max-width:820px){ .card.tani{padding:16px 14px;} .tani-iki{grid-template-columns:minmax(0,1fr);} }
+
   /* Sayfa üstü ana sekmeler */
   .page-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
   .page-tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;color:var(--ink-dim);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;}
@@ -250,6 +259,21 @@
 
     <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl></div>
     </div>
+
+    <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
+    <section class="card tani" id="tani" hidden>
+      <h2>Fonu tanıyalım</h2>
+      <p class="tani-ozet" id="tani-ozet"></p>
+      <h3>Strateji</h3>
+      <div id="tani-strateji"></div>
+      <div class="tani-iki">
+        <div><h3>Hangi koşullarda avantajlı olabilir?</h3><ul class="iyi" id="tani-iyi"></ul></div>
+        <div><h3>Hangi koşullarda zorlanabilir?</h3><ul class="zor" id="tani-zor"></ul></div>
+      </div>
+      <h3>Kimlerin beklentisine yakın?</h3>
+      <p id="tani-kime"></p>
+      <p class="tani-not" id="tani-not"></p>
+    </section>
 
     <!-- AYLIK GETİRİLER -->
     <div class="card">
@@ -496,6 +520,7 @@ function renderCard(data, benchmarks, index){
   renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
   paraSeciciKur();
+  renderYorum(data.yorum);
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
@@ -505,6 +530,20 @@ function renderCard(data, benchmarks, index){
   }
   wireTabs(data);
   wirePageTabs();
+}
+
+/* ---------- Fonu tanıyalım: yorumu olan fonlarda görünür ---------- */
+function renderYorum(y){
+  if (!y) return;
+  const yaz = (id, dizi, etiket) => document.getElementById(id).replaceChildren(...(dizi || []).map(t => {
+    const e = document.createElement(etiket); e.textContent = t; return e;
+  }));
+  document.getElementById('tani-ozet').textContent = y.ozet;
+  yaz('tani-strateji', y.strateji, 'p'); yaz('tani-iyi', y.iyi, 'li'); yaz('tani-zor', y.zor, 'li');
+  document.getElementById('tani-kime').textContent = y.kime;
+  document.getElementById('tani-not').textContent = `${trDate(y.tarih)} tarihinde yazıldı. Dayanak: ${y.kaynak}, TEFAS varlık dağılımı ve fiyat geçmişi. ` +
+    'Genel bilgi amaçlıdır, kişiye özel yatırım tavsiyesi değildir. Geçmişte görülen davranış gelecekte tekrarlanmayabilir.';
+  document.getElementById('tani').hidden = false;
 }
 
 /* ---------- BYF kartı: yatırım fonu kartından farkları ---------- */

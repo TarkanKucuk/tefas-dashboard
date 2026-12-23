@@ -2198,7 +2198,8 @@ def main():
     df['Tarih'] = pd.to_datetime(df['Tarih']).dt.normalize()
     # Veri hatası temizliği: bazı günlerde Fiyat=0 kaydedilmiş (TEFAS kesintisi).
     onceki_satir = len(df)
-    df = df[df['Fiyat'] > 0]
+    import puanlama
+    df = puanlama.bolunme_duzelt(df[df['Fiyat'] > 0])
     temizlenen = onceki_satir - len(df)
     if temizlenen:
         print(f"Veri temizliği: {temizlenen} satır (Fiyat<=0) veriden çıkarıldı.")
