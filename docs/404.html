@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sayfa bulunamadı | Fonlarca</title>
+<script>
+const KOK_YOL = location.hostname.endsWith('.github.io') ? '/tefas-dashboard/' : '/';
+document.write('<base href="' + KOK_YOL + '">');
+// /fon/tta/ (küçük harf) ya da /fon/ZGOLD/ (borsa kodu) yazıldıysa fon kartı doğru fonu bulur
+const f = location.pathname.match(/\/fon\/([A-Za-z0-9]{2,8})\/?$/);
+if (f) location.replace(KOK_YOL + 'fon-karti.html?kod=' + f[1].toUpperCase());
+</script>
+<link rel="stylesheet" href="tema.css?v=4">
+<script src="tema.js?v=4"></script>
+</head>
+<body>
+<script>ustMenu('404.html')</script>
+<main class="sayfa">
+<div class="sayfa-bas"><h1>Sayfa bulunamadı</h1>
+<p>Adres değişmiş ya da yanlış yazılmış olabilir. Yukarıdaki kutudan fon arayabilir veya <a href="index.html">ana sayfaya</a> dönebilirsiniz.</p></div>
+</main>
+</body>
+</html>

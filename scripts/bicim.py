@@ -7,6 +7,9 @@ Aynı kuralların tarayıcı tarafı docs/tema.js içindedir (fYuzde, fTarih, fo
 
 import re
 
+# Sitenin ana adresi (sonunda / yok). Alan adı değişince yalnızca burası değiştirilir.
+SITE = "https://tefas-dashboard.tarkankucuk.workers.dev"
+
 AY_KISA = ("Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara")
 
 # Fon adları bütünü büyük harfli gelir; okunur hale getirirken kısaltmalar korunur.

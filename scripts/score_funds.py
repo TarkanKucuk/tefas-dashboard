@@ -21,14 +21,14 @@ from portfoy_varliklar import entegre_et as portfoy_varliklar_entegre
 from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
 from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 from ana_sayfa import yaz as ana_sayfa_yaz
-from bicim import okunur_ad, sayi, tarih as tarih_kisa
+from bicim import SITE, okunur_ad, sayi, tarih as tarih_kisa
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
 MAPPING_PATH = "fon_kategori_eslestirme.xlsx"
 BENCHMARK_PATH = "benchmarklar.parquet"
 
 def fonlarca_link(kod):
-    return f'<a href="fon-karti.html?kod={kod}" target="_blank">{kod}</a>'
+    return f'<a href="fon/{kod}/" target="_blank">{kod}</a>'
 def kisalt_unvan(ad):
     """Fon unvanındaki uzun parantez içi ifadeleri kısaltır (sadece görüntüleme
     amaçlı — kaynak veriyi değiştirmez). Örn: '... (HİSSE SENEDİ YOĞUN FON)'
@@ -77,9 +77,9 @@ def load_acik_fon_kodlari():
 
 AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 
-# docs/tema.css veya docs/tema.js değişince artırılır (fon-karti.html ve kap.html içindeki ?v= ile birlikte);
+# docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 3
+TEMA_SURUM = 4
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -90,6 +90,27 @@ def page_header(active, subtitle, anchor, extra_meta=""):
 </div>"""
 
 
+# Arama sonuçlarında sayfa adının altında görünen açıklamalar. Favoriler ve Portföyüm kişisel olduğu için aramaya kapalıdır.
+ACIKLAMA = {
+    'index.html': 'Yatırım, borsa yatırım ve emeklilik fonlarında günün özeti: en çok yükselenler, düşenler ve ilgi görenler.',
+    'hareketler.html': 'Fonlarda günlük, haftalık ve aylık hareketler: en çok artan, azalan ve yatırımcı çeken fonlar.',
+    'piyasa-gorunumu.html': 'Fon türlerine göre getiri ve para akışı: hangi fon türü kazandırdı, para hangi türe girdi?',
+    'fon-listeleme.html': 'Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin.',
+    'kategori-ozeti.html': 'Fonlarca Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.',
+    'yeni-fonlar.html': 'Son 30 günde TEFAS\u2019ta işlem görmeye başlayan yeni yatırım fonları.',
+    'karsilastirma.html': 'En fazla 3 fonu getiri, risk, ücret ve varlık dağılımına göre yan yana karşılaştırın.',
+    'optimizasyon.html': 'Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın.',
+}
+
+
+def arama_bilgisi(active):
+    if active not in ACIKLAMA:
+        return '<meta name="robots" content="noindex">'
+    yol = '' if active == 'index.html' else active.removesuffix('.html')
+    return (f'<meta name="description" content="{ACIKLAMA[active]}">\n'
+            f'<link rel="canonical" href="{SITE}/{yol}">')
+
+
 def page_shell(title, active, body, extra_style="", extra_head=""):
     """Ortak sayfa iskeleti. Renkler docs/tema.css'te, üst menü ve fon araması docs/tema.js'de."""
     return f"""<!DOCTYPE html>
@@ -98,6 +119,7 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+{arama_bilgisi(active)}
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -544,7 +566,7 @@ function fmtPct(v) { return fYuzde(v); }
 function fmtNum(v) { return (v >= 0 ? '+' : '') + Math.round(v).toLocaleString('tr-TR'); }
 function fmtSkor(v) { return (v > 0 ? '+' : v < 0 ? '-' : '') + fSayi(Math.abs(v), 1); }
 // BYF'ler BIST koduyla gösterilir; kart bağlantısı TEFAS koduyla
-function fonLink(kod, bist) { return '<a href="fon-karti.html?kod=' + kod + '" target="_blank">' + (bist || kod) + '</a>'; }
+function fonLink(kod, bist) { return '<a href="fon/' + kod + '/" target="_blank">' + (bist || kod) + '</a>'; }
 
 const TUM_METRICS = [
     {title: 'Fiyat Hareketleri', key: 'fiyat', fmt: fmtPct, unit: 'Değişim'},
@@ -994,7 +1016,7 @@ function renderTable(favsRaw) {{
             return '<td><span class="score-badge ' + cls + '">' + fmtPct(v, c[0] === 'Günlük' ? 4 : 2) + '</span></td>';
         }}).join('');
         return '<tr>' +
-            '<td><a href="fon-karti.html?kod=' + kod + '">' + etiket(kod) + '</a>' +
+            '<td><a href="fon/' + kod + '/">' + etiket(kod) + '</a>' +
                 (d.tur === 'BYF' ? '<div style="color:var(--ink-dim);font-size:11px;">BYF · TEFAS: ' + kod + '</div>' : '') +
                 (d.tur === 'EMK' ? '<div style="color:var(--ink-dim);font-size:11px;">BES · ' + (d.fon_cesidi || '') + '</div>' : '') + '</td>' +
             '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + fonAdi(d.kisa_ad || d.fon_adi) + '</div></td>' + tds +
@@ -1273,7 +1295,7 @@ function renderTable(portfoy) {{
         const deger = fiyat != null ? fiyat * pay : null;
         const agirlik = (deger != null && toplamTL > 0) ? (deger / toplamTL * 100) : null;
         return '<tr>' +
-            '<td><a href="fon-karti.html?kod=' + kod + '">' + kod + '</a></td>' +
+            '<td><a href="fon/' + kod + '/">' + kod + '</a></td>' +
             '<td class="fon-adi"><div class="fon-adi-inner" title="' + (d.fon_adi || '') + '">' + fonAdi(d.kisa_ad || d.fon_adi) + '</div></td>' +
             '<td>' + (fiyat != null ? fiyat.toLocaleString('tr-TR', {{minimumFractionDigits:4, maximumFractionDigits:4}}) : '—') + '</td>' +
             '<td>' + gunlukDegisimHucre(d.getiriler && d.getiriler['Günlük']) + '</td>' +
@@ -1866,11 +1888,11 @@ FON_LISTELEME_JS = """
       return '<td class="' + cls + '"><button type="button" class="fl-yildiz' + (favli ? ' favli' : '') + '" data-kod="' + f.kod + '" title="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '" aria-label="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + ikon('yildiz') + '</button></td>';
     }
     if(k.key === 'kod' && f.byf){
-      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + (f.bist || f.kod) + '</a></td>';
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + (f.bist || f.kod) + '</a></td>';
     }
     if(k.key === 'tefas') return '<td class="' + cls + ' fl-tefas-kod">' + f.kod + '</td>';
     if(k.key === 'kod'){
-      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon-karti.html?kod=' + f.kod + '">' + f.kod + '</a>' + (f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + f.kod + '</a>' + (f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
     }
     if(k.key === 'ad') return '<td class="' + cls + ' fl-ad" title="' + (f.ad || '') + '">' + fonAdi(f.ad) + '</td>';
     if(k.key === 'kategori') return '<td class="' + cls + (tur === 'emk' ? ' fl-emk-tur' : '') + '">' + (f.kategori || '—') + '</td>';

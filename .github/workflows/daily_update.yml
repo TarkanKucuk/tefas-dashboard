@@ -105,6 +105,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/update_kap_fonlar.py
+      - name: Her fonun kendi sayfasini ve site haritasini uret
+        run: python scripts/fon_sayfalari.py
       - name: Yayin dalina gonder (gecmis tutulmaz, depo buyumez)
         run: |
           git config user.name "github-actions"

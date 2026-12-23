@@ -24,7 +24,7 @@ PIYASA = (("BIST100", "BIST 100"), ("USD_Alis", "Dolar/TL"), ("EUR_Alis", "Euro/
 def _satir(kod, gorunen, kat, ad, deger):
     kat = f" <i>{escape(str(kat))}</i>" if kat and not pd.isna(kat) else ""
     ad = escape(okunur_ad(ad))
-    return (f'<a class="sat" href="fon-karti.html?kod={escape(kod)}"><span class="m"><b>{escape(gorunen)}</b>{kat}'
+    return (f'<a class="sat" href="fon/{escape(kod)}/"><span class="m"><b>{escape(gorunen)}</b>{kat}'
             f'<small title="{ad}">{ad}</small></span>{deger}</a>')
 
 

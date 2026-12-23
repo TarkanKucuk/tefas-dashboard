@@ -302,7 +302,7 @@ function cikar(kod) { secili = secili.filter(s => s.kod !== kod); mesaj(''); yen
 function secimCiz() {
     const kutu = $('ks-secim');
     kutu.innerHTML = secili.map(s => `<div class="ks-yuva" style="--renk:${s.renk}">
-        <div class="ust"><a class="kod" href="fon-karti.html?kod=${s.kod}" title="Fon kartını aç">${kacir(etiket(s.veri))}</a>
+        <div class="ust"><a class="kod" href="fon/${s.kod}/" title="Fon kartını aç">${kacir(etiket(s.veri))}</a>
         <span class="tur">${turAdi(s.veri)}</span><button class="sil" data-kod="${s.kod}" aria-label="${kacir(etiket(s.veri))} fonunu çıkar">×</button></div>
         <div class="ad">${kacir(fonAdi(s.veri.fon_adi))}</div></div>`).join('');
     kutu.querySelectorAll('.sil').forEach(b => b.onclick = () => cikar(b.dataset.kod));

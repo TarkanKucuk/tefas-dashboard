@@ -190,7 +190,7 @@ async function ekle(kodlar) {
 function secimCiz() {
     const kutu = $('op-secim'), S = secili();
     kutu.innerHTML = S.map(s => `<div class="ks-yuva" style="--renk:${s.renk}">
-        <div class="ust"><a class="kod" href="fon-karti.html?kod=${s.kod}" title="Fon kartını aç">${kacir(etiket(s))}</a>
+        <div class="ust"><a class="kod" href="fon/${s.kod}/" title="Fon kartını aç">${kacir(etiket(s))}</a>
         ${s.cesit ? `<span class="tur">${kacir(s.cesit)}</span>` : ''}<button class="sil" data-kod="${s.kod}" aria-label="${kacir(etiket(s))} fonunu çıkar">×</button></div>
         <div class="ad">${kacir(fonAdi(s.ad))}</div></div>`).join('');
     kutu.querySelectorAll('.sil').forEach(b => b.onclick = () => { secimler[tur] = secili().filter(s => s.kod !== b.dataset.kod); yenile(); });
@@ -240,7 +240,7 @@ function sonucCiz() {
     const sira = F.map((f, i) => ({ ...f, pay: Math.round(w[i] * 100) })).sort((a, b) => b.pay - a.pay);
     $('op-bar').innerHTML = sira.map(f => `<span style="width:${f.pay}%;background:${f.renk}"></span>`).join('');
     $('op-liste').innerHTML = sira.map(f => `<div class="op-satir"><i style="background:${f.renk}"></i>
-        <div><a href="fon-karti.html?kod=${f.kod}">${kacir(etiket(f))}</a><small>${kacir(fonAdi(f.ad))}</small></div><b>%${f.pay}</b></div>`).join('');
+        <div><a href="fon/${f.kod}/">${kacir(etiket(f))}</a><small>${kacir(fonAdi(f.ad))}</small></div><b>%${f.pay}</b></div>`).join('');
     return true;
 }
 function yenile(uyari) {

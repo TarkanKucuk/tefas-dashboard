@@ -151,7 +151,7 @@ window.ustMenu = function (etkin) {
         const kelime = q.split(/\s+/);
         const puan = f => f.k.includes(q) ? 0 : f.k.some(k => k.startsWith(q)) ? 1 : kelime.every(w => f.a.includes(' ' + w)) ? (f.not.startsWith('TEFAS') ? 3 : 2) : 9;
         const bulunan = liste.map(f => [puan(f), f]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12);
-        sonuc.innerHTML = bulunan.map(([, f], i) => `<a href="fon-karti.html?kod=${encodeURIComponent(f.kod)}" aria-selected="${i === 0}"><b>${kacis(f.goster)}</b>${f.not ? `<i>${f.not}</i>` : ''}<small>${kacis(f.ad)}</small></a>`).join('')
+        sonuc.innerHTML = bulunan.map(([, f], i) => `<a href="fon/${encodeURIComponent(f.kod)}/" aria-selected="${i === 0}"><b>${kacis(f.goster)}</b>${f.not ? `<i>${f.not}</i>` : ''}<small>${kacis(f.ad)}</small></a>`).join('')
             || `<p>${liste.length ? 'Bu kod veya adda fon bulunamadı.' : 'Fon listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.'}</p>`;
         sonuc.hidden = false;
     }
