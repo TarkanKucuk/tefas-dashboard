@@ -92,5 +92,398 @@
     ],
     "kime": "Risk değeri 7 üzerinden 1. Düşük dalgalanma isteyen ve birikimini birkaç aylığına TL’de değerlendirmeyi düşünen yatırımcıların beklentisine yakın. Dövize veya enflasyona karşı koruma arayanların beklentisine uzak.",
     "kaynak": "Yapı Kredi Portföy’ün fon sayfası"
+  },
+  "AFT": {
+    "tarih": "2026-12-23",
+    "ozet": "Microsoft, Nvidia gibi büyük teknoloji şirketlerinin hisselerine TL ile yatırım yapılan bir fon.",
+    "strateji": [
+      "Fonun neredeyse tamamı yabancı teknoloji hisselerinde duruyor; Ağustos 2025’ten bu yana bu pay %95’in altına inmedi. Yönetici şirketleri kendisi seçiyor ve ağırlıklarını değiştirebiliyor. Karşılaştırma ölçütü, ABD’nin büyük teknoloji şirketlerinden oluşan bir endeks.",
+      "Para az sayıda şirkette toplanıyor: Ekim 2026 sonunda yalnızca Microsoft, Micron ve Nvidia portföyün yaklaşık üçte birini oluşturuyordu. Bu yüzden birkaç şirketten gelen haber bile fonun fiyatını belirgin biçimde oynatabiliyor."
+    ],
+    "iyi": [
+      "Dünyada teknoloji hisselerine ilgi arttığında ve şirketlerin kârları beklentiyi aştığında",
+      "ABD faizleri gerilediğinde: büyüme bekleyen şirketlerin hisseleri genellikle bundan destek buluyor",
+      "Dolar, TL karşısında değer kazandığında: fonun varlıkları döviz cinsinden, fiyatı ise TL"
+    ],
+    "zor": [
+      "Teknoloji hisselerinde satış dalgası olduğunda: fon Aralık 2026 itibarıyla son üç ayda yaklaşık %16 geriledi",
+      "Dolar kuru yatay kaldığında: kur desteği ortadan kalkıyor, sonuç yalnızca hisselere bağlı oluyor",
+      "TL faizleri yüksekken: son bir yılda fon yerinde saydı, para piyasası fonları ise %40’ın üzerinde arttı"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda en yüksek değerinden yaklaşık %32 gerilediği bir dönem oldu. Teknoloji şirketlerinin uzun vadeli büyümesine inanan ve sert iniş çıkışlara yıllarca dayanabilecek yatırımcıların beklentisine yakın. Birikimini kısa sürede kullanacakların beklentisine uzak.",
+    "kaynak": "Ak Portföy’ün fon sayfası"
+  },
+  "KLU": {
+    "tarih": "2026-12-23",
+    "ozet": "Parayı faizsiz finans kurallarına uyan kısa vadeli araçlarda değerlendiren, değeri küçük adımlarla artan bir fon.",
+    "strateji": [
+      "Fon üç ana araç kullanıyor: kira sertifikasına dayalı taahhütlü işlemler, katılım hesapları ve kısa vadeli kira sertifikaları. Kira sertifikası (sukuk), bir varlığın gelirine ortak olmayı sağlıyor; yatırımcı faiz yerine bu gelirden pay alıyor. Taahhütlü işlem ise sertifikayı, birkaç gün sonra belirli bir fiyattan geri satmak üzere almak demek.",
+      "Portföyün ortalama vadesi 45 günü geçemiyor. Bu kural fiyatın ani hareket etmesini zorlaştırıyor. Kasım 2026’ya kadarki 36 ayın hiçbirinde kayıp yaşanmadı; aylık getiri %2,7 ile %4,1 arasında kaldı."
+    ],
+    "iyi": [
+      "TL’de kâr payı oranları yüksek kaldığında; bu oranlar genellikle piyasa faizleriyle birlikte hareket ediyor",
+      "Borsa, altın ya da döviz düşerken: bu hareketlerden neredeyse hiç etkilenmiyor"
+    ],
+    "zor": [
+      "Piyasa faizleri düştüğünde: fonun getirisi de kısa sürede geriliyor",
+      "Enflasyon getirinin üzerine çıktığında: para artıyor ama alım gücü azalabiliyor",
+      "Borsa, altın veya döviz hızla yükseldiğinde geride kalıyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1, yani en düşük basamak. Faizsiz finans kurallarına önem veren, dalgalanma istemeyen ve parasına kısa sürede ihtiyaç duyabilecek yatırımcıların beklentisine yakın. Uzun vadede yüksek büyüme arayanların beklentisine uzak.",
+    "kaynak": "Kuveyt Türk Portföy’ün fon sayfası ve yatırım fonları rehberi"
+  },
+  "YAK": {
+    "tarih": "2026-12-23",
+    "ozet": "Devlet tahvili ile Türk hisselerini aynı sepette bir araya getiren dengeli bir fon.",
+    "strateji": [
+      "“Karma” fonların mantığı, tek bir araca bağlı kalmamak. Bu fonda portföyün büyük bölümü devlet tahvillerinde, yaklaşık dörtte biri Türk hisselerinde duruyor. Tahvil düzenli faiz geliri sağlıyor, hisse ise büyüme şansı veriyor.",
+      "Son bir yılda yönetici biraz daha temkinli bir yöne kaydı: devlet tahvilinin payı %50 dolayından %62’ye çıktı, hissenin payı %24’e indi. Tahvillerin çoğu birkaç yıl vadeli olduğu için fonun fiyatı yalnızca borsaya değil, faizlerin yönüne de bağlı."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükselirken: son 36 ayda BIST 100’ün arttığı aylarda fon ortalama yaklaşık %4,4 kazandı",
+      "TL faizleri düşerken: eldeki yüksek faizli tahvillerin fiyatı artıyor",
+      "Borsa sınırlı gerilediğinde: tahvil geliri kaybın bir bölümünü karşılayabiliyor"
+    ],
+    "zor": [
+      "Faizler ve borsa aynı anda kötü gittiğinde: sepetin iki büyük parçası birlikte değer kaybediyor",
+      "Kısa vadeli faizler yüksek kaldığında para piyasası fonlarının gerisinde kalabiliyor; son bir yılda da böyle oldu",
+      "Borsanın çok hızlı yükseldiği dönemlerde yükselişin yalnızca bir kısmını yakalıyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 5. Son üç yılda en yüksek değerinden gerilemesi yaklaşık %10’u buldu; aynı dönemde yalnızca hisseye yatıran fonlarda bu oran genellikle çok daha yüksek. Borsaya ölçülü biçimde girmek ve dağılımı yöneticiye bırakmak isteyen, birkaç yıl bekleyebilecek yatırımcıların beklentisine yakın. Hiç kayıp görmek istemeyenlerin beklentisine uzak.",
+    "kaynak": "Yapı Kredi Portföy’ün Ağustos 2026 fon bülteni"
+  },
+  "DBK": {
+    "tarih": "2026-12-23",
+    "ozet": "Devlete ve şirketlere kısa süreli borç vererek faiz geliri toplayan, düşük riskli bir TL fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve şirketlerin çıkardığı borçlanma araçlarında duruyor. Portföyün ortalama vadesi 25 ile 90 gün arasında tutuluyor. Vade kısa olduğu için fiyat, faiz değişimlerinden sınırlı etkileniyor.",
+      "Son bir yılda ağırlık el değiştirdi. Ağustos 2025’te portföyün %70’inden fazlası şirket tahvili ve finansman bonosuydu; Aralık 2026’da bu pay %40 dolayına indi. Aynı sürede devlet tahvilinin payı %6’dan %38’e çıktı. Bu tercih, bir şirketin borcunu ödeyememe riskini azaltıyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek ve durağan olduğunda",
+      "Faizler yavaş yavaş düşerken: eldeki yüksek faizli tahviller kısa bir süre değer kazanıyor",
+      "Borsa ya da altın gerilerken: Kasım 2026’ya kadarki 36 ayın hiçbirinde kayıp yaşanmadı"
+    ],
+    "zor": [
+      "Faizler aniden yükseldiğinde: eldeki tahvillerin fiyatı geçici olarak gerileyebiliyor",
+      "Faizler düşük seviyeye indiğinde: getirisi azalıyor, yıllık %2,4’lük yönetim ücreti ise daha çok hissediliyor",
+      "Portföydeki bir şirket borcunu ödemekte zorlanırsa fon bundan etkilenebiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1. Birikimini birkaç aylığına TL’de, düşük dalgalanmayla değerlendirmek isteyen yatırımcıların beklentisine yakın. Dövize ya da enflasyona karşı koruma arayanların beklentisine uzak.",
+    "kaynak": "Deniz Portföy’ün fon sayfası"
+  },
+  "YKT": {
+    "tarih": "2026-12-23",
+    "ozet": "Altını çoğunlukla devletin altına dayalı tahvil ve kira sertifikaları üzerinden izleyen bir fon.",
+    "strateji": [
+      "Fonun en az %80’i altına ve altına dayalı araçlara yatırılıyor; hedef, dünya altın fiyatındaki değişimi yatırımcıya yansıtmak. Yani fonun yönünü yöneticinin tahminlerinden çok altının fiyatı belirliyor.",
+      "Bu fonu benzerlerinden ayıran yön, altını tutma biçimi. Aralık 2026’da portföyün yaklaşık dörtte üçü, değeri altına bağlı devlet tahvillerinde ve kira sertifikalarında; fiziki altının payı %17. Bu kâğıtlar altının fiyatını izlerken küçük bir ek getiri de sağlıyor."
+    ],
+    "iyi": [
+      "Altının dünyadaki ons fiyatı arttığında: belirsizlik dönemleri ve düşen ABD faizleri genellikle altını destekliyor",
+      "Dolar, TL karşısında güçlendiğinde: gram altının fiyatı dolar kuruyla birlikte yükseliyor"
+    ],
+    "zor": [
+      "Ons altın düştüğünde: fon Aralık 2026 itibarıyla son üç ayda yaklaşık %10 geriledi",
+      "TL faizleri yüksekken altın yatay kaldığında: son bir yılda fon neredeyse yerinde saydı",
+      "Kısa süreli bakıldığında: altın uzun süre düşüşte kalabiliyor ve ne zaman döneceği bilinmiyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda değeri yaklaşık üçe katlandı, ama bu yolculukta en yüksek değerinden %25 gerilediği bir dönem de oldu. Birikiminin bir bölümünü yıllarca altında tutmayı düşünenlerin beklentisine yakın. Parasına birkaç ay içinde ihtiyaç duyacakların beklentisine uzak.",
+    "kaynak": "Yapı Kredi Portföy’ün Ağustos 2026 fon bülteni"
+  },
+  "AFO": {
+    "tarih": "2026-12-23",
+    "ozet": "Parayı fiziki altın ile altına dayalı kira sertifikaları arasında bölüştürerek altını izleyen bir fon.",
+    "strateji": [
+      "Fon, portföyünün en az %80’ini altında ve altına dayalı araçlarda tutuyor. Kendini doğrudan altın fiyatı endeksiyle kıyaslıyor; amaç altını yenmek değil, ona yakın kalmak.",
+      "Ağırlık iki parçaya dayanıyor: fiziki altın ve devletin altına dayalı kira sertifikaları. 2026 baharında fiziki altının payı %55 dolayındaydı, Aralık’ta %42’ye indi; aradaki farkı kira sertifikaları doldurdu. İki araç da altına bağlı olduğu için bu değişim, fonun yönünü değil yalnızca altını tutma yolunu değiştirdi."
+    ],
+    "iyi": [
+      "Dünyada belirsizlik arttığında ve yatırımcılar altına yöneldiğinde",
+      "ABD faizleri düştüğünde: faiz ödemeyen altın daha çekici hale geliyor",
+      "Dolar kuru yükseldiğinde: ons fiyatı değişmese bile gram altın TL olarak artıyor"
+    ],
+    "zor": [
+      "Altın fiyatı gerilediğinde: fonun kendini koruyacak başka bir dayanağı bulunmuyor",
+      "TL faizleri yüksekken: Aralık 2026 itibarıyla son bir yılda fon yerinde saydı, para piyasası fonları %40’ın üzerinde arttı"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda en yüksek değerinden yaklaşık %25 gerilediği bir dönem yaşandı. Altını fiziki olarak saklamadan uzun süre elde tutmak isteyen yatırımcıların beklentisine yakın. Her ay artış görmeyi bekleyenlerin beklentisine uzak.",
+    "kaynak": "Ak Portföy’ün fon sayfası"
+  },
+  "GTA": {
+    "tarih": "2026-12-23",
+    "ozet": "Altın fiyatındaki değişimi yatırımcıya yansıtmayı hedefleyen, fiziki altın ve kira sertifikası ağırlıklı bir fon.",
+    "strateji": [
+      "Portföyün en az %80’i altında ve altına dayalı araçlarda duruyor. Karşılaştırma ölçütünün %95’i altın fiyatı endeksi; bu da fonun altından uzaklaşmayı hedeflemediğini gösteriyor.",
+      "Altını tutma yolu yıl içinde birkaç kez değişti. Fiziki altının payı Ağustos 2025’teki %23’ten 2026 yazının başında %60 dolayına çıktı, sonra yeniden %44’e indi. Kalan bölümün büyük kısmı, devletin altına dayalı kira sertifikalarında duruyor. Bu geçişler fonun altınla ilişkisini değiştirmedi."
+    ],
+    "iyi": [
+      "Ons altın yükseldiğinde: 2025’te fon yaklaşık %91 değer kazandı",
+      "TL değer kaybettiğinde: gram altının fiyatı dolar kurunu da içeriyor",
+      "Hisse piyasalarında tedirginlik arttığında: altın çoğu zaman böyle dönemlerde talep görüyor, ama bu her seferinde olmuyor"
+    ],
+    "zor": [
+      "Altında düşüş dönemlerinde: fon Aralık 2026 itibarıyla son üç ayda yaklaşık %10 geriledi",
+      "Mevduat ve para piyasası fonları yüksek faiz verirken altın yerinde saydığında"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Altın bir yılda neredeyse ikiye katlanabildiği gibi, ertesi yıl hiç artmayabiliyor; 2025 ve 2026 bunun örneği oldu. Altını birikiminin bir parçası olarak görüp yıllarca beklemeyi planlayanların beklentisine yakın. Kısa vadeli ve öngörülebilir getiri arayanların beklentisine uzak.",
+    "kaynak": "Garanti BBVA Portföy’ün fon sayfası"
+  },
+  "KZL": {
+    "tarih": "2026-12-23",
+    "ozet": "Neredeyse tamamen fiziki altın tutan ve faizsiz finans kurallarına göre yönetilen bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında olmak zorunda; uygulamada ise bu pay çok daha yüksek. Ağustos 2025’ten bu yana portföyün %87 ile %100’ü fiziki altında durdu. Kalan küçük bölüm altın katılım hesaplarında değerlendiriliyor.",
+      "Bu sade yapı, fonu gram altına çok yakın tutuyor: Aralık 2026 itibarıyla son üç yılda fon %227, gram altın %219 arttı. Yıllık yönetim ücreti %0,3; en çok yatırımcısı olan diğer altın fonlarında ücret %1,2 ile %2 arasında. Ücret, uzun vadede sonucu en çok etkileyen kalemlerden biri."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gram altın da artıyor",
+      "Uzun süre elde tutulduğunda: düşük yönetim ücretinin etkisi her yıl birikiyor"
+    ],
+    "zor": [
+      "Altın gerilediğinde: portföyde düşüşü yumuşatacak başka bir araç neredeyse yok",
+      "TL’de kâr payı ve faiz oranları yüksekken altın yatay kaldığında"
+    ],
+    "kime": "TEFAS’ta bu fon için risk değeri yayınlanmıyor; benzer altın fonlarında değer 7 üzerinden 6. Son üç yılda en yüksek değerinden yaklaşık %25 gerilediği bir dönem oldu. Faizsiz finans kurallarına önem veren ve altını uzun yıllar biriktirmek isteyenlerin beklentisine yakın. Dalgalanma istemeyenlerin beklentisine uzak.",
+    "kaynak": "Kuveyt Türk Portföy’ün fon sayfası ve yatırım fonları rehberi"
+  },
+  "YAS": {
+    "tarih": "2026-12-23",
+    "ozet": "Koç Topluluğu’nun borsadaki şirketlerini tek sepette toplayan bir hisse senedi fonu.",
+    "strateji": [
+      "Fonun en az %80’i Koç Holding iştiraklerinde duruyor. Haziran 2026 sonunda portföyde Tüpraş, Ford Otosan, Tofaş, Arçelik, Yapı Kredi, Aygaz, Otokar, Türk Traktör ve Koç Holding vardı; her birinin payı %9–10 dolayındaydı. Yani ağırlık tek bir şirkette toplanmıyor.",
+      "Şirketler farklı alanlarda çalışsa da aynı topluluğa ait. Otomotivin payı yüksek olduğu için ihracat pazarları ve taşıt talebi sonuçta önemli rol oynuyor. Aralık 2026 itibarıyla son üç yılda fon yaklaşık %27, BIST 100 ise %40 arttı."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükselirken: son 36 ayda BIST 100’ün arttığı aylarda fon ortalama yaklaşık %5,8 kazandı",
+      "Avrupa’da otomotiv talebi güçlendiğinde: Ford Otosan ve Tofaş gibi şirketler ihracattan gelir sağlıyor",
+      "Petrol ürünlerinde kâr marjı arttığında: Tüpraş bundan olumlu etkilenebiliyor"
+    ],
+    "zor": [
+      "Borsa düşerken: BIST 100’ün gerilediği aylarda ortalama yaklaşık %3,9 kaybetti",
+      "TL faizleri yüksekken: krediyle otomobil ve beyaz eşya almak zorlaşıyor, şirketlerin satışları etkileniyor",
+      "Topluluğu ilgilendiren olumsuz bir haber çıktığında: bütün hisseler aynı anda etkilenebiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda en yüksek değerinden yaklaşık %31 gerilediği bir dönem oldu. Koç Topluluğu’nun uzun vadeli büyümesine inanan ve borsadaki düşüşlere sabredebilecek yatırımcıların beklentisine yakın. Riskini farklı gruplara ve ülkelere yaymak isteyenlerin beklentisine tek başına uzak.",
+    "kaynak": "Yapı Kredi Portföy’ün Ağustos 2026 fon bülteni"
+  },
+  "GTZ": {
+    "tarih": "2026-12-23",
+    "ozet": "Gümüşün fiyatını borsa yatırım fonları üzerinden izleyen, iniş çıkışı çok sert bir fon.",
+    "strateji": [
+      "Bu bir “fon sepeti” fonu: gümüşü doğrudan almak yerine, gümüşü izleyen başka fonlara yatırım yapıyor. Portföyün en az %80’i gümüşe dayalı fonlarda ve borsa yatırım fonlarında duruyor. Hedef, gümüş fiyatındaki değişimi TL olarak yansıtmak.",
+      "2026 baharında kullandığı araçlar değişti: yabancı borsa yatırım fonlarının payı üçte birden sıfıra indi, kıymetli maden borsa yatırım fonlarının payı %69’a çıktı. Fonun gümüşle ilişkisi ise aynı kaldı."
+    ],
+    "iyi": [
+      "Gümüş talebi arttığında: gümüş hem yatırım aracı hem de güneş paneli ve elektronik üretiminde kullanılan bir sanayi metali",
+      "Altın güçlü bir yükselişe geçtiğinde: gümüş çoğu zaman altını daha sert hareketlerle izliyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Gümüş düşerken: fon Aralık 2026 itibarıyla son üç ayda yaklaşık %31 değer kaybetti",
+      "Dünya ekonomisi yavaşladığında: sanayinin gümüş talebi azalıyor",
+      "Sert yükselişin ardından alındığında: 2025’te neredeyse üçe katlanan fon, 2026’da değerinin üçte birini kaybetti"
+    ],
+    "kime": "Risk değeri 7 üzerinden 7, yani en yüksek basamak. Son üç yılda en yüksek değerinden yaklaşık %62 gerilediği bir dönem oldu. Birikiminin yalnızca küçük bir bölümünü ayıran ve böyle bir düşüşü görüp yıllarca bekleyebilecek yatırımcıların beklentisine yakın. Birikiminin tamamı için güvenli bir yer arayanların beklentisine uzak.",
+    "kaynak": "Garanti BBVA Portföy’ün fon sayfası"
+  },
+  "YZG": {
+    "tarih": "2026-12-23",
+    "ozet": "Dünyanın farklı borsalarındaki gümüş fonlarını bir araya getirerek gümüşü TL ile izleyen bir fon.",
+    "strateji": [
+      "Fonun en az %80’i, gümüş fiyatını izleyen fonlarda ve borsa yatırım fonlarında duruyor. Parayı tek bir fona bağlamıyor: Haziran 2026 sonunda portföyde ABD, İsviçre ve Türkiye borsalarından birkaç ayrı gümüş fonu vardı.",
+      "Dağılımı sakin seyrediyor. Yabancı borsa yatırım fonlarının payı Ağustos 2025’ten bu yana %58–71 aralığında kaldı, bunlara yerli gümüş fonları ve bir miktar fiziki gümüş eşlik etti. Yönetici zamanlama yapmaya değil, gümüşü yakından izlemeye odaklanıyor."
+    ],
+    "iyi": [
+      "Ons gümüş yükseldiğinde: 2025’te fon yaklaşık üçe katlandı",
+      "Güneş enerjisi ve elektronik gibi alanlarda üretim arttığında: gümüş bu sektörlerde ham madde",
+      "Dolar kuru arttığında: gümüşün dünyadaki fiyatı dolarla belirleniyor"
+    ],
+    "zor": [
+      "Gümüşte satış başladığında: düşüşler altındakinden çok daha hızlı yaşanıyor",
+      "Dolar dünyada güçlendiğinde: ons gümüş genellikle baskı altında kalıyor",
+      "Kısa sürede sonuç beklendiğinde: tek bir ayda %27 kaybettiği de, %60 kazandığı da oldu"
+    ],
+    "kime": "Risk değeri 7 üzerinden 7. Son üç yılda en yüksek değerinden yaklaşık %63 gerilediği bir dönem oldu. Yüksek riski bilerek alan, gümüşe birikiminde sınırlı bir yer ayıran ve uzun süre bekleyebilecek yatırımcıların beklentisine yakın. Düzenli gelir ya da istikrar arayanların beklentisine uzak.",
+    "kaynak": "Yapı Kredi Portföy’ün Ağustos 2026 fon bülteni"
+  },
+  "KTV": {
+    "tarih": "2026-12-23",
+    "ozet": "Şirketlerin ve devletin kira sertifikalarına yatırım yapan, faizsiz finans kurallarına uygun düşük riskli bir fon.",
+    "strateji": [
+      "Kira sertifikası (sukuk), bir varlıktan elde edilen gelire ortak olmayı sağlıyor. Fonun en az %80’i devletin ve şirketlerin çıkardığı kısa vadeli kira sertifikalarına ve katılım hesaplarına yatırılıyor. Ortalama vade 25 ile 90 gün arasında tutuluyor.",
+      "Portföyün büyük bölümü özel sektörün sertifikalarında, ama bu pay azaldı: Ağustos 2025’te %81’di, Aralık 2026’da %64. Devletin kira sertifikalarının payı ise %5’ten %17’ye çıktı. Yani yönetici, şirketlere bağlı riski bir miktar azalttı."
+    ],
+    "iyi": [
+      "TL’de kâr payı oranları yüksek ve durağan olduğunda",
+      "Piyasa faizleri yavaşça gerilerken: eldeki sertifikaların getirisi bir süre daha yüksek kalıyor",
+      "Diğer piyasalar sallanırken: Kasım 2026’ya kadarki 36 ayın hiçbirinde kayıp yaşanmadı"
+    ],
+    "zor": [
+      "Oranlar düştüğünde: vadesi dolan sertifikaların yerine daha düşük getirili olanlar alınıyor",
+      "Sertifika çıkaran bir şirket ödeme güçlüğüne düşerse: portföyün büyük kısmı özel sektörde olduğu için bu risk önemli",
+      "Enflasyon getiriyi aştığında alım gücü azalabiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1. Faizsiz araçları tercih eden ve birikimini birkaç aylığına, küçük dalgalanmalarla değerlendirmek isteyen yatırımcıların beklentisine yakın. Borsa ya da altın getirisi arayanların beklentisine uzak.",
+    "kaynak": "Kuveyt Türk Portföy’ün fon sayfası ve yatırım fonları rehberi"
+  },
+  "GUM": {
+    "tarih": "2026-12-23",
+    "ozet": "Gümüşü yurt dışı ve yurt içi borsa yatırım fonlarıyla izleyen, en yüksek risk basamağındaki fonlardan biri.",
+    "strateji": [
+      "Fonun en az %80’i gümüşe bağlı: gümüş endeksini izleyen borsa yatırım fonları, diğer gümüş fonları ve fiziki gümüş. Karşılaştırma ölçütü de neredeyse tamamen gümüşten oluşuyor.",
+      "Portföyün üçte ikisi yabancı borsa yatırım fonlarında duruyor ve bu oran bir yılı aşkın süredir çok az değişti. Kalan bölümü yerli borsa yatırım fonları ile fiziki kıymetli maden tamamlıyor. Fon satıldığında paranın hesaba geçmesi üç iş günü alıyor; bunu baştan hesaba katmak önemli."
+    ],
+    "iyi": [
+      "Gümüş dünyada değer kazandığında: 2025’te fon yaklaşık %194 arttı",
+      "Sanayi üretimi ve yenilenebilir enerji yatırımları canlandığında",
+      "TL, dolar karşısında değer kaybettiğinde: gümüşün TL karşılığı artıyor"
+    ],
+    "zor": [
+      "Yatırımcılar riskten kaçtığında: gümüş, altın kadar sığınak görülmüyor ve daha sert düşebiliyor",
+      "2026’daki gibi uzun gerileme dönemlerinde: fon yıl başından bu yana yaklaşık üçte bir değer kaybetti",
+      "TL faizleri yüksekken: gümüş faiz ödemiyor, beklemenin bedeli artıyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 7. Son üç yılda en yüksek değerinden yaklaşık %61 gerilediği bir dönem oldu; böyle bir kaybı geri almak için fiyatın iki buçuk katına çıkması gerekiyor. Gümüşün uzun vadeli hikâyesine inanan ve buna birikiminin küçük bir kısmını ayıranların beklentisine yakın. Kayba dayanma gücü düşük olanların beklentisine uzak.",
+    "kaynak": "Ak Portföy’ün fon sayfası"
+  },
+  "AFA": {
+    "tarih": "2026-12-23",
+    "ozet": "ABD’nin farklı sektörlerindeki şirketlere TL ile ortak olmayı sağlayan bir hisse senedi fonu.",
+    "strateji": [
+      "Fon, ABD borsalarındaki büyük, orta ve küçük şirketlerin hisselerine yatırım yapıyor. Karşılaştırma ölçütü geniş bir ABD hisse endeksi. Yani yalnızca teknolojiye değil, ekonominin geneline yayılıyor; yine de en büyük paylar Apple, Microsoft ve Nvidia’da.",
+      "Ağustos 2025’ten bu yana hissenin payı %94 dolayının altına inmedi, yönetici nakde çekilmedi. Fon kur riskine karşı korunmuyor. Bu yüzden getirisi iki parçadan oluşuyor: ABD hisselerinin hareketi ve doların TL karşısındaki değişimi."
+    ],
+    "iyi": [
+      "ABD ekonomisi büyürken ve şirket kârları artarken",
+      "Dolar, TL karşısında değer kazandığında: Aralık 2026 itibarıyla son bir yılda dolar yaklaşık %20, fon %23 arttı",
+      "Borsa İstanbul zayıfken: ABD hisseleri farklı bir ekonomiye bağlı olduğu için birikimi dengeleyebiliyor"
+    ],
+    "zor": [
+      "ABD borsaları düştüğünde",
+      "Kur yatay kaldığında: TL’deki yüksek faizle yarışmak zorlaşıyor",
+      "Büyük teknoloji şirketleri gerilediğinde: sepet geniş olsa da bu şirketlerin ağırlığı yüksek"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda en yüksek değerinden gerilemesi yaklaşık %18’i buldu; yalnızca teknolojiye yatıran fonlardan daha sınırlı. Birikiminin bir bölümünü dövize ve ABD şirketlerine bağlamak isteyen, yıllarca bekleyebilecek yatırımcıların beklentisine yakın. TL’de sabit getiri arayanların beklentisine uzak.",
+    "kaynak": "Ak Portföy’ün fon sayfası"
+  },
+  "TCA": {
+    "tarih": "2026-12-23",
+    "ozet": "Altının yanında küçük bir bölümünü başka faizsiz araçlara da ayıran bir altın katılım fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Kalan bölüm katılım hesaplarına, kira sertifikalarına ve faizsiz finans kurallarına uyan hisselere ayrılabiliyor. Bu yüzden tamamen altından oluşan fonlardan biraz farklı davranabiliyor.",
+      "2026’da portföy belirgin biçimde değişti: yılın ilk yarısında ağırlık altına dayalı kira sertifikalarındaydı, yazdan itibaren fiziki altının payı %4’ten %50’nin üzerine çıktı. Aralık 2026 itibarıyla son bir yılda fon yaklaşık %8 geriledi, gram altın ise %1 dolayında arttı. Yani bu dönemde altının gerisinde kaldı."
+    ],
+    "iyi": [
+      "Ons altın ya da dolar kuru yükseldiğinde: fonun asıl belirleyicisi yine altın",
+      "Altın dışındaki küçük bölüm, örneğin katılım hisseleri, değer kazandığında"
+    ],
+    "zor": [
+      "Altın düştüğünde: fon Aralık 2026 itibarıyla son üç ayda yaklaşık %9 geriledi",
+      "Altın dışındaki yatırımlar iyi gitmediğinde: fon gram altının gerisinde kalabiliyor",
+      "TL’de kâr payı oranları yüksekken altın yatay seyrettiğinde"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Son üç yılda en yüksek değerinden yaklaşık %27 gerilediği bir dönem oldu. Faizsiz finans kurallarına uyan bir altın yatırımı arayan ve uzun süre bekleyebilecek yatırımcıların beklentisine yakın. Gram altını birebir izlemek isteyenlerin beklentisine biraz uzak.",
+    "kaynak": "Ziraat Portföy’ün fon sayfası"
+  },
+  "ZBJ": {
+    "tarih": "2026-12-23",
+    "ozet": "Birikimi mevduat, ters repo ve kısa vadeli devlet kâğıtları arasında dolaştıran bir para piyasası fonu.",
+    "strateji": [
+      "Fon yalnızca TL ile çalışıyor; döviz ve altın alamıyor. Portföye giren araçların vadesi en fazla 184 gün, bütün portföyün ortalama vadesi ise en fazla 45 gün olabiliyor. Kendini, banka mevduatına bir seçenek olarak konumluyor.",
+      "Dağılımı sık sık yenileniyor. Ağustos 2025’te portföyün yarısından fazlası ters repodaydı; Aralık 2026’da bu pay %23’e indi, mevduat, devlet tahvili ve borsa para piyasası arasında daha dengeli bir dağılım oluştu. Yıllık yönetim ücreti %0,49; getirinin küçük farklarla ayrıştığı bu fon türünde ücret önemli bir kalem."
+    ],
+    "iyi": [
+      "TL faizleri yüksek kaldığında: Aralık 2026 itibarıyla son bir yılda yaklaşık %46 getiri sağladı",
+      "Borsa, altın veya döviz gerilerken: son 36 tam ayın hiçbirinde kayıp yaşanmadı"
+    ],
+    "zor": [
+      "Merkez Bankası faizleri indirdiğinde: vadeler kısa olduğu için fonun getirisi de hızla düşüyor",
+      "Enflasyon faizin üzerinde seyrettiğinde: paranın alım gücü azalabiliyor",
+      "Uzun vadeli birikimde: riskli varlıkların güçlü yükseldiği dönemlerde geride kalıyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1. Acil durum parasını ya da yakında kullanacağı birikimi günlük olarak değerlendirmek isteyenlerin beklentisine yakın. Birikimini on yıllık bir ufukla büyütmek isteyenlerin beklentisine tek başına uzak.",
+    "kaynak": "Ziraat Portföy’ün fon sayfası"
+  },
+  "YAY": {
+    "tarih": "2026-12-23",
+    "ozet": "ABD ağırlıklı yabancı teknoloji şirketlerine yatırım yapan, dalgalanması yüksek bir hisse senedi fonu.",
+    "strateji": [
+      "Fonun en az %80’i yurt dışı borsalardaki teknoloji şirketlerinde duruyor. Kapsam geniş tutuluyor: yazılım ve elektronikten biyoteknolojiye, savunma teknolojilerinden uzaya kadar birçok alan var. Ölçütü ise Nasdaq’ın teknoloji endeksleri.",
+      "Haziran 2026 sonunda en büyük paylar çip üreticilerindeydi: AMD, Micron, Nvidia ve Broadcom portföyün dörtte birinden fazlasını oluşturuyordu. Bu yüzden fon, yapay zekâ ve çip haberlerine çok duyarlı. 2026’da hisse payı %95’in üzerine çıktı; bir yıl önce %85 dolayındaydı."
+    ],
+    "iyi": [
+      "Yapay zekâ ve çip yatırımları hızlandığında",
+      "Nasdaq yükselirken: fon Aralık 2026 itibarıyla son bir yılda yaklaşık %32 arttı",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Çip hisselerinde satış başladığında: ağırlık bu alanda toplandığı için düşüş hızlı oluyor",
+      "ABD faizleri yükseldiğinde: yüksek büyüme beklentisiyle fiyatlanan hisseler zorlanıyor",
+      "Kısa sürede sonuç beklendiğinde: tek bir ayda %20’ye yakın kaybettiği de, %26 kazandığı da oldu"
+    ],
+    "kime": "Risk değeri 7 üzerinden 7, yani en yüksek basamak. Son üç yılda en yüksek değerinden yaklaşık %34 gerilediği bir dönem oldu. Teknolojinin geleceğine inanan, sert düşüşlerde satmadan yıllarca bekleyebilecek yatırımcıların beklentisine yakın. Dalgalanmadan rahatsız olanların beklentisine uzak.",
+    "kaynak": "Yapı Kredi Portföy’ün Ağustos 2026 fon bülteni"
+  },
+  "TTE": {
+    "tarih": "2026-12-23",
+    "ozet": "Borsa İstanbul’daki teknoloji şirketlerini bir endeksi izleyerek tek seferde toplayan bir fon.",
+    "strateji": [
+      "Bu bir endeks fonu: yönetici hisse seçmiyor, BIST Teknoloji Ağırlık Sınırlamalı Endeksi’ni izliyor. Portföyün en az %80’i bu endeksin hisselerinde duruyor. “Ağırlık sınırlamalı” sözü, tek bir dev şirketin endeksi bütünüyle ele geçirmesini önleyen bir kural olduğunu anlatıyor.",
+      "Türkiye’de borsaya açık teknoloji şirketlerinin sayısı sınırlı ve hisseleri çok hareketli. Bu, fonun fiyatına da yansıyor: Aralık 2026 itibarıyla son altı ayda yaklaşık %45 geriledi. Buna karşın üç yıllık getirisi %46 ile BIST 100’ün %40’lık getirisinin biraz üzerinde."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükselirken: son 36 ayda BIST 100’ün arttığı aylarda fon ortalama yaklaşık %8,7 kazandı",
+      "Savunma, yazılım ve bilişim şirketleri yeni siparişler aldığında",
+      "TL faizleri düşerken: yatırımcıların büyüme bekleyen hisselere ilgisi genellikle artıyor"
+    ],
+    "zor": [
+      "Borsa düşerken: BIST 100’ün gerilediği aylarda ortalama yaklaşık %5,2 kaybetti",
+      "Hızlı yükselişlerin ardından: teknoloji hisselerindeki kazanç kısa sürede geri verilebiliyor",
+      "Endeks düşerken: fon endeksi izlediği için yönetici hisseden çıkıp korunmaya geçemiyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 7. Son üç yılda en yüksek değerinden yaklaşık %51 gerilediği bir dönem oldu; yani 100 lira 49 liraya indi. Türk teknoloji şirketlerine uzun vadeli bakan ve böyle bir düşüşe dayanabilecek yatırımcıların beklentisine yakın. Parasına birkaç yıl içinde ihtiyaç duyacakların beklentisine uzak.",
+    "kaynak": "İş Portföy’ün fon sayfası"
+  },
+  "SAS": {
+    "tarih": "2026-12-23",
+    "ozet": "Sabancı Topluluğu’nun borsadaki şirketlerini bir endeks üzerinden izleyen bir hisse senedi fonu.",
+    "strateji": [
+      "Fonun en az %80’i, Sabancı Topluluğu’nun doğrudan ya da dolaylı ortak olduğu ve Borsa İstanbul’da işlem gören şirketlerde duruyor. Yönetici tek tek hisse aramıyor; Borsa İstanbul’un hesapladığı bir Sabancı şirketleri endeksini izliyor.",
+      "Topluluk bankacılıktan enerjiye, çimentodan perakendeye uzanıyor. Yine de sonuç büyük ölçüde borsanın geneline bağlı. Fon Mart 2024’te başladığı için geçmişi kısa. Aralık 2026 itibarıyla son bir yılda yaklaşık %5 geriledi; bu, BIST 100’ün %4’lük düşüşüne yakın bir sonuç."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükselirken: BIST 100’ün arttığı aylarda fon ortalama yaklaşık %5,9 kazandı",
+      "TL faizleri düşmeye başladığında: bankacılık ve çimento gibi alanlar bundan genellikle olumlu etkileniyor",
+      "Topluluk şirketlerinin kârları beklentinin üzerinde geldiğinde"
+    ],
+    "zor": [
+      "Borsa düşerken: BIST 100’ün gerilediği aylarda ortalama yaklaşık %3,5 kaybetti",
+      "Bankacılık sektörünü zorlayan kararlar alındığında",
+      "Topluluğu ilgilendiren olumsuz bir gelişmede: şirketler aynı gruba ait olduğu için birlikte etkilenebiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 5. Kurulduğundan bu yana en yüksek değerinden yaklaşık %26 gerilediği bir dönem oldu. Sabancı Topluluğu’na uzun vadeli ortak olmak isteyen ve borsanın iniş çıkışlarına sabredebilecek yatırımcıların beklentisine yakın. Riskini tek bir gruba bağlamak istemeyenlerin beklentisine uzak.",
+    "kaynak": "Ak Portföy’ün fon sayfası"
+  },
+  "EUZ": {
+    "tarih": "2026-12-23",
+    "ozet": "Birikimini avro olarak değerlendirmek isteyen nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i avro cinsi varlıklarda duruyor. Ağırlık, Türk şirketlerinin ve bankalarının yurt dışında avro ile borçlanmak için çıkardığı tahvillerde (eurobond); Aralık 2026’da bu pay %73. Kalan bölümün çoğu döviz mevduatında ve yabancı şirket tahvillerinde.",
+      "Fonun TL fiyatı neredeyse birebir avro kurunu izliyor, tahvillerin faizi de bunun üzerine ekleniyor. Aralık 2026 itibarıyla son üç yılda avro TL karşısında %72, fon ise %85 arttı. Önemli bir ayrıntı: “serbest fon” olduğu için yalnızca nitelikli yatırımcılar, yani mevzuattaki finansal varlık koşulunu karşılayanlar alabiliyor."
+    ],
+    "iyi": [
+      "Avro, TL karşısında değer kazandığında",
+      "Türkiye’nin dış borçlanma maliyeti düştüğünde: eldeki eurobondların fiyatı artıyor",
+      "Avro mevduatının faizi düşük kaldığında: tahvil faizi fark yaratabiliyor"
+    ],
+    "zor": [
+      "Avro kuru yatay kaldığında ya da gerilediğinde: TL faizlerinin çok gerisinde kalabiliyor; son bir yılda fon %12, para piyasası fonları %40’ın üzerinde arttı",
+      "Türkiye’ye duyulan güven azaldığında: eurobond fiyatları düşüyor",
+      "Tahvil çıkaran bir şirket ödeme güçlüğüne düşerse"
+    ],
+    "kime": "TEFAS’ta bu fon için risk değeri yayınlanmıyor. Son üç yılda TL olarak en yüksek değerinden gerilemesi yaklaşık %6’da kaldı. Avro ile harcaması ya da hedefi olan ve nitelikli yatırımcı koşulunu karşılayanların beklentisine yakın. TL olarak yüksek ve düzenli getiri arayanların beklentisine uzak.",
+    "kaynak": "Garanti BBVA Portföy’ün fon sayfası ve tanıtım broşürü"
   }
 }
