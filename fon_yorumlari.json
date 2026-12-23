@@ -471,7 +471,7 @@
     "ozet": "Birikimini avro olarak değerlendirmek isteyen nitelikli yatırımcılara yönelik bir döviz fonu.",
     "strateji": [
       "Fonun en az %80’i avro cinsi varlıklarda duruyor. Ağırlık, Türk şirketlerinin ve bankalarının yurt dışında avro ile borçlanmak için çıkardığı tahvillerde (eurobond); Aralık 2026’da bu pay %73. Kalan bölümün çoğu döviz mevduatında ve yabancı şirket tahvillerinde.",
-      "Fonun TL fiyatı neredeyse birebir avro kurunu izliyor, tahvillerin faizi de bunun üzerine ekleniyor. Aralık 2026 itibarıyla son üç yılda avro TL karşısında %72, fon ise %85 arttı. Önemli bir ayrıntı: “serbest fon” olduğu için yalnızca nitelikli yatırımcılar, yani mevzuattaki finansal varlık koşulunu karşılayanlar alabiliyor."
+      "Fonun TL fiyatı neredeyse birebir avro kurunu izliyor, tahvillerin faizi de bunun üzerine ekleniyor. Aralık 2026 itibarıyla son üç yılda avro TL karşısında %72, fon ise %85 arttı. Önemli bir ayrıntı: “serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor."
     ],
     "iyi": [
       "Avro, TL karşısında değer kazandığında",
@@ -483,7 +483,7 @@
       "Türkiye’ye duyulan güven azaldığında: eurobond fiyatları düşüyor",
       "Tahvil çıkaran bir şirket ödeme güçlüğüne düşerse"
     ],
-    "kime": "TEFAS’ta bu fon için risk değeri yayınlanmıyor. Son üç yılda TL olarak en yüksek değerinden gerilemesi yaklaşık %6’da kaldı. Avro ile harcaması ya da hedefi olan ve nitelikli yatırımcı koşulunu karşılayanların beklentisine yakın. TL olarak yüksek ve düzenli getiri arayanların beklentisine uzak.",
+    "kime": "TEFAS’ta bu fon için risk değeri yayınlanmıyor. Son üç yılda TL olarak en yüksek değerinden gerilemesi yaklaşık %6’da kaldı. Avro ile harcaması ya da hedefi olan ve nitelikli yatırımcı koşulunu sağlayanların beklentisine yakın. TL olarak yüksek ve düzenli getiri arayanların beklentisine uzak.",
     "kaynak": "Garanti BBVA Portföy’ün fon sayfası ve tanıtım broşürü"
   }
 }
