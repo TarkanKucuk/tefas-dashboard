@@ -399,7 +399,7 @@ function tablolarCiz() {
     tablo('ks-maliyet', [
         { ad: 'Yıllık ücret', not: V.some(v => v.tur === 'EMK') ? 'emeklilik fonunda fon işletim gideri, diğerlerinde yönetim ücreti' : 'yönetim ücreti',
           deger: al(v => v.tur === 'EMK' ? v.isletim_gideri : v.yonetim_ucreti), yaz: oran, iyi: ayniTur ? 'dusuk' : null },
-        { ad: 'Kazançtan stopaj', deger: al(v => v.tur === 'EMK' ? 'BES kuralları' : v.stopaj_orani == null ? null : oran(v.stopaj_orani * 100)) },
+        { ad: 'Kazançtan stopaj', deger: al(v => v.tur === 'EMK' ? 'BES kuralları' : v.stopaj_orani == null ? null : oran(v.stopaj_orani * 100) + (v.stopaj_1yil_sifir && v.stopaj_orani ? ' (1 yıldan fazla tutulursa %0)' : '')) },
         { ad: 'Nereden alınır?', deger: al(v => v.tur === 'BYF' ? 'Borsa (hisse gibi)' : v.tur === 'EMK' ? durum(v.befas_acik, 'BEFAS’a') : durum(v.tefas_acik, 'TEFAS’a')) },
         { ad: 'Alış valörü', not: 'emirden fon payına', deger: vl.map(v => v.alis), yaz: gun },
         { ad: 'Satış valörü', not: 'emirden paraya', deger: vl.map(v => v.satis), yaz: gun },

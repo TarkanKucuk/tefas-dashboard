@@ -20,7 +20,7 @@
   .grafik-kart{display:flex;flex-direction:column;}
   .kb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
   dl{margin:6px 0 0;} dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--satir);font-size:15px;}
-  dl div:first-child{border-top:0;} dt{color:var(--ink-dim);} dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere;}
+  dl div:first-child{border-top:0;} dt{color:var(--ink-dim);} dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere;} dd small{display:block;font-size:13px;font-weight:500;color:var(--ink-dim);}
   dd button{font:inherit;border:0;border-radius:6px;background:var(--ana-z);padding:2px 9px;cursor:pointer;} dd button:hover{text-decoration:underline;}
   .nokta{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--ink-dim);}
   .nokta.var{background:var(--green);} .nokta.yok{background:var(--red);}

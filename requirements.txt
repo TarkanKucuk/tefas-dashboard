@@ -10,4 +10,5 @@ pyarrow
 borsapy==0.6.0
 tefasfon
 httpx
+pypdf
 requests

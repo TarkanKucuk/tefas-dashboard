@@ -32,6 +32,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import puanlama  # noqa: E402
+from update_vergi_sarti import sartli_fonlar  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Yol tanımları
@@ -367,6 +368,7 @@ def main():
     skor_gecmisi_by_kod = skor_gecmisi_oku("skor_gecmisi.parquet")
 
     alloc_all = None
+    sartli = sartli_fonlar()
     fon_adlari = {}  # TEFAS'ın kendi 'Fon Unvanı' verisinden isim haritası —
                       # manuel eşleştirme dosyasına bağımlı kalmasın diye
     if os.path.exists(ALLOC_PATH):
@@ -431,6 +433,8 @@ def main():
                              else float(bilgi_row.get("Risk_Degeri"))),
             "stopaj_orani": (None if bilgi_row is None or pd.isna(bilgi_row.get("Stopaj_Orani"))
                               else float(bilgi_row.get("Stopaj_Orani"))),
+            # Bilgi formunda "en az %51 BIST hissesi" şartı yazan fonlar: 1 yıldan fazla tutulursa stopaj yok
+            "stopaj_1yil_sifir": (kod in sartli and acik_fon_kodlari is not None and kod in acik_fon_kodlari),
             "yonetim_ucreti": (None if bilgi_row is None or pd.isna(bilgi_row.get("Uygulanan_Yonetim_Ucreti_%"))
                                  else float(bilgi_row.get("Uygulanan_Yonetim_Ucreti_%"))),
 

@@ -61,7 +61,8 @@ def _bilgiler(d):
              ("Yatırımcı sayısı", d.get("yatirimci_sayisi") and _tam(d["yatirimci_sayisi"])),
              ("Yönetim ücreti (yıllık)", d.get("yonetim_ucreti") is not None and _oran(d["yonetim_ucreti"])),
              ("Fon işletim gideri (yıllık)", d.get("isletim_gideri") is not None and _oran(d["isletim_gideri"])),
-             ("Stopaj", d.get("stopaj_orani") is not None and _oran(d["stopaj_orani"] * 100)),
+             ("Stopaj", d.get("stopaj_orani") is not None and _oran(d["stopaj_orani"] * 100)
+              + (" · 1 yıldan fazla tutulursa %0" if d.get("stopaj_1yil_sifir") and d["stopaj_orani"] else "")),
              ("Fon türü" if tur else "Şemsiye türü", d.get("fon_turu") if tur else d.get("semsiye")),
              ("Veri tarihi", tarih(d.get("veri_tarihi")))]
     return "".join(f"<div><dt>{ad}</dt><dd>{escape(str(v))}</dd></div>" for ad, v in satir if v)

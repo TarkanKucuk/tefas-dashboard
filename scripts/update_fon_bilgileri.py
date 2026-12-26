@@ -91,12 +91,20 @@ def fetch_risk_values():
 
 
 def main():
-    from stopaj_tablosu import classify_fund_tax_category, get_withholding_tax_rate
+    from stopaj_tablosu import TAX_CAT_EQUITY_HEAVY, classify_fund_tax_category, get_withholding_tax_rate
+    from update_vergi_sarti import hisse_yogun_mu
     from yonetim_ucreti import fetch_management_fees
 
     eski_df = eski_parquet_oku()  # TEFAS boş dönerse eski değerleri korumak için
 
     mapping = pd.read_excel(MAPPING_PATH)
+
+    # TEFAS'a açık fonların güncel resmî unvanı (şemsiyesi 'Serbest' olan hisse senedi yoğun fonlar için)
+    try:
+        acik_unvan = pd.read_parquet("tefas_acik_fonlar.parquet").set_index("Fon Kodu")["Fon Unvanı"].to_dict()
+    except (OSError, KeyError) as e:
+        print(f"::warning title=Açık fon listesi okunamadı, hisse yoğun serbest fonların stopajı yanlış çıkabilir::{str(e)[:150]}")
+        acik_unvan = {}
 
     kayitlar = []
     for _, r in mapping.iterrows():
@@ -105,6 +113,9 @@ def main():
         ad = r.get("Fon Adı", "") or ""
 
         tax_cat = classify_fund_tax_category(semsiye, ad)
+        # Hisse senedi yoğun fonda stopaj %0; TEFAS'ta işlem görmeyen serbest fonlar 27.03.2026'dan beri bunun dışında
+        if hisse_yogun_mu(acik_unvan.get(kod, "")):
+            tax_cat = TAX_CAT_EQUITY_HEAVY
         stopaj = get_withholding_tax_rate(tax_cat, date.today(), None) if tax_cat else None
 
         kayitlar.append({

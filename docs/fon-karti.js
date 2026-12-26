@@ -296,7 +296,8 @@ function renderHeader(d){
       durumSatiri('BEFAS durumu', d.befas_acik, 'İşlem görüyor', 'İşlem görmüyor'),
     ] : [
       ['Yönetim ücreti (yıllık)', yuzdeYaz(d.yonetim_ucreti, 2)],
-      ['Stopaj', yuzdeYaz(d.stopaj_orani != null ? d.stopaj_orani * 100 : null, 1)],
+      ['Stopaj', d.stopaj_orani == null ? null : yuzdeYaz(d.stopaj_orani * 100, 1)
+        + (d.stopaj_1yil_sifir && d.stopaj_orani ? '<small>1 yıldan fazla tutulursa %0</small>' : '')],
       ['Şemsiye türü', d.semsiye && kacis(d.semsiye)],
       durumSatiri('TEFAS durumu', d.tefas_acik, 'Alım satıma açık', 'Kapalı'),
     ]),
