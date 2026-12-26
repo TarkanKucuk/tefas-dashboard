@@ -20,7 +20,7 @@ Sharpe ve oynaklık puana GİRMEZ: getirisi TLREF'in altında kalan fonlarda Sha
 import numpy as np
 import pandas as pd
 
-SURUM = 2  # Hesap değişince artırılır: skor geçmişi arşivi yeni yöntemle baştan hesaplanır.
+SURUM = 3  # Hesap değişince artırılır: skor geçmişi arşivi yeni yöntemle baştan hesaplanır.
 
 AGIRLIKLAR = {
     "RiskGetiri1Y": 0.35,
