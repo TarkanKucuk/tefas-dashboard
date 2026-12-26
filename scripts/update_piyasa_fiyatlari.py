@@ -13,7 +13,7 @@ docs/data/piyasa_fiyatlari.json dosyasına yazar.
   "bir önceki iş günü kapanışı" = bugünden önceki son tamamlanmış seans (gün içinde çalışırsa bugünün
   yarım fiyatı alınmaz).
 - Kripto: piyasa değeri en büyük KRIPTO_SAYISI kripto, tek istekle TradingView'den (USD, son 24 saatlik değişim).
-- Altın: gram/çeyrek/yarım/tam/ata, borsapy (doviz.com piyasa fiyatı, TL).
+- Altın: gram/çeyrek/yarım/tam/ata, borsapy (kaynağı canlidoviz.com, TL).
 - Bir sembol çekilemezse eski değeri silinmez (kendi tarihiyle birlikte korunur).
 Bu betik hata verse bile günlük çalışmayı durdurmaz (adım continue-on-error ile çalışır).
 """
