@@ -1,5 +1,6 @@
 // FONLARCA fiyat sorgusu (Cloudflare Worker)
-// GET /api/fiyat?tip=yerli|yabanci&kod=THYAO
+// GET /api/fiyat?tip=yerli|yabanci|kripto&kod=THYAO
+//  - Kripto (USD, son 24 saatlik değişim): TradingView, yedek Finnhub (BINANCE:<KOD>USDT)
 //  - Ana kaynak TradingView tarayıcısı: ad + son TAMAMLANMIŞ seansın resmi kapanışı (seans tarihiyle)
 //  - Yedek: yabanci -> Finnhub /quote (FINNHUB_API_KEY Cloudflare "Secret" olarak tanımlı olmalı), yerli -> Yahoo
 //  - Yerli BYF'ler buraya gelmez: fiyatları TEFAS'tan, data/piyasa_fiyatlari.json içinde (scripts/export_byf_kartlari.py)
@@ -107,6 +108,35 @@ async function tarayiciFiyat(tip, kod) {
   return k ? { kod, ad: x.d[0] || kod, ...k, kaynak: 'TradingView' } : null;
 }
 
+// ---------------------------------------------------------------- kripto (7/24 işlem görür; anlık fiyat)
+const KRIPTO_SIRA = 300;          // yalnızca piyasa değeri en büyük bu kadar kripto (aynı kodlu küçük coin'ler karışmasın)
+export function kriptoSonuc(kod, ad, fiyat, degisim, kaynak, ms = Date.now()) {
+  const s = trSimdi(ms), iki = n => String(n).padStart(2, '0');
+  return { kod, ad: ad || kod, kapanis: fiyat, onceki: degisim != null && degisim > -100 ? fiyat / (1 + degisim / 100) : null,
+    tarih: s.tarih, saat: iki(Math.floor(s.dk / 60)) + ':' + iki(s.dk % 60), kaynak };
+}
+async function kriptoFiyat(kod, env) {
+  let bilinmiyor = false;
+  try {
+    const r = await fetch('https://scanner.tradingview.com/coin/scan', {
+      method: 'POST', headers: { ...UA, 'content-type': 'application/json' },
+      body: JSON.stringify({ columns: ['base_currency_desc', 'close', '24h_close_change|5', 'crypto_total_rank'],
+        filter: [{ left: 'base_currency', operation: 'equal', right: kod }], sort: { sortBy: 'crypto_total_rank', sortOrder: 'asc' }, range: [0, 1] }),
+    });
+    if (r.ok) {
+      const x = ((await r.json()).data || [])[0];
+      if (x && x.d[1] > 0 && x.d[3] && x.d[3] <= KRIPTO_SIRA) return { durum: 200, govde: kriptoSonuc(kod, x.d[0], x.d[1], x.d[2], 'TradingView') };
+      bilinmiyor = true;
+    }
+  } catch (e) { /* yedeğe geç */ }
+  if (!bilinmiyor && env.FINNHUB_API_KEY) {
+    const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent('BINANCE:' + kod + 'USDT')}&token=${env.FINNHUB_API_KEY}`, { headers: UA });
+    const q = r.ok ? await r.json() : null;
+    if (q && q.c > 0) return { durum: 200, govde: kriptoSonuc(kod, null, q.c, q.pc > 0 ? (q.c / q.pc - 1) * 100 : null, 'Finnhub') };
+  }
+  return { durum: 404, govde: { hata: `${kod} bulunamadı (en büyük ${KRIPTO_SIRA} kripto desteklenir)` } };
+}
+
 async function yerliFiyat(kod) {
   const y = await yahooYerli(kod).catch(() => null);
   const sonuc = y && sonIkiKapanis(y.seri, trSimdi());
@@ -121,7 +151,7 @@ export async function fiyatIstegi(request, env, ctx) {
   if (site === 'cross-site' && !IZINLI_SITELER.includes(request.headers.get('origin'))) return json({ hata: 'İzin verilmeyen istek' }, 403);
   const tip = url.searchParams.get('tip');
   const kod = (url.searchParams.get('kod') || '').trim().toUpperCase().replace(/\.IS$/, '');
-  if (!['yerli', 'yabanci'].includes(tip) || !/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(kod)) return json({ hata: 'Geçersiz tip veya kod' }, 400);
+  if (!['yerli', 'yabanci', 'kripto'].includes(tip) || !/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(kod)) return json({ hata: 'Geçersiz tip veya kod' }, 400);
 
   const anahtar = new Request(`${url.origin}/api/fiyat?tip=${tip}&kod=${encodeURIComponent(kod)}`);
   const onbellek = typeof caches !== 'undefined' ? caches.default : null;
@@ -129,8 +159,8 @@ export async function fiyatIstegi(request, env, ctx) {
 
   let s;
   try {
-    const tv = await tarayiciFiyat(tip, kod).catch(() => null);
-    s = tv ? { durum: 200, govde: tv } : (tip === 'yerli' ? await yerliFiyat(kod) : await yabanciFiyat(kod, env));
+    const tv = tip === 'kripto' ? null : await tarayiciFiyat(tip, kod).catch(() => null);
+    s = tip === 'kripto' ? await kriptoFiyat(kod, env) : tv ? { durum: 200, govde: tv } : (tip === 'yerli' ? await yerliFiyat(kod) : await yabanciFiyat(kod, env));
   }
   catch (e) { s = { durum: 502, govde: { hata: 'Kaynak hatası: ' + String(e.message || e).slice(0, 120) } }; }
   const yanit = json(s.govde, s.durum, { 'cache-control': s.durum === 200 ? `public, max-age=${ONBELLEK_SN}` : 'no-store' });

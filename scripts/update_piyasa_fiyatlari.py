@@ -12,6 +12,8 @@ docs/data/piyasa_fiyatlari.json dosyasına yazar.
   hisse adları TradingView tarayıcısından tek istekle alınır;
   "bir önceki iş günü kapanışı" = bugünden önceki son tamamlanmış seans (gün içinde çalışırsa bugünün
   yarım fiyatı alınmaz).
+- Kripto: piyasa değeri en büyük KRIPTO_SAYISI kripto, tek istekle TradingView'den (USD, son 24 saatlik değişim).
+- Altın: gram/çeyrek/yarım/tam/ata, borsapy (doviz.com piyasa fiyatı, TL).
 - Bir sembol çekilemezse eski değeri silinmez (kendi tarihiyle birlikte korunur).
 Bu betik hata verse bile günlük çalışmayı durdurmaz (adım continue-on-error ile çalışır).
 """
@@ -25,6 +27,9 @@ import requests
 
 SEMBOL_DOSYASI = "portfoy_semboller.txt"
 CIKTI = "docs/data/piyasa_fiyatlari.json"
+KRIPTO_SAYISI = 150
+ALTIN_TURLERI = {"gram": ("Gram altın", "gram-altin"), "ceyrek": ("Çeyrek altın", "ceyrek-altin"),
+                 "yarim": ("Yarım altın", "yarim-altin"), "tam": ("Tam altın", "tam-altin"), "ata": ("Ata altın", "ata-altin")}
 TR_UTC_FARKI = 3          # Türkiye UTC+3 (yıl boyu)
 BIST_KAPANIS_SONRASI = (18, 30)   # bu saatten sonra bugünün kapanışı da kullanılabilir
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
@@ -66,9 +71,9 @@ def oku_eski(yol=CIKTI):
     try:
         with open(yol, encoding="utf-8") as f:
             o = json.load(f)
-        return {"yerli": o.get("yerli", {}), "yabanci": o.get("yabanci", {})}
+        return {k: o.get(k, {}) for k in ("yerli", "yabanci", "kripto", "altin")}
     except Exception:
-        return {"yerli": {}, "yabanci": {}}
+        return {"yerli": {}, "yabanci": {}, "kripto": {}, "altin": {}}
 
 
 # ----------------------------------------------------------------------------- yabancı: TradingView (ana kaynak)
@@ -320,6 +325,47 @@ def yerli_cek(semboller, eski, simdi):
     return sonuc, hatalar
 
 
+# ----------------------------------------------------------------------------- kripto ve altın
+def kripto_cek(eski, simdi):
+    """{kod: {ad, kapanis (USD), onceki (24 saat önce), tarih, saat}}; alınamazsa eski liste korunur."""
+    try:
+        r = requests.post("https://scanner.tradingview.com/coin/scan", headers=UA, timeout=30, json={
+            "columns": ["base_currency", "base_currency_desc", "close", "24h_close_change|5"],
+            "sort": {"sortBy": "crypto_total_rank", "sortOrder": "asc"}, "range": [0, KRIPTO_SAYISI]})
+        r.raise_for_status()
+        out = {}
+        for x in r.json().get("data", []):
+            kod, ad, fiyat, degisim = x["d"]
+            if not fiyat or kod in out or not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,11}", kod or ""):
+                continue
+            out[kod] = {"ad": ad or kod, "kapanis": fiyat,
+                        "onceki": fiyat / (1 + degisim / 100) if degisim is not None and degisim > -100 else None,
+                        "tarih": simdi.strftime("%Y-%m-%d"), "saat": simdi.strftime("%H:%M")}
+        if len(out) < 50:
+            raise RuntimeError(f"yalnızca {len(out)} kripto geldi")
+        return out, []
+    except Exception as e:
+        return eski, [f"{type(e).__name__}: {str(e)[:120]}"]
+
+
+def altin_cek(eski, simdi):
+    """{tür: {ad, kapanis (TL), onceki, tarih}}; alınamayan türün eski değeri korunur."""
+    import borsapy as bp
+    out, hatalar = {}, []
+    for tur, (ad, kod) in ALTIN_TURLERI.items():
+        try:
+            h = bp.FX(kod).history(start=(simdi - timedelta(days=12)).strftime("%Y-%m-%d"), end=simdi.strftime("%Y-%m-%d"))
+            s = h["Close"].dropna()
+            out[tur] = {"ad": ad, "kapanis": round(float(s.iloc[-1]), 2),
+                        "onceki": round(float(s.iloc[-2]), 2) if len(s) > 1 else None, "tarih": s.index[-1].strftime("%Y-%m-%d")}
+        except Exception as e:
+            hatalar.append(f"{ad}: {type(e).__name__}: {str(e)[:80]}")
+            if tur in eski:
+                out[tur] = eski[tur]
+        time.sleep(0.5)
+    return out, hatalar
+
+
 # ----------------------------------------------------------------------------- ana akış
 def en_yeni_tarih(d):
     t = [v.get("tarih") for v in d.values() if v.get("tarih")]
@@ -342,13 +388,15 @@ def main():
         yabanci, yabanci_hata = yabanci_cek(semboller["yabanci"], eski["yabanci"], anahtar)
     else:
         yabanci, yabanci_hata = {}, []
+    kripto, kripto_hata = kripto_cek(eski["kripto"], simdi)
+    altin, altin_hata = altin_cek(eski["altin"], simdi)
 
-    for ad, h in (("Yerli hisse", yerli_hata), ("Yabancı hisse", yabanci_hata)):
+    for ad, h in (("Yerli hisse", yerli_hata), ("Yabancı hisse", yabanci_hata), ("Kripto", kripto_hata), ("Altın", altin_hata)):
         if h:
             print(f"{ad}: {len(h)} sembolde sorun: " + "; ".join(h[:15]))
             uyari(f"{ad} fiyatı alınamayan semboller", f"{len(h)} sembol: " + "; ".join(h[:6]))
 
-    bos_mu = not yerli and not yabanci
+    bos_mu = not (yerli or yabanci or kripto or altin)
     if bos_mu and eski["yerli"] == {} and eski["yabanci"] == {}:
         print("Hiç fiyat alınamadı ve eski veri yok; dosya yazılmadı.")
         return
@@ -359,11 +407,13 @@ def main():
         "yabanci_meta": {"tarih": en_yeni_tarih(yabanci), "guncelleme": simdi.strftime("%d.%m.%Y %H:%M")},
         "yerli": yerli,
         "yabanci": yabanci,
+        "kripto": kripto,
+        "altin": altin,
     }
     os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(cikti, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"Yazıldı: {CIKTI} | yerli {len(yerli)}/{len(semboller['yerli'])} | yabancı {len(yabanci)}/{len(semboller['yabanci'])}")
+    print(f"Yazıldı: {CIKTI} | yerli {len(yerli)}/{len(semboller['yerli'])} | yabancı {len(yabanci)}/{len(semboller['yabanci'])} | kripto {len(kripto)} | altın {len(altin)}/{len(ALTIN_TURLERI)}")
 
 
 if __name__ == "__main__":
