@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tefas-dashboard.tarkankucuk.workers.dev/sitemap.xml

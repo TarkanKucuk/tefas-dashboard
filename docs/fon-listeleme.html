@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FONLARCA — Fonlar</title>
+<meta name="description" content="Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin.">
+<link rel="canonical" href="https://tefas-dashboard.tarkankucuk.workers.dev/fon-listeleme">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v=4">
+<script src="tema.js?v=4"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"><link rel="stylesheet" id="fp-koyu" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css"><script>if (document.documentElement.dataset.tema !== 'koyu') document.getElementById('fp-koyu').remove()</script><script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+<style>
+.fl-filtreler { display:flex; flex-direction:column; gap:12px; }
+.fl-satir { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+.fl-satir label { max-width:100%; display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--ink-dim); }
+.fl-satir select, .fl-satir input[type=date] {
+  background:var(--panel); color:var(--ink); border:1px solid var(--line);
+  border-radius:8px; padding:8px 10px; font-size:14px; min-width:150px; max-width:100%;
+}
+.fl-tefas-kod { color:var(--ink-dim); font-size:12px; }
+.fl-btn { background:var(--blue); color:var(--ana-yazi); border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; font-size:14px; }
+.fl-btn.sec { background:var(--panel); color:var(--ink); border:1px solid var(--line); }
+.fl-kolonlar-kutu { margin-top:2px; }
+.fl-kolonlar-kutu summary { cursor:pointer; color:var(--ink-dim); font-size:13px; }
+#fl-kolonlar { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:10px; }
+#fl-kolonlar label { font-size:13px; color:var(--ink); display:flex; align-items:center; gap:5px; cursor:pointer; }
+.fl-tablo-sar { overflow:auto; margin-top:6px; max-height:70vh; }
+#fl-tablo { width:100%; border-collapse:collapse; font-size:13px; white-space:nowrap; }
+#fl-tablo th, #fl-tablo td { padding:7px 10px; border-bottom:1px solid var(--line); }
+#fl-tablo .fl-left { text-align:left; }
+#fl-tablo .fl-right { text-align:right; }
+#fl-tablo td.fl-ad { white-space:normal; min-width:200px; max-width:280px; line-height:1.35; color:var(--ink); }
+#fl-tablo td.fl-emk-tur { white-space:normal; max-width:170px; line-height:1.3; }
+#fl-tablo th { color:var(--ink-dim); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; background:var(--card); box-shadow:inset 0 -1px 0 var(--line); }
+#fl-tablo th.nosort { cursor:default; }
+#fl-tablo tbody tr:hover { background:var(--panel); }
+.fl-yildiz { cursor:pointer; color:var(--ink-dim); display:inline-flex; padding:2px; background:none; border:0; }
+.fl-yildiz .ik { width:17px; height:17px; }
+.fl-yildiz.favli { color:var(--amber); }
+.fl-yildiz.favli .ik { fill:currentColor; }
+.fl-kapali { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:600; background:var(--red-z); color:var(--red); }
+.fl-badge { display:inline-block; min-width:40px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
+.fl-kod-link { color:var(--blue); text-decoration:none; font-weight:600; }
+.fl-mesaj { color:var(--ink-dim); font-size:13px; min-height:18px; margin:6px 2px; }
+.fl-sayfalama { display:flex; gap:8px; align-items:center; justify-content:center; margin-top:14px; flex-wrap:wrap; color:var(--ink-dim); font-size:13px; }
+.fl-sayfalama button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 11px; cursor:pointer; font-size:13px; }
+.fl-sayfalama button:disabled { opacity:0.4; cursor:default; }
+</style>
+</head>
+<body>
+<script>ustMenu('fon-listeleme.html')</script>
+<main class="sayfa">
+<div class="sayfa-bas">
+    <h1>Fonlar</h1>
+    <p>Son güncelleme: 25 Aralık 2026</p>
+</div>
+<div class="card fl-filtreler">
+  <div class="fl-tur" id="fl-tur">
+    <button data-tur="yat" class="aktif">Yatırım Fonları</button>
+    <button data-tur="byf">Borsa Yatırım Fonları (BYF)</button>
+    <button data-tur="emk">Emeklilik Fonları</button>
+  </div>
+  <div class="fl-satir">
+    <label id="fl-cesit-kutu" style="display:none;">Fon Çeşidi
+      <select id="fl-cesit">
+        <option value="">Tümü</option>
+        <option>Gönüllü</option>
+        <option>Zorunlu (OKS)</option>
+        <option>Devlet Katkısı</option>
+      </select>
+    </label>
+    <label id="fl-durum-kutu"><span id="fl-durum-etiket">TEFAS İşlem Durumu</span>
+      <select id="fl-durum">
+        <option value="tumu">Tümü</option>
+        <option value="acik" selected>Açık</option>
+        <option value="kapali">Kapalı</option>
+      </select>
+    </label>
+    <label><span id="fl-pys-etiket">Portföy Yönetim Şirketi</span>
+      <select id="fl-pys"><option value="">Tümü</option></select>
+    </label>
+    <label id="fl-semsiye-kutu">Şemsiye Fon Türü
+      <select id="fl-semsiye"><option value="">Tümü</option></select>
+    </label>
+    <label><span id="fl-kategori-etiket">Kategori</span>
+      <select id="fl-kategori"><option value="">Tümü</option></select>
+    </label>
+    <label>Risk Değeri
+      <select id="fl-risk">
+        <option value="">Tümü</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option>
+      </select>
+    </label>
+  </div>
+  <div class="fl-satir">
+    <label>İki Tarih Arası Getiri — Başlangıç
+      <input type="text" id="fl-t1" placeholder="gg/aa/yyyy" autocomplete="off">
+    </label>
+    <label>Bitiş
+      <input type="text" id="fl-t2" placeholder="gg/aa/yyyy" autocomplete="off">
+    </label>
+    <button class="fl-btn" id="fl-hesapla">Hesapla</button>
+    <button class="fl-btn sec" id="fl-normal" style="display:none;">← Normal Görünüme Dön</button>
+  </div>
+  <details class="fl-kolonlar-kutu">
+    <summary>Listeleme Ayarları — gösterilecek kolonlar</summary>
+    <div id="fl-kolonlar"></div>
+  </details>
+</div>
+
+<div class="card">
+  <div class="fl-mesaj" id="fl-mesaj"></div>
+  <div class="fl-tablo-sar">
+    <table id="fl-tablo"><thead id="fl-thead"></thead><tbody id="fl-tbody"></tbody></table>
+  </div>
+  <div class="fl-sayfalama" id="fl-sayfalama"></div>
+</div>
+<script>const FL_SON_TARIH="2026-12-25";</script>
+<script>
+(function(){
+  var FAV_KEY = 'fonlarca_favoriler';
+  var SAYFA_BOYUT = 25;
+
+  var NORMAL_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'Fon Kodu', hizala:'left', tip:'kod'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Kategori', hizala:'left', tip:'text'},
+    {key:'risk', label:'Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'Günlük', label:'Günlük', hizala:'right', tip:'pct'},
+    {key:'Haftalık', label:'Haftalık', hizala:'right', tip:'pct'},
+    {key:'Aylık', label:'Aylık', hizala:'right', tip:'pct'},
+    {key:'3 Ay', label:'3 Aylık', hizala:'right', tip:'pct'},
+    {key:'6 Ay', label:'6 Aylık', hizala:'right', tip:'pct'},
+    {key:'Yılbaşı', label:'YBB', hizala:'right', tip:'pct'},
+    {key:'1 Yıl', label:'Yıllık', hizala:'right', tip:'pct'},
+    {key:'3 Yıl', label:'3 Yıllık', hizala:'right', tip:'pct'},
+    {key:'skor', label:'Kategori Skoru', hizala:'right', tip:'skor'},
+    {key:'sira', label:'Sıra No', hizala:'right', tip:'num'}
+  ];
+  var IKITARIH_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'Fon Kodu', hizala:'left', tip:'kod'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Kategori', hizala:'left', tip:'text'},
+    {key:'risk', label:'Fon Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'ikitarih', label:'İki Tarih Arası Getiri (%)', hizala:'right', tip:'pct'},
+    {key:'skor', label:'Kategori Skoru', hizala:'right', tip:'skor'},
+    {key:'sira', label:'Sıra No', hizala:'right', tip:'num'}
+  ];
+  // BYF görünümü: BIST kodu önde, TEFAS kodu ayrı kolonda; kategori = TEFAS fon türü;
+  // BYF'ler puanlanmadığı için skor/sıra kolonu yok.
+  var BYF_NORMAL_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'BIST Kodu', hizala:'left', tip:'kod'},
+    {key:'tefas', label:'TEFAS Kodu', hizala:'left', tip:'text'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'},
+    {key:'risk', label:'Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'Günlük', label:'Günlük', hizala:'right', tip:'pct'},
+    {key:'Haftalık', label:'Haftalık', hizala:'right', tip:'pct'},
+    {key:'Aylık', label:'Aylık', hizala:'right', tip:'pct'},
+    {key:'3 Ay', label:'3 Aylık', hizala:'right', tip:'pct'},
+    {key:'6 Ay', label:'6 Aylık', hizala:'right', tip:'pct'},
+    {key:'Yılbaşı', label:'YBB', hizala:'right', tip:'pct'},
+    {key:'1 Yıl', label:'Yıllık', hizala:'right', tip:'pct'},
+    {key:'3 Yıl', label:'3 Yıllık', hizala:'right', tip:'pct'}
+  ];
+  var BYF_IKITARIH_KOLON = [
+    {key:'fav', label:'', hizala:'left', sortable:false},
+    {key:'kod', label:'BIST Kodu', hizala:'left', tip:'kod'},
+    {key:'tefas', label:'TEFAS Kodu', hizala:'left', tip:'text'},
+    {key:'ad', label:'Fon Adı', hizala:'left', tip:'text'},
+    {key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'},
+    {key:'risk', label:'Fon Risk Değeri', hizala:'right', tip:'risk'},
+    {key:'ikitarih', label:'İki Tarih Arası Getiri (%)', hizala:'right', tip:'pct'}
+  ];
+  // Emeklilik görünümü: kategori = TEFAS fon türü; skor ve sıra, benzer fonlardan oluşan gruba göre.
+  function emkKolon(liste){
+    var s = [];
+    liste.forEach(function(k){
+      if(k.key === 'skor'){ s.push({key:'skor', label:'Grup Skoru', hizala:'right', tip:'skor'}); return; }
+      if(k.key === 'sira'){ s.push({key:'sira', label:'Grup Sırası', hizala:'right', tip:'num'}); return; }
+      if(k.key === 'kategori'){
+        s.push({key:'cesit', label:'Fon Çeşidi', hizala:'left', tip:'text'});
+        s.push({key:'kategori', label:'Fon Türü', hizala:'left', tip:'text'});
+      } else s.push(k);
+    });
+    s.push({key:'gider', label:'İşletim Gideri (Yıllık)', hizala:'right', tip:'pct'});
+    return s;
+  }
+  var KOLONLAR = {
+    yat: {normal: NORMAL_KOLON, ikitarih: IKITARIH_KOLON},
+    byf: {normal: BYF_NORMAL_KOLON, ikitarih: BYF_IKITARIH_KOLON},
+    emk: {normal: emkKolon(NORMAL_KOLON), ikitarih: emkKolon(IKITARIH_KOLON)}
+  };
+  var GORUNUM = {
+    yat: {dosya:'fon-listeleme.json', pys:'Portföy Yönetim Şirketi', kategori:'Kategori', mesaj:'',
+          durum:{etiket:'TEFAS İşlem Durumu', acik:'Açık', kapali:'Kapalı', ilk:'acik'}},
+    byf: {dosya:'byf-listeleme.json', pys:'Kurucu', kategori:'Fon Türü (TEFAS)',
+          mesaj:'BYF getirileri, TEFAS’ın da kullandığı gibi borsa fiyatından hesaplanır.'},
+    emk: {dosya:'emk-listeleme.json', pys:'Emeklilik Şirketi', kategori:'Fon Türü (TEFAS)',
+          mesaj:'“Kapalı” işaretli fonlar BEFAS’ta işlem görmüyor. Grup skoru ve sırası benzer fonlar arasındadır (grup adı: sıranın üzerine gelin ya da fon kartına bakın).',
+          durum:{etiket:'BEFAS İşlem Durumu', acik:'İşlem görüyor', kapali:'İşlem görmüyor', ilk:'tumu'}}
+  };
+  var METIN_KOLON = {kod:1, tefas:1, ad:1, kategori:1, cesit:1};
+
+  var tumFonlar = [];
+  var veriler = {yat: null, byf: null, emk: null};   // her liste ilk seçimde yüklenir
+  var tur = 'yat';
+  var mod = 'normal';
+  var sortKey = '1 Yıl';
+  var sortDir = 'desc';
+  var sayfa = 1;
+  var kolonGorunur = {};
+  var ikitarihGetiri = {};
+  var favSet = new Set();
+
+  function $(id){ return document.getElementById(id); }
+  function mesaj(t){ $('fl-mesaj').textContent = t || ''; }
+
+  function getFav(){ try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch(e){ return []; } }
+  function setFav(a){ try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch(e){} }
+  function toggleFav(kod){
+    var a = getFav(); var i = a.indexOf(kod);
+    if(i === -1) a.push(kod); else a.splice(i,1);
+    setFav(a);
+  }
+
+  function trNum(v, dec){
+    if(v === null || v === undefined || isNaN(v)) return '—';
+    return Number(v).toLocaleString('tr-TR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  }
+  function yuzde(v){
+    if(v === null || v === undefined || isNaN(v)) return '—';
+    return (v < 0 ? '-' : '') + '%' + trNum(Math.abs(v), 2);
+  }
+  function skorRenk(v){
+    if(v >= 75) return ['var(--green-z)', 'var(--green)'];
+    if(v >= 50) return ['var(--amber-z)', 'var(--amber)'];
+    return ['var(--red-z)', 'var(--red)'];
+  }
+  function riskRenk(v){
+    if(v <= 2) return ['var(--green-z)', 'var(--green)'];
+    if(v <= 5) return ['var(--amber-z)', 'var(--amber)'];
+    return ['var(--red-z)', 'var(--red)'];
+  }
+
+  function deger(f, key){
+    if(key === 'ikitarih'){ var x = ikitarihGetiri[f.kod]; return (x === undefined ? null : x); }
+    if(key === 'kod' && f.byf) return f.bist || f.kod;
+    if(key === 'tefas') return f.kod;
+    if(f.getiriler && (key in f.getiriler)) return f.getiriler[key];
+    return f[key];
+  }
+
+  function uygula(){
+    var durum = $('fl-durum').value, pys = $('fl-pys').value,
+        sem = $('fl-semsiye').value, kat = $('fl-kategori').value, risk = $('fl-risk').value,
+        cesit = $('fl-cesit').value;
+    var durumVar = !!GORUNUM[tur].durum;
+    return tumFonlar.filter(function(f){
+      if(durumVar && durum === 'acik' && f.acik !== true) return false;
+      if(durumVar && durum === 'kapali' && f.acik !== false) return false;
+      if(pys && f.pys !== pys) return false;
+      if(tur === 'yat' && sem && f.semsiye !== sem) return false;
+      if(tur === 'emk' && cesit && f.cesit !== cesit) return false;
+      if(kat && f.kategori !== kat) return false;
+      if(risk && String(f.risk) !== risk) return false;
+      return true;
+    });
+  }
+
+  function sirala(veri){
+    var key = sortKey, dir = sortDir, metin = !!METIN_KOLON[key];
+    return veri.slice().sort(function(a, b){
+      var av = deger(a, key), bv = deger(b, key);
+      if(metin){
+        av = (av || '').toString(); bv = (bv || '').toString();
+        return dir === 'asc' ? av.localeCompare(bv, 'tr') : bv.localeCompare(av, 'tr');
+      }
+      var an = (av === null || av === undefined || isNaN(av));
+      var bn = (bv === null || bv === undefined || isNaN(bv));
+      if(an && bn) return 0; if(an) return 1; if(bn) return -1;
+      return dir === 'asc' ? av - bv : bv - av;
+    });
+  }
+
+  function aktifKolonlar(){
+    return KOLONLAR[tur][mod].filter(function(k){
+      if(k.key === 'fav') return true;
+      if(mod === 'ikitarih') return true;
+      return kolonGorunur[k.key] !== false;
+    });
+  }
+
+  function hucre(f, k){
+    var cls = (k.hizala === 'left') ? 'fl-left' : 'fl-right';
+    if(k.key === 'fav'){
+      var favli = favSet.has(f.kod);
+      return '<td class="' + cls + '"><button type="button" class="fl-yildiz' + (favli ? ' favli' : '') + '" data-kod="' + f.kod + '" title="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '" aria-label="' + (favli ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + ikon('yildiz') + '</button></td>';
+    }
+    if(k.key === 'kod' && f.byf){
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + (f.bist || f.kod) + '</a></td>';
+    }
+    if(k.key === 'tefas') return '<td class="' + cls + ' fl-tefas-kod">' + f.kod + '</td>';
+    if(k.key === 'kod'){
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + f.kod + '</a>' + (f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
+    }
+    if(k.key === 'ad') return '<td class="' + cls + ' fl-ad" title="' + (f.ad || '') + '">' + fonAdi(f.ad) + '</td>';
+    if(k.key === 'kategori') return '<td class="' + cls + (tur === 'emk' ? ' fl-emk-tur' : '') + '">' + (f.kategori || '—') + '</td>';
+    if(k.tip === 'risk'){
+      var rv = f.risk;
+      if(rv === null || rv === undefined) return '<td class="' + cls + '">—</td>';
+      var rr = riskRenk(rv);
+      return '<td class="' + cls + '"><span class="fl-badge" style="background:' + rr[0] + ';color:' + rr[1] + '">' + rv + '</span></td>';
+    }
+    if(k.tip === 'skor'){
+      var sv = f.skor;
+      if(sv === null || sv === undefined) return '<td class="' + cls + '">' + (f.yeni ? '<span title="12 aylık geçmişi dolmadığı için henüz puanlanmıyor" style="color:var(--ink-dim);">Yeni fon</span>' : '—') + '</td>';
+      var sr = skorRenk(sv);
+      return '<td class="' + cls + '"><span class="fl-badge" style="background:' + sr[0] + ';color:' + sr[1] + '">' + trNum(sv, 1) + '</span></td>';
+    }
+    if(k.key === 'sira') return '<td class="' + cls + '"' + (f.grup ? ' title="' + f.grup + '"' : '') + '>' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
+    if(k.tip === 'pct'){
+      var pv = deger(f, k.key);
+      if(k.key === 'gider') return '<td class="' + cls + '">' + (pv == null || isNaN(pv) ? '—' : '%' + trNum(pv, 2)) + '</td>';
+      return '<td class="' + cls + (pv > 0 ? ' pos' : pv < 0 ? ' neg' : '') + '">' + fYuzde(pv) + '</td>';
+    }
+    var dv = deger(f, k.key);
+    return '<td class="' + cls + '">' + (dv === null || dv === undefined ? '—' : dv) + '</td>';
+  }
+
+  function render(){
+    favSet = new Set(getFav());
+    var kolonlar = aktifKolonlar();
+    var veri = sirala(uygula());
+    var toplam = veri.length;
+    var toplamSayfa = Math.max(1, Math.ceil(toplam / SAYFA_BOYUT));
+    if(sayfa > toplamSayfa) sayfa = toplamSayfa;
+    if(sayfa < 1) sayfa = 1;
+    var dilim = veri.slice((sayfa - 1) * SAYFA_BOYUT, sayfa * SAYFA_BOYUT);
+
+    // Başlık
+    var thead = $('fl-thead');
+    thead.innerHTML = '<tr>' + kolonlar.map(function(k){
+      var aktif = (k.key === sortKey);
+      var ok = aktif ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+      var cls = (k.hizala === 'left' ? 'fl-left' : 'fl-right') + (k.sortable === false ? ' nosort' : '');
+      return '<th class="' + cls + '" data-key="' + k.key + '">' + (k.label || '') + ok + '</th>';
+    }).join('') + '</tr>';
+    thead.querySelectorAll('th[data-key]').forEach(function(th){
+      var key = th.getAttribute('data-key');
+      var kdef = kolonlar.find(function(k){ return k.key === key; });
+      if(!kdef || kdef.sortable === false) return;
+      th.onclick = function(){
+        if(sortKey === key){ sortDir = (sortDir === 'asc' ? 'desc' : 'asc'); }
+        else { sortKey = key; sortDir = METIN_KOLON[key] ? 'asc' : 'desc'; }
+        render();
+      };
+    });
+
+    // Gövde
+    var tbody = $('fl-tbody');
+    if(!dilim.length){
+      tbody.innerHTML = '<tr><td class="fl-left" style="padding:16px; color:var(--ink-dim);">Filtreye uyan fon bulunamadı.</td></tr>';
+    } else {
+      tbody.innerHTML = dilim.map(function(f){
+        return '<tr>' + kolonlar.map(function(k){ return hucre(f, k); }).join('') + '</tr>';
+      }).join('');
+      tbody.querySelectorAll('.fl-yildiz').forEach(function(y){
+        y.onclick = function(){ toggleFav(y.getAttribute('data-kod')); render(); };
+      });
+    }
+
+    // Sayfalama
+    var bas = toplam === 0 ? 0 : (sayfa - 1) * SAYFA_BOYUT + 1;
+    var son = Math.min(sayfa * SAYFA_BOYUT, toplam);
+    var sp = $('fl-sayfalama');
+    sp.innerHTML =
+      '<button ' + (sayfa <= 1 ? 'disabled' : '') + ' data-git="ilk">« İlk</button>' +
+      '<button ' + (sayfa <= 1 ? 'disabled' : '') + ' data-git="onceki">‹ Önceki</button>' +
+      '<span>' + bas + '–' + son + ' / ' + toplam + ' fon (Sayfa ' + sayfa + '/' + toplamSayfa + ')</span>' +
+      '<button ' + (sayfa >= toplamSayfa ? 'disabled' : '') + ' data-git="sonraki">Sonraki ›</button>' +
+      '<button ' + (sayfa >= toplamSayfa ? 'disabled' : '') + ' data-git="son">Son »</button>';
+    sp.querySelectorAll('button[data-git]').forEach(function(btn){
+      btn.onclick = function(){
+        var g = btn.getAttribute('data-git');
+        if(g === 'ilk') sayfa = 1;
+        else if(g === 'onceki') sayfa = Math.max(1, sayfa - 1);
+        else if(g === 'sonraki') sayfa = Math.min(toplamSayfa, sayfa + 1);
+        else if(g === 'son') sayfa = toplamSayfa;
+        render();
+      };
+    });
+  }
+
+  function doldurDropdown(id, arr){
+    var s = $(id);
+    s.innerHTML = '<option value="">Tümü</option>';
+    arr.forEach(function(v){
+      var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o);
+    });
+  }
+
+  function kolonSeciciKur(){
+    var c = $('fl-kolonlar');
+    kolonGorunur = {};
+    c.innerHTML = KOLONLAR[tur].normal.filter(function(k){ return k.key !== 'fav'; }).map(function(k){
+      kolonGorunur[k.key] = true;
+      return '<label><input type="checkbox" data-key="' + k.key + '" checked> ' + k.label + '</label>';
+    }).join('');
+    c.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.onchange = function(){ kolonGorunur[cb.getAttribute('data-key')] = cb.checked; render(); };
+    });
+  }
+
+  // İki tarih arası getiri
+  function fiyatAt(grafik, tarih){
+    if(!grafik || !grafik.length) return null;
+    var bulunan = null;
+    for(var i = 0; i < grafik.length; i++){
+      if(grafik[i].time <= tarih) bulunan = grafik[i].value; else break;
+    }
+    return bulunan;
+  }
+  function ikiTarihGetiriHesapla(grafik, t1, t2){
+    var p1 = fiyatAt(grafik, t1), p2 = fiyatAt(grafik, t2);
+    if(p1 === null || p2 === null || !(p1 > 0)) return null;
+    return (p2 / p1 - 1) * 100;
+  }
+
+  function hesapla(){
+    var t1 = $('fl-t1').value, t2 = $('fl-t2').value;
+    if(!t1 || !t2){ mesaj('Lütfen başlangıç ve bitiş tarihlerini seçin.'); return; }
+    if(t1 > t2){ mesaj('Başlangıç tarihi bitiş tarihinden sonra olamaz.'); return; }
+    var hedef = uygula();
+    if(!hedef.length){ mesaj('Filtreye uyan fon yok — önce filtreleri gevşetin.'); return; }
+    ikitarihGetiri = {};
+    var toplam = hedef.length, tamam = 0;
+    var kuyruk = hedef.slice();
+    mesaj('Hesaplanıyor… 0/' + toplam + ' (bu işlem filtredeki fon sayısına göre biraz sürebilir)');
+    function isci(){
+      if(!kuyruk.length) return Promise.resolve();
+      var f = kuyruk.shift();
+      return fetch('data/fon-kartlari/' + f.kod + '.json')
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(c){ ikitarihGetiri[f.kod] = c ? ikiTarihGetiriHesapla(c.fiyat_grafigi, t1, t2) : null; })
+        .catch(function(){ ikitarihGetiri[f.kod] = null; })
+        .then(function(){
+          tamam++;
+          if(tamam % 10 === 0 || tamam === toplam) mesaj('Hesaplanıyor… ' + tamam + '/' + toplam);
+          return isci();
+        });
+    }
+    var esZamanli = Math.min(8, toplam);
+    var isciler = [];
+    for(var i = 0; i < esZamanli; i++) isciler.push(isci());
+    Promise.all(isciler).then(function(){
+      mod = 'ikitarih'; sortKey = 'ikitarih'; sortDir = 'desc'; sayfa = 1;
+      $('fl-normal').style.display = '';
+      mesaj(toplam + ' fon için ' + t1 + ' → ' + t2 + ' arası getiri hesaplandı.');
+      render();
+    });
+  }
+
+  function normaleDon(){
+    mod = 'normal'; sortKey = '1 Yıl'; sortDir = 'desc'; sayfa = 1;
+    $('fl-normal').style.display = 'none';
+    mesaj(GORUNUM[tur].mesaj);
+    render();
+  }
+
+  function benzersiz(alan, liste){
+    var a = Array.from(new Set((liste || tumFonlar).map(function(f){ return f[alan]; }).filter(Boolean)));
+    a.sort(function(x, y){ return x.localeCompare(y, 'tr'); });
+    return a;
+  }
+
+  // Fon Türü listesinde yalnızca seçili Fon Çeşidi'nde bulunan türler kalır
+  function cesitDegisti(){
+    var c = $('fl-cesit').value, eski = $('fl-kategori').value;
+    var turler = benzersiz('kategori', tumFonlar.filter(function(f){ return !c || f.cesit === c; }));
+    doldurDropdown('fl-kategori', turler);
+    if(turler.indexOf(eski) !== -1) $('fl-kategori').value = eski;
+    sayfa = 1; render();
+  }
+
+  // Yatırım Fonları / BYF / Emeklilik görünümü: filtreleri ve kolonları o listeye göre kurar
+  function turKur(){
+    var g = GORUNUM[tur];
+    tumFonlar = veriler[tur] || [];
+    document.querySelectorAll('#fl-tur button').forEach(function(b){
+      b.classList.toggle('aktif', b.getAttribute('data-tur') === tur);
+    });
+    $('fl-durum-kutu').style.display = g.durum ? '' : 'none';
+    if(g.durum){
+      var ds = $('fl-durum');
+      $('fl-durum-etiket').textContent = g.durum.etiket;
+      ds.querySelector('[value=acik]').textContent = g.durum.acik;
+      ds.querySelector('[value=kapali]').textContent = g.durum.kapali;
+      ds.value = g.durum.ilk;
+    }
+    $('fl-semsiye-kutu').style.display = (tur === 'yat') ? '' : 'none';
+    $('fl-cesit-kutu').style.display = (tur === 'emk') ? '' : 'none';
+    $('fl-cesit').value = '';
+    $('fl-pys-etiket').textContent = g.pys;
+    $('fl-kategori-etiket').textContent = g.kategori;
+    doldurDropdown('fl-pys', benzersiz('pys'));
+    doldurDropdown('fl-semsiye', benzersiz('semsiye'));
+    doldurDropdown('fl-kategori', benzersiz('kategori'));
+    $('fl-risk').value = '';
+    kolonSeciciKur();
+    mod = 'normal'; sortKey = '1 Yıl'; sortDir = 'desc'; sayfa = 1; ikitarihGetiri = {};
+    $('fl-normal').style.display = 'none';
+    mesaj(g.mesaj);
+    render();
+  }
+
+  function turSec(yeni){
+    if(yeni === tur && veriler[yeni]) return;
+    var hazir = veriler[yeni] ? Promise.resolve(veriler[yeni])
+      : fetch('data/fon-kartlari/' + GORUNUM[yeni].dosya).then(function(r){ return r.ok ? r.json() : []; });
+    return hazir.then(function(d){
+      veriler[yeni] = d || [];
+      tur = yeni;
+      try { history.replaceState(null, '', yeni === 'yat' ? location.pathname : '?tur=' + yeni); } catch(e){}
+      turKur();
+    }).catch(function(){ mesaj('Fon listesi yüklenemedi.'); });
+  }
+
+  // Başlat
+  var ilkTur = new URLSearchParams(location.search).get('tur');
+  if(ilkTur !== 'byf' && ilkTur !== 'emk') ilkTur = 'yat';
+  Promise.resolve()
+    .then(function(){
+      if(typeof FL_SON_TARIH === 'string'){
+        $('fl-t2').value = FL_SON_TARIH;
+        var d1 = new Date(FL_SON_TARIH); d1.setFullYear(d1.getFullYear() - 1);
+        $('fl-t1').value = d1.toISOString().slice(0, 10);
+      }
+      // Tarih seçiciler: görünen format gg/aa/yyyy, saklanan değer yyyy-aa-gg
+      // (böylece hesapla() mantığı ISO tarihle çalışmaya devam eder). type="date"
+      // masaüstünde tarayıcı diline göre aa/gg/yyyy gösterebildiği için flatpickr
+      // ile formatı kesinleştiriyoruz.
+      if(typeof flatpickr !== 'undefined'){
+        var fpAyar = { dateFormat:'Y-m-d', altInput:true, altFormat:'d/m/Y', allowInput:true };
+        flatpickr('#fl-t1', fpAyar);
+        flatpickr('#fl-t2', fpAyar);
+      }
+      ['fl-durum', 'fl-pys', 'fl-semsiye', 'fl-kategori', 'fl-risk'].forEach(function(id){
+        $(id).addEventListener('change', function(){ sayfa = 1; render(); });
+      });
+      $('fl-cesit').addEventListener('change', cesitDegisti);
+      $('fl-hesapla').addEventListener('click', hesapla);
+      $('fl-normal').addEventListener('click', normaleDon);
+      document.querySelectorAll('#fl-tur button').forEach(function(b){
+        b.addEventListener('click', function(){ turSec(b.getAttribute('data-tur')); });
+      });
+      return turSec(ilkTur);
+    })
+    .catch(function(){ mesaj('Fon listesi yüklenemedi.'); });
+})();
+</script>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FONLARCA — Fonlarca Skoru</title>
+<meta name="description" content="Fonlarca Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.">
+<link rel="canonical" href="https://tefas-dashboard.tarkankucuk.workers.dev/kategori-ozeti">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v=4">
+<script src="tema.js?v=4"></script>
+
+<style></style>
+</head>
+<body>
+<script>ustMenu('kategori-ozeti.html')</script>
+<main class="sayfa">
+<div class="sayfa-bas">
+    <h1>Fonlarca Skoru</h1>
+    <p>Son güncelleme: 25 Aralık 2026</p>
+</div>
+<div id="acik-fon-uyarisi" class="bilgi">Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır.</div>
+
+<div class="tur-secim" id="tur-secim">
+    <button data-tur="yat" class="aktif">Yatırım Fonları</button>
+    <button data-tur="emk">Emeklilik Fonları</button>
+</div>
+<div class="card">
+    <label for="kategori-filter" style="color:var(--ink-dim); font-size:13px; margin-right:8px;">Kategori:</label>
+    <select id="kategori-filter" style="background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; min-width:220px; max-width:100%;"></select>
+</div>
+<details class="card" style="color:var(--ink-dim); font-size:13px; line-height:1.6;">
+    <summary style="cursor:pointer; color:var(--ink);">Fonlarca Skoru nasıl hesaplanıyor?</summary>
+    <p>Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; 100'e yakın skor, grubunun en iyileri arasında olduğunu gösterir.
+    Ağırlıklar: riske göre düzeltilmiş getiri %45 (1 yıl %35, 3 yıl %10), istikrar %20, son 6 ay getirisi %20, en büyük düşüş %10, ücret %5.</p>
+    <p>12 aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur.</p>
+    <p>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.</p>
+</details>
+<script>
+const KATEGORILER = {"yat": ["Altın", "BIST Endeks", "Bankacılık", "Borçlanma Araçları", "Değişken", "Diğer Katılım", "Diğer Serbest", "Döviz EUR ve Diğer", "Döviz USD", "Emtia", "Eurobond ve Yabancı Tahvil", "Fon Sepeti", "Gümüş", "Hisse Senedi", "Kira Sertifikası", "Kısa Vade", "Kıymetli Madenler", "Mutlak Get. & İst. Arb.", "Orta-Küçük Şirketler", "Para Piyasası", "Teknoloji Temalı", "Tematik", "Temettü", "Yabancı", "Çoklu Varlık", "Özel Sektör Borçlanma Araçları"], "emk": ["Altın ve Kıymetli Maden", "Başlangıç Fonu", "Başlangıç Katılım Fonu", "Borçlanma Araçları (TL)", "Devlet Katkısı Fonu", "Değişken – Atak/Dinamik", "Değişken – Dengeli", "Değişken – Diğer", "Değişken – Temkinli", "Döviz Borçlanma", "Fon Sepeti", "Hisse Senedi", "Karma", "Katılım Fonu", "Katılım Katkı Fonu", "Katılım Standart Fon", "Kira Sertifikası", "OKS Değişken – Agresif", "OKS Değişken – Atak/Dinamik", "OKS Değişken – Dengeli", "OKS Değişken – Temkinli", "OKS Katılım Standart Fon", "OKS Standart Fon", "Para Piyasası", "Standart Fon"]};
+let ozetTur = 'yat';
+const katSec = document.getElementById('kategori-filter');
+function ozetGoster() {
+    document.querySelectorAll('.kat-card').forEach(k => {
+        k.style.display = (k.dataset.tur === ozetTur && (!katSec.value || k.dataset.kategori === katSec.value)) ? '' : 'none';
+    });
+}
+function ozetTurSec(tur) {
+    ozetTur = tur;
+    document.querySelectorAll('#tur-secim button').forEach(b => b.classList.toggle('aktif', b.dataset.tur === tur));
+    document.getElementById('acik-fon-uyarisi').style.display = tur === 'yat' ? '' : 'none';
+    katSec.replaceChildren(new Option('Tümü', ''), ...KATEGORILER[tur].map(k => new Option(k, k)));
+    ozetGoster();
+}
+document.addEventListener('DOMContentLoaded', () => {
+    katSec.addEventListener('change', ozetGoster);
+    document.querySelectorAll('#tur-secim button').forEach(b => b.addEventListener('click', () => {
+        ozetTurSec(b.dataset.tur);
+        try { history.replaceState(null, '', b.dataset.tur === 'yat' ? location.pathname : '?tur=' + b.dataset.tur); } catch (e) {}
+    }));
+    ozetTurSec(new URLSearchParams(location.search).get('tur') === 'emk' && KATEGORILER.emk ? 'emk' : 'yat');
+});
+</script>
+
+<div class="card kat-card" data-tur="yat" data-kategori="Altın">
+    <h2>Altın <span class="kat-count">(35 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NJF/" target="_blank">NJF</a></td><td>Nurol Portföy Altın Katılım Fonu</td><td><span class='score-badge good'>93,9</span></td></tr><tr><td><a href="fon/PTN/" target="_blank">PTN</a></td><td>Phillip Portföy Altın Fonu</td><td><span class='score-badge good'>89,8</span></td></tr><tr><td><a href="fon/OJK/" target="_blank">OJK</a></td><td>QNB Portföy Altın Fonu</td><td><span class='score-badge good'>85,4</span></td></tr><tr><td><a href="fon/MKG/" target="_blank">MKG</a></td><td>Aktif Portföy Altın Katılım Fonu</td><td><span class='score-badge good'>78,1</span></td></tr><tr><td><a href="fon/AU1/" target="_blank">AU1</a></td><td>A1 Capital Portföy Altın Fonu</td><td><span class='score-badge good'>77,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FAK/" target="_blank">FAK</a></td><td>Fonmap Portföy Altın Katılım Fonu</td><td><span class='score-badge bad'>13,4</span></td></tr><tr><td><a href="fon/GOL/" target="_blank">GOL</a></td><td>Garanti Portföy Altın Katılım Fonu</td><td><span class='score-badge bad'>17,6</span></td></tr><tr><td><a href="fon/TCA/" target="_blank">TCA</a></td><td>Ziraat Portföy Altın Katılım Fonu</td><td><span class='score-badge bad'>21,8</span></td></tr><tr><td><a href="fon/AFO/" target="_blank">AFO</a></td><td>Ak Portföy Altın Fonu</td><td><span class='score-badge bad'>23,5</span></td></tr><tr><td><a href="fon/KZU/" target="_blank">KZU</a></td><td>Kuveyt Türk Portföy İkinci Altın Katılım Fonu</td><td><span class='score-badge bad'>26,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="BIST Endeks">
+    <h2>BIST Endeks <span class="kat-count">(7 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MMH/" target="_blank">MMH</a></td><td>Aktif Portföy BIST 30 Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>90,0</span></td></tr><tr><td><a href="fon/AKU/" target="_blank">AKU</a></td><td>Ak Portföy BIST 30 Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>84,3</span></td></tr><tr><td><a href="fon/YEF/" target="_blank">YEF</a></td><td>Yapı Kredi Portföy BIST 30 Endeksi Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>72,1</span></td></tr><tr><td><a href="fon/GAE/" target="_blank">GAE</a></td><td>Garanti Portföy BİST30 Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>50,7</span></td></tr><tr><td><a href="fon/HBU/" target="_blank">HBU</a></td><td>HSBC Portföy BİST 30 Endeksi Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>40,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/DZE/" target="_blank">DZE</a></td><td>Deniz Portföy BIST 100 Endeksi Hisse Senedi Fonu(Hsyf)</td><td><span class='score-badge bad'>31,1</span></td></tr><tr><td><a href="fon/TIE/" target="_blank">TIE</a></td><td>İş Portföy BIST 30 Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>31,8</span></td></tr><tr><td><a href="fon/HBU/" target="_blank">HBU</a></td><td>HSBC Portföy BİST 30 Endeksi Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>40,0</span></td></tr><tr><td><a href="fon/GAE/" target="_blank">GAE</a></td><td>Garanti Portföy BİST30 Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>50,7</span></td></tr><tr><td><a href="fon/YEF/" target="_blank">YEF</a></td><td>Yapı Kredi Portföy BIST 30 Endeksi Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>72,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Bankacılık">
+    <h2>Bankacılık <span class="kat-count">(8 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GBJ/" target="_blank">GBJ</a></td><td>Garanti Portföy Bankacılık Sektörü Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>86,1</span></td></tr><tr><td><a href="fon/BFT/" target="_blank">BFT</a></td><td>Azimut Portföy Banka ve Finans Sektörü Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>83,3</span></td></tr><tr><td><a href="fon/ADP/" target="_blank">ADP</a></td><td>Ak Portföy BIST Banka Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>71,2</span></td></tr><tr><td><a href="fon/BNH/" target="_blank">BNH</a></td><td>İstanbul Portföy Bankacılık Sektörü Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge good'>58,3</span></td></tr><tr><td><a href="fon/DDA/" target="_blank">DDA</a></td><td>Deniz Portföy Bankacılık Sektörü Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>52,6</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/YZH/" target="_blank">YZH</a></td><td>TEB Portföy BIST Banka Endeksi Hisse Senedi Fonu (Hisse Senedi Yoğun)</td><td><span class='score-badge bad'>29,8</span></td></tr><tr><td><a href="fon/TAU/" target="_blank">TAU</a></td><td>İş Portföy BIST Banka Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>37,4</span></td></tr><tr><td><a href="fon/YCP/" target="_blank">YCP</a></td><td>Yapı Kredi Portföy Bankacılık Sektörü Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>39,0</span></td></tr><tr><td><a href="fon/DDA/" target="_blank">DDA</a></td><td>Deniz Portföy Bankacılık Sektörü Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>52,6</span></td></tr><tr><td><a href="fon/BNH/" target="_blank">BNH</a></td><td>İstanbul Portföy Bankacılık Sektörü Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge bad'>58,3</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Borçlanma Araçları">
+    <h2>Borçlanma Araçları <span class="kat-count">(40 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/OKP/" target="_blank">OKP</a></td><td>Oyak Portföy Birinci Kısa Vadeli Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge good'>93,5</span></td></tr><tr><td><a href="fon/BRR/" target="_blank">BRR</a></td><td>Ak Portföy İkinci Kısa Vadeli Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge good'>92,8</span></td></tr><tr><td><a href="fon/OKT/" target="_blank">OKT</a></td><td>Oyak Portföy Birinci Borçlanma Araçları Fonu</td><td><span class='score-badge good'>92,7</span></td></tr><tr><td><a href="fon/OSL/" target="_blank">OSL</a></td><td>Osmanlı Portföy Kısa Vadeli Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge good'>88,7</span></td></tr><tr><td><a href="fon/NJR/" target="_blank">NJR</a></td><td>Nurol Portföy Birinci Borçlanma Araçları Fonu</td><td><span class='score-badge good'>82,5</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TBT/" target="_blank">TBT</a></td><td>TEB Portföy Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>6,7</span></td></tr><tr><td><a href="fon/FIT/" target="_blank">FIT</a></td><td>Fiba Portföy Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge bad'>9,6</span></td></tr><tr><td><a href="fon/DUV/" target="_blank">DUV</a></td><td>Deniz Portföy Uzun Vadeli Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>12,9</span></td></tr><tr><td><a href="fon/AK2/" target="_blank">AK2</a></td><td>Ak Portföy Uzun Vadeli Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>14,3</span></td></tr><tr><td><a href="fon/YVB/" target="_blank">YVB</a></td><td>Yapı Kredi Portföy Uzun Vadeli Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>16,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Değişken">
+    <h2>Değişken <span class="kat-count">(74 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TND/" target="_blank">TND</a></td><td>İş Portföy TTF Tenise Destek Değişken Fon</td><td><span class='score-badge good'>95,5</span></td></tr><tr><td><a href="fon/MBL/" target="_blank">MBL</a></td><td>Meksa Portföy İkinci Değişken Fon</td><td><span class='score-badge good'>95,3</span></td></tr><tr><td><a href="fon/DGF/" target="_blank">DGF</a></td><td>A1 Capital Portföy Değişken Fon</td><td><span class='score-badge good'>93,9</span></td></tr><tr><td><a href="fon/SUA/" target="_blank">SUA</a></td><td>Ünlü Portföy Birinci Değişken Fon</td><td><span class='score-badge good'>88,6</span></td></tr><tr><td><a href="fon/ICD/" target="_blank">ICD</a></td><td>TEB Portföy Dördüncü Değişken Fon</td><td><span class='score-badge good'>85,5</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NRC/" target="_blank">NRC</a></td><td>NEO Portföy Birinci Değişken Fon</td><td><span class='score-badge bad'>3,5</span></td></tr><tr><td><a href="fon/ZDZ/" target="_blank">ZDZ</a></td><td>Ziraat Portföy Agresif Değişken Fon</td><td><span class='score-badge bad'>4,3</span></td></tr><tr><td><a href="fon/MAD/" target="_blank">MAD</a></td><td>Meksa Portföy Birinci Değişken Fon</td><td><span class='score-badge bad'>13,4</span></td></tr><tr><td><a href="fon/AN1/" target="_blank">AN1</a></td><td>Strateji Portföy Birinci Değişken Fon</td><td><span class='score-badge bad'>16,1</span></td></tr><tr><td><a href="fon/NZH/" target="_blank">NZH</a></td><td>NEO Portföy İkinci Değişken Fon</td><td><span class='score-badge bad'>16,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Diğer Katılım">
+    <h2>Diğer Katılım <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NJY/" target="_blank">NJY</a></td><td>Nurol Portföy Birinci Katılım Fonu</td><td><span class='score-badge good'>99,4</span></td></tr><tr><td><a href="fon/ZBI/" target="_blank">ZBI</a></td><td>Ziraat Portföy Temkinli Katılım Fonu</td><td><span class='score-badge good'>83,6</span></td></tr><tr><td><a href="fon/KDE/" target="_blank">KDE</a></td><td>Kuveyt Türk Portföy Dengeli Katılım Fonu</td><td><span class='score-badge good'>76,8</span></td></tr><tr><td><a href="fon/KME/" target="_blank">KME</a></td><td>Kuveyt Türk Portföy Temkinli Katılım Fonu</td><td><span class='score-badge good'>76,4</span></td></tr><tr><td><a href="fon/RBK/" target="_blank">RBK</a></td><td>Albaraka Portföy Katılım Fonu</td><td><span class='score-badge good'>60,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GKF/" target="_blank">GKF</a></td><td>Global MD Portföy Katılım Fonu</td><td><span class='score-badge bad'>14,1</span></td></tr><tr><td><a href="fon/ZCK/" target="_blank">ZCK</a></td><td>Ziraat Portföy Agresif Katılım Fonu</td><td><span class='score-badge bad'>18,1</span></td></tr><tr><td><a href="fon/KUA/" target="_blank">KUA</a></td><td>Kuveyt Türk Portföy Agresif Katılım Fonu</td><td><span class='score-badge bad'>21,1</span></td></tr><tr><td><a href="fon/KIK/" target="_blank">KIK</a></td><td>Kuveyt Türk Portföy İkinci Katılım Fonu</td><td><span class='score-badge bad'>38,2</span></td></tr><tr><td><a href="fon/KTM/" target="_blank">KTM</a></td><td>Kuveyt Türk Portföy Birinci Katılım (TL) Fonu</td><td><span class='score-badge bad'>49,2</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Diğer Serbest">
+    <h2>Diğer Serbest <span class="kat-count">(81 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BSM/" target="_blank">BSM</a></td><td>Global MD Portföy Berrak Serbest Fon</td><td><span class='score-badge good'>92,4</span></td></tr><tr><td><a href="fon/BS1/" target="_blank">BS1</a></td><td>Ahlatcı Portföy Birinci Serbest (TL) Fon</td><td><span class='score-badge good'>88,2</span></td></tr><tr><td><a href="fon/EDT/" target="_blank">EDT</a></td><td>Deniz Portföy TED Eğitime Destek Serbest Fon</td><td><span class='score-badge good'>87,8</span></td></tr><tr><td><a href="fon/VMV/" target="_blank">VMV</a></td><td>Vega Portföy Mavi Serbest Fon</td><td><span class='score-badge good'>87,7</span></td></tr><tr><td><a href="fon/GBN/" target="_blank">GBN</a></td><td>Garanti Portföy Beşinci (TL) Serbest Fon</td><td><span class='score-badge good'>87,7</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BUV/" target="_blank">BUV</a></td><td>Bulls Portföy Voltran Serbest (TL) Fon</td><td><span class='score-badge bad'>4,1</span></td></tr><tr><td><a href="fon/HAR/" target="_blank">HAR</a></td><td>BV Portföy Harmony Serbest Fon</td><td><span class='score-badge bad'>6,2</span></td></tr><tr><td><a href="fon/ORC/" target="_blank">ORC</a></td><td>Astra Portföy Alfa Serbest Fon</td><td><span class='score-badge bad'>8,7</span></td></tr><tr><td><a href="fon/IAR/" target="_blank">IAR</a></td><td>İstanbul Portföy Dördüncü Serbest Fon</td><td><span class='score-badge bad'>13,5</span></td></tr><tr><td><a href="fon/RPN/" target="_blank">RPN</a></td><td>Rota Portföy Nev Serbest Fon</td><td><span class='score-badge bad'>16,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Döviz EUR ve Diğer">
+    <h2>Döviz EUR ve Diğer <span class="kat-count">(25 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NUB/" target="_blank">NUB</a></td><td>Nurol Portföy Beşinci Serbest (Döviz) Fon</td><td><span class='score-badge good'>95,1</span></td></tr><tr><td><a href="fon/KDO/" target="_blank">KDO</a></td><td>İş Portföy Katılım Serbest (Döviz-Avro) Fon</td><td><span class='score-badge good'>90,9</span></td></tr><tr><td><a href="fon/BDA/" target="_blank">BDA</a></td><td>Yapı Kredi Portföy Birinci Katılım Serbest (Döviz-Avro) Fon</td><td><span class='score-badge good'>80,8</span></td></tr><tr><td><a href="fon/YTY/" target="_blank">YTY</a></td><td>Yapı Kredi Portföy Tarabya Serbest (Döviz-Avro) Fon</td><td><span class='score-badge good'>78,4</span></td></tr><tr><td><a href="fon/DOV/" target="_blank">DOV</a></td><td>Deniz Portföy Onüçüncü Serbest (Döviz-Avro) Fon</td><td><span class='score-badge good'>74,6</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/OLA/" target="_blank">OLA</a></td><td>Osmanlı Portföy İkinci Serbest (Döviz- Avro) Fon</td><td><span class='score-badge bad'>16,1</span></td></tr><tr><td><a href="fon/KKC/" target="_blank">KKC</a></td><td>Kare Portföy Katılım Serbest (Döviz-Avro) Fon</td><td><span class='score-badge bad'>18,1</span></td></tr><tr><td><a href="fon/EUN/" target="_blank">EUN</a></td><td>Garanti Portföy Uzun Vadeli Serbest (Döviz-Avro) Fon</td><td><span class='score-badge bad'>28,4</span></td></tr><tr><td><a href="fon/KAV/" target="_blank">KAV</a></td><td>Kuveyt Türk Portföy Altıncı Katılım Serbest (Döviz-Avro) Fon</td><td><span class='score-badge bad'>28,7</span></td></tr><tr><td><a href="fon/EBI/" target="_blank">EBI</a></td><td>Emaa Blue Portföy İkinci Serbest (Döviz-Avro) Fon</td><td><span class='score-badge bad'>32,2</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Döviz USD">
+    <h2>Döviz USD <span class="kat-count">(79 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/YOZ/" target="_blank">YOZ</a></td><td>Deniz Portföy Yakamoz Serbest (Döviz) Fon</td><td><span class='score-badge good'>86,8</span></td></tr><tr><td><a href="fon/BKY/" target="_blank">BKY</a></td><td>Yapı Kredi Portföy Birinci Katılım Serbest (Döviz) Fon</td><td><span class='score-badge good'>86,7</span></td></tr><tr><td><a href="fon/ACU/" target="_blank">ACU</a></td><td>İstanbul Portföy Urartu Serbest (Döviz) Fon</td><td><span class='score-badge good'>86,6</span></td></tr><tr><td><a href="fon/NCS/" target="_blank">NCS</a></td><td>Nurol Portföy Üçüncü Serbest (Döviz) Fon</td><td><span class='score-badge good'>85,3</span></td></tr><tr><td><a href="fon/ZPA/" target="_blank">ZPA</a></td><td>Ziraat Portföy Serbest (Döviz) Fon</td><td><span class='score-badge good'>81,4</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FSP/" target="_blank">FSP</a></td><td>Fonmap Portföy Serbest (Döviz) Fon</td><td><span class='score-badge bad'>3,2</span></td></tr><tr><td><a href="fon/KLS/" target="_blank">KLS</a></td><td>Allbatross Portföy Katılım Serbest (Döviz) Fon</td><td><span class='score-badge bad'>6,8</span></td></tr><tr><td><a href="fon/AS1/" target="_blank">AS1</a></td><td>Allbatross Portföy Birinci Serbest (Döviz) Fon</td><td><span class='score-badge bad'>10,9</span></td></tr><tr><td><a href="fon/KP3/" target="_blank">KP3</a></td><td>Kare Portföy Üçüncü Serbest (Döviz) Fon</td><td><span class='score-badge bad'>17,6</span></td></tr><tr><td><a href="fon/YSL/" target="_blank">YSL</a></td><td>Yapı Kredi Portföy Kar Payı Ödeyen Kira Sertifikaları Katılım Serbest (Döviz) Fon</td><td><span class='score-badge bad'>19,6</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Emtia">
+    <h2>Emtia <span class="kat-count">(10 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TGE/" target="_blank">TGE</a></td><td>İş Portföy Emtia Yabancı BYF Fon Sepeti Fonu</td><td><span class='score-badge good'>84,5</span></td></tr><tr><td><a href="fon/OVD/" target="_blank">OVD</a></td><td>QNB Portföy Emtia Fon Sepeti Fonu</td><td><span class='score-badge good'>80,8</span></td></tr><tr><td><a href="fon/AES/" target="_blank">AES</a></td><td>Ak Portföy Petrol Yabancı BYF Fon Sepeti Fonu</td><td><span class='score-badge good'>72,3</span></td></tr><tr><td><a href="fon/GZE/" target="_blank">GZE</a></td><td>Garanti Portföy Emtia Serbest Fon</td><td><span class='score-badge good'>66,7</span></td></tr><tr><td><a href="fon/MDF/" target="_blank">MDF</a></td><td>Fiba Portföy Model Emtia Fon Sepeti Serbest Fon</td><td><span class='score-badge good'>60,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/ESP/" target="_blank">ESP</a></td><td>Aura Portföy Emtia Serbest Fon</td><td><span class='score-badge bad'>17,6</span></td></tr><tr><td><a href="fon/YGM/" target="_blank">YGM</a></td><td>Yapı Kredi Portföy Emtia Serbest Fon</td><td><span class='score-badge bad'>31,1</span></td></tr><tr><td><a href="fon/DFD/" target="_blank">DFD</a></td><td>Deniz Portföy Emtia Serbest Fon</td><td><span class='score-badge bad'>37,7</span></td></tr><tr><td><a href="fon/ZCN/" target="_blank">ZCN</a></td><td>Ziraat Portföy Emtia Fon Sepeti Fonu</td><td><span class='score-badge bad'>45,9</span></td></tr><tr><td><a href="fon/GBZ/" target="_blank">GBZ</a></td><td>Azimut Portföy Emtia Fon Sepeti Fonu</td><td><span class='score-badge bad'>54,4</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Eurobond ve Yabancı Tahvil">
+    <h2>Eurobond ve Yabancı Tahvil <span class="kat-count">(10 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/DBH/" target="_blank">DBH</a></td><td>Deniz Portföy Eurobond (Döviz) Borçlanma Araçları Fonu</td><td><span class='score-badge good'>91,5</span></td></tr><tr><td><a href="fon/IPV/" target="_blank">IPV</a></td><td>İş Portföy Eurobond Borçlanma Araçları (Döviz) Fonu</td><td><span class='score-badge good'>77,8</span></td></tr><tr><td><a href="fon/GPA/" target="_blank">GPA</a></td><td>Garanti Portföy Eurobond Borçlanma Araçları (Döviz) Fonu</td><td><span class='score-badge good'>72,5</span></td></tr><tr><td><a href="fon/YBE/" target="_blank">YBE</a></td><td>Yapı Kredi Portföy Eurobond (Dolar) Borçlanma Araçları Fonu</td><td><span class='score-badge good'>55,5</span></td></tr><tr><td><a href="fon/FUB/" target="_blank">FUB</a></td><td>QNB Portföy Eurobond (Döviz) Borçlanma Araçları Fonu</td><td><span class='score-badge good'>52,5</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TLE/" target="_blank">TLE</a></td><td>Aura Portföy Yabancı Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>26,5</span></td></tr><tr><td><a href="fon/AKE/" target="_blank">AKE</a></td><td>Ak Portföy Eurobond (Amerikan Doları) Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>34,5</span></td></tr><tr><td><a href="fon/FPE/" target="_blank">FPE</a></td><td>Fiba Portföy Eurobond Borçlanma Araçları (Döviz) Fonu</td><td><span class='score-badge bad'>35,5</span></td></tr><tr><td><a href="fon/TDG/" target="_blank">TDG</a></td><td>İş Portföy Yabancı Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>51,8</span></td></tr><tr><td><a href="fon/TPL/" target="_blank">TPL</a></td><td>TEB Portföy Eurobond (Döviz) Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>52,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Fon Sepeti">
+    <h2>Fon Sepeti <span class="kat-count">(46 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NBO/" target="_blank">NBO</a></td><td>NEO Portföy Borçlanma Aracı Fonları Fon Sepeti Fonu</td><td><span class='score-badge good'>97,0</span></td></tr><tr><td><a href="fon/OLE/" target="_blank">OLE</a></td><td>Osmanlı Portföy Birinci Fon Sepeti Fonu</td><td><span class='score-badge good'>95,7</span></td></tr><tr><td><a href="fon/TCF/" target="_blank">TCF</a></td><td>TEB Portföy Üçüncü Fon Sepeti Fonu</td><td><span class='score-badge good'>90,0</span></td></tr><tr><td><a href="fon/ARL/" target="_blank">ARL</a></td><td>Ak Portföy Birinci Fon Sepeti Fonu</td><td><span class='score-badge good'>88,7</span></td></tr><tr><td><a href="fon/DNF/" target="_blank">DNF</a></td><td>A1 Capital Portföy Dinamik Fon Sepeti Fonu</td><td><span class='score-badge good'>85,2</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BFE/" target="_blank">BFE</a></td><td>Allbatross Portföy Birinci Fon Sepeti Fonu</td><td><span class='score-badge bad'>9,2</span></td></tr><tr><td><a href="fon/ZPC/" target="_blank">ZPC</a></td><td>Ziraat Portföy Fon Sepeti Fonu</td><td><span class='score-badge bad'>12,9</span></td></tr><tr><td><a href="fon/GJB/" target="_blank">GJB</a></td><td>Inveo Portföy Birinci Fon Sepeti Fonu</td><td><span class='score-badge bad'>14,6</span></td></tr><tr><td><a href="fon/YPV/" target="_blank">YPV</a></td><td>Yapı Kredi Portföy Üçüncü Fon Sepeti Fonu</td><td><span class='score-badge bad'>15,9</span></td></tr><tr><td><a href="fon/GVI/" target="_blank">GVI</a></td><td>Garanti Portföy Üçüncü Fon Sepeti Fonu</td><td><span class='score-badge bad'>15,9</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Gümüş">
+    <h2>Gümüş <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MJG/" target="_blank">MJG</a></td><td>Aktif Portföy Gümüş Fon Sepeti Fonu</td><td><span class='score-badge good'>95,4</span></td></tr><tr><td><a href="fon/IOG/" target="_blank">IOG</a></td><td>İş Portföy Gümüş Serbest Fon</td><td><span class='score-badge good'>84,0</span></td></tr><tr><td><a href="fon/DMG/" target="_blank">DMG</a></td><td>Deniz Portföy Gümüş Fon Sepeti Fonu</td><td><span class='score-badge good'>83,0</span></td></tr><tr><td><a href="fon/KGM/" target="_blank">KGM</a></td><td>Kuveyt Türk Portföy Gümüş Katılım Fon Sepeti Fonu</td><td><span class='score-badge good'>62,5</span></td></tr><tr><td><a href="fon/FMG/" target="_blank">FMG</a></td><td>QNB Portföy Gümüş Serbest Fon</td><td><span class='score-badge good'>56,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GMC/" target="_blank">GMC</a></td><td>TEB Portföy Gümüş Fon Sepeti Fonu</td><td><span class='score-badge bad'>22,7</span></td></tr><tr><td><a href="fon/GMI/" target="_blank">GMI</a></td><td>Ak Portföy Gümüş Serbest Fon</td><td><span class='score-badge bad'>31,0</span></td></tr><tr><td><a href="fon/YZG/" target="_blank">YZG</a></td><td>Yapı Kredi Portföy Gümüş Fon Sepeti Fonu</td><td><span class='score-badge bad'>36,0</span></td></tr><tr><td><a href="fon/GUM/" target="_blank">GUM</a></td><td>Ak Portföy Gümüş Fon Sepetı Fonu</td><td><span class='score-badge bad'>37,4</span></td></tr><tr><td><a href="fon/GTZ/" target="_blank">GTZ</a></td><td>Garanti Portföy Gümüş Fon Sepeti Fonu</td><td><span class='score-badge bad'>39,9</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Hisse Senedi">
+    <h2>Hisse Senedi <span class="kat-count">(111 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/RHI/" target="_blank">RHI</a></td><td>RE-PIE Portföy Birinci Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>96,1</span></td></tr><tr><td><a href="fon/IGZ/" target="_blank">IGZ</a></td><td>İş Portföy İkinci Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>95,9</span></td></tr><tr><td><a href="fon/PUH/" target="_blank">PUH</a></td><td>Perform Portföy Üçüncü Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge good'>92,1</span></td></tr><tr><td><a href="fon/BHA/" target="_blank">BHA</a></td><td>Bulls Portföy Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>91,7</span></td></tr><tr><td><a href="fon/DDF/" target="_blank">DDF</a></td><td>Deniz Portföy Dinamo Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge good'>91,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KHT/" target="_blank">KHT</a></td><td>Allbatross Portföy Kartal Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge bad'>7,5</span></td></tr><tr><td><a href="fon/IHZ/" target="_blank">IHZ</a></td><td>Allbatross Portföy İkinci Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>7,6</span></td></tr><tr><td><a href="fon/FP4/" target="_blank">FP4</a></td><td>One Portföy Dördüncü Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>9,2</span></td></tr><tr><td><a href="fon/THT/" target="_blank">THT</a></td><td>Trive Portföy Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>9,9</span></td></tr><tr><td><a href="fon/RKH/" target="_blank">RKH</a></td><td>RE-PIE Portföy Katılım Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge bad'>11,4</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Kira Sertifikası">
+    <h2>Kira Sertifikası <span class="kat-count">(16 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/RBT/" target="_blank">RBT</a></td><td>Albaraka Portföy Kira Sertifikaları Katılım Fonu</td><td><span class='score-badge good'>90,6</span></td></tr><tr><td><a href="fon/MPF/" target="_blank">MPF</a></td><td>Aktif Portföy Kısa Vadeli Kira Sertifikası Katılım (TL) Fonu</td><td><span class='score-badge good'>89,3</span></td></tr><tr><td><a href="fon/RBV/" target="_blank">RBV</a></td><td>Albaraka Portföy Kısa Vadeli Kira Sertifikaları Katılım (TL) Fonu</td><td><span class='score-badge good'>78,5</span></td></tr><tr><td><a href="fon/VFK/" target="_blank">VFK</a></td><td>Ziraat Portföy İkinci Kısa Vadeli Kira Sertifikaları Katılım (TL) Fonu</td><td><span class='score-badge good'>77,7</span></td></tr><tr><td><a href="fon/MPK/" target="_blank">MPK</a></td><td>Aktif Portföy Kira Sertifikası Katılım (TL) Fonu</td><td><span class='score-badge good'>73,3</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TPZ/" target="_blank">TPZ</a></td><td>TEB Portföy Kira Sertifikaları (Döviz) Katılım Fonu</td><td><span class='score-badge bad'>17,3</span></td></tr><tr><td><a href="fon/YFV/" target="_blank">YFV</a></td><td>Yapı Kredi Portföy Kira Sertifikaları Katılım Fonu</td><td><span class='score-badge bad'>20,7</span></td></tr><tr><td><a href="fon/KTN/" target="_blank">KTN</a></td><td>Kuveyt Türk Portföy Kira Sertifikaları Katılım (TL) Fonu</td><td><span class='score-badge bad'>24,1</span></td></tr><tr><td><a href="fon/EKF/" target="_blank">EKF</a></td><td>Astra Portföy Kira Sertifikası Katılım (TL) Fonu</td><td><span class='score-badge bad'>30,3</span></td></tr><tr><td><a href="fon/IAT/" target="_blank">IAT</a></td><td>İş Portföy Kira Sertifikaları Katılım (TL) Fonu</td><td><span class='score-badge bad'>32,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Kısa Vade">
+    <h2>Kısa Vade <span class="kat-count">(14 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/PRU/" target="_blank">PRU</a></td><td>Allbatross Portföy Kısa Vadeli Serbest (TL) Fon</td><td><span class='score-badge good'>89,8</span></td></tr><tr><td><a href="fon/KKL/" target="_blank">KKL</a></td><td>Allbatross Portföy Kısa Vadeli Katılım Serbest (TL) Fon</td><td><span class='score-badge good'>81,8</span></td></tr><tr><td><a href="fon/KVS/" target="_blank">KVS</a></td><td>Azimut Portföy Kısa Vadeli Serbest (TL) Fon</td><td><span class='score-badge good'>75,6</span></td></tr><tr><td><a href="fon/PKV/" target="_blank">PKV</a></td><td>Pardus Portföy Kısa Vadeli Serbest (TL) Fon</td><td><span class='score-badge good'>75,2</span></td></tr><tr><td><a href="fon/NLK/" target="_blank">NLK</a></td><td>Nurol Portföy Kısa Vadeli Serbest Fon</td><td><span class='score-badge good'>74,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/RKV/" target="_blank">RKV</a></td><td>RE-PIE Portföy Kısa Vadeli Katılım Serbest (TL) Fon</td><td><span class='score-badge bad'>14,7</span></td></tr><tr><td><a href="fon/AC1/" target="_blank">AC1</a></td><td>Pardus Portföy Kısa Vadeli Katılım Serbest Fonu</td><td><span class='score-badge bad'>18,8</span></td></tr><tr><td><a href="fon/KSV/" target="_blank">KSV</a></td><td>Kuveyt Türk Portföy Kısa Vadeli Katılım Serbest (TL) Fon</td><td><span class='score-badge bad'>33,3</span></td></tr><tr><td><a href="fon/PIS/" target="_blank">PIS</a></td><td>Pardus Portföy İkinci Kısa Vadeli Serbest (TL) Fon</td><td><span class='score-badge bad'>36,9</span></td></tr><tr><td><a href="fon/RS1/" target="_blank">RS1</a></td><td>Rota Portföy Birinci Kısa Vadeli Serbest Fon</td><td><span class='score-badge bad'>43,6</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Kıymetli Madenler">
+    <h2>Kıymetli Madenler <span class="kat-count">(4 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KUT/" target="_blank">KUT</a></td><td>Kuveyt Türk Portföy Kıymetli Madenler Katılım Fonu</td><td><span class='score-badge good'>85,0</span></td></tr><tr><td><a href="fon/EPK/" target="_blank">EPK</a></td><td>Emaa Blue Portföy Kıymetli Madenler Katılım Fon Sepeti Fonu</td><td><span class='score-badge good'>83,3</span></td></tr><tr><td><a href="fon/OTJ/" target="_blank">OTJ</a></td><td>Oyak Portföy Kıymetli Madenler Katılım Fon Sepeti Fonu</td><td><span class='score-badge good'>51,7</span></td></tr><tr><td><a href="fon/TPC/" target="_blank">TPC</a></td><td>TEB Portföy Kıymetli Madenler Fon Sepeti Fonu</td><td><span class='score-badge good'>33,3</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TPC/" target="_blank">TPC</a></td><td>TEB Portföy Kıymetli Madenler Fon Sepeti Fonu</td><td><span class='score-badge bad'>33,3</span></td></tr><tr><td><a href="fon/OTJ/" target="_blank">OTJ</a></td><td>Oyak Portföy Kıymetli Madenler Katılım Fon Sepeti Fonu</td><td><span class='score-badge bad'>51,7</span></td></tr><tr><td><a href="fon/EPK/" target="_blank">EPK</a></td><td>Emaa Blue Portföy Kıymetli Madenler Katılım Fon Sepeti Fonu</td><td><span class='score-badge bad'>83,3</span></td></tr><tr><td><a href="fon/KUT/" target="_blank">KUT</a></td><td>Kuveyt Türk Portföy Kıymetli Madenler Katılım Fonu</td><td><span class='score-badge bad'>85,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Mutlak Get. & İst. Arb.">
+    <h2>Mutlak Get. & İst. Arb. <span class="kat-count">(28 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/NOI/" target="_blank">NOI</a></td><td>Tacirler Portföy Nova İstatistiksel Arbitraj Serbest Fon</td><td><span class='score-badge good'>96,2</span></td></tr><tr><td><a href="fon/BVZ/" target="_blank">BVZ</a></td><td>BV Portföy İstatistiksel Arbitraj Serbest Fon</td><td><span class='score-badge good'>88,6</span></td></tr><tr><td><a href="fon/IRB/" target="_blank">IRB</a></td><td>İstanbul Portföy İstatistiksel Arbitraj Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>86,4</span></td></tr><tr><td><a href="fon/LPH/" target="_blank">LPH</a></td><td>Statech Portföy İstatistiksel Arbitraj Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge good'>86,2</span></td></tr><tr><td><a href="fon/NSH/" target="_blank">NSH</a></td><td>Nurol Portföy İstatistiksel Arbitraj Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>83,5</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FS5/" target="_blank">FS5</a></td><td>One Portföy Birinci İstatistiksel Arbitraj Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>11,0</span></td></tr><tr><td><a href="fon/RGH/" target="_blank">RGH</a></td><td>RE-PIE Portföy Mutlak Getiri Hedefli Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>12,2</span></td></tr><tr><td><a href="fon/BRC/" target="_blank">BRC</a></td><td>RE-PIE Portföy Birinci İstatistiksel Arbitraj Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>14,8</span></td></tr><tr><td><a href="fon/MTF/" target="_blank">MTF</a></td><td>MT Portföy Birinci İstatistiksel Arbitraj Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge bad'>15,0</span></td></tr><tr><td><a href="fon/RIA/" target="_blank">RIA</a></td><td>Rota Portföy İstatistiksel Arbitraj Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge bad'>19,4</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Orta-Küçük Şirketler">
+    <h2>Orta-Küçük Şirketler <span class="kat-count">(14 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BDY/" target="_blank">BDY</a></td><td>Ak Portföy BIST 100 Dışı Şirketler Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>86,1</span></td></tr><tr><td><a href="fon/PHF/" target="_blank">PHF</a></td><td>Piramit Portföy BİST 50 Dışı Şirketler Hisse Senedi Serbest Fon (HSYF)</td><td><span class='score-badge good'>84,5</span></td></tr><tr><td><a href="fon/ZJV/" target="_blank">ZJV</a></td><td>Ziraat Portföy BIST 30 Dışı Yıldız Pazar Şirketleri Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>74,1</span></td></tr><tr><td><a href="fon/ZJL/" target="_blank">ZJL</a></td><td>Ziraat Portföy BIST 100 Dışı Şirketler Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>70,2</span></td></tr><tr><td><a href="fon/YHB/" target="_blank">YHB</a></td><td>Yapı Kredi Portföy BIST 100 Dışı Şirketler Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>70,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BIY/" target="_blank">BIY</a></td><td>Azimut Portföy BIST 100 Dışı Şirketler Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>24,2</span></td></tr><tr><td><a href="fon/PPH/" target="_blank">PPH</a></td><td>Pardus Portföy BIST 100 Dışı Şirketler Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>24,2</span></td></tr><tr><td><a href="fon/BID/" target="_blank">BID</a></td><td>QNB Portföy BIST 100 Dışı Şirketler Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>27,1</span></td></tr><tr><td><a href="fon/IDH/" target="_blank">IDH</a></td><td>İş Portföy BIST 100 Dışı Şirketler Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>28,6</span></td></tr><tr><td><a href="fon/GOH/" target="_blank">GOH</a></td><td>Garanti Portföy BIST 100 Dışı Şirketler Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>37,7</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Para Piyasası">
+    <h2>Para Piyasası <span class="kat-count">(80 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/DIP/" target="_blank">DIP</a></td><td>Deniz Portföy İkinci Para Piyasası Serbest (TL) Fon</td><td><span class='score-badge good'>90,6</span></td></tr><tr><td><a href="fon/PPJ/" target="_blank">PPJ</a></td><td>Ak Portföy İkinci Para Piyasası Serbest (TL) Fon</td><td><span class='score-badge good'>89,0</span></td></tr><tr><td><a href="fon/IRY/" target="_blank">IRY</a></td><td>Inveo Portföy Para Piyasası (TL) Fonu</td><td><span class='score-badge good'>87,4</span></td></tr><tr><td><a href="fon/RBP/" target="_blank">RBP</a></td><td>RE-PIE Portföy Birinci Para Piyasası (TL) Fonu</td><td><span class='score-badge good'>87,2</span></td></tr><tr><td><a href="fon/HVT/" target="_blank">HVT</a></td><td>Allbatross Portföy Birinci Para Piyasası (TL) Fonu</td><td><span class='score-badge good'>87,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MPE/" target="_blank">MPE</a></td><td>MT Portföy Para Piyasası Katılım (TL) Fonu</td><td><span class='score-badge bad'>6,2</span></td></tr><tr><td><a href="fon/PKR/" target="_blank">PKR</a></td><td>Rota Portföy Para Piyasası Katılım Fonu</td><td><span class='score-badge bad'>11,3</span></td></tr><tr><td><a href="fon/KNI/" target="_blank">KNI</a></td><td>Azimut Portföy İkinci Para Piyasası Serbest (TL) Fon</td><td><span class='score-badge bad'>16,2</span></td></tr><tr><td><a href="fon/PRH/" target="_blank">PRH</a></td><td>Aura Portföy Para Piyasası (TL) Fonu</td><td><span class='score-badge bad'>16,6</span></td></tr><tr><td><a href="fon/AAL/" target="_blank">AAL</a></td><td>Ata Portföy Para Piyasası (TL) Fonu</td><td><span class='score-badge bad'>17,9</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Teknoloji Temalı">
+    <h2>Teknoloji Temalı <span class="kat-count">(63 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KTJ/" target="_blank">KTJ</a></td><td>Kuveyt Türk Portföy Teknoloji Katılım Fonu</td><td><span class='score-badge good'>88,5</span></td></tr><tr><td><a href="fon/IJZ/" target="_blank">IJZ</a></td><td>İş Portföy Siber Güvenlik Teknolojileri Değişken Fon</td><td><span class='score-badge good'>88,2</span></td></tr><tr><td><a href="fon/CPU/" target="_blank">CPU</a></td><td>Aktif Portföy Teknoloji Katılım Fonu</td><td><span class='score-badge good'>86,8</span></td></tr><tr><td><a href="fon/BTK/" target="_blank">BTK</a></td><td>BV Portföy Teknoloji Katılım Fonu</td><td><span class='score-badge good'>85,8</span></td></tr><tr><td><a href="fon/SGT/" target="_blank">SGT</a></td><td>Garanti Portföy Siber Güvenlik Teknolojileri Değişken Fon</td><td><span class='score-badge good'>85,3</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/DHJ/" target="_blank">DHJ</a></td><td>Deniz Portföy Teknoloji Şirketleri Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>8,5</span></td></tr><tr><td><a href="fon/GRT/" target="_blank">GRT</a></td><td>Garanti Portföy Teknoloji Şirketleri Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>10,5</span></td></tr><tr><td><a href="fon/MTD/" target="_blank">MTD</a></td><td>BV Portföy Malzeme Teknolojileri Değişken Fon</td><td><span class='score-badge bad'>11,9</span></td></tr><tr><td><a href="fon/DTH/" target="_blank">DTH</a></td><td>Emaa Blue Portföy Dönüşüm Teknolojileri Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>14,5</span></td></tr><tr><td><a href="fon/TTE/" target="_blank">TTE</a></td><td>İş Portföy BIST Teknoloji Ağırlık Sınırlamalı Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>14,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Tematik">
+    <h2>Tematik <span class="kat-count">(76 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/YSO/" target="_blank">YSO</a></td><td>Yapı Kredi Portföy Sağlık Sektörü Serbest Fon</td><td><span class='score-badge good'>94,4</span></td></tr><tr><td><a href="fon/SSK/" target="_blank">SSK</a></td><td>Deniz Portföy Sağlık Sektörü Değişken Fon</td><td><span class='score-badge good'>90,6</span></td></tr><tr><td><a href="fon/IKL/" target="_blank">IKL</a></td><td>İş Portföy Sağlık Şirketleri Karma Fon</td><td><span class='score-badge good'>88,6</span></td></tr><tr><td><a href="fon/KSR/" target="_blank">KSR</a></td><td>Kuveyt Türk Portföy Sürdürülebilirlik Katılım Fonu</td><td><span class='score-badge good'>88,3</span></td></tr><tr><td><a href="fon/KNJ/" target="_blank">KNJ</a></td><td>Kuveyt Türk Portföy Enerji Katılım Fonu</td><td><span class='score-badge good'>86,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GIH/" target="_blank">GIH</a></td><td>Allbatross Portföy Gıda ve İçecek Sektörü Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>9,2</span></td></tr><tr><td><a href="fon/NST/" target="_blank">NST</a></td><td>İş Portföy Emlak Sektörü Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>10,8</span></td></tr><tr><td><a href="fon/TI3/" target="_blank">TI3</a></td><td>İş Portföy İş Bankası İştirakleri Endeksi Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>11,2</span></td></tr><tr><td><a href="fon/IEN/" target="_blank">IEN</a></td><td>İstanbul Portföy İnşaat Sektörü Hisse Senedi Serbest (TL) Fon (HSYF)</td><td><span class='score-badge bad'>11,9</span></td></tr><tr><td><a href="fon/PGS/" target="_blank">PGS</a></td><td>Azimut Portföy Pay Geri Alımı Yapan Şirketler Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge bad'>14,3</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Temettü">
+    <h2>Temettü <span class="kat-count">(15 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/PTO/" target="_blank">PTO</a></td><td>Pardus Portföy Temettü Ödeyen Şirketler Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>89,1</span></td></tr><tr><td><a href="fon/DTM/" target="_blank">DTM</a></td><td>Deniz Portföy Temettü Ödeyen Şirketler Değişken Fon</td><td><span class='score-badge good'>87,2</span></td></tr><tr><td><a href="fon/GKG/" target="_blank">GKG</a></td><td>Garanti Portföy Kar Payı Ödeyen Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge good'>81,1</span></td></tr><tr><td><a href="fon/GSP/" target="_blank">GSP</a></td><td>Azimut PYŞ Kar Payı Ödeyen Hisse Senedi Fonu (HSYF)</td><td><span class='score-badge good'>79,4</span></td></tr><tr><td><a href="fon/DPT/" target="_blank">DPT</a></td><td>Deniz Portföy BİST Temettü 25 Endeksi Hisse Senedi Fonu ( Hisse Senedi Yoğun Fon )</td><td><span class='score-badge good'>72,2</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KPH/" target="_blank">KPH</a></td><td>İş Portföy Kar Payı Ödeyen Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>13,7</span></td></tr><tr><td><a href="fon/FBC/" target="_blank">FBC</a></td><td>One Portföy Kar Payı Ödeyen Katılım Fonu</td><td><span class='score-badge bad'>15,6</span></td></tr><tr><td><a href="fon/YLY/" target="_blank">YLY</a></td><td>Yapı Kredi Portföy Kar Payı Ödeyen Hisse Senedi (TL) Fon (HSYF)</td><td><span class='score-badge bad'>27,7</span></td></tr><tr><td><a href="fon/AYA/" target="_blank">AYA</a></td><td>Ata Portföy Kar Payı Ödeyen Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>29,4</span></td></tr><tr><td><a href="fon/OPI/" target="_blank">OPI</a></td><td>Osmanlı Portföy Kar Payı Ödeyen Hisse Senedi (TL) Fonu (HSYF)</td><td><span class='score-badge bad'>35,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Yabancı">
+    <h2>Yabancı <span class="kat-count">(11 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AFS/" target="_blank">AFS</a></td><td>Ak Portföy Sağlık Sektörü Yabancı Hisse Senedi Fonu</td><td><span class='score-badge good'>75,7</span></td></tr><tr><td><a href="fon/AFA/" target="_blank">AFA</a></td><td>Ak Portföy Amerika Yabancı Hisse Senedi Fonu</td><td><span class='score-badge good'>74,8</span></td></tr><tr><td><a href="fon/TMG/" target="_blank">TMG</a></td><td>İş Portföy Yabancı Hisse Senedi Fonu</td><td><span class='score-badge good'>68,4</span></td></tr><tr><td><a href="fon/GBG/" target="_blank">GBG</a></td><td>Inveo Portföy G-20 Ülkeleri Yabancı Hisse Senedi Fonu</td><td><span class='score-badge good'>68,0</span></td></tr><tr><td><a href="fon/ARE/" target="_blank">ARE</a></td><td>İstanbul Portföy Yabancı Hisse Senedi Fonu</td><td><span class='score-badge good'>65,2</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AOY/" target="_blank">AOY</a></td><td>Ak Portföy Alternatif Enerji Yabancı Hisse Senedi Fonu</td><td><span class='score-badge bad'>26,6</span></td></tr><tr><td><a href="fon/YTD/" target="_blank">YTD</a></td><td>Yapı Kredi Portföy Yabancı Fon Sepeti Fonu</td><td><span class='score-badge bad'>28,9</span></td></tr><tr><td><a href="fon/ZSF/" target="_blank">ZSF</a></td><td>Ziraat Portföy S&p/Oıc Comcec (İsedak) 50 Shariah Şirketleri Yabancı Hisse Senedi Fonu</td><td><span class='score-badge bad'>39,8</span></td></tr><tr><td><a href="fon/GBC/" target="_blank">GBC</a></td><td>Azimut Portföy Yabancı Hisse Senedi Fonu</td><td><span class='score-badge bad'>42,5</span></td></tr><tr><td><a href="fon/AFV/" target="_blank">AFV</a></td><td>Ak Portföy Avrupa Yabancı Hisse Senedi Fonu</td><td><span class='score-badge bad'>51,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Çoklu Varlık">
+    <h2>Çoklu Varlık <span class="kat-count">(15 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/HPO/" target="_blank">HPO</a></td><td>HSBC Portföy Çoklu Varlık Birinci Değişken Fon</td><td><span class='score-badge good'>94,3</span></td></tr><tr><td><a href="fon/CVL/" target="_blank">CVL</a></td><td>A1 Capital Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge good'>88,7</span></td></tr><tr><td><a href="fon/CVK/" target="_blank">CVK</a></td><td>Inveo Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge good'>77,5</span></td></tr><tr><td><a href="fon/FFH/" target="_blank">FFH</a></td><td>QNB Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge good'>76,2</span></td></tr><tr><td><a href="fon/KCV/" target="_blank">KCV</a></td><td>Kuveyt Türk Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge good'>73,2</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FCK/" target="_blank">FCK</a></td><td>One Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge bad'>13,0</span></td></tr><tr><td><a href="fon/FID/" target="_blank">FID</a></td><td>Fiba Portföy Çoklu Varlık İkinci Değişken Fon</td><td><span class='score-badge bad'>14,1</span></td></tr><tr><td><a href="fon/KCL/" target="_blank">KCL</a></td><td>Kare Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge bad'>29,6</span></td></tr><tr><td><a href="fon/VRK/" target="_blank">VRK</a></td><td>Deniz Portföy Çoklu Varlık Katılım Fonu</td><td><span class='score-badge bad'>33,1</span></td></tr><tr><td><a href="fon/RCV/" target="_blank">RCV</a></td><td>Azimut Portföy Birinci Çoklu Varlık Katılım Fonu</td><td><span class='score-badge bad'>38,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="yat" data-kategori="Özel Sektör Borçlanma Araçları">
+    <h2>Özel Sektör Borçlanma Araçları <span class="kat-count">(8 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GUB/" target="_blank">GUB</a></td><td>Garanti Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge good'>85,8</span></td></tr><tr><td><a href="fon/YBS/" target="_blank">YBS</a></td><td>Yapı Kredi Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge good'>72,7</span></td></tr><tr><td><a href="fon/TBV/" target="_blank">TBV</a></td><td>İş Portföy Özel Sektör Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge good'>65,1</span></td></tr><tr><td><a href="fon/TOT/" target="_blank">TOT</a></td><td>TEB Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge good'>59,0</span></td></tr><tr><td><a href="fon/AYR/" target="_blank">AYR</a></td><td>Ak Portföy Özel Sektör Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge good'>46,3</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FYO/" target="_blank">FYO</a></td><td>QNB Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>38,5</span></td></tr><tr><td><a href="fon/DBZ/" target="_blank">DBZ</a></td><td>Deniz Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>43,1</span></td></tr><tr><td><a href="fon/OSD/" target="_blank">OSD</a></td><td>Osmanlı Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>43,1</span></td></tr><tr><td><a href="fon/AYR/" target="_blank">AYR</a></td><td>Ak Portföy Özel Sektör Borçlanma Araçları (TL) Fonu</td><td><span class='score-badge bad'>46,3</span></td></tr><tr><td><a href="fon/TOT/" target="_blank">TOT</a></td><td>TEB Portföy Özel Sektör Borçlanma Araçları Fonu</td><td><span class='score-badge bad'>59,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Altın ve Kıymetli Maden" style="display:none;">
+    <h2>Altın ve Kıymetli Maden <span class="kat-count">(17 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CFA/" target="_blank">CFA</a></td><td>QNB Altın EYF</td><td><span class='score-badge good'>97,2</span></td></tr><tr><td><a href="fon/MEA/" target="_blank">MEA</a></td><td>Metlife Altın Katılım EYF</td><td><span class='score-badge good'>85,5</span></td></tr><tr><td><a href="fon/BNA/" target="_blank">BNA</a></td><td>BNP Paribas Cardif Altın EYF</td><td><span class='score-badge good'>74,1</span></td></tr><tr><td><a href="fon/EAE/" target="_blank">EAE</a></td><td>Agesa Altın EYF</td><td><span class='score-badge good'>66,2</span></td></tr><tr><td><a href="fon/GEV/" target="_blank">GEV</a></td><td>Agesa Altın Katılım EYF</td><td><span class='score-badge good'>65,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/VGD/" target="_blank">VGD</a></td><td>Türkiye Hayat Kıymetli Madenler Katılım EYF</td><td><span class='score-badge bad'>23,3</span></td></tr><tr><td><a href="fon/GHA/" target="_blank">GHA</a></td><td>Garanti Altın Katılım EYF</td><td><span class='score-badge bad'>23,4</span></td></tr><tr><td><a href="fon/KML/" target="_blank">KML</a></td><td>Agesa Kıymetli Madenler EYF</td><td><span class='score-badge bad'>30,2</span></td></tr><tr><td><a href="fon/GRA/" target="_blank">GRA</a></td><td>HDI Fiba Altın EYF</td><td><span class='score-badge bad'>35,1</span></td></tr><tr><td><a href="fon/AGA/" target="_blank">AGA</a></td><td>Bereket Altın Katılım EYF</td><td><span class='score-badge bad'>38,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Başlangıç Fonu" style="display:none;">
+    <h2>Başlangıç Fonu <span class="kat-count">(10 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AHJ/" target="_blank">AHJ</a></td><td>Agesa Başlangıç EYF</td><td><span class='score-badge good'>92,0</span></td></tr><tr><td><a href="fon/ALZ/" target="_blank">ALZ</a></td><td>Allıanz Yaşam Başlangıç EYF</td><td><span class='score-badge good'>74,0</span></td></tr><tr><td><a href="fon/MHB/" target="_blank">MHB</a></td><td>Metlife Başlangıç EYF</td><td><span class='score-badge good'>69,5</span></td></tr><tr><td><a href="fon/PRS/" target="_blank">PRS</a></td><td>BNP Paribas Cardif Başlangıç EYF</td><td><span class='score-badge good'>62,5</span></td></tr><tr><td><a href="fon/AO1/" target="_blank">AO1</a></td><td>Anadolu Hayat Başlangıç EYF</td><td><span class='score-badge good'>56,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FIE/" target="_blank">FIE</a></td><td>HDI Fiba Başlangıç EYF</td><td><span class='score-badge bad'>16,0</span></td></tr><tr><td><a href="fon/HEL/" target="_blank">HEL</a></td><td>AXA Başlangıç EYF</td><td><span class='score-badge bad'>31,0</span></td></tr><tr><td><a href="fon/CFB/" target="_blank">CFB</a></td><td>QNB Başlangıç EYF</td><td><span class='score-badge bad'>42,5</span></td></tr><tr><td><a href="fon/VKJ/" target="_blank">VKJ</a></td><td>Türkiye Hayat Başlangıç EYF</td><td><span class='score-badge bad'>52,5</span></td></tr><tr><td><a href="fon/GCV/" target="_blank">GCV</a></td><td>Garanti Başlangıç EYF</td><td><span class='score-badge bad'>54,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Başlangıç Katılım Fonu" style="display:none;">
+    <h2>Başlangıç Katılım Fonu <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FIY/" target="_blank">FIY</a></td><td>HDI Fiba Başlangıç Katılım EYF</td><td><span class='score-badge good'>83,3</span></td></tr><tr><td><a href="fon/GDV/" target="_blank">GDV</a></td><td>Garanti Başlangıç Katılım EYF</td><td><span class='score-badge good'>67,7</span></td></tr><tr><td><a href="fon/ACV/" target="_blank">ACV</a></td><td>Allıanz Yaşam Başlangıç Katılım EYF</td><td><span class='score-badge good'>66,9</span></td></tr><tr><td><a href="fon/VKE/" target="_blank">VKE</a></td><td>Türkiye Hayat Başlangıç Katılım EYF</td><td><span class='score-badge good'>66,0</span></td></tr><tr><td><a href="fon/CFY/" target="_blank">CFY</a></td><td>QNB Başlangıç Katılım EYF</td><td><span class='score-badge good'>65,2</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/HEG/" target="_blank">HEG</a></td><td>AXA Başlangıç Katılım EYF</td><td><span class='score-badge bad'>14,0</span></td></tr><tr><td><a href="fon/TKV/" target="_blank">TKV</a></td><td>Bereket Başlangıç Katılım EYF</td><td><span class='score-badge bad'>34,0</span></td></tr><tr><td><a href="fon/PRC/" target="_blank">PRC</a></td><td>BNP Paribas Cardif Başlangıç Katılım EYF</td><td><span class='score-badge bad'>44,4</span></td></tr><tr><td><a href="fon/MHC/" target="_blank">MHC</a></td><td>Metlife Başlangıç Katılım EYF</td><td><span class='score-badge bad'>45,6</span></td></tr><tr><td><a href="fon/KEY/" target="_blank">KEY</a></td><td>Katılım Emeklilik Başlangıç Katılım EYF</td><td><span class='score-badge bad'>48,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Borçlanma Araçları (TL)" style="display:none;">
+    <h2>Borçlanma Araçları (TL) <span class="kat-count">(27 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AVO/" target="_blank">AVO</a></td><td>Agesa Özel Sektör Borçlanma Araçları EYF</td><td><span class='score-badge good'>94,3</span></td></tr><tr><td><a href="fon/FEA/" target="_blank">FEA</a></td><td>HDI Fiba Özel Sektör Borçlanma Araçları EYF</td><td><span class='score-badge good'>91,8</span></td></tr><tr><td><a href="fon/AEN/" target="_blank">AEN</a></td><td>Allıanz Yaşam Özel Sektör Borçlanma Araçları EYF</td><td><span class='score-badge good'>83,7</span></td></tr><tr><td><a href="fon/VES/" target="_blank">VES</a></td><td>Türkiye Hayat Borçlanma Araçları EYF</td><td><span class='score-badge good'>82,6</span></td></tr><tr><td><a href="fon/AHC/" target="_blank">AHC</a></td><td>Anadolu Hayat Özel Sektör Borçlanma Araçları EYF</td><td><span class='score-badge good'>82,4</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BEK/" target="_blank">BEK</a></td><td>HDI Fiba Fiba Portföy Borçlanma Araçları EYF</td><td><span class='score-badge bad'>16,3</span></td></tr><tr><td><a href="fon/ZHG/" target="_blank">ZHG</a></td><td>Türkiye Hayat Kamu Borçlanma Araçları EYF</td><td><span class='score-badge bad'>21,2</span></td></tr><tr><td><a href="fon/EIG/" target="_blank">EIG</a></td><td>HDI Fiba Borçlanma Araçları EYF</td><td><span class='score-badge bad'>23,6</span></td></tr><tr><td><a href="fon/AG2/" target="_blank">AG2</a></td><td>Anadolu Hayat Borçlanma Araçları Grup EYF</td><td><span class='score-badge bad'>24,7</span></td></tr><tr><td><a href="fon/BGK/" target="_blank">BGK</a></td><td>HDI Fiba Borçlanma Araçları Grup EYF</td><td><span class='score-badge bad'>25,2</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Devlet Katkısı Fonu" style="display:none;">
+    <h2>Devlet Katkısı Fonu <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CHT/" target="_blank">CHT</a></td><td>QNB Katkı EYF</td><td><span class='score-badge good'>92,1</span></td></tr><tr><td><a href="fon/AMF/" target="_blank">AMF</a></td><td>Allıanz Yaşam Katkı EYF</td><td><span class='score-badge good'>90,4</span></td></tr><tr><td><a href="fon/GHI/" target="_blank">GHI</a></td><td>Garanti Katkı EYF</td><td><span class='score-badge good'>80,2</span></td></tr><tr><td><a href="fon/BNK/" target="_blank">BNK</a></td><td>BNP Paribas Cardif Katkı EYF</td><td><span class='score-badge good'>70,2</span></td></tr><tr><td><a href="fon/IGE/" target="_blank">IGE</a></td><td>Zurıch Katkı EYF</td><td><span class='score-badge good'>63,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/VEI/" target="_blank">VEI</a></td><td>Türkiye Hayat Katkı EYF</td><td><span class='score-badge bad'>20,2</span></td></tr><tr><td><a href="fon/MHT/" target="_blank">MHT</a></td><td>Metlife Katkı EYF</td><td><span class='score-badge bad'>24,6</span></td></tr><tr><td><a href="fon/AET/" target="_blank">AET</a></td><td>Anadolu Hayat Katkı EYF</td><td><span class='score-badge bad'>30,4</span></td></tr><tr><td><a href="fon/FEI/" target="_blank">FEI</a></td><td>HDI Fiba Katkı EYF</td><td><span class='score-badge bad'>32,1</span></td></tr><tr><td><a href="fon/AEI/" target="_blank">AEI</a></td><td>Agesa Katkı EYF</td><td><span class='score-badge bad'>33,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Değişken – Atak/Dinamik" style="display:none;">
+    <h2>Değişken – Atak/Dinamik <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FEO/" target="_blank">FEO</a></td><td>HDI Fiba Dinamik Değişken EYF</td><td><span class='score-badge good'>82,9</span></td></tr><tr><td><a href="fon/KED/" target="_blank">KED</a></td><td>Katılım Emeklilik Gençlere Yönelık Atak Katılım Değişken EYF</td><td><span class='score-badge good'>76,9</span></td></tr><tr><td><a href="fon/KES/" target="_blank">KES</a></td><td>Katılım Emeklilik Agresif Katılım Değişken (Döviz) EYF</td><td><span class='score-badge good'>75,2</span></td></tr><tr><td><a href="fon/GEF/" target="_blank">GEF</a></td><td>Garanti Dinamik Değişken Grup EYF</td><td><span class='score-badge good'>74,2</span></td></tr><tr><td><a href="fon/AGB/" target="_blank">AGB</a></td><td>Bereket Büyüme Katılım Değişken EYF</td><td><span class='score-badge good'>73,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AHL/" target="_blank">AHL</a></td><td>Anadolu Hayat Agresif Değişken EYF</td><td><span class='score-badge bad'>12,5</span></td></tr><tr><td><a href="fon/AH9/" target="_blank">AH9</a></td><td>Anadolu Hayat Atak Değişken EYF</td><td><span class='score-badge bad'>21,2</span></td></tr><tr><td><a href="fon/EIE/" target="_blank">EIE</a></td><td>HDI Fiba Atak Değişken EYF</td><td><span class='score-badge bad'>30,8</span></td></tr><tr><td><a href="fon/IEF/" target="_blank">IEF</a></td><td>Zurıch Dinamik Değişken EYF</td><td><span class='score-badge bad'>32,5</span></td></tr><tr><td><a href="fon/AE3/" target="_blank">AE3</a></td><td>Agesa Dinamik Değişken EYF</td><td><span class='score-badge bad'>49,6</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Değişken – Dengeli" style="display:none;">
+    <h2>Değişken – Dengeli <span class="kat-count">(11 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BGE/" target="_blank">BGE</a></td><td>HDI Fiba Dengeli Değişken Grup EYF</td><td><span class='score-badge good'>99,5</span></td></tr><tr><td><a href="fon/CGE/" target="_blank">CGE</a></td><td>QNB Dengeli Değişken Grup EYF</td><td><span class='score-badge good'>83,6</span></td></tr><tr><td><a href="fon/VEB/" target="_blank">VEB</a></td><td>Türkiye Hayat Katılım Dengeli Değişken EYF</td><td><span class='score-badge good'>70,9</span></td></tr><tr><td><a href="fon/BEE/" target="_blank">BEE</a></td><td>HDI Fiba Dengeli Değişken EYF</td><td><span class='score-badge good'>68,2</span></td></tr><tr><td><a href="fon/BPE/" target="_blank">BPE</a></td><td>BNP Paribas Cardif Dengeli Değişken EYF</td><td><span class='score-badge good'>55,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/ZHE/" target="_blank">ZHE</a></td><td>Türkiye Hayat Dengeli Değişken EYF</td><td><span class='score-badge bad'>14,6</span></td></tr><tr><td><a href="fon/KEG/" target="_blank">KEG</a></td><td>Katılım Emeklilik Dengeli Katılım Değişken EYF</td><td><span class='score-badge bad'>25,9</span></td></tr><tr><td><a href="fon/GHT/" target="_blank">GHT</a></td><td>Garanti Dengeli Değişken EYF</td><td><span class='score-badge bad'>41,4</span></td></tr><tr><td><a href="fon/CHN/" target="_blank">CHN</a></td><td>QNB Dengeli Değişken EYF</td><td><span class='score-badge bad'>43,2</span></td></tr><tr><td><a href="fon/IEE/" target="_blank">IEE</a></td><td>Zurıch Dengeli Değişken EYF</td><td><span class='score-badge bad'>48,2</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Değişken – Diğer" style="display:none;">
+    <h2>Değişken – Diğer <span class="kat-count">(31 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BNB/" target="_blank">BNB</a></td><td>BNP Paribas Cardif Mutlak Getiri Hedefli Değişken EYF</td><td><span class='score-badge good'>94,8</span></td></tr><tr><td><a href="fon/AEC/" target="_blank">AEC</a></td><td>Allıanz Yaşam Unilever Birinci Değişken Grup EYF</td><td><span class='score-badge good'>92,6</span></td></tr><tr><td><a href="fon/KOE/" target="_blank">KOE</a></td><td>Allıanz Yaşam Koç Holding Emekli Vakfı Birinci Değişken Grup EYF</td><td><span class='score-badge good'>91,4</span></td></tr><tr><td><a href="fon/FIM/" target="_blank">FIM</a></td><td>HDI Fiba Katılım Değişken EYF</td><td><span class='score-badge good'>85,1</span></td></tr><tr><td><a href="fon/MHE/" target="_blank">MHE</a></td><td>Metlife Mutlak Getiri Hedefli Değişken EYF</td><td><span class='score-badge good'>79,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/TSZ/" target="_blank">TSZ</a></td><td>Agesa Taşınmaz ve İnşaat Sektörü Değişken EYF</td><td><span class='score-badge bad'>15,8</span></td></tr><tr><td><a href="fon/VGP/" target="_blank">VGP</a></td><td>Türkiye Hayat Turkcell Grubu Çalışanlarına Yönelik Pera 1 Değişken Grup EYF</td><td><span class='score-badge bad'>16,6</span></td></tr><tr><td><a href="fon/FIF/" target="_blank">FIF</a></td><td>HDI Fiba İstanbul Portföy Değişken EYF</td><td><span class='score-badge bad'>16,8</span></td></tr><tr><td><a href="fon/ENF/" target="_blank">ENF</a></td><td>Agesa Enerji Sektörü Değişken EYF</td><td><span class='score-badge bad'>19,5</span></td></tr><tr><td><a href="fon/TVC/" target="_blank">TVC</a></td><td>Agesa Tarım ve Gıda Sektörü Değişken EYF</td><td><span class='score-badge bad'>24,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Değişken – Temkinli" style="display:none;">
+    <h2>Değişken – Temkinli <span class="kat-count">(6 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AGM/" target="_blank">AGM</a></td><td>Bereket Muhafazakar Katılım Değişken EYF</td><td><span class='score-badge good'>91,7</span></td></tr><tr><td><a href="fon/AG4/" target="_blank">AG4</a></td><td>Anadolu Hayat Temkinli Değişken Grup EYF</td><td><span class='score-badge good'>81,7</span></td></tr><tr><td><a href="fon/NHM/" target="_blank">NHM</a></td><td>Zurıch Temkinli Değişken EYF</td><td><span class='score-badge good'>70,0</span></td></tr><tr><td><a href="fon/ZHF/" target="_blank">ZHF</a></td><td>Türkiye Hayat Katılım Temkinli Değişken EYF</td><td><span class='score-badge good'>53,8</span></td></tr><tr><td><a href="fon/FES/" target="_blank">FES</a></td><td>HDI Fiba Temkinli Değişken EYF</td><td><span class='score-badge good'>32,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/VEU/" target="_blank">VEU</a></td><td>Türkiye Hayat Temkinli Değişken EYF</td><td><span class='score-badge bad'>20,0</span></td></tr><tr><td><a href="fon/FES/" target="_blank">FES</a></td><td>HDI Fiba Temkinli Değişken EYF</td><td><span class='score-badge bad'>32,9</span></td></tr><tr><td><a href="fon/ZHF/" target="_blank">ZHF</a></td><td>Türkiye Hayat Katılım Temkinli Değişken EYF</td><td><span class='score-badge bad'>53,8</span></td></tr><tr><td><a href="fon/NHM/" target="_blank">NHM</a></td><td>Zurıch Temkinli Değişken EYF</td><td><span class='score-badge bad'>70,0</span></td></tr><tr><td><a href="fon/AG4/" target="_blank">AG4</a></td><td>Anadolu Hayat Temkinli Değişken Grup EYF</td><td><span class='score-badge bad'>81,7</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Döviz Borçlanma" style="display:none;">
+    <h2>Döviz Borçlanma <span class="kat-count">(17 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AMR/" target="_blank">AMR</a></td><td>Allıanz Yaşam Kamu Dış Borçlanma Araçları (ABD Doları 0-5 Yıl Vadeli) EYF</td><td><span class='score-badge good'>83,7</span></td></tr><tr><td><a href="fon/BPK/" target="_blank">BPK</a></td><td>BNP Paribas Cardif İkinci Kamu Dış Borçlanma Araçları (ABD Doları 0-5 Yıl Vadeli) EYF</td><td><span class='score-badge good'>83,1</span></td></tr><tr><td><a href="fon/AVB/" target="_blank">AVB</a></td><td>Agesa Kamu Dış Borçlanma Araçları (ABD Doları 5-15 Yıl Vadeli) EYF</td><td><span class='score-badge good'>80,2</span></td></tr><tr><td><a href="fon/AH3/" target="_blank">AH3</a></td><td>Anadolu Hayat Birinci Kamu Dış Borçlanma Araçları EYF</td><td><span class='score-badge good'>75,6</span></td></tr><tr><td><a href="fon/GHK/" target="_blank">GHK</a></td><td>Garanti Dış Borçlanma Araçları Grup EYF</td><td><span class='score-badge good'>65,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/EIF/" target="_blank">EIF</a></td><td>HDI Fiba Oyak Portföy Kamu Dış Borçlanma Araçları EYF</td><td><span class='score-badge bad'>13,7</span></td></tr><tr><td><a href="fon/AH4/" target="_blank">AH4</a></td><td>Anadolu Hayat İkinci Kamu Dış Borçlanma Araçları EYF</td><td><span class='score-badge bad'>17,9</span></td></tr><tr><td><a href="fon/VET/" target="_blank">VET</a></td><td>Türkiye Hayat Kamu Dış Borçlanma Araçları EYF</td><td><span class='score-badge bad'>24,1</span></td></tr><tr><td><a href="fon/EIK/" target="_blank">EIK</a></td><td>HDI Fiba Dış Borçlanma Araçları EYF</td><td><span class='score-badge bad'>26,6</span></td></tr><tr><td><a href="fon/BKB/" target="_blank">BKB</a></td><td>HDI Fiba Kamu Dış Borçlanma Araçları Grup EYF</td><td><span class='score-badge bad'>35,4</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Fon Sepeti" style="display:none;">
+    <h2>Fon Sepeti <span class="kat-count">(23 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FOA/" target="_blank">FOA</a></td><td>Allıanz Yaşam Azimut Fon Sepeti EYF</td><td><span class='score-badge good'>96,4</span></td></tr><tr><td><a href="fon/RZN/" target="_blank">RZN</a></td><td>AXA Fon Sepeti EYF</td><td><span class='score-badge good'>87,5</span></td></tr><tr><td><a href="fon/MZN/" target="_blank">MZN</a></td><td>Agesa Birinci Fon Sepeti EYF</td><td><span class='score-badge good'>84,5</span></td></tr><tr><td><a href="fon/KFE/" target="_blank">KFE</a></td><td>Katılım Emeklilik Kuveyt Türk Katılım Fon Sepeti EYF</td><td><span class='score-badge good'>79,6</span></td></tr><tr><td><a href="fon/ABE/" target="_blank">ABE</a></td><td>Anadolu Hayat S&P 500 Yabancı BYF Fon Sepeti EYF</td><td><span class='score-badge good'>70,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GGJ/" target="_blank">GGJ</a></td><td>Garanti Gümüş Fon Sepeti EYF</td><td><span class='score-badge bad'>14,6</span></td></tr><tr><td><a href="fon/GMF/" target="_blank">GMF</a></td><td>Anadolu Hayat Gümüş Fon Sepeti EYF</td><td><span class='score-badge bad'>21,6</span></td></tr><tr><td><a href="fon/FIK/" target="_blank">FIK</a></td><td>HDI Fiba Fon Sepeti EYF</td><td><span class='score-badge bad'>26,9</span></td></tr><tr><td><a href="fon/BSR/" target="_blank">BSR</a></td><td>BNP Paribas Cardif Sürdürülebilirlik Fon Sepeti EYF</td><td><span class='score-badge bad'>27,1</span></td></tr><tr><td><a href="fon/FVI/" target="_blank">FVI</a></td><td>HDI Fiba ESG Sürdürülebilirlik Fon Sepeti EYF</td><td><span class='score-badge bad'>30,1</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Hisse Senedi" style="display:none;">
+    <h2>Hisse Senedi <span class="kat-count">(41 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/BNO/" target="_blank">BNO</a></td><td>Anadolu Hayat Temettü Ödeyen Şirketler Hisse Senedi EYF</td><td><span class='score-badge good'>93,8</span></td></tr><tr><td><a href="fon/GHH/" target="_blank">GHH</a></td><td>Garanti Sürdürülebilirlik Hisse Senedi EYF</td><td><span class='score-badge good'>91,6</span></td></tr><tr><td><a href="fon/BHS/" target="_blank">BHS</a></td><td>Anadolu Hayat Sürdürülebilirlik Hisse Senedi EYF</td><td><span class='score-badge good'>85,1</span></td></tr><tr><td><a href="fon/EHK/" target="_blank">EHK</a></td><td>Agesa Katılım Hisse Senedi EYF</td><td><span class='score-badge good'>84,5</span></td></tr><tr><td><a href="fon/AEU/" target="_blank">AEU</a></td><td>Allıanz Yaşam BIST Temettü Endeksi EYF</td><td><span class='score-badge good'>82,7</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/ATE/" target="_blank">ATE</a></td><td>Anadolu Hayat İş Bankası İştirak Endeksi EYF</td><td><span class='score-badge bad'>6,9</span></td></tr><tr><td><a href="fon/TVH/" target="_blank">TVH</a></td><td>Agesa Teknoloji Şirketleri Hisse Senedi EYF</td><td><span class='score-badge bad'>10,9</span></td></tr><tr><td><a href="fon/HSR/" target="_blank">HSR</a></td><td>Allıanz Yaşam Hisse Senedi EYF</td><td><span class='score-badge bad'>15,3</span></td></tr><tr><td><a href="fon/AH5/" target="_blank">AH5</a></td><td>Anadolu Hayat Hisse Senedi EYF</td><td><span class='score-badge bad'>18,8</span></td></tr><tr><td><a href="fon/HHB/" target="_blank">HHB</a></td><td>Türkiye Hayat BIST-30 Dışı Şirketler Hisse Senedi EYF</td><td><span class='score-badge bad'>19,2</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Karma" style="display:none;">
+    <h2>Karma <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AH8/" target="_blank">AH8</a></td><td>Anadolu Hayat Karma EYF</td><td><span class='score-badge good'>96,2</span></td></tr><tr><td><a href="fon/AMY/" target="_blank">AMY</a></td><td>Allıanz Yaşam Karma Grup EYF</td><td><span class='score-badge good'>81,6</span></td></tr><tr><td><a href="fon/KRM/" target="_blank">KRM</a></td><td>Türkiye Hayat Katılım Karma EYF</td><td><span class='score-badge good'>70,4</span></td></tr><tr><td><a href="fon/ALR/" target="_blank">ALR</a></td><td>Allıanz Yaşam Karma EYF</td><td><span class='score-badge good'>64,4</span></td></tr><tr><td><a href="fon/GCY/" target="_blank">GCY</a></td><td>Garanti Karma EYF</td><td><span class='score-badge good'>54,4</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AZD/" target="_blank">AZD</a></td><td>Allıanz Hayat Birinci Karma EYF</td><td><span class='score-badge bad'>24,9</span></td></tr><tr><td><a href="fon/ALS/" target="_blank">ALS</a></td><td>Allıanz Yaşam İkinci Karma EYF</td><td><span class='score-badge bad'>37,8</span></td></tr><tr><td><a href="fon/AVD/" target="_blank">AVD</a></td><td>Agesa Karma EYF</td><td><span class='score-badge bad'>40,1</span></td></tr><tr><td><a href="fon/HHY/" target="_blank">HHY</a></td><td>Türkiye Hayat Karma EYF</td><td><span class='score-badge bad'>41,0</span></td></tr><tr><td><a href="fon/AUG/" target="_blank">AUG</a></td><td>Allıanz Hayat İkinci Karma EYF</td><td><span class='score-badge bad'>41,7</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Katılım Fonu" style="display:none;">
+    <h2>Katılım Fonu <span class="kat-count">(6 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KSU/" target="_blank">KSU</a></td><td>Katılım Emeklilik Sürdürülebilirlik Katılım EYF</td><td><span class='score-badge good'>91,7</span></td></tr><tr><td><a href="fon/KJM/" target="_blank">KJM</a></td><td>Katılım Emeklilik Kıymetli Madenler Katılım EYF</td><td><span class='score-badge good'>72,9</span></td></tr><tr><td><a href="fon/HHM/" target="_blank">HHM</a></td><td>Türkiye Hayat Teknoloji Sektörü Katılım EYF</td><td><span class='score-badge good'>66,7</span></td></tr><tr><td><a href="fon/KSH/" target="_blank">KSH</a></td><td>Katılım Emeklilik Teknoloji Sektörü Katılım EYF</td><td><span class='score-badge good'>46,3</span></td></tr><tr><td><a href="fon/VGE/" target="_blank">VGE</a></td><td>Türkiye Hayat Gümüş Katılım EYF</td><td><span class='score-badge good'>40,0</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KGC/" target="_blank">KGC</a></td><td>Katılım Emeklilik Gümüş Katılım EYF</td><td><span class='score-badge bad'>34,7</span></td></tr><tr><td><a href="fon/VGE/" target="_blank">VGE</a></td><td>Türkiye Hayat Gümüş Katılım EYF</td><td><span class='score-badge bad'>40,0</span></td></tr><tr><td><a href="fon/KSH/" target="_blank">KSH</a></td><td>Katılım Emeklilik Teknoloji Sektörü Katılım EYF</td><td><span class='score-badge bad'>46,3</span></td></tr><tr><td><a href="fon/HHM/" target="_blank">HHM</a></td><td>Türkiye Hayat Teknoloji Sektörü Katılım EYF</td><td><span class='score-badge bad'>66,7</span></td></tr><tr><td><a href="fon/KJM/" target="_blank">KJM</a></td><td>Katılım Emeklilik Kıymetli Madenler Katılım EYF</td><td><span class='score-badge bad'>72,9</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Katılım Katkı Fonu" style="display:none;">
+    <h2>Katılım Katkı Fonu <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CFK/" target="_blank">CFK</a></td><td>QNB Katılım Katkı EYF</td><td><span class='score-badge good'>93,1</span></td></tr><tr><td><a href="fon/FYL/" target="_blank">FYL</a></td><td>Agesa Katılım Katkı EYF</td><td><span class='score-badge good'>83,1</span></td></tr><tr><td><a href="fon/AGT/" target="_blank">AGT</a></td><td>Bereket Katılım Katkı EYF</td><td><span class='score-badge good'>77,7</span></td></tr><tr><td><a href="fon/KEA/" target="_blank">KEA</a></td><td>Katılım Emeklilik Katılım Katkı EYF</td><td><span class='score-badge good'>74,8</span></td></tr><tr><td><a href="fon/GHL/" target="_blank">GHL</a></td><td>Garanti Katılım Katkı EYF</td><td><span class='score-badge good'>59,4</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/HER/" target="_blank">HER</a></td><td>AXA Katılım Katkı EYF</td><td><span class='score-badge bad'>20,4</span></td></tr><tr><td><a href="fon/VER/" target="_blank">VER</a></td><td>Türkiye Hayat Katılım Katkı EYF</td><td><span class='score-badge bad'>25,6</span></td></tr><tr><td><a href="fon/AER/" target="_blank">AER</a></td><td>Anadolu Hayat Katılım Katkı EYF</td><td><span class='score-badge bad'>28,5</span></td></tr><tr><td><a href="fon/FII/" target="_blank">FII</a></td><td>HDI Fiba Katılım Katkı EYF</td><td><span class='score-badge bad'>36,7</span></td></tr><tr><td><a href="fon/MHA/" target="_blank">MHA</a></td><td>Metlife Katılım Katkı EYF</td><td><span class='score-badge bad'>43,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Katılım Standart Fon" style="display:none;">
+    <h2>Katılım Standart Fon <span class="kat-count">(10 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/RZM/" target="_blank">RZM</a></td><td>AXA Katılım Standart EYF</td><td><span class='score-badge good'>95,5</span></td></tr><tr><td><a href="fon/FYN/" target="_blank">FYN</a></td><td>Agesa Katılım Standart EYF</td><td><span class='score-badge good'>88,2</span></td></tr><tr><td><a href="fon/KEB/" target="_blank">KEB</a></td><td>Katılım Emeklilik Katılım Standart EYF</td><td><span class='score-badge good'>73,8</span></td></tr><tr><td><a href="fon/FYU/" target="_blank">FYU</a></td><td>Allıanz Yaşam Katılım Standart EYF</td><td><span class='score-badge good'>69,2</span></td></tr><tr><td><a href="fon/FIS/" target="_blank">FIS</a></td><td>HDI Fiba Katılım Standart EYF</td><td><span class='score-badge good'>59,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AGE/" target="_blank">AGE</a></td><td>Anadolu Hayat Katılım Standart EYF</td><td><span class='score-badge bad'>13,0</span></td></tr><tr><td><a href="fon/GES/" target="_blank">GES</a></td><td>Garanti Katılım Standart EYF</td><td><span class='score-badge bad'>24,8</span></td></tr><tr><td><a href="fon/VGB/" target="_blank">VGB</a></td><td>Türkiye Hayat Katılım Standart EYF</td><td><span class='score-badge bad'>25,5</span></td></tr><tr><td><a href="fon/MHS/" target="_blank">MHS</a></td><td>Metlife Katılım Standart EYF</td><td><span class='score-badge bad'>48,8</span></td></tr><tr><td><a href="fon/AGD/" target="_blank">AGD</a></td><td>Bereket Katılım Standart EYF</td><td><span class='score-badge bad'>51,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Kira Sertifikası" style="display:none;">
+    <h2>Kira Sertifikası <span class="kat-count">(7 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KKV/" target="_blank">KKV</a></td><td>Katılım Emeklilik Kısa Vadeli Kira Sertifikaları Katılım EYF</td><td><span class='score-badge good'>92,9</span></td></tr><tr><td><a href="fon/BHK/" target="_blank">BHK</a></td><td>Bereket Kira Sertifikaları Katılım EYF</td><td><span class='score-badge good'>78,2</span></td></tr><tr><td><a href="fon/THK/" target="_blank">THK</a></td><td>Türkiye Hayat Kira Sertifikaları Katılım EYF</td><td><span class='score-badge good'>69,8</span></td></tr><tr><td><a href="fon/GKB/" target="_blank">GKB</a></td><td>Garanti Kira Sertifikaları Katılım EYF</td><td><span class='score-badge good'>52,5</span></td></tr><tr><td><a href="fon/KKS/" target="_blank">KKS</a></td><td>Katılım Emeklilik Kira Sertifikaları Katılım EYF</td><td><span class='score-badge good'>47,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/ZHD/" target="_blank">ZHD</a></td><td>Türkiye Hayat Kamu Dış Kira Sertifikaları Katılım EYF</td><td><span class='score-badge bad'>23,6</span></td></tr><tr><td><a href="fon/AUA/" target="_blank">AUA</a></td><td>Allıanz Yaşam Kira Sertifikaları Katılım EYF</td><td><span class='score-badge bad'>44,3</span></td></tr><tr><td><a href="fon/KKS/" target="_blank">KKS</a></td><td>Katılım Emeklilik Kira Sertifikaları Katılım EYF</td><td><span class='score-badge bad'>47,9</span></td></tr><tr><td><a href="fon/GKB/" target="_blank">GKB</a></td><td>Garanti Kira Sertifikaları Katılım EYF</td><td><span class='score-badge bad'>52,5</span></td></tr><tr><td><a href="fon/THK/" target="_blank">THK</a></td><td>Türkiye Hayat Kira Sertifikaları Katılım EYF</td><td><span class='score-badge bad'>69,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Değişken – Agresif" style="display:none;">
+    <h2>OKS Değişken – Agresif <span class="kat-count">(22 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CHD/" target="_blank">CHD</a></td><td>QNB OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge good'>89,2</span></td></tr><tr><td><a href="fon/KEZ/" target="_blank">KEZ</a></td><td>Katılım Emeklilik OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge good'>88,1</span></td></tr><tr><td><a href="fon/AIP/" target="_blank">AIP</a></td><td>Allıanz Yaşam OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge good'>81,9</span></td></tr><tr><td><a href="fon/BEO/" target="_blank">BEO</a></td><td>Bereket OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge good'>78,5</span></td></tr><tr><td><a href="fon/VVZ/" target="_blank">VVZ</a></td><td>Agesa OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge good'>75,6</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FIC/" target="_blank">FIC</a></td><td>HDI Fiba OKS Agresif Değişken EYF</td><td><span class='score-badge bad'>10,6</span></td></tr><tr><td><a href="fon/BPI/" target="_blank">BPI</a></td><td>BNP Paribas Cardif OKS Agresif Değişken EYF</td><td><span class='score-badge bad'>18,5</span></td></tr><tr><td><a href="fon/BPS/" target="_blank">BPS</a></td><td>BNP Paribas Cardif OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge bad'>19,2</span></td></tr><tr><td><a href="fon/AJR/" target="_blank">AJR</a></td><td>AXA OKS Agresif Değişken EYF</td><td><span class='score-badge bad'>23,8</span></td></tr><tr><td><a href="fon/VEO/" target="_blank">VEO</a></td><td>Türkiye Hayat OKS Agresif Katılım Değişken EYF</td><td><span class='score-badge bad'>24,4</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Değişken – Atak/Dinamik" style="display:none;">
+    <h2>OKS Değişken – Atak/Dinamik <span class="kat-count">(22 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/KET/" target="_blank">KET</a></td><td>Katılım Emeklilik OKS Atak Katılım Değişken EYF</td><td><span class='score-badge good'>92,2</span></td></tr><tr><td><a href="fon/AIE/" target="_blank">AIE</a></td><td>Allıanz Yaşam OKS Büyüme Katılım Değişken EYF</td><td><span class='score-badge good'>86,9</span></td></tr><tr><td><a href="fon/FIH/" target="_blank">FIH</a></td><td>HDI Fiba OKS Atak Değişken EYF</td><td><span class='score-badge good'>81,9</span></td></tr><tr><td><a href="fon/BEF/" target="_blank">BEF</a></td><td>Bereket OKS Dinamik Katılım Değişken EYF</td><td><span class='score-badge good'>78,8</span></td></tr><tr><td><a href="fon/VVU/" target="_blank">VVU</a></td><td>Agesa OKS Dinamik Katılım Değişken EYF</td><td><span class='score-badge good'>72,6</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/VGC/" target="_blank">VGC</a></td><td>Türkiye Hayat OKS Dinamik Değişken EYF</td><td><span class='score-badge bad'>8,3</span></td></tr><tr><td><a href="fon/BPO/" target="_blank">BPO</a></td><td>BNP Paribas Cardif OKS Dinamik Katılım Değişken EYF</td><td><span class='score-badge bad'>9,9</span></td></tr><tr><td><a href="fon/VGH/" target="_blank">VGH</a></td><td>Türkiye Hayat OKS Atak Katılım Değişken EYF</td><td><span class='score-badge bad'>23,3</span></td></tr><tr><td><a href="fon/AJB/" target="_blank">AJB</a></td><td>Anadolu Hayat OKS Atak Değişken EYF</td><td><span class='score-badge bad'>28,3</span></td></tr><tr><td><a href="fon/AJH/" target="_blank">AJH</a></td><td>Anadolu Hayat OKS Atak Katılım Değişken EYF</td><td><span class='score-badge bad'>30,3</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Değişken – Dengeli" style="display:none;">
+    <h2>OKS Değişken – Dengeli <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/GHV/" target="_blank">GHV</a></td><td>Garanti OKS Dengeli Katılım Değişken EYF</td><td><span class='score-badge good'>90,2</span></td></tr><tr><td><a href="fon/VGG/" target="_blank">VGG</a></td><td>Türkiye Hayat OKS Dengeli Katılım Değişken EYF</td><td><span class='score-badge good'>82,3</span></td></tr><tr><td><a href="fon/VEV/" target="_blank">VEV</a></td><td>Türkiye Hayat OKS Dengeli Değişken EYF</td><td><span class='score-badge good'>73,1</span></td></tr><tr><td><a href="fon/GHN/" target="_blank">GHN</a></td><td>Garanti OKS Dengeli Değişken EYF</td><td><span class='score-badge good'>71,9</span></td></tr><tr><td><a href="fon/BPJ/" target="_blank">BPJ</a></td><td>BNP Paribas Cardif OKS Dengeli Değişken EYF</td><td><span class='score-badge good'>66,9</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AJC/" target="_blank">AJC</a></td><td>Anadolu Hayat OKS Dengeli Değişken EYF</td><td><span class='score-badge bad'>16,5</span></td></tr><tr><td><a href="fon/FIG/" target="_blank">FIG</a></td><td>HDI Fiba OKS Dengeli Değişken EYF</td><td><span class='score-badge bad'>30,6</span></td></tr><tr><td><a href="fon/CHA/" target="_blank">CHA</a></td><td>QNB OKS Dengeli Değişken EYF</td><td><span class='score-badge bad'>36,0</span></td></tr><tr><td><a href="fon/VVE/" target="_blank">VVE</a></td><td>Agesa OKS Dengeli Değişken EYF</td><td><span class='score-badge bad'>40,6</span></td></tr><tr><td><a href="fon/MHN/" target="_blank">MHN</a></td><td>Metlife OKS Dengeli Değişken EYF</td><td><span class='score-badge bad'>41,5</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Değişken – Temkinli" style="display:none;">
+    <h2>OKS Değişken – Temkinli <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MHM/" target="_blank">MHM</a></td><td>Metlife OKS Temkinli Değişken EYF</td><td><span class='score-badge good'>87,7</span></td></tr><tr><td><a href="fon/GHP/" target="_blank">GHP</a></td><td>Garanti OKS Temkinli Değişken EYF</td><td><span class='score-badge good'>83,1</span></td></tr><tr><td><a href="fon/CHC/" target="_blank">CHC</a></td><td>QNB OKS Muhafazakar Değişken EYF</td><td><span class='score-badge good'>67,3</span></td></tr><tr><td><a href="fon/GHZ/" target="_blank">GHZ</a></td><td>Garanti OKS Temkinli Katılım Değişken EYF</td><td><span class='score-badge good'>64,4</span></td></tr><tr><td><a href="fon/VED/" target="_blank">VED</a></td><td>Türkiye Hayat OKS Muhafazakar Katılım Değişken EYF</td><td><span class='score-badge good'>63,5</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/AJT/" target="_blank">AJT</a></td><td>AXA OKS Temkinli Değişken EYF</td><td><span class='score-badge bad'>13,1</span></td></tr><tr><td><a href="fon/AFJ/" target="_blank">AFJ</a></td><td>Allıanz Yaşam OKS Temkinli Değişken EYF</td><td><span class='score-badge bad'>36,0</span></td></tr><tr><td><a href="fon/AJF/" target="_blank">AJF</a></td><td>Anadolu Hayat OKS Temkinli Değişken EYF</td><td><span class='score-badge bad'>38,5</span></td></tr><tr><td><a href="fon/VVM/" target="_blank">VVM</a></td><td>Agesa OKS Muhafazakar Değişken EYF</td><td><span class='score-badge bad'>42,3</span></td></tr><tr><td><a href="fon/FIZ/" target="_blank">FIZ</a></td><td>HDI Fiba OKS Muhafazakar Değişken EYF</td><td><span class='score-badge bad'>45,6</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Katılım Standart Fon" style="display:none;">
+    <h2>OKS Katılım Standart Fon <span class="kat-count">(12 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CFE/" target="_blank">CFE</a></td><td>QNB OKS Katılım Standart EYF</td><td><span class='score-badge good'>95,2</span></td></tr><tr><td><a href="fon/AFP/" target="_blank">AFP</a></td><td>Anadolu Hayat OKS Katılım Standart EYF</td><td><span class='score-badge good'>81,9</span></td></tr><tr><td><a href="fon/BNZ/" target="_blank">BNZ</a></td><td>BNP Paribas Cardif OKS Katılım Standart EYF</td><td><span class='score-badge good'>74,8</span></td></tr><tr><td><a href="fon/KOS/" target="_blank">KOS</a></td><td>Allıanz Yaşam OKS Katılım Standart EYF</td><td><span class='score-badge good'>66,9</span></td></tr><tr><td><a href="fon/BEI/" target="_blank">BEI</a></td><td>Bereket OKS Katılım Standart EYF</td><td><span class='score-badge good'>64,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FGH/" target="_blank">FGH</a></td><td>HDI Fiba OKS Katılım Standart EYF</td><td><span class='score-badge bad'>14,8</span></td></tr><tr><td><a href="fon/KTZ/" target="_blank">KTZ</a></td><td>Katılım Emeklilik OKS Katılım Standart EYF</td><td><span class='score-badge bad'>21,9</span></td></tr><tr><td><a href="fon/VGK/" target="_blank">VGK</a></td><td>Türkiye Hayat OKS Katılım Standart EYF</td><td><span class='score-badge bad'>25,6</span></td></tr><tr><td><a href="fon/MHI/" target="_blank">MHI</a></td><td>Metlife OKS Katılım Standart EYF</td><td><span class='score-badge bad'>40,2</span></td></tr><tr><td><a href="fon/GCK/" target="_blank">GCK</a></td><td>Garanti OKS Katılım Standart EYF</td><td><span class='score-badge bad'>44,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="OKS Standart Fon" style="display:none;">
+    <h2>OKS Standart Fon <span class="kat-count">(10 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CHU/" target="_blank">CHU</a></td><td>QNB OKS Standart EYF</td><td><span class='score-badge good'>86,8</span></td></tr><tr><td><a href="fon/AAJ/" target="_blank">AAJ</a></td><td>Agesa OKS Standart EYF</td><td><span class='score-badge good'>83,8</span></td></tr><tr><td><a href="fon/KOA/" target="_blank">KOA</a></td><td>Allıanz Yaşam OKS Standart EYF</td><td><span class='score-badge good'>79,2</span></td></tr><tr><td><a href="fon/HEC/" target="_blank">HEC</a></td><td>AXA OKS Standart EYF</td><td><span class='score-badge good'>73,2</span></td></tr><tr><td><a href="fon/AFH/" target="_blank">AFH</a></td><td>Anadolu Hayat OKS Standart EYF</td><td><span class='score-badge good'>53,8</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MHZ/" target="_blank">MHZ</a></td><td>Metlife OKS Standart EYF</td><td><span class='score-badge bad'>17,8</span></td></tr><tr><td><a href="fon/VGZ/" target="_blank">VGZ</a></td><td>Türkiye Hayat OKS Standart EYF</td><td><span class='score-badge bad'>25,2</span></td></tr><tr><td><a href="fon/BNL/" target="_blank">BNL</a></td><td>BNP Paribas Cardif OKS Standart EYF</td><td><span class='score-badge bad'>31,2</span></td></tr><tr><td><a href="fon/FGF/" target="_blank">FGF</a></td><td>HDI Fiba OKS Standart EYF</td><td><span class='score-badge bad'>49,2</span></td></tr><tr><td><a href="fon/GCS/" target="_blank">GCS</a></td><td>Garanti OKS Standart EYF</td><td><span class='score-badge bad'>49,8</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Para Piyasası" style="display:none;">
+    <h2>Para Piyasası <span class="kat-count">(13 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/MHL/" target="_blank">MHL</a></td><td>Metlife Para Piyasası EYF</td><td><span class='score-badge good'>93,7</span></td></tr><tr><td><a href="fon/CHL/" target="_blank">CHL</a></td><td>QNB Para Piyasası EYF</td><td><span class='score-badge good'>89,6</span></td></tr><tr><td><a href="fon/AH2/" target="_blank">AH2</a></td><td>Anadolu Hayat Para Piyasası EYF</td><td><span class='score-badge good'>65,0</span></td></tr><tr><td><a href="fon/AZL/" target="_blank">AZL</a></td><td>Allıanz Hayat Para Piyasası EYF</td><td><span class='score-badge good'>60,6</span></td></tr><tr><td><a href="fon/IER/" target="_blank">IER</a></td><td>Zurıch Para Piyasası EYF</td><td><span class='score-badge good'>58,1</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/FET/" target="_blank">FET</a></td><td>HDI Fiba Para Piyasası EYF</td><td><span class='score-badge bad'>28,6</span></td></tr><tr><td><a href="fon/ANK/" target="_blank">ANK</a></td><td>Viennalife Para Piyasası EYF</td><td><span class='score-badge bad'>28,6</span></td></tr><tr><td><a href="fon/GEL/" target="_blank">GEL</a></td><td>Garanti Para Piyasası EYF</td><td><span class='score-badge bad'>36,7</span></td></tr><tr><td><a href="fon/VEY/" target="_blank">VEY</a></td><td>Türkiye Hayat Para Piyasası Katılım EYF</td><td><span class='score-badge bad'>37,7</span></td></tr><tr><td><a href="fon/BPL/" target="_blank">BPL</a></td><td>BNP Paribas Cardif Birinci Para Piyasası EYF</td><td><span class='score-badge bad'>39,0</span></td></tr></table>
+        </div>
+    </div>
+</div>
+<div class="card kat-card" data-tur="emk" data-kategori="Standart Fon" style="display:none;">
+    <h2>Standart Fon <span class="kat-count">(13 fon)</span></h2>
+    <div class="kat-cols">
+        <div>
+            <h3 class="up">▲ En İyi 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/CHS/" target="_blank">CHS</a></td><td>QNB Standart EYF</td><td><span class='score-badge good'>96,2</span></td></tr><tr><td><a href="fon/HEK/" target="_blank">HEK</a></td><td>AXA Standart EYF</td><td><span class='score-badge good'>86,2</span></td></tr><tr><td><a href="fon/AZS/" target="_blank">AZS</a></td><td>Allıanz Hayat Standart EYF</td><td><span class='score-badge good'>80,2</span></td></tr><tr><td><a href="fon/AVN/" target="_blank">AVN</a></td><td>Agesa Standart EYF</td><td><span class='score-badge good'>76,0</span></td></tr><tr><td><a href="fon/GHD/" target="_blank">GHD</a></td><td>Garanti Standart EYF</td><td><span class='score-badge good'>67,3</span></td></tr></table>
+        </div>
+        <div>
+            <h3 class="down">▼ En Kötü 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr><tr><td><a href="fon/VEK/" target="_blank">VEK</a></td><td>Türkiye Hayat Standart EYF</td><td><span class='score-badge bad'>15,8</span></td></tr><tr><td><a href="fon/FEN/" target="_blank">FEN</a></td><td>HDI Fiba Standart EYF</td><td><span class='score-badge bad'>16,1</span></td></tr><tr><td><a href="fon/MHK/" target="_blank">MHK</a></td><td>Metlife Standart EYF</td><td><span class='score-badge bad'>31,0</span></td></tr><tr><td><a href="fon/ANG/" target="_blank">ANG</a></td><td>Viennalife Standart EYF</td><td><span class='score-badge bad'>34,6</span></td></tr><tr><td><a href="fon/IEB/" target="_blank">IEB</a></td><td>Zurıch Standart EYF</td><td><span class='score-badge bad'>43,6</span></td></tr></table>
+        </div>
+    </div>
+</div>
+</main>
+</body>
+</html>

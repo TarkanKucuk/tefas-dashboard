@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHB - Türkiye Hayat ve Emeklilik A.Ş. BIST-30 Dışı Şirketler Hisse Senedi Emeklilik Yatırım Fonu | Fonlarca</title>
+<meta name="description" content="HHB (Türkiye Hayat ve Emeklilik A.Ş. BIST-30 Dışı Şirketler Hisse Senedi Emeklilik Yatırım Fonu): son 1 yıl getirisi -%17,66, risk değeri 6/7. Güncel fiyat, getiri grafiği ve varlık dağılımı.">
+<link rel="canonical" href="https://tefas-dashboard.tarkankucuk.workers.dev/fon/HHB/">
+<meta property="og:title" content="HHB - Türkiye Hayat ve Emeklilik A.Ş. BIST-30 Dışı Şirketler Hisse Senedi Emeklilik Yatırım Fonu | Fonlarca">
+<meta property="og:description" content="HHB (Türkiye Hayat ve Emeklilik A.Ş. BIST-30 Dışı Şirketler Hisse Senedi Emeklilik Yatırım Fonu): son 1 yıl getirisi -%17,66, risk değeri 6/7. Güncel fiyat, getiri grafiği ve varlık dağılımı.">
+<meta property="og:url" content="https://tefas-dashboard.tarkankucuk.workers.dev/fon/HHB/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fonlarca">
+<meta property="og:image" content="https://tefas-dashboard.tarkankucuk.workers.dev/icon-512.png">
+<script>window.FON_KODU = "HHB";</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v=4">
+<script src="tema.js?v=4"></script>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="fon-karti.css?v=4">
+</head>
+<body>
+<script>ustMenu('fon-karti.html')</script>
+<div class="sayfa wrap">
+
+  <!-- BAŞLIK -->
+  <div class="fb">
+    <div>
+      <div class="et"><b id="hdr-code">HHB</b> <span id="hdr-tur">· Emeklilik fonu · Gönüllü</span></div>
+      <h1 id="hdr-name">TÜRKİYE HAYAT VE EMEKLİLİK A.Ş. BIST-30 DIŞI ŞİRKETLER HİSSE SENEDİ EMEKLİLİK YATIRIM FONU</h1>
+      <div class="dug">
+        <button type="button" id="fav-toggle-btn" class="btn bir"></button>
+        <a class="btn" id="karsilastir-link" href="karsilastirma.html" data-ikon="kars">Karşılaştır</a>
+        <a class="btn kap-rapor" target="_blank" rel="noopener" title="Fonun KAP’taki portföy dağılım raporları" data-ikon="belge" hidden>KAP raporları</a>
+      </div>
+    </div>
+    <div class="fiyat"><b id="hdr-fiyat">0,2092 ₺</b><span id="hdr-gun"></span><small id="hdr-tarih">25 Ara 2026</small></div>
+  </div>
+
+  <!-- ANA SEKMELER -->
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab active" data-panel="panel-genel">Genel bilgi</button>
+    <button class="page-tab" data-panel="panel-dagilim">Varlık dağılımı</button>
+    <button class="page-tab" data-panel="panel-yatirimci" id="tab-yatirimci">Yatırımcı ve değer</button>
+    <button class="page-tab" data-panel="panel-skor" id="tab-skor">Fonlarca Skoru</button>
+  </div>
+
+  <!-- PANEL: GENEL BİLGİ -->
+  <div class="page-panel active" id="panel-genel">
+    <div class="iki">
+    <div class="card grafik-kart">
+      <div class="kb"><h2 id="price-chart-title">Fiyat grafiği</h2>
+        <div class="seg" id="para-secici" title="Getiriler, grafik ve aylık tablo bu para birimiyle gösterilir">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button>
+        </div>
+      </div>
+      <p id="para-not"></p>
+      <div class="mode-tabs" id="chart-range-tabs">
+        <button class="tab" data-range="1h">1 Hafta</button>
+        <button class="tab" data-range="1a">1 Ay</button>
+        <button class="tab" data-range="3a">3 Ay</button>
+        <button class="tab" data-range="6a">6 Ay</button>
+        <button class="tab" data-range="ybb">Yılbaşı</button>
+        <button class="tab active" data-range="1y">1 Yıl</button>
+        <button class="tab" data-range="3y">3 Yıl</button>
+        <button class="tab" data-range="5y">5 Yıl</button>
+      </div>
+      <div id="chart-legend" class="chart-legend" style="display:none;"></div>
+      <div class="grafik-kutu">
+        <div id="price-chart"></div>
+        <div id="chart-tooltip" class="chart-tooltip"></div>
+      </div>
+      <div class="fund-compare-row" id="chart-mode-tabs">
+        <span class="lbl">Karşılaştır:</span>
+        <button class="tab" data-bench="USD">USD</button>
+        <button class="tab" data-bench="EUR">EUR</button>
+        <button class="tab" data-bench="BIST100">BIST 100</button>
+        <button class="tab" data-bench="TLREF">TLREF</button>
+        <button class="tab" data-bench="Altin">Gram altın</button>
+        <input type="text" id="fund-compare-input" list="fund-compare-list" placeholder="Fon kodu" aria-label="Grafikte karşılaştırılacak fon" autocomplete="off">
+        <datalist id="fund-compare-list"></datalist>
+        <button class="tab" id="fund-compare-btn">Ekle</button>
+        <button class="tab tab-clear" id="clear-compare-btn" hidden>Temizle</button>
+        <span id="fund-compare-error" class="fund-compare-error"></span>
+      </div>
+      <div class="returns" id="returns-table"><div class="cell"><div class="h">Günlük</div><div class="v pos">+%1,16</div></div><div class="cell"><div class="h">Haftalık</div><div class="v neg">-%1,31</div></div><div class="cell"><div class="h">Aylık</div><div class="v neg">-%3,09</div></div><div class="cell"><div class="h">3 Ay</div><div class="v neg">-%16,96</div></div><div class="cell"><div class="h">6 Ay</div><div class="v neg">-%24,57</div></div><div class="cell"><div class="h">Yılbaşı</div><div class="v neg">-%19,84</div></div><div class="cell"><div class="h">1 Yıl</div><div class="v neg">-%17,66</div></div><div class="cell"><div class="h">3 Yıl</div><div class="v pos">+%41,80</div></div></div>
+    </div>
+
+    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"><div><dt>Risk değeri</dt><dd>6 / 7</dd></div><div><dt>Fon büyüklüğü</dt><dd>1.057.161.767 ₺</dd></div><div><dt>Yatırımcı sayısı</dt><dd>38.007</dd></div><div><dt>Fon işletim gideri (yıllık)</dt><dd>%2,08</dd></div><div><dt>Fon türü</dt><dd>Hisse Senedi Fonu</dd></div><div><dt>Veri tarihi</dt><dd>25 Ara 2026</dd></div></dl></div>
+    </div>
+
+    <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
+    <section class="card tani" id="tani" hidden>
+      <h2>Fonu tanıyalım</h2>
+      <p class="tani-ozet" id="tani-ozet"></p>
+      <h3>Strateji</h3>
+      <div id="tani-strateji"></div>
+      <div class="tani-iki">
+        <div><h3>Hangi koşullarda avantajlı olabilir?</h3><ul class="iyi" id="tani-iyi"></ul></div>
+        <div><h3>Hangi koşullarda zorlanabilir?</h3><ul class="zor" id="tani-zor"></ul></div>
+      </div>
+      <h3>Kimlerin beklentisine yakın?</h3>
+      <p id="tani-kime"></p>
+      <p class="tani-not" id="tani-not"></p>
+    </section>
+
+    <!-- AYLIK GETİRİLER -->
+    <div class="card">
+      <h3 id="aylik-baslik">Aylık getiriler</h3>
+      <div class="monthly-table-wrap">
+        <table class="monthly-table" id="monthly-returns-table"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: VARLIK DAĞILIMI -->
+  <div class="page-panel" id="panel-dagilim">
+    <a class="kap-rapor" target="_blank" rel="noopener" data-ikon="belge" hidden>
+      <span><b>Portföy dağılım raporları (KAP)</b><small>Fonun KAP’ta yayınlanan raporları yeni sekmede açılır</small></span>
+    </a>
+    <div class="card bos-not" id="alloc-empty" style="display:none;">TEFAS bu fon için varlık dağılımı bilgisi yayınlamıyor.</div>
+    <div class="card" id="alloc-latest-card">
+      <h3>Son varlık dağılımı</h3>
+      <canvas id="alloc-latest-chart"></canvas>
+    </div>
+    <div class="card" id="alloc-change-card">
+      <h3>Varlık dağılımının değişimi</h3>
+      <div class="tabs" data-group="alloc-change">
+        <button class="tab" data-period="1H">Haftalık</button>
+        <button class="tab" data-period="1A">Aylık</button>
+        <button class="tab" data-period="3A">3 Aylık</button>
+        <button class="tab" data-period="6A">6 Aylık</button>
+        <button class="tab" data-period="YB">Yılbaşından itibaren</button>
+        <button class="tab active" data-period="1Y">1 Yıllık</button>
+        <button class="tab" data-period="3Y">3 Yıllık</button>
+        <button class="tab" data-period="5Y">5 Yıllık</button>
+      </div>
+      <canvas id="alloc-change-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- PANEL: YATIRIMCI & DEĞER -->
+  <div class="page-panel" id="panel-yatirimci">
+    <div class="tabs" data-group="flows">
+      <button class="tab" data-period="1H">Haftalık</button>
+      <button class="tab" data-period="1A">Aylık</button>
+      <button class="tab" data-period="3A">3 Aylık</button>
+      <button class="tab" data-period="6A">6 Aylık</button>
+      <button class="tab" data-period="YB">Yılbaşından itibaren</button>
+      <button class="tab active" data-period="1Y">1 Yıllık</button>
+      <button class="tab" data-period="3Y">3 Yıllık</button>
+      <button class="tab" data-period="5Y">5 Yıllık</button>
+    </div>
+    <div class="row-2" id="flows-row">
+      <div class="card" id="investors-card">
+        <h3><span id="tt-investors">Fon</span> yatırımcı sayısı</h3>
+        <canvas id="investors-chart"></canvas>
+      </div>
+      <div class="card">
+        <h3><span id="tt-totalvalue">Fon</span> toplam değeri (milyar TL)</h3>
+        <canvas id="totalvalue-chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span id="tt-cashflow">Fon</span> para giriş çıkışı (net)</h3>
+      <div id="cashflow-list" class="flow-list"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: FONLARCA SKORU -->
+  <div class="page-panel" id="panel-skor">
+    <div class="score-panel">
+      <h2>Fonlarca Skoru</h2>
+      <div class="sub" id="score-sub">—</div>
+
+      <div id="skor-yeni" hidden style="font-size:14px;line-height:1.6;"></div>
+      <div class="score-grid" id="score-grid">
+        <div class="gauge-col">
+          <div class="gauge-wrap">
+            <canvas id="score-gauge"></canvas>
+            <div class="gauge-center">
+              <div class="num" id="gauge-num">—</div>
+              <div class="lbl" id="gauge-lbl">Kategori Skoru</div>
+            </div>
+          </div>
+          <div class="rank-ribbon">
+            <div class="medal" data-ikon="skor"></div>
+            <div class="txt" id="rank-txt">—</div>
+          </div>
+        </div>
+
+        <div class="radar-col">
+          <canvas id="score-radar"></canvas>
+          <div class="radar-legend">
+            <span><span class="dot" style="background:var(--green);"></span>Güçlü (≥80)</span>
+            <span><span class="dot" style="background:var(--amber);"></span>Orta (50–79)</span>
+            <span><span class="dot" style="background:var(--red);"></span>Zayıf (&lt;50)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="skor-detay-card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Skor nasıl oluştu?</h3>
+        <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
+        <p class="skor-notu" id="skor-bilgi"></p>
+      </div>
+
+      <div class="card" id="score-history-card" style="display:none; margin-top:20px;">
+        <h3 style="margin-top:0;">Skor geçmişi</h3>
+        <div style="height:280px;"><canvas id="score-history-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="page-note">Veriler TEFAS'tan alınmaktadır. Geçmiş getiriler gelecekteki getiriyi garanti etmez; bu sayfadaki bilgiler yatırım tavsiyesi değildir.</div>
+
+</div>
+
+<script src="fon-karti.js?v=4"></script>
+</body>
+</html>

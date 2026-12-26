@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KAP – Portföy Dağılım Raporları</title>
+<link rel="stylesheet" href="tema.css?v=4">
+<script src="tema.js?v=4"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+    background:var(--bg);}
+  #mesaj{margin:auto;padding:24px;text-align:center;font-size:17px;font-weight:700;}
+  #ust{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);}
+  #ust span{flex:1;font-size:12.5px;line-height:1.4;color:var(--ink-dim);}
+  #kopyala{flex-shrink:0;border:0;border-radius:8px;padding:11px 13px;background:var(--blue);color:var(--ana-yazi);
+    font-family:inherit;font-size:13.5px;font-weight:600;}
+  #liste{flex:1;width:100%;border:0;background:#fff;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<div id="mesaj">KAP açılıyor…</div>
+<div id="ust" hidden>
+  <span id="not">Rapora dokununca KAP uygulaması açılırsa: bağlantıyı kopyalayın, tarayıcının adres çubuğuna yapıştırın.</span>
+  <button id="kopyala">Bağlantıyı kopyala</button>
+</div>
+<iframe id="liste" title="KAP Portföy Dağılım Raporları" hidden></iframe>
+<script>
+/* Fon kartındaki "Portföy Dağılım Raporları" bağlantısı buradan geçer; yalnızca KAP adresi kabul edilir.
+   Bilgisayar: doğrudan KAP'a yönlendirir.
+   Telefon/tablet: KAP uygulaması kap.org.tr'ye her geçişi (yönlendirme dahil) yakalayıp ana sayfasını açıyor.
+   Bu yüzden KAP'ın kendi sayfası çerçeve içinde gösterilir. Adres çubuğuna yapıştırılan bağlantı da
+   uygulamayı açmaz; "Bağlantıyı kopyala" bunun içindir. */
+const $ = id => document.getElementById(id);
+const u = new URLSearchParams(location.search).get('u') || '';
+if (!/^https:\/\/www\.kap\.org\.tr\//.test(u)) {
+  $('mesaj').textContent = 'Geçersiz bağlantı.';
+} else if (!matchMedia('(pointer: coarse)').matches && !/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+  location.replace(u);
+} else {
+  $('mesaj').hidden = true;
+  $('ust').hidden = $('liste').hidden = false;
+  $('liste').src = u;
+  $('kopyala').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(u);
+      $('kopyala').textContent = 'Kopyalandı ✓';
+      $('not').textContent = 'Şimdi adres çubuğuna dokunup yapıştırın ve açın.';
+    } catch (e) {
+      prompt('Bağlantıyı buradan kopyalayın:', u);
+    }
+  };
+}
+</script>
+</body>
+</html>
