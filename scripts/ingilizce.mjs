@@ -6,7 +6,7 @@ import '../docs/en.js';
 
 const D = 'docs/', SITE = /^SITE = "(.+)"/m.exec(fs.readFileSync('scripts/bicim.py', 'utf8'))[1];
 const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kategori-ozeti', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
-    'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
+    'hakkimizda', 'yontem', 'gizlilik', 'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
 const oku = f => fs.readFileSync(D + f, 'utf8');
 const coz = s => s.replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
 const kac = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\u00a0/g, '&nbsp;');

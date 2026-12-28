@@ -20,7 +20,7 @@ CIKTI = "docs/fon"
 DONEMLER = ("Günlük", "Haftalık", "Aylık", "3 Ay", "6 Ay", "Yılbaşı", "1 Yıl", "3 Yıl")
 # Site haritasına girecek diğer sayfalar (Favoriler ve Portföyüm kişiseldir, girmez)
 SAYFALAR = ("", "hareketler", "piyasa-gorunumu", "fon-listeleme", "kategori-ozeti", "yeni-fonlar",
-            "karsilastirma", "optimizasyon")
+            "karsilastirma", "optimizasyon", "hakkimizda", "yontem", "gizlilik")
 
 
 def _kod(d):

@@ -116,6 +116,13 @@ window.ustMenu = function (etkin) {
 <div class="alt-acilir" id="alt-acilir" hidden></div>
 <nav class="alt-menu" aria-label="Menü">${alt('Piyasa', 'piyasa')}${alt('Fonlar', 'fon')}${alt('Araçlar', 'arac')}${altBag(FAV, 'yildiz', 'Favoriler')}${altBag(PORT, 'canta', 'Portföyüm')}</nav>`);
 
+    // Her sayfanın altındaki bilgi bağlantıları (scripts/bilgi_sayfalari.py)
+    document.addEventListener('DOMContentLoaded', () => {
+        const s = document.querySelector('.sayfa');
+        if (s) s.insertAdjacentHTML('beforeend', `<footer class="alt-bilgi"><nav aria-label="Site bilgileri">${[['hakkimizda', 'Hakkımızda'], ['yontem', 'Yöntem'], ['gizlilik', 'Gizlilik']]
+            .map(([a, ad]) => `<a href="${a}.html"${etkin === a + '.html' ? ' aria-current="page"' : ''}>${ad}</a>`).join('')}</nav><span>Bilgi amaçlıdır, yatırım tavsiyesi değildir.</span></footer>`);
+    });
+
     const altKutu = document.getElementById('alt-acilir');
     const giris = document.getElementById('ust-ara'), sonuc = document.getElementById('ust-sonuc');
     const kapat = () => {
