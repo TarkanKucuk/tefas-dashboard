@@ -113,6 +113,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/update_vergi_sarti.py
+      # Butun kartlar uretildikten sonra; hata verirse kartlar bu iki kutu olmadan yayinlanir.
+      - name: Kategori sirasi ve benzer fonlari kartlara ekle
+        continue-on-error: true
+        run: python scripts/benzer_fonlar.py
       # Siteyi degistirmez; yenilenmesi gereken yorumlarin listesini yorum_takip.json'a yazar.
       - name: Yenilenmesi gereken fon yorumlarini listele
         continue-on-error: true

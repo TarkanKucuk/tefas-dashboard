@@ -97,6 +97,12 @@
   .yat-t{display:inline-flex;align-items:center;gap:6px;} .yat-t input{width:118px;text-align:right;} .yat-s b{font-size:18px;white-space:nowrap;}
   .yat p{font-size:12.5px;color:var(--ink-dim);margin:8px 0 0;}
   .card .kb h3{margin:0;} .kb.yakin{justify-content:flex-start;gap:8px 16px;}
+  .yer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);} .card .yer h3{margin:0 0 2px;font-size:15px;} .yer p{display:inline;margin:0;font-size:13px;color:var(--ink-dim);} .yer p + p::before{content:"·";margin:0 6px;}
+  .yer div{display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,84px) 5em;align-items:center;gap:10px;font-size:15px;padding-top:9px;} .yer div span{color:var(--ink-dim);}
+  .yer i{height:6px;border-radius:3px;background:var(--satir);overflow:hidden;} .yer i b{display:block;height:100%;border-radius:3px;background:var(--blue);} .yer strong{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .benzer-kutu{overflow-x:auto;} #benzer .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;} #benzer td span{margin-left:10px;color:var(--ink-dim);} #benzer .bu td{background:var(--ana-z);font-weight:600;}
+  #benzer .pos{color:var(--green);} #benzer .neg{color:var(--red);} .benzer-not{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--ink-dim);max-width:78ch;}
+  @media (max-width:640px){ #benzer .u{display:none;} #benzer td span{display:block;margin:2px 0 0;font-size:13px;line-height:1.35;} }
   .aylik-not{font-size:13px;line-height:1.55;color:var(--ink-dim);max-width:78ch;} .aylik-not p{margin:8px 0 0;}
   #para-not{font-size:12.5px;color:var(--ink-dim);margin:0 0 10px;} #para-not:empty{display:none;}
   .page-panel > *{min-width:0;} .page-panel .card{margin-bottom:0;}
@@ -166,7 +172,7 @@
   .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
   @media (max-width:900px){.row-2,.row-3{grid-template-columns:1fr;}}
 
-  canvas{max-height:280px;}
+  canvas{max-height:280px;} #price-chart canvas{max-height:none;}
 
   /* Score details — v2: gauge + rank ribbon + radar */
   .score-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;}

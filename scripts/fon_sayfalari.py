@@ -125,6 +125,11 @@ def sayfa(sablon, d):
         f'<div class="cell"><div class="h">{k}</div><div class="v{"" if g.get(k) is None else " pos" if g[k] >= 0 else " neg"}">'
         f"{yuzde(g.get(k))}</div></div>" for k in DONEMLER))
     h = _doldur(h, "bilgiler", _bilgiler(d))
+    benzer = (d.get("kiyas") or {}).get("benzer")
+    if benzer:       # Arama motoru da görsün; fon-karti.js tabloyu getirilerle yeniden yazar
+        h = h.replace('id="benzer" hidden', 'id="benzer"')
+        h = _doldur(h, "benzer-tablo", "".join(
+            f'<tr><td><a href="fon/{f["kod"]}/">{f.get("bist") or f["kod"]}</a><span>{escape(f["ad"])}</span></td></tr>' for f in benzer))
     y = d.get("yorum")
     if y:
         h = h.replace('id="tani" hidden', 'id="tani"')

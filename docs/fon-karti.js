@@ -135,6 +135,7 @@ function renderCard(data, benchmarks, index){
   paraSeciciKur();
   yatirsaydimKur();
   renderYorum(data.yorum, data, benchmarks || {});
+  renderKiyas(data);
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
@@ -144,6 +145,32 @@ function renderCard(data, benchmarks, index){
   }
   wireTabs(data);
   wirePageTabs();
+}
+
+/* ---------- Kategorisindeki yeri ve benzer fonlar (scripts/benzer_fonlar.py) ---------- */
+function renderKiyas(d){
+  const k = d.kiyas || {}, s = d.fonlarca_skoru || {}, sira = k.sira || {};
+  const satir = [['3 Ay', '3 aylık getiri'], ['1 Yıl', '1 yıllık getiri'], ['3 Yıl', '3 yıllık getiri']]
+    .filter(([p]) => sira[p]).map(([p, ad]) => [ad, ...sira[p]]);
+  if (satir.length && s.kategori_sirasi && s.kategori_fon_sayisi >= 5) satir.push(['Fonlarca Skoru', s.kategori_sirasi, s.kategori_fon_sayisi]);
+  if (satir.length){
+    const yer = document.getElementById('yer');
+    yer.innerHTML = `<h3>Kategorisindeki yeri</h3><p>${kacis(k.kategori)}</p><p>1. sıra en yüksek olandır</p>` + satir.map(([ad, n, top]) =>
+      `<div><span>${ad}</span><i aria-hidden="true"><b style="width:${Math.max(4, Math.round(100 * (top - n) / (top - 1)))}%"></b></i><strong>${n} / ${top}</strong></div>`).join('');
+    yer.hidden = false;
+  }
+  if (!(k.benzer || []).length) return;
+  const g = d.getiriler || {}, skorVar = k.benzer.some(f => f.skor != null);
+  const bu = { kod: d.fon_kodu, bist: d.bist_kodu, '1 Yıl': g['1 Yıl'], '3 Yıl': g['3 Yıl'], risk: d.risk_degeri, skor: s.kategori_skoru, bu: true };
+  const yuzde = v => `<td class="r ${v == null ? '' : v >= 0 ? 'pos' : 'neg'}">${trPct(v)}</td>`;
+  document.getElementById('benzer-tablo').innerHTML =
+    `<tr><th>Fon</th><th class="r">1 Yıl</th><th class="r u">3 Yıl</th><th class="r">Risk</th>${skorVar ? '<th class="r">Skor</th>' : ''}</tr>` +
+    [bu, ...k.benzer].map(f => `<tr${f.bu ? ' class="bu"' : ''}><td>${f.bu ? `<b>${f.bist || f.kod}</b><span>Bu fon</span>` : `<a href="fon/${f.kod}/">${f.bist || f.kod}</a><span>${kacis(f.ad)}</span>`}</td>` +
+      yuzde(f['1 Yıl']) + yuzde(f['3 Yıl']).replace('class="r', 'class="u r') + `<td class="r">${f.risk == null ? '—' : trInt(f.risk)}</td>` +
+      (skorVar ? `<td class="r">${f.skor == null ? '—' : trNum(f.skor, 1)}</td>` : '') + '</tr>').join('');
+  document.getElementById('benzer-kars').href = 'karsilastirma.html?kodlar=' + [bu, ...k.benzer].slice(0, 3).map(f => f.kod).join(',');   // o sayfa en fazla üç fon alır
+  document.getElementById('benzer-kars').hidden = k.benzer.length < 2;
+  document.getElementById('benzer').hidden = false;
 }
 
 /* ---------- Fonu tanıyalım: yorumu olan fonlarda görünür ----------
