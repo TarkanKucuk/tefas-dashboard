@@ -214,7 +214,7 @@ function taniGorseller(y, d){
   kutu.innerHTML = parca.join(''); kutu.hidden = !parca.length;
 }
 function renderYorum(y, d){
-  if (!y) return;
+  if (!y || window.DIL === 'en') return;      // yorumlar yalnızca Türkçe
   document.getElementById('tani-ozet').textContent = y.ozet;
   document.getElementById('tani-strateji').replaceChildren(...y.strateji.map(t => { const e = document.createElement('p'); e.textContent = t; return e; }));
   for (const k of ['iyi', 'zor']) document.getElementById('tani-' + k).replaceChildren(...y[k].map(taniMadde));

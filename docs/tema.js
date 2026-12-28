@@ -5,6 +5,15 @@ const KOK = document.documentElement, ANAHTAR = 'fonlarca_tema';
 try { if (localStorage.getItem(ANAHTAR) === 'koyu') KOK.dataset.tema = 'koyu'; } catch (e) {}
 const koyu = KOK.dataset.tema === 'koyu';
 
+/* --- dil: Türkçe sayfalar sitenin kökünde, İngilizceleri /en/ altında (docs/en.js, scripts/ingilizce.mjs) ---
+   Ziyaretçi bir kez EN seçtiyse Türkçe adres de İngilizcesine gider; TR'ye basınca seçim geri alınır. */
+const SITE_KOK = new URL('.', document.currentScript.src).href, EN = window.DIL === 'en', DIL_ANAHTAR = 'fonlarca_dil';
+const digerDil = () => {
+    const tam = location.href.split('#')[0], kok = SITE_KOK + (EN ? 'en/' : '');
+    return tam.startsWith(kok) ? SITE_KOK + (EN ? '' : 'en/') + tam.slice(kok.length) : SITE_KOK + (EN ? '' : 'en/');
+};
+try { if (!EN && !document.title.startsWith('Sayfa bulunamadı') && localStorage.getItem(DIL_ANAHTAR) === 'en') location.replace(digerDil()); } catch (e) {}
+
 /* Grafikler için: renk('--ink') -> tema.css'teki değer; SERI -> sıralı seri renkleri (ilk 8'i renk körlüğüne göre sınanmış) */
 const stil = {};
 window.renk = ad => stil[ad] || (stil[ad] = getComputedStyle(KOK).getPropertyValue(ad).trim());
@@ -38,7 +47,8 @@ window.ikon = ik;
 
 /* --- ortak biçim (Python tarafı: scripts/bicim.py; ikisi birlikte değiştirilmeli) ---
    Yüzde "+%1,54", tarih "18 Ara 2026", BYF unvanında "BORSA YATIRIM FONU" -> "BYF". */
-const AY_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const AY_KISA = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                   : ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 window.fSayi = (v, h = 2) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: h, maximumFractionDigits: h });
 window.fYuzde = (v, h = 2) => v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '-' : '') + '%' + fSayi(Math.abs(v), h);
 window.fTarih = t => {
@@ -95,10 +105,12 @@ window.ustMenu = function (etkin) {
     const gorunum = koyu ? 'Açık görünüme geç' : 'Koyu görünüme geç';
     document.currentScript.insertAdjacentHTML('beforebegin', `
 <header class="ust-bar"><div class="ust-ic">
-  <a class="ust-logo" href="index.html" aria-label="Fonlarca ana sayfa"><img src="logo.jpg" alt=""><span>FONLARCA</span></a>
+  <a class="ust-logo" href="index.html" aria-label="Fonlarca ana sayfa"><img src="${SITE_KOK}logo.jpg" alt=""><span>FONLARCA</span></a>
   ${Object.keys(MENU).map(g => `<div class="ust-grup"><button type="button" class="ust-d${g === grup ? ' etkin' : ''}" data-grup="${g}" aria-expanded="false">${g}${ik('ok', 'ok')}</button></div>`).join('')}
   <div class="ust-ara">${ik('ara')}<input id="ust-ara" type="text" placeholder="Fon kodu veya adı" aria-label="Fon ara" autocomplete="off" spellcheck="false"><div class="ust-sonuc" id="ust-sonuc" hidden></div></div>
   ${bag(FAV, 'yildiz', 'Favoriler')}${bag(PORT, 'canta', 'Portföyüm')}
+  <div class="ust-dil" role="group" aria-label="Dil / Language">${[['tr', 'TR', 'Türkçe'], ['en', 'EN', 'English']].map(([d, k, ad]) =>
+        (d === 'en') === EN ? `<b aria-current="true">${k}</b>` : `<a href="${digerDil()}" data-dil="${d}" lang="${d}" title="${ad}">${k}</a>`).join('')}</div>
   <button type="button" class="ust-d" id="ust-tema" title="${gorunum}" aria-label="${gorunum}">${ik(koyu ? 'gunes' : 'ay')}</button>
 </div></header>
 <div class="alt-acilir" id="alt-acilir" hidden></div>
@@ -129,6 +141,11 @@ window.ustMenu = function (etkin) {
     document.getElementById('ust-tema').addEventListener('click', () => {
         try { localStorage.setItem(ANAHTAR, koyu ? 'acik' : 'koyu'); } catch (e) {}
         location.reload();
+    });
+
+    document.querySelector('[data-dil]').addEventListener('click', e => {
+        try { localStorage.setItem(DIL_ANAHTAR, e.currentTarget.dataset.dil); } catch (x) {}
+        e.currentTarget.href = digerDil();      // adres, sayfada yapılan seçimlerle değişmiş olabilir (?tur=, ?kodlar=)
     });
 
     /* --- fon araması: kod ya da adın içindeki kelimeler --- */

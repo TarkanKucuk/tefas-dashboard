@@ -577,7 +577,11 @@ function tarihCoz(t) {
     if (g > new Date(Date.UTC(y, a, 0)).getUTCDate()) return null;
     return y + '-' + String(a).padStart(2, '0') + '-' + String(g).padStart(2, '0');
 }
-const inp = (f, v, cls, ph, tip) => tip === 'date' ? tarihInp(f, v) : '<input class="vk-in ' + (cls || '') + '" data-f="' + f + '" type="' + (tip || 'text') + '" value="' + kapat(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + (tip === 'date' ? '' : ' inputmode="' + (SAYISAL.indexOf(f) >= 0 ? 'decimal' : 'text') + '"') + '>';
+// Tutarlar iki dilde de Türkçe yazımla saklanır (1.250,5); İngilizce sayfada 1,250.5 yazılır ve öyle gösterilir
+const EN = window.DIL === 'en';
+const girdiGoster = (f, v) => { const n = EN && SAYISAL.indexOf(f) >= 0 ? H.sayi(v) : null; return n == null ? v : n.toLocaleString('en-US', { maximumFractionDigits: 14 }); };
+const girdiAl = (f, v) => { if (!EN || SAYISAL.indexOf(f) < 0) return v; const n = Number(v.replace(/[\s,₺$€%]/g, '')); return !v.trim() || isNaN(n) ? v : n.toLocaleString('tr-TR-u-nu-latn', { maximumFractionDigits: 14, useGrouping: false }).replace('.', ','); };
+const inp = (f, v, cls, ph, tip) => tip === 'date' ? tarihInp(f, v) : '<input class="vk-in ' + (cls || '') + '" data-f="' + f + '" type="' + (tip || 'text') + '" value="' + kapat(girdiGoster(f, v)) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + (tip === 'date' ? '' : ' inputmode="' + (SAYISAL.indexOf(f) >= 0 ? 'decimal' : 'text') + '"') + '>';
 const ALTIN_TUR = [['gram', 'Gram'], ['ceyrek', 'Çeyrek'], ['yarim', 'Yarım'], ['tam', 'Tam'], ['ata', 'Ata']];
 const paraSec = (v, liste) => '<select class="vk-sel" data-f="para">' + (liste || ['TL', 'USD', 'EUR']).map(p => '<option value="' + p + '"' + (v === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
 const c = k => '<td class="n" data-h="' + k + '">—</td>';
@@ -873,7 +877,7 @@ document.querySelectorAll('[data-ekle]').forEach(b => b.addEventListener('click'
             if (iso) e.target.value = trTarih(iso);
         }
         if (f === 'kod') { v = v.trim().toUpperCase(); e.target.value = v; }
-        r[f] = v;
+        r[f] = girdiAl(f, v);
         if (sekme === 'tahvil' && f === 'tur') {
             const k = v === 'kuponlu';
             tr.querySelector('[data-f="kupon"]').disabled = !k; tr.querySelector('[data-f="sik"]').disabled = !k;
@@ -927,6 +931,7 @@ function takvimEkle(sekme, btn) {
     const ol = takvimOlaylari(sekme, r), eski = btn.textContent;
     const uyar = m => { btn.textContent = m; setTimeout(() => { btn.textContent = eski; }, 2500); };
     if (!ol) return uyar('Önce satırı doldurun');
+    if (EN) ol.forEach(o => { o.baslik = cevir(o.baslik); o.aciklama = cevir(o.aciklama); });
     const gelecek = ol.filter(o => o.tarih >= BUGUN);
     if (!gelecek.length) return uyar('Vade geçmiş');
     if (btn.dataset.takvim === 'g') { window.open(H.googleLink(gelecek[gelecek.length - 1]), '_blank', 'noopener'); return; }

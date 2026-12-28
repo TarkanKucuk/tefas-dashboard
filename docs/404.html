@@ -10,10 +10,10 @@ const KOK_YOL = location.hostname.endsWith('.github.io') ? '/tefas-dashboard/' :
 document.write('<base href="' + KOK_YOL + '">');
 // /fon/tta/ (küçük harf) ya da /fon/ZGOLD/ (borsa kodu) yazıldıysa fon kartı doğru fonu bulur
 const f = location.pathname.match(/\/fon\/([A-Za-z0-9]{2,8})\/?$/);
-if (f) location.replace(KOK_YOL + 'fon-karti.html?kod=' + f[1].toUpperCase());
+if (f) location.replace(KOK_YOL + (location.pathname.startsWith(KOK_YOL + 'en/') ? 'en/' : '') + 'fon-karti.html?kod=' + f[1].toUpperCase());
 </script>
-<link rel="stylesheet" href="tema.css?v=7">
-<script src="tema.js?v=7"></script>
+<link rel="stylesheet" href="tema.css?v=8">
+<script src="tema.js?v=8"></script>
 </head>
 <body>
 <script>ustMenu('404.html')</script>

@@ -1,0 +1,82 @@
+/* İngilizce site: docs/*.html ve docs/fon/<KOD>/ sayfalarının çevrilmiş kopyalarını docs/en/ altına yazar.
+   Sözlük docs/en.js'dedir. Bütün sayfalar üretildikten sonra çalışır:  node scripts/ingilizce.mjs
+   Türkçe sayfalara yalnızca "bu sayfanın İngilizcesi" bilgisini (hreflang) ekler, site haritasına /en/ adreslerini yazar. */
+import fs from 'fs';
+import '../docs/en.js';
+
+const D = 'docs/', SITE = /^SITE = "(.+)"/m.exec(fs.readFileSync('scripts/bicim.py', 'utf8'))[1];
+const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kategori-ozeti', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
+    'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
+const oku = f => fs.readFileSync(D + f, 'utf8');
+const coz = s => s.replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
+const kac = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\u00a0/g, '&nbsp;');
+const cv = s => kac(cevirSabit(coz(s)));
+
+// Betik ve stil dışında kalan metinleri ve öznitelikleri çevirir
+function metinler(h) {
+    return h.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->)/).map((p, i) => i % 2 ? p : p
+        .replace(/<option>([^<]+)<\/option>/g, (m, t) => `<option value="${t}">${t}</option>`)
+        .replace(/>([^<>]*[^\s<>][^<>]*)</g, (m, t) => '>' + cv(t) + '<')
+        .replace(/(\s(?:title|placeholder|aria-label|alt)=")([^"]+)"/g, (m, b, t) => b + cv(t) + '"')).join('');
+}
+// Ortak dosyalar (görünüm, betik, simge) sitenin kökünde; /en/ altından bir üst klasöre bakılır
+const ortak = h => h.replace(/((?:href|src)=")((?:tema|fon-karti)\.(?:css|js)|manifest\.json|apple-touch-icon\.png|icon-192\.png|logo\.jpg)/g, '$1../$2')
+    .replace(/(<script src="\.\.\/)tema\.js(\?v=\d+)?"/, (m, b, v) => `${b}en.js${v || ''}"></script>\n${m}`);
+const diller = yol => `<link rel="alternate" hreflang="tr" href="${SITE}/${yol}">\n<link rel="alternate" hreflang="en" href="${SITE}/en/${yol}">\n<link rel="alternate" hreflang="x-default" href="${SITE}/${yol}">`;
+
+function ingilizce(h, yol) {
+    if (!h.includes('<html lang="tr">') || !/src="tema\.js/.test(h)) throw new Error(yol + ': beklenen sayfa iskeleti bulunamadı');
+    h = metinler(ortak(h.replace('<html lang="tr">', '<html lang="en">')));
+    h = h.replace(/(<meta name="description" content=")([^"]+)"/, (m, b, t) => b + cv(t) + '"');
+    return h.replace(`<link rel="canonical" href="${SITE}/`, `<link rel="canonical" href="${SITE}/en/`);
+}
+function yaz(yol, h) { fs.mkdirSync(D + yol.replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(D + yol, h); }
+// Aranabilir sayfada (canonical'ı olan) iki dilin adresi birbirine bağlanır; yeniden çalıştırılırsa tekrar eklenmez
+function bagla(h, yol) {
+    const k = /<link rel="canonical"[^>]*>/;
+    return k.test(h) ? h.replace(/<link rel="alternate" hreflang[^>]*>\n?/g, '').replace(k, m => m + '\n' + diller(yol)) : h;
+}
+
+fs.rmSync(D + 'en', { recursive: true, force: true });
+let n = 0;
+for (const ad of SAYFALAR) {
+    if (!fs.existsSync(D + ad + '.html')) { console.log(`Uyarı: ${ad}.html yok, İngilizcesi yazılmadı`); continue; }
+    cevirSayfa(ad);
+    const yol = ad === 'index' ? '' : ad, tr = oku(ad + '.html');
+    let en = ingilizce(ad === 'fon-karti' ? yorumsuz(tr) : tr, ad);
+    if (ad === '404') en = en.replace(`KOK_YOL + '">'`, `KOK_YOL + 'en/">'`);
+    yaz(`en/${ad}.html`, bagla(en, yol));
+    const b = bagla(tr, yol); if (b !== tr) fs.writeFileSync(D + ad + '.html', b);
+    n++;
+}
+
+// "Fonu tanıyalım" yorumları yalnızca Türkçe yazılıyor; İngilizce kartta bölüm hiç bulunmaz
+function yorumsuz(h) {
+    const y = h.replace(/<section class="card tani"[\s\S]*?<\/section>/, '');
+    if (y === h) throw new Error('fon-karti.html: "tani" bölümü bulunamadı');
+    return y;
+}
+cevirSayfa('fon');
+for (const kod of fs.existsSync(D + 'fon') ? fs.readdirSync(D + 'fon') : []) {
+    const yol = `fon/${kod}/`, tr = oku(yol + 'index.html');
+    let en = ingilizce(yorumsuz(tr).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, '$1"'), yol);
+    const al = (re) => (re.exec(en) || [])[1], deger = ad => al(new RegExp(`<dt>${ad.replace(/[()]/g, '\\$&')}</dt><dd>([^<]+)</dd>`));
+    const yil = al(/<div class="h">1 year<\/div><div class="v[^"]*">([^<]+)</), risk = deger('Risk level'), ucret = deger('Management fee (annual)');
+    const baslik = al(/<title>(.*?) \| Fonlarca<\/title>/) || kod;
+    const bilgi = [yil && yil !== '—' && `1-year return ${yil}`, risk && `risk level ${risk.replace(/ /g, '')}`, ucret && `annual management fee ${ucret}`].filter(Boolean).join(', ');
+    const acik = `${baslik}: ${bilgi ? bilgi + '. ' : ''}Latest price, return chart and asset allocation of this Turkish fund.`;
+    en = en.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (m, b) => b + acik + '"')
+        .replace(/(<meta property="og:url" content="[^"]*?)\/fon\//, '$1/en/fon/');
+    yaz(`en/${yol}index.html`, bagla(en, yol));
+    const b = bagla(tr, yol); if (b !== tr) fs.writeFileSync(D + yol + 'index.html', b);
+    n++;
+}
+
+if (fs.existsSync(D + 'sitemap.xml')) {
+    const h = oku('sitemap.xml').replace(/<url><loc>[^<]*\/en\/.*\n/g, '');
+    const ek = [...h.matchAll(/<url><loc>.*\n/g)].map(m => m[0].replace(`<loc>${SITE}/`, `<loc>${SITE}/en/`)).join('');
+    fs.writeFileSync(D + 'sitemap.xml', h.replace('</urlset>', ek + '</urlset>'));
+}
+const eksik = cevrilmeyenler().filter(s => !/Portföy|PORTFÖY|EYF|BYF|FONU|EMEKLİLİK| - .* \| Fonlarca/.test(s));
+console.log(`[ingilizce] ${n} sayfa yazıldı, sözlükte olmayan ${eksik.length} metin`);
+for (const s of eksik.slice(0, 40)) console.log('  - ' + s.slice(0, 300));

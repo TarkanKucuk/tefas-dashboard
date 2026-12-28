@@ -57,6 +57,9 @@ svg.ik { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1
 .acilir small { display:block; color:var(--ink-dim); font-size:13px; line-height:1.35; }
 .acilir .yakin { opacity:.65; }
 .acilir em { font-style:normal; font-size:12px; font-weight:600; background:var(--ana-z); color:var(--blue); border-radius:5px; padding:1px 7px; margin-left:6px; }
+.ust-dil { display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; font-size:13px; overflow:hidden; flex:none; }
+.ust-dil b, .ust-dil a { padding:7px 8px; font-weight:600; color:var(--ink-dim); text-decoration:none; }
+.ust-dil b { color:var(--ink); background:var(--panel); } .ust-dil a:hover { color:var(--ink); }
 .ust-ara { position:relative; flex:1; max-width:340px; margin-left:auto; }
 .ust-ara .ik { position:absolute; left:12px; top:10px; color:var(--ink-dim); pointer-events:none; }
 .ust-ara input { width:100%; height:40px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); font-size:15px; padding:0 12px 0 40px; }
