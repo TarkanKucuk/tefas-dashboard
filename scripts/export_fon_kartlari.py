@@ -329,10 +329,21 @@ def skor_gecmisi_oku(yol):
 # Ana akış
 # ---------------------------------------------------------------------------
 def yorumlari_oku(yol="fon_yorumlari.json"):
-    """Elle yazılan fon yorumları (strateji, hangi koşullarda, kime göre): {kod: {...}}. Yoksa boş döner."""
+    """Elle yazılan fon yorumları (strateji, hangi koşullarda, kime göre): {kod: {...}}. Yoksa boş döner.
+    İngilizcesi fon_yorumlari_en.json'dan "en" alanına eklenir; Türkçesi sonradan değişmişse (tarih farklıysa) eklenmez."""
     try:
         with open(yol, encoding="utf-8") as f:
-            return json.load(f)
+            yorumlar = json.load(f)
+        if os.path.exists(yol.replace(".json", "_en.json")):
+            with open(yol.replace(".json", "_en.json"), encoding="utf-8") as f:
+                en = json.load(f)
+            for kod, y in yorumlar.items():
+                if kod in en and en[kod]["tarih"] == y["tarih"]:
+                    y["en"] = en[kod]
+            eksik = [k for k, y in yorumlar.items() if "en" not in y]
+            if eksik:
+                print(f"::warning title=İngilizcesi eksik ya da eski yorumlar::{', '.join(eksik)}")
+        return yorumlar
     except FileNotFoundError:
         return {}
     except Exception as e:

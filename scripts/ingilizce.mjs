@@ -43,28 +43,36 @@ for (const ad of SAYFALAR) {
     if (!fs.existsSync(D + ad + '.html')) { console.log(`Uyarı: ${ad}.html yok, İngilizcesi yazılmadı`); continue; }
     cevirSayfa(ad);
     const yol = ad === 'index' ? '' : ad, tr = oku(ad + '.html');
-    let en = ingilizce(ad === 'fon-karti' ? yorumsuz(tr) : tr, ad);
+    let en = ingilizce(tr, ad);
     if (ad === '404') en = en.replace(`KOK_YOL + '">'`, `KOK_YOL + 'en/">'`);
     yaz(`en/${ad}.html`, bagla(en, yol));
     const b = bagla(tr, yol); if (b !== tr) fs.writeFileSync(D + ad + '.html', b);
     n++;
 }
 
-// "Fonu tanıyalım" yorumları yalnızca Türkçe yazılıyor; İngilizce kartta bölüm hiç bulunmaz
-function yorumsuz(h) {
-    const y = h.replace(/<section class="card tani"[\s\S]*?<\/section>/, '');
-    if (y === h) throw new Error('fon-karti.html: "tani" bölümü bulunamadı');
-    return y;
+// "Fonu tanıyalım": Türkçe metin çıkarılır; yorumun İngilizcesi varsa çeviriden sonra yerine yazılır
+const YORUM = fs.existsSync('fon_yorumlari_en.json') ? JSON.parse(fs.readFileSync('fon_yorumlari_en.json', 'utf8')) : {};
+const TR_YORUM = fs.existsSync('fon_yorumlari.json') ? JSON.parse(fs.readFileSync('fon_yorumlari.json', 'utf8')) : {};
+const yorumEn = kod => YORUM[kod] && TR_YORUM[kod] && YORUM[kod].tarih === TR_YORUM[kod].tarih ? YORUM[kod] : null;
+const BOLUM = /<section class="card tani"[\s\S]*?<\/section>/, SABLON = BOLUM.exec(oku('fon-karti.html'));
+if (!SABLON) throw new Error('fon-karti.html: "tani" bölümü bulunamadı');
+function yorumYaz(h, y) {
+    const madde = t => { const i = t.indexOf(': '); return i < 0 ? `<li><b>${kac(t)}</b></li>` : `<li><b>${kac(t.slice(0, i))}</b><span>${kac(t[i + 2].toUpperCase() + t.slice(i + 3))}</span></li>`; };
+    const ic = { ozet: kac(y.ozet), strateji: y.strateji.map(t => `<p>${kac(t)}</p>`).join(''), iyi: y.iyi.map(madde).join(''), zor: y.zor.map(madde).join(''),
+        kime: `<p class="on">${kac([y.not, y.yakin, y.uzak].filter(Boolean).join(' '))}</p>` };
+    for (const k in ic) { const v = h.replace(new RegExp(`(id="tani-${k}">)(</)`), (m, a, b) => a + ic[k] + b); if (v === h) throw new Error('tani-' + k + ' yeri bulunamadı'); h = v; }
+    return h.replace('id="tani" hidden', 'id="tani"');
 }
 cevirSayfa('fon');
 for (const kod of fs.existsSync(D + 'fon') ? fs.readdirSync(D + 'fon') : []) {
-    const yol = `fon/${kod}/`, tr = oku(yol + 'index.html');
-    let en = ingilizce(yorumsuz(tr).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, '$1"'), yol);
+    const yol = `fon/${kod}/`, tr = oku(yol + 'index.html'), yorum = yorumEn(kod);
+    let en = ingilizce(tr.replace(BOLUM, () => yorum ? SABLON[0] : '').replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, '$1"'), yol);
+    if (yorum) en = yorumYaz(en, yorum);
     const al = (re) => (re.exec(en) || [])[1], deger = ad => al(new RegExp(`<dt>${ad.replace(/[()]/g, '\\$&')}</dt><dd>([^<]+)</dd>`));
     const yil = al(/<div class="h">1 year<\/div><div class="v[^"]*">([^<]+)</), risk = deger('Risk level'), ucret = deger('Management fee (annual)');
     const baslik = al(/<title>(.*?) \| Fonlarca<\/title>/) || kod;
     const bilgi = [yil && yil !== '—' && `1-year return ${yil}`, risk && `risk level ${risk.replace(/ /g, '')}`, ucret && `annual management fee ${ucret}`].filter(Boolean).join(', ');
-    const acik = `${baslik}: ${bilgi ? bilgi + '. ' : ''}Latest price, return chart and asset allocation of this Turkish fund.`;
+    const acik = `${baslik}: ${yorum ? kac(yorum.ozet) + ' ' : ''}${bilgi ? bilgi[0].toUpperCase() + bilgi.slice(1) + '. ' : ''}${yorum ? '' : 'Latest price, return chart and asset allocation of this Turkish fund.'}`.trim();
     en = en.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (m, b) => b + acik + '"')
         .replace(/(<meta property="og:url" content="[^"]*?)\/fon\//, '$1/en/fon/');
     yaz(`en/${yol}index.html`, bagla(en, yol));

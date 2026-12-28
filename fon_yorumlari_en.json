@@ -1,0 +1,1397 @@
+{
+  "DLY": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that puts money into very short-term interest-bearing instruments, with a value that edges up day by day.",
+    "strateji": [
+      "The fund spreads savings across reverse repo, TL deposits and debt instruments with at most 184 days left to maturity. Reverse repo means lending money for a few days against collateral such as government bonds. The portfolio’s average maturity cannot exceed 45 days, a rule that makes sudden price moves less likely.",
+      "It moves money between reverse repo, TL deposits and government bonds according to interest conditions. All of these are low-risk instruments, so the fund’s character stays the same even when the allocation changes."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When the stock market or gold is falling, because those moves barely touch it"
+    ],
+    "zor": [
+      "When interest rates fall: its return drops soon after",
+      "When inflation rises above interest rates: your money grows but its purchasing power may shrink",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to keep fluctuations in their capital to a minimum and may need the money soon.",
+    "uzak": "Far from the expectations of those looking for high long-term growth.",
+    "kaynak": "Deniz Portföy’s fund page"
+  },
+  "MAC": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that invests in a small number of Turkish companies its manager considers cheap.",
+    "strateji": [
+      "The fund always keeps at least 80% of its portfolio in Turkish stocks. It does not copy an index: the manager studies companies one by one and picks those believed to be priced well below their value. Because it concentrates on a few stocks, the outcome depends heavily on how good those picks are.",
+      "The manager usually chooses to stay in stocks rather than move to cash, even when the market is falling. So the direction of the market shows up directly in the result. What sets the fund apart from the index is the companies it picks; this difference sometimes works in its favour and sometimes against it."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising: most of the portfolio is in stocks, so it takes part in the climb",
+      "When the “undervalued” companies chosen by the manager attract the market’s interest again"
+    ],
+    "zor": [
+      "When the stock market is falling: it does not retreat to cash, so it feels the fall directly",
+      "When interest rates are high: investors may prefer deposits and money market funds to stocks",
+      "When the market is carried by a few large companies that weigh little in the fund, it may trail the index"
+    ],
+    "not": "Because it concentrates on a few stocks, sharp falls can happen and recovery can take time.",
+    "yakin": "Close to the expectations of investors who take a long-term view of Turkish companies and can sit through such falls and wait for years.",
+    "uzak": "Far from the expectations of those who will need their money soon.",
+    "kaynak": "Marmara Capital Portföy’s fund page"
+  },
+  "TTA": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that aims to follow the price of gram gold, offering a way to invest in gold without storing it at home.",
+    "strateji": [
+      "At least 80% of the fund goes into gold and gold-based instruments. The aim is not to beat the market but to stay close to the return on gold. So it is the gold price, not the manager’s forecasts, that sets the fund’s direction.",
+      "It does not hold gold in just one way: it can move between physical gold, the government’s gold-linked bonds and gold exchange-traded funds. All of these instruments depend on the gold price, but the route chosen and the management fee can make the fund drift somewhat from gold."
+    ],
+    "iyi": [
+      "When the world price of an ounce of gold rises: uncertainty, war risk and falling US interest rates usually support gold",
+      "When the dollar gains against the TL: gram gold depends on both the ounce price and the dollar rate"
+    ],
+    "zor": [
+      "When ounce gold falls: the fund falls by almost the same amount",
+      "When TL interest rates are high and gold is flat: gold pays no interest, so it may lag money market funds"
+    ],
+    "not": "Gold is known as a “safe haven”, yet its price swings sharply and can stay in decline for a long time.",
+    "yakin": "Close to the expectations of those who want to keep part of their savings in gold and wait a long time.",
+    "uzak": "Far from the expectations of those expecting steady, uninterrupted gains.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "TI4": {
+    "tarih": "2026-12-28",
+    "ozet": "A cautious fund that keeps most of its money in low-risk interest-bearing instruments and uses a small part to try opportunities such as stocks.",
+    "strateji": [
+      "In “flexible” funds the manager decides where the money goes according to market conditions. The word “cautious” matters here: the fund aims to keep its risk level between 1–2 and compares itself with deposit returns.",
+      "Its allocation shows this flexibility. At times the weight is in government bonds, at other times in reverse repo. The share of stocks is low most of the time, but the manager can briefly make more room for the stock market and later pull back."
+    ],
+    "iyi": [
+      "When TL interest rates are high: most of the portfolio earns interest",
+      "When the stock market rises, if the manager has raised the share of stocks in time"
+    ],
+    "zor": [
+      "When the market falls just as it has raised its share of stocks: it may lag money market funds",
+      "When interest rates fall, its main source of income weakens",
+      "When the market rises fast, it catches only a small part of the climb because it holds few stocks"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of medium-term investors who want to stay at a risk level close to deposits, leave allocation decisions to the manager and accept small fluctuations.",
+    "uzak": "Far from the expectations of those who want no fluctuation at all or who seek stock market returns.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "YHT": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that earns interest by lending to the government and companies for short periods, working only in TL.",
+    "strateji": [
+      "At least 80% of the fund is invested in short-term government and corporate debt instruments. The portfolio’s average maturity is kept between 25–90 days. It buys no foreign currency or gold.",
+      "The weight can shift between bills and bonds issued by companies and government bonds. When government bonds increase, the risk from a company failing to repay shrinks. In return, the fund gives up the extra interest that corporate bonds usually pay."
+    ],
+    "iyi": [
+      "When TL interest rates are high and stable",
+      "When interest rates are falling slowly: the high-yield bonds it holds gain value for a short time"
+    ],
+    "zor": [
+      "When interest rates jump: the bonds it holds lose value, but the effect stays limited because maturities are short",
+      "When interest rates stay low for long, its return falls too",
+      "When inflation rises above interest rates, purchasing power may shrink"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want low fluctuation and plan to keep their savings in TL for a few months.",
+    "uzak": "Far from the expectations of those looking for protection against currency moves or inflation.",
+    "kaynak": "Yapı Kredi Portföy’s fund page"
+  },
+  "AFT": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests, in TL, in the stocks of large technology companies such as Microsoft and Nvidia.",
+    "strateji": [
+      "Almost all of the fund is in foreign technology stocks. The manager selects the companies and can change their weights. Its benchmark is an index of large US technology companies.",
+      "The money is gathered in a small number of large companies; the few largest holdings make up an important part of the portfolio. That is why news from just a few companies can visibly move the fund’s price."
+    ],
+    "iyi": [
+      "When interest in technology stocks grows worldwide and company profits beat expectations",
+      "When US interest rates fall: stocks of companies expected to grow usually find support",
+      "When the dollar gains against the TL: the fund’s assets are in foreign currency, its price is in TL"
+    ],
+    "zor": [
+      "When there is a sell-off in technology stocks: the portfolio has almost nothing else to soften the drop",
+      "When the dollar rate is flat: the currency support disappears and the result depends on stocks alone",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "Because it depends on a single sector, sharp falls can happen.",
+    "yakin": "Close to the expectations of investors who believe in the long-term growth of technology companies and can live with sharp ups and downs for years.",
+    "uzak": "Far from the expectations of those who will use their savings soon.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "KLU": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that places money in short-term instruments that follow interest-free finance rules, with a value that rises in small steps.",
+    "strateji": [
+      "The fund uses three main instruments: repurchase-type transactions based on lease certificates, participation accounts and short-term lease certificates. A lease certificate (sukuk) gives a share in the income of an asset; the investor receives part of that income instead of interest. The repurchase-type transaction means buying a certificate in order to sell it back a few days later at a set price.",
+      "The portfolio’s average maturity cannot exceed 45 days, which makes sudden price moves less likely."
+    ],
+    "iyi": [
+      "When profit-share rates in TL stay high; these rates usually move together with market interest rates",
+      "When stocks, gold or foreign currencies are falling: those moves barely touch it"
+    ],
+    "zor": [
+      "When market interest rates fall: the fund’s return also drops soon after",
+      "When inflation rises above the return: your money grows but its purchasing power may shrink",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who care about interest-free finance rules, want no fluctuation and may need their money soon.",
+    "uzak": "Far from the expectations of those looking for high long-term growth.",
+    "kaynak": "Kuveyt Türk Portföy’s fund page and mutual fund guide"
+  },
+  "YAK": {
+    "tarih": "2026-12-28",
+    "ozet": "A balanced fund that brings government bonds and Turkish stocks together in one basket.",
+    "strateji": [
+      "The idea behind “mixed” funds is not to depend on a single instrument. In this fund most of the portfolio is in government bonds and about a quarter in Turkish stocks. Bonds bring regular interest income, while stocks offer a chance of growth.",
+      "The manager adjusts the weight of the two parts to the market; when more cautious, the share of bonds goes up. As most of the bonds have maturities of several years, the fund’s price depends on the direction of interest rates as well as on the stock market."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising: the stock part lifts the fund",
+      "When TL interest rates are falling: the high-yield bonds it holds rise in price",
+      "When the market falls only a little: bond income can cover part of the loss"
+    ],
+    "zor": [
+      "When interest rates and the stock market go badly at the same time: the two large parts of the basket lose value together",
+      "When short-term interest rates stay high, it can lag money market funds",
+      "When the market rises very fast, it catches only part of the climb"
+    ],
+    "not": "Its falls are usually more limited than in funds investing only in stocks, but losses can happen.",
+    "yakin": "Close to the expectations of investors who want to enter the stock market in moderation, leave the allocation to the manager and can wait a few years.",
+    "uzak": "Far from the expectations of those who never want to see a loss.",
+    "kaynak": "Yapı Kredi Portföy’s August 2026 fund bulletin"
+  },
+  "DBK": {
+    "tarih": "2026-12-28",
+    "ozet": "A low-risk TL fund that collects interest by lending to the government and companies for short periods.",
+    "strateji": [
+      "At least 80% of the fund is in debt instruments issued by the government and companies. The portfolio’s average maturity is kept between 25 and 90 days. Because maturities are short, interest rate changes affect the price only to a limited extent.",
+      "The weight can shift between corporate debt and government bonds. Companies usually pay higher interest but carry the risk of failing to repay. When the share of government bonds grows, this risk shrinks, and the fund gives up part of that extra interest."
+    ],
+    "iyi": [
+      "When TL interest rates are high and stable",
+      "When interest rates are falling slowly: the high-yield bonds it holds gain value for a short time",
+      "When stocks or gold are falling: those moves affect it very little"
+    ],
+    "zor": [
+      "When interest rates jump: the bonds it holds may temporarily lose value",
+      "When interest rates come down to low levels: its return shrinks and the management fee is felt more",
+      "If a company in the portfolio struggles to repay its debt, the fund may be affected"
+    ],
+    "not": "Its price mostly moves ahead in small steps, but unlike a deposit it has no return known in advance.",
+    "yakin": "Close to the expectations of investors who want to keep their savings in TL for a few months with low fluctuation.",
+    "uzak": "Far from the expectations of those looking for protection against currency moves or inflation.",
+    "kaynak": "Deniz Portföy’s fund page"
+  },
+  "YKT": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that follows gold mostly through the government’s gold-linked bonds and lease certificates.",
+    "strateji": [
+      "At least 80% of the fund goes into gold and gold-based instruments; the goal is to pass on changes in the world gold price to the investor. So the fund’s direction is set by the price of gold more than by the manager’s forecasts.",
+      "What sets this fund apart is the way it holds gold. The weight is in government bonds and lease certificates whose value is tied to gold; physical gold has a smaller share. While these papers follow the gold price, they also bring a small additional return."
+    ],
+    "iyi": [
+      "When the world price of an ounce of gold rises: periods of uncertainty and falling US interest rates usually support gold",
+      "When the dollar strengthens against the TL: the price of gram gold rises together with the dollar rate"
+    ],
+    "zor": [
+      "When ounce gold falls: the fund’s value falls with it",
+      "When TL interest rates are high and gold is flat: gold pays no interest, so waiting costs more",
+      "When viewed over a short period: gold can stay in decline for a long time, and no one knows when it will turn"
+    ],
+    "not": "Gold can climb strongly over the long term, but sharp falls can also happen along the way.",
+    "yakin": "Close to the expectations of those who plan to keep part of their savings in gold for years.",
+    "uzak": "Far from the expectations of those who will need their money within a few months.",
+    "kaynak": "Yapı Kredi Portföy’s August 2026 fund bulletin"
+  },
+  "AFO": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that follows gold by splitting its money between physical gold and gold-linked lease certificates.",
+    "strateji": [
+      "The fund keeps at least 80% of its portfolio in gold and gold-based instruments. It compares itself directly with a gold price index; the aim is not to beat gold but to stay close to it.",
+      "The weight rests on two parts: physical gold and the government’s gold-linked lease certificates. Their shares can trade places over time. As both are tied to gold, this changes only the way gold is held, not the fund’s direction."
+    ],
+    "iyi": [
+      "When uncertainty grows in the world and investors turn to gold",
+      "When US interest rates fall: gold, which pays no interest, becomes more attractive",
+      "When the dollar rate rises: gram gold goes up in TL even if the ounce price does not change"
+    ],
+    "zor": [
+      "When the gold price falls: the fund has nothing else to lean on for protection",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "Gold can swing sharply; recovery can take months and sometimes years.",
+    "yakin": "Close to the expectations of investors who want to hold gold for a long time without storing it physically.",
+    "uzak": "Far from the expectations of those who expect to see a gain every month.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "GTA": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund weighted towards physical gold and lease certificates that aims to pass on changes in the gold price to the investor.",
+    "strateji": [
+      "At least 80% of the portfolio is in gold and gold-based instruments. A gold price index makes up 95% of its benchmark, which shows that the fund does not aim to drift away from gold.",
+      "The way it holds gold can change over time: the weight shifts at times to physical gold and at times to the government’s gold-linked lease certificates. These shifts do not change the fund’s relationship with gold."
+    ],
+    "iyi": [
+      "When ounce gold rises",
+      "When the TL loses value: the price of gram gold also includes the dollar rate",
+      "When unease grows in stock markets: gold is often in demand at such times, though not every time"
+    ],
+    "zor": [
+      "In periods when gold falls: almost all of the portfolio is tied to gold, so the drop shows up directly",
+      "When deposits and money market funds pay high interest while gold goes nowhere"
+    ],
+    "not": "Gold can almost double in one year and not rise at all the next.",
+    "yakin": "Close to the expectations of those who see gold as one part of their savings and plan to wait for years.",
+    "uzak": "Far from the expectations of those looking for a short-term, predictable return.",
+    "kaynak": "Garanti BBVA Portföy’s fund page"
+  },
+  "KZL": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund that holds almost nothing but physical gold and is managed by interest-free finance rules.",
+    "strateji": [
+      "At least 80% of the fund has to be in gold; in practice almost all of the portfolio is in physical gold. The small remainder is kept in gold participation accounts.",
+      "This simple structure keeps the fund very close to gram gold. Its management fee is also low compared with most similar gold funds. Over the long term the fee is one of the items that affects the result most."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL: gram gold rises too",
+      "When held for a long time: the effect of the low management fee builds up every year"
+    ],
+    "zor": [
+      "When gold falls: the portfolio has almost nothing else to soften the drop",
+      "When profit-share and interest rates in TL are high and gold is flat"
+    ],
+    "not": "No risk level is published for this fund on TEFAS; in similar gold funds it is 6 out of 7.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and want to accumulate gold over many years.",
+    "uzak": "Far from the expectations of those who want no fluctuation.",
+    "kaynak": "Kuveyt Türk Portföy’s fund page and mutual fund guide"
+  },
+  "YAS": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that gathers the listed companies of the Koç Group in a single basket.",
+    "strateji": [
+      "At least 80% of the fund is in Koç Holding affiliates. The portfolio holds companies such as Tüpraş, Ford Otosan, Tofaş, Arçelik and Yapı Kredi, with weights close to one another. So the weight is not gathered in a single company.",
+      "The companies work in different fields but belong to the same group. As the automotive share is high, export markets and vehicle demand play an important part in the result."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising: almost all of the portfolio is in stocks, so it takes part in the climb",
+      "When car demand in Europe strengthens: companies such as Ford Otosan and Tofaş earn income from exports",
+      "When profit margins on oil products widen: Tüpraş may benefit"
+    ],
+    "zor": [
+      "When the stock market is falling: the companies are in different fields, but a general sell-off affects them all",
+      "When TL interest rates are high: buying cars and home appliances on credit gets harder and company sales suffer",
+      "When bad news about the group comes out: all the stocks may be affected at once"
+    ],
+    "not": "Recovering from falls can take longer than a year.",
+    "yakin": "Close to the expectations of investors who believe in the long-term growth of the Koç Group and can be patient through market falls.",
+    "uzak": "On its own, far from the expectations of those who want to spread their risk across different groups and countries.",
+    "kaynak": "Yapı Kredi Portföy’s August 2026 fund bulletin"
+  },
+  "GTZ": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund with very sharp ups and downs that follows the price of silver through exchange-traded funds.",
+    "strateji": [
+      "This is a “fund of funds”: instead of buying silver directly, it invests in other funds that follow silver. At least 80% of the portfolio is in silver-based funds and exchange-traded funds. The goal is to reflect changes in the silver price in TL.",
+      "The instruments it uses can change over time: the weight can shift from foreign exchange-traded funds to domestic precious metal funds, or the other way round. The fund’s relationship with silver stays the same."
+    ],
+    "iyi": [
+      "When demand for silver grows: silver is both an investment and an industrial metal used in solar panels and electronics",
+      "When gold enters a strong climb: silver often follows gold with sharper moves",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When silver is falling: falls can be much harder than in gold",
+      "When the world economy slows: industry’s demand for silver shrinks",
+      "When bought after a steep climb: silver can quickly take back what it has given"
+    ],
+    "not": "There has been a period when it lost more than half of its value.",
+    "yakin": "Close to the expectations of investors who set aside only a small part of their savings and can sit through such a fall and wait for years.",
+    "uzak": "Far from the expectations of those looking for a safe place for all of their savings.",
+    "kaynak": "Garanti BBVA Portföy’s fund page"
+  },
+  "YZG": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that follows silver in TL by bringing together silver funds from different stock exchanges around the world.",
+    "strateji": [
+      "At least 80% of the fund is in funds and exchange-traded funds that follow the price of silver. It does not tie the money to a single fund; the portfolio holds several separate silver funds from different exchanges such as the US, Switzerland and Türkiye.",
+      "Its allocation is calm: the weight is in foreign exchange-traded funds, accompanied by domestic silver funds and some physical silver. The manager focuses on following silver closely, not on timing."
+    ],
+    "iyi": [
+      "When ounce silver rises",
+      "When production grows in areas such as solar energy and electronics: silver is a raw material in these sectors",
+      "When the dollar rate rises: the world price of silver is set in dollars"
+    ],
+    "zor": [
+      "When selling starts in silver: falls happen much faster than in gold",
+      "When the dollar strengthens worldwide: ounce silver usually comes under pressure",
+      "When a quick result is expected: the price can change by a very large margin even within a single month"
+    ],
+    "not": "In the past there was a period when it lost more than half of its highest value.",
+    "yakin": "Close to the expectations of investors who knowingly take high risk, give silver a limited place in their savings and can wait a long time.",
+    "uzak": "Far from the expectations of those looking for regular income or stability.",
+    "kaynak": "Yapı Kredi Portföy’s August 2026 fund bulletin"
+  },
+  "KTV": {
+    "tarih": "2026-12-28",
+    "ozet": "A low-risk fund that invests in corporate and government lease certificates and follows interest-free finance rules.",
+    "strateji": [
+      "A lease certificate (sukuk) gives a share in the income earned from an asset. At least 80% of the fund is invested in short-term lease certificates issued by the government and companies, and in participation accounts. Average maturity is kept between 25 and 90 days.",
+      "Most of the portfolio is in private sector certificates, with the rest in government lease certificates and participation accounts. When the manager raises the government’s share, the risk tied to companies shrinks."
+    ],
+    "iyi": [
+      "When profit-share rates in TL are high and stable",
+      "When market interest rates are easing slowly: the return on the certificates it holds stays higher for a while",
+      "When other markets are shaky: moves in stocks, gold and foreign currencies barely reach the fund"
+    ],
+    "zor": [
+      "When rates fall: maturing certificates are replaced with lower-yielding ones",
+      "If a company that issued a certificate runs into payment trouble: this risk matters, as most of the portfolio is in the private sector",
+      "When inflation exceeds the return, purchasing power may shrink"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who prefer interest-free instruments and want to place their savings for a few months with small fluctuations.",
+    "uzak": "Far from the expectations of those looking for stock market or gold returns.",
+    "kaynak": "Kuveyt Türk Portföy’s fund page and mutual fund guide"
+  },
+  "GUM": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that follows silver through foreign and domestic exchange-traded funds, among those on the highest step of the risk scale.",
+    "strateji": [
+      "At least 80% of the fund is tied to silver: exchange-traded funds that follow a silver index, other silver funds and physical silver. Its benchmark also consists almost entirely of silver.",
+      "Most of the portfolio is in foreign exchange-traded funds, and this structure changes very little. Domestic exchange-traded funds and physical precious metal make up the rest. When the fund is sold, the money takes three business days to reach the account; it is important to plan for this from the start."
+    ],
+    "iyi": [
+      "When silver gains value worldwide",
+      "When industrial production and renewable energy investments pick up",
+      "When the TL loses value against the dollar: the TL value of silver goes up"
+    ],
+    "zor": [
+      "When investors run from risk: silver is not seen as a refuge to the same degree as gold and can fall harder",
+      "In long declines: it can take years for silver to rise again",
+      "When TL interest rates are high: silver pays no interest, so waiting costs more"
+    ],
+    "not": "There has been a period when it lost more than half of its value; to win back such a loss, the price has to more than double.",
+    "yakin": "Close to the expectations of those who believe in the long-term story of silver and set aside a small part of their savings for it.",
+    "uzak": "Far from the expectations of those with little capacity to bear losses.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "AFA": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that lets you become a shareholder, in TL, in US companies from different sectors.",
+    "strateji": [
+      "The fund invests in the stocks of large, mid-sized and small companies on US exchanges. Its benchmark is a broad US stock index. So it is spread across the whole economy and not just technology; even so, the largest shares are in Apple, Microsoft and Nvidia.",
+      "Almost all of the portfolio is in stocks, and the manager usually does not retreat to cash. The fund is not hedged against currency risk. Its return therefore has two parts: the movement of US stocks and the change in the dollar against the TL."
+    ],
+    "iyi": [
+      "When the US economy is growing and company profits are rising",
+      "When the dollar gains against the TL",
+      "When Borsa Istanbul is weak: US stocks depend on a different economy, so they can balance savings"
+    ],
+    "zor": [
+      "When US stock markets fall",
+      "When the exchange rate is flat: it gets harder to compete with high TL interest rates",
+      "When large technology companies fall: the basket is broad, but these companies weigh heavily in it"
+    ],
+    "not": "Because the basket is broad, its falls are usually more limited than in funds that invest only in technology.",
+    "yakin": "Close to the expectations of investors who want to tie part of their savings to foreign currency and US companies and can wait for years.",
+    "uzak": "Far from the expectations of those looking for a fixed return in TL.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "TCA": {
+    "tarih": "2026-12-28",
+    "ozet": "An Islamic gold fund that also sets aside a small part for other interest-free instruments alongside gold.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. The rest can go to participation accounts, lease certificates and stocks that follow interest-free finance rules. It can therefore behave a little differently from funds made up entirely of gold.",
+      "The weight can move clearly between gold-linked lease certificates and physical gold. The part outside gold also affects the result, so the fund can end up ahead of or behind gram gold."
+    ],
+    "iyi": [
+      "When ounce gold or the dollar rate rises: gold is still what mainly drives the fund",
+      "When the small non-gold part, such as Islamic-compliant stocks, gains value"
+    ],
+    "zor": [
+      "When gold falls",
+      "When its investments outside gold do not go well: the fund can trail gram gold",
+      "When profit-share rates in TL are high and gold is flat"
+    ],
+    "not": "As it is tied to gold, periods of sharp decline can happen.",
+    "yakin": "Close to the expectations of investors looking for a gold investment that follows interest-free finance rules and able to wait a long time.",
+    "uzak": "Somewhat far from the expectations of those who want to follow gram gold one to one.",
+    "kaynak": "Ziraat Portföy’s fund page"
+  },
+  "ZBJ": {
+    "tarih": "2026-12-28",
+    "ozet": "A money market fund that moves savings between deposits, reverse repo and short-term government papers.",
+    "strateji": [
+      "The fund works only in TL and cannot buy foreign currency or gold. Instruments entering the portfolio can have a maturity of at most 184 days, and the whole portfolio an average of at most 45 days. It positions itself as an alternative to bank deposits.",
+      "Its allocation is renewed often; the weight moves between reverse repo, deposits, government bonds and the exchange money market. Its management fee is low compared with similar funds. In this fund type, where returns differ by small margins, the fee is an important item."
+    ],
+    "iyi": [
+      "When TL interest rates stay high: maturing money is quickly placed at the new rate",
+      "When stocks, gold or foreign currencies are falling: those moves barely touch it"
+    ],
+    "zor": [
+      "When the central bank cuts rates: as maturities are short, the fund’s return also falls quickly",
+      "When inflation runs above interest rates: the purchasing power of money may shrink",
+      "For long-term savings: it lags in periods when riskier assets rise strongly"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want their emergency money, or savings they will use soon, to earn a return day by day.",
+    "uzak": "On its own, far from the expectations of those who want to grow their savings over a ten-year horizon.",
+    "kaynak": "Ziraat Portföy’s fund page"
+  },
+  "YAY": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund with high fluctuation that invests in foreign technology companies, mostly from the US.",
+    "strateji": [
+      "At least 80% of the fund is in technology companies on foreign exchanges. The scope is kept broad, from software and electronics to biotechnology, and from defence technologies to space. Its benchmark is Nasdaq’s technology indices.",
+      "Chip makers weigh heavily in the portfolio. The fund is therefore very sensitive to artificial intelligence and chip news. The share of stocks is also kept high most of the time; the manager chooses to stay in the market rather than wait in cash."
+    ],
+    "iyi": [
+      "When artificial intelligence and chip investments speed up",
+      "When the Nasdaq is rising",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When selling starts in chip stocks: the weight is gathered there, so the fall is fast",
+      "When US interest rates rise: stocks priced on high growth expectations struggle",
+      "When a quick result is expected: both large gains and large losses can happen even within a single month"
+    ],
+    "not": "Sell-offs in technology stocks hit the fund hard.",
+    "yakin": "Close to the expectations of investors who believe in the future of technology and can wait for years without selling in sharp falls.",
+    "uzak": "Far from the expectations of those uncomfortable with fluctuation.",
+    "kaynak": "Yapı Kredi Portföy’s August 2026 fund bulletin"
+  },
+  "TTE": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that gathers Borsa Istanbul’s technology companies in one go by following an index.",
+    "strateji": [
+      "This is an index fund: the manager does not pick stocks but follows the BIST Technology Capped Index. At least 80% of the portfolio is in the stocks of this index. “Capped” refers to a rule that stops a single giant company from taking over the index.",
+      "The number of listed technology companies in Türkiye is limited and their stocks are very volatile. This shows in the fund’s price: within a few months it can climb very fast and fall just as quickly."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising: technology stocks often move faster than the market as a whole",
+      "When defence, software and IT companies receive new orders",
+      "When TL interest rates are falling: investors’ interest in growth stocks usually increases"
+    ],
+    "zor": [
+      "When the stock market is falling: the same volatility works in the other direction",
+      "After fast climbs: gains in technology stocks can be given back quickly",
+      "When the index is falling: because the fund follows the index, the manager cannot leave stocks to seek protection"
+    ],
+    "not": "There has been a period when it lost about half of its value within a few months.",
+    "yakin": "Close to the expectations of investors who take a long-term view of Turkish technology companies and can withstand such a fall.",
+    "uzak": "Far from the expectations of those who will need their money within a few years.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "SAS": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that follows the listed companies of the Sabancı Group through an index.",
+    "strateji": [
+      "At least 80% of the fund is in companies traded on Borsa Istanbul in which the Sabancı Group is a direct or indirect shareholder. The manager does not look for individual stocks; it follows a Sabancı companies index calculated by Borsa Istanbul.",
+      "The group stretches from banking to energy and from cement to retail. Even so, the result depends largely on the market as a whole. The fund started in March 2024, so its history is short compared with similar funds."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When TL interest rates start to fall: areas such as banking and cement usually benefit",
+      "When the group’s companies report profits above expectations"
+    ],
+    "zor": [
+      "When the stock market is falling: because it follows an index, it does not leave stocks and wait",
+      "When decisions are taken that strain the banking sector",
+      "When something negative happens in the group: as the companies belong to the same group, they may be affected together"
+    ],
+    "not": "Because it depends on a single group, its power to spread risk is limited.",
+    "yakin": "Close to the expectations of investors who want to be long-term shareholders in the Sabancı Group and can be patient through the market’s ups and downs.",
+    "uzak": "Far from the expectations of those who do not want to tie their risk to a single group.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "EUZ": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign currency fund for qualified investors who want to keep their savings in euros.",
+    "strateji": [
+      "At least 80% of the fund is in euro assets. The weight is in bonds that Turkish companies and banks issue abroad to borrow in euros (eurobonds). Most of the rest is in foreign currency deposits and foreign corporate bonds.",
+      "The fund’s TL price follows the euro rate almost one to one, with bond interest added on top. An important detail: as a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When Türkiye’s cost of borrowing abroad falls: the eurobonds it holds rise in price",
+      "When interest on euro deposits stays low: bond interest can make a difference"
+    ],
+    "zor": [
+      "When the euro rate is flat or falls: it can lag far behind TL interest rates",
+      "When confidence in Türkiye weakens: eurobond prices fall",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "No risk level is published for this fund on TEFAS. Its TL price falls in periods when the euro rate declines.",
+    "yakin": "Close to the expectations of those who have spending or goals in euros and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a high and regular return in TL.",
+    "kaynak": "Garanti BBVA Portföy’s fund page and brochure"
+  },
+  "AIS": {
+    "tarih": "2026-12-28",
+    "ozet": "A money market fund that places short-term savings according to interest-free finance rules.",
+    "strateji": [
+      "The whole fund is in interest-free instruments with at most 184 days left to maturity, and the portfolio’s average maturity can be at most 45 days. The money is spread across repurchase-type transactions on the exchange, participation accounts and lease certificates. A repurchase-type transaction means buying a lease certificate in order to sell it back shortly afterwards at a set price.",
+      "This allocation is not fixed; corporate lease certificates make up a large part of the portfolio at some times and none of it at others. The fund compares itself with the one-month profit-share rate of participation banks."
+    ],
+    "iyi": [
+      "When profit-share rates in TL stay high: maturing money is soon placed at the new rate",
+      "When stocks, gold or foreign currencies are falling: interest-free, short-term instruments are barely touched by those moves"
+    ],
+    "zor": [
+      "When profit-share rates fall: as maturities are short, the fund’s return also drops soon after",
+      "When inflation rises above the return: purchasing power may shrink even though your money grows",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who care about interest-free finance rules and may need their money within a few months.",
+    "uzak": "On its own, far from the expectations of those who want to grow their savings over many years.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "AES": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that carries movements in the oil price into TL through exchange-traded funds abroad.",
+    "strateji": [
+      "At least 80% of the fund is in oil-based exchange-traded funds listed on foreign exchanges. These funds do not buy and store barrels; they use oil futures contracts. An expiring contract is replaced with a new one, and this switch can have a cost. That is why the fund’s return can differ from the oil price heard in the news.",
+      "Two things decide the result: the dollar price of oil and the dollar rate. Moves can be very sharp; a big climb in a single month can be followed by a fast fall a few months later."
+    ],
+    "iyi": [
+      "When tension rises in oil-producing regions or production is cut",
+      "When the world economy speeds up and energy demand grows",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When oil supply becomes plentiful or the world economy slows",
+      "When the oil price is flat for a long time: the cost of renewing contracts and the management fee eat into the return",
+      "When entered after a steep climb: the oil price can take back its gains within a few weeks"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who have a view on the oil price and want to set aside a small part of their savings for it.",
+    "uzak": "Far from the expectations of those looking for a regular and predictable return.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "IJC": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests in companies producing the chips used everywhere from phones to cars.",
+    "strateji": [
+      "At least 80% of the fund is invested in companies related to the semiconductor, or chip, sector and in funds on this theme. Most of the portfolio is in foreign stocks and a significant part in Turkish stocks. So this is not a fund that invests only abroad.",
+      "Its benchmark reflects this too: 65% is an index of chip companies in the US and 35% is Borsa Istanbul’s technology index. The fund is therefore affected both by chip news around the world and by Turkish technology stocks."
+    ],
+    "iyi": [
+      "When artificial intelligence and data centre investments speed up: demand for chips grows",
+      "When technology stocks on Borsa Istanbul are rising too: the two sides support each other",
+      "When the dollar gains against the TL: most of the portfolio is in foreign stocks"
+    ],
+    "zor": [
+      "When selling starts in chip stocks: the sector’s stocks move together, so the fall is fast",
+      "When companies overproduce and build up stock: the chip sector often goes through periods of glut and shortage",
+      "When Turkish technology stocks are falling: the result can weaken even if foreign stocks do well"
+    ],
+    "not": "It can go through fast climbs and sharp falls within the same year.",
+    "yakin": "Close to the expectations of investors who believe in the future of the chip sector and can wait for years through sharp falls.",
+    "uzak": "Far from the expectations of those uncomfortable with fluctuation.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "BGP": {
+    "tarih": "2026-12-28",
+    "ozet": "A money market fund that brings together deposits, reverse repo and short-term bonds, moving ahead in small daily steps.",
+    "strateji": [
+      "Instruments entering the portfolio can have a maturity of at most 184 days, and the whole portfolio an average of at most 45 days. At least 10% of the money is kept in government papers. Such short maturities make sudden price moves less likely.",
+      "The money is spread across reverse repo, deposits and government bonds. Reverse repo means lending for a very short time against bonds. Its management fee is low compared with similar funds; in this type, where funds give very similar results, the fee is an important item."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When stocks, gold or foreign currencies are falling: short-term interest instruments are barely touched by those moves"
+    ],
+    "zor": [
+      "When the central bank cuts rates: the fund’s return also falls soon after",
+      "When inflation runs above interest rates: the purchasing power of money may shrink",
+      "When stocks, gold or foreign currencies rise strongly, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to place their emergency money or savings they will use soon.",
+    "uzak": "Far from the expectations of those willing to accept fluctuation for a higher long-term return.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "TMG": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign equity fund that lets you become a shareholder in the world’s large companies through a single fund.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies abroad. It is not tied to a particular sector and can buy stocks from both developed and emerging countries. The S&P Global 100, an index of 100 large companies doing business worldwide, makes up 95% of its benchmark.",
+      "Its fluctuation is usually more limited than that of single-theme funds, because the money is spread across different countries and sectors. Even so, there are months with losses, as most of the portfolio is in stocks."
+    ],
+    "iyi": [
+      "When world stock markets are rising in general",
+      "When the dollar and euro gain against the TL: the assets are in foreign currency, the fund’s price is in TL",
+      "When Borsa Istanbul is weak: foreign companies depend on different economies, so they can balance savings"
+    ],
+    "zor": [
+      "When there is a general sell-off in world markets: the companies are from different countries, but a general sell-off is hard to escape",
+      "When exchange rates are flat: the currency support disappears",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "No risk level appears in the TEFAS data; the founder’s page shows 6 out of 7.",
+    "yakin": "Close to the expectations of investors who want to spread part of their savings outside Türkiye and can wait at least a few years.",
+    "uzak": "Far from the expectations of those who will need their money soon.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "TGE": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that gathers different commodities in one basket, from oil to copper and from natural gas to gold.",
+    "strateji": [
+      "Commodity is the common name for raw materials such as oil, copper and gold. At least 80% of the fund is in foreign exchange-traded funds that invest in them. So the fund does not buy raw materials directly; it buys units of funds that do.",
+      "Its benchmark shows where the weight lies: 40% energy, 40% industrial metals and 15% precious metals. As gold has a small share, this should not be thought of as a gold fund. Not depending on a single product softens the ups and downs to some extent."
+    ],
+    "iyi": [
+      "When the world economy is picking up: factories use more energy and metal",
+      "When inflation is rising because raw material prices are going up",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When the world economy slows: energy and metal demand can weaken together",
+      "When commodity prices are falling",
+      "When only gold is rising: precious metals have a limited share, so little of that climb reaches the fund"
+    ],
+    "not": "Its falls are usually more limited than in funds tied to a single raw material.",
+    "yakin": "Close to the expectations of investors who want to make room for something other than stocks and interest and are ready for fluctuation.",
+    "uzak": "Far from the expectations of those who want to invest only in gold or only in oil.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "AOY": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests in foreign companies working on solar, wind, hydrogen and battery technologies.",
+    "strateji": [
+      "Almost all of the fund is in foreign stocks. Its benchmark is an MSCI index of alternative energy companies around the world.",
+      "The money is gathered in a small number of companies; a few makers of wind turbines and solar panels account for an important part of the portfolio. News from these companies can visibly move the fund’s price."
+    ],
+    "iyi": [
+      "When interest rates fall worldwide: wind and solar plants are built largely with borrowed money",
+      "When governments increase their support for clean energy",
+      "When the dollar and euro gain against the TL"
+    ],
+    "zor": [
+      "When interest rates rise: projects cost more and new investments are postponed",
+      "When support is cut or the political approach changes",
+      "When interest in the sector weakens: the stocks can trail even the rise in the dollar rate for a long time"
+    ],
+    "not": "Because it focuses on a narrow theme, sharp falls can happen.",
+    "yakin": "Close to the expectations of investors who believe the shift to clean energy will take many years and can withstand sharp falls along the way.",
+    "uzak": "Far from the expectations of those expecting a result within a few years.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "TAU": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that gathers the stocks of Borsa Istanbul’s banks in one go by following the index.",
+    "strateji": [
+      "This is an index fund: the manager does not choose “which bank is better” but aims to follow the BIST Banks index closely. At least 80% of the fund is in the stocks of this index.",
+      "Because it depends on a single sector, it moves more sharply than the market as a whole. It often pulls ahead in a rising market and falls faster when confidence is shaken."
+    ],
+    "iyi": [
+      "When TL interest rates start to fall: the cost of the deposits banks collect usually comes down before the interest on the loans they give",
+      "When foreign investors’ interest in Türkiye grows: bank stocks are usually among the first to be chosen"
+    ],
+    "zor": [
+      "When interest rates rise unexpectedly or decisions restricting banks are taken",
+      "When confidence is shaken: bank stocks can lose a lot of value in a short time",
+      "When the index is falling: because the fund follows the index, the manager does not leave stocks to seek protection"
+    ],
+    "not": "Winning back losses can take a long time.",
+    "yakin": "Close to the expectations of investors who take a long-term view of the banking sector and can withstand sharp falls.",
+    "uzak": "On its own, far from the expectations of those who want to spread their savings across different sectors.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "AFS": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that invests in foreign companies in pharmaceuticals, biotechnology and health services.",
+    "strateji": [
+      "The fund buys the stocks of foreign companies that develop products and services in healthcare. Its benchmark is an MSCI index of healthcare companies in developed countries. Alongside large drug makers, the portfolio includes health software and biotechnology companies.",
+      "People take medicine and go to hospital even when the economy is bad. This limits the sector’s ups and downs to some extent; the fund is usually calmer than technology funds."
+    ],
+    "iyi": [
+      "When money leaving fast-rising areas such as technology moves to calmer sectors",
+      "When new products of large drug companies are approved",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When decisions to lower drug prices in the US come onto the agenda",
+      "When the trial of an important drug fails or its patent expires",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to invest in foreign stocks but prefer to stay away from technology’s sharp ups and downs.",
+    "uzak": "Far from the expectations of those who will need their savings soon.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "PAL": {
+    "tarih": "2026-12-28",
+    "ozet": "A short-term foreign currency fund for qualified investors who want to keep their savings in dollars.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency debt instruments of the government and Turkish companies. The portfolio’s average maturity can be at most 45 days; this short maturity means swings in bond prices affect the fund less. The weight is in bonds issued abroad by companies (eurobonds).",
+      "The fund’s TL price follows the dollar rate very closely, with the interest on its instruments added on top. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When dollar interest rates stay high: maturing money is placed at the new rate",
+      "When interest on dollar deposits stays low: the difference gains importance"
+    ],
+    "zor": [
+      "When the dollar rate is flat: it can lag far behind TL interest rates",
+      "When dollar interest rates fall: the part of the fund’s return that does not come from the exchange rate shrinks",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "No risk level appears in the TEFAS data; the founder’s page shows 3 for units bought in dollars and 5 for units bought in TL.",
+    "yakin": "Close to the expectations of those who think of their savings in dollars and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a regular return in TL.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "ADE": {
+    "tarih": "2026-12-28",
+    "ozet": "A flexible fund that holds stocks but aims not to depend fully on the direction of the market.",
+    "strateji": [
+      "An “absolute return target” means aiming to stay in positive territory whether the market falls or rises. It is a target, not a guarantee. At least 51% of the fund is in Borsa Istanbul stocks. In the rest it can use bonds, reverse repo, foreign currency, gold and futures.",
+      "This approach makes the fund follow a different path from the market. It usually holds up better when the market falls, and catches only part of the climb when the market rises strongly."
+    ],
+    "iyi": [
+      "When the market is choppy or without direction: instruments other than stocks, along with futures, can help limit losses",
+      "When the stocks chosen by the manager do better than the market as a whole"
+    ],
+    "zor": [
+      "When the market is rising strongly: it can lag funds that invest in the stock market",
+      "When the manager’s choices do not work out: the result depends largely on these decisions",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "Months with losses do occur, though rarely.",
+    "yakin": "Close to the expectations of investors who want a share of the stock market but are wary of sharp falls.",
+    "uzak": "Far from the expectations of those who never want to see a loss.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "IHK": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests in Turkish companies supporting women’s employment and women’s voice in management.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of domestic companies that meet this criterion. Its benchmark is the Women-Friendly Companies index, associated with Koç University’s centre for women’s studies (KOÇ-KAM).",
+      "The theme has a social purpose, but what mainly sets the fund’s price is the general course of Borsa Istanbul. The index weights are also gathered in large companies in fields such as defence, energy and aviation."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When TL interest rates are falling: part of savings may move from deposits to stocks"
+    ],
+    "zor": [
+      "When the stock market is falling: almost all of the portfolio is in stocks, so the fall shows up directly",
+      "When the manager’s picks trail the benchmark",
+      "When TL interest rates stay high: stocks struggle to compete with deposits"
+    ],
+    "not": "The theme offers no protection against general falls in the market.",
+    "yakin": "Close to the expectations of investors who also want their savings to support women’s place in working life and can be patient through the market’s ups and downs.",
+    "uzak": "Far from the expectations of those who will need their money within a few years.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "ONS": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign currency fund for qualified investors who hold dollars or want to build up dollar savings.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency debt instruments of the government and Turkish companies and in foreign currency deposits in Türkiye. The weight is in bonds issued abroad by companies (eurobonds), alongside reverse repo and deposits. It compares itself with one-month dollar deposits.",
+      "The allocation changes with market conditions. The fund’s TL price follows the dollar rate very closely, with the interest on its instruments added on top. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When Turkish companies’ dollar borrowing rates stay high: the part of the return that does not come from the exchange rate grows",
+      "When interest on dollar deposits stays low"
+    ],
+    "zor": [
+      "When the dollar rate is flat: it can lag far behind TL interest rates",
+      "When confidence in Türkiye weakens: eurobond prices may fall",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "No risk level appears in the TEFAS data; the founder’s page shows 3 out of 7 for units bought in dollars.",
+    "yakin": "Close to the expectations of those who have spending or goals in dollars and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a high and regular return in TL.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "ALC": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that invests in Turkish companies that distribute part of their profit to shareholders.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies in the BIST Dividend Index. A dividend is the part of a company’s profit paid out to its shareholders. Companies that can pay dividends regularly are mostly profitable and established.",
+      "The name should not mislead: “dividend-paying” describes the companies the fund holds, not the fund itself. It does not mean that investors will receive regular payments."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When investors turn to established companies in uncertain times: profitable companies are often less affected by a general sell-off"
+    ],
+    "zor": [
+      "When there is a general fall in the market: established companies take their share of the selling too",
+      "When company profits shrink: the dividends paid out fall too",
+      "When TL interest rates stay high: dividend income looks weak next to deposit interest"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to enter the stock market through profitable, established companies and can wait a few years.",
+    "uzak": "Far from the expectations of those expecting a cash payment from the fund every month or every year.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "ICZ": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund with sharp ups and downs that brings together Borsa Istanbul’s technology companies.",
+    "strateji": [
+      "At least 80% of the fund is in companies in Borsa Istanbul’s technology index. The manager tries to give the companies similar weights, but can depart from this depending on market conditions. The fund’s result thus depends less on a single large company.",
+      "The number of listed technology companies in Türkiye is limited and their stocks are very volatile. Double-digit rises and falls can happen within a single month."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising: technology stocks often move faster than the index",
+      "When software, IT and defence companies win new business",
+      "When TL interest rates are falling: interest in growth stocks usually increases"
+    ],
+    "zor": [
+      "When the stock market is falling",
+      "After fast climbs: gains can be given back quickly",
+      "When there is selling pressure in small companies: buyers become scarce, so prices fall fast"
+    ],
+    "not": "There has been a period when it lost more than a third of its value within a few months.",
+    "yakin": "Close to the expectations of investors who take a long-term view of Turkish technology companies and can withstand such a fall.",
+    "uzak": "Far from the expectations of those uncomfortable with fluctuation.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "ONK": {
+    "tarih": "2026-12-28",
+    "ozet": "A short-term foreign currency fund for qualified investors who want to keep their savings in euros.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency debt instruments of the government and Turkish companies. The portfolio’s average maturity can be at most 45 days. The money is spread across reverse repo, bonds issued abroad by Turkish companies and foreign corporate bonds.",
+      "The fund’s TL price follows the euro rate almost one to one, with the interest on its instruments added on top. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When interest on euro deposits stays low: the difference gains importance",
+      "When interest rates rise in the euro area: as maturities are short, the new rate reaches the fund quickly"
+    ],
+    "zor": [
+      "When the euro rate is flat or falls: interest income may not be enough to cover the currency loss",
+      "When TL interest rates are high: it can lag money market funds",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "No risk level appears in the TEFAS data; the founder’s page shows 2 for units bought in euros and 3 for units bought in TL.",
+    "yakin": "Close to the expectations of those who have spending or goals in euros and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a regular return in TL.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "TI3": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests, through an index, in İş Bankası itself and the listed companies it has a stake in.",
+    "strateji": [
+      "This is an index fund: the manager does not look for individual companies but aims to follow Borsa Istanbul’s İş Bankası Affiliates index closely. An affiliate is a company in which another company holds a stake. At least 80% of the fund is in the stocks of this index.",
+      "The index is gathered in a few companies; İş Bankası and Şişecam carry the heaviest weights. So the result can clearly part ways with the market as a whole."
+    ],
+    "iyi": [
+      "When bank and industrial stocks are rising together: the two heaviest companies in the index are in these fields",
+      "When TL interest rates start to fall: banking usually benefits",
+      "When Borsa Istanbul is rising"
+    ],
+    "zor": [
+      "When the stock market is falling: its falls can be harder than those of the BIST 100",
+      "When demand for glass and industrial products weakens",
+      "When a large company in the group has a problem: the effect is big because the money is gathered in a few companies"
+    ],
+    "not": "When the group’s companies go through a weak period, the fund can lag for years even if the market rises.",
+    "yakin": "Close to the expectations of investors who want to be long-term shareholders in the İş Bankası group and can withstand sharp falls.",
+    "uzak": "Far from the expectations of those who do not want to tie their risk to a single group.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "ADP": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests in the stocks of Turkish banks through an index, without picking them one by one.",
+    "strateji": [
+      "The fund’s goal is a result parallel to the BIST Banks index. To that end at least 80% of the portfolio is built from the bank stocks in the index. A small part of this can be held through exchange-traded funds.",
+      "Bank stocks are one of the most volatile groups in the market. They react quickly to interest rate and economic news; the fund’s value can change a lot even within a single month."
+    ],
+    "iyi": [
+      "When expectations of a rate cut strengthen: banks’ funding costs come down",
+      "When Türkiye’s credit rating and foreign borrowing conditions improve",
+      "When Borsa Istanbul is rising"
+    ],
+    "zor": [
+      "When interest rates rise or stay high for a long time",
+      "When more borrowers fail to repay their loans: banks’ profits shrink",
+      "When political or economic uncertainty grows: bank stocks are usually among the first to be sold"
+    ],
+    "not": "Sharp falls can happen in a short time.",
+    "yakin": "Close to the expectations of investors who take a long-term view of Turkish banks and are ready for sharp ups and downs.",
+    "uzak": "Far from the expectations of those entering the stock market for the first time and looking for a more balanced spread.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "TIE": {
+    "tarih": "2026-12-28",
+    "ozet": "An index fund that lets you become a shareholder in Borsa Istanbul’s 30 largest companies through one fund.",
+    "strateji": [
+      "The manager does not try to pick stocks and aims to follow the BIST 30 index closely. At least 80% of the fund is in the stocks of this index. Different sectors sit in the same basket, from banks to an airline and from industry to retail.",
+      "The market itself largely decides the result. Although the fund follows the index, it can trail it slightly. The management fee is one of the reasons for this gap."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When foreign investors return to Türkiye: buying usually starts with large companies",
+      "When TL interest rates are falling: interest in stocks usually increases"
+    ],
+    "zor": [
+      "When the stock market is falling",
+      "When small and mid-sized companies stand out: these companies are not in the fund",
+      "When the index is falling: because the fund follows the index, the manager does not leave stocks to seek protection"
+    ],
+    "not": "There is no stock-picking risk, but falls in the market reach the fund in full.",
+    "yakin": "Close to the expectations of investors who want to enter the market with large companies, without picking stocks, and can wait a few years.",
+    "uzak": "Far from the expectations of those looking for a result above the index.",
+    "kaynak": "İş Portföy’s fund page"
+  },
+  "AK3": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund in which the manager picks Borsa Istanbul companies and aims to beat the index.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of Turkish companies. It differs from index funds in this: the manager decides which stock to buy and how much, and aims for a result above the market. The price of this work shows in the fee too; the management fee is higher than in index funds.",
+      "The manager can raise or lower the share of stocks according to the market and keeps the rest in instruments such as reverse repo. So two decisions set the fund apart from the index: which stocks it buys and how much it stays in stocks."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When the companies chosen by the manager stand apart from the market: good picks can also limit losses in falling periods"
+    ],
+    "zor": [
+      "When there is a general fall in the market: well-chosen stocks are affected by a general sell-off too",
+      "When the manager’s choices do not work out: having beaten the index in the past does not show that it will keep doing so",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to leave stock picking to a professional and can wait at least a few years.",
+    "uzak": "Far from the expectations of those who only want to follow the index at a low fee.",
+    "kaynak": "Ak Portföy’s fund page"
+  },
+  "GTL": {
+    "tarih": "2026-12-28",
+    "ozet": "A money market fund that places savings in deposits, reverse repo and short-term bonds, working only in TL.",
+    "strateji": [
+      "Instruments in the portfolio can have a maturity of at most 184 days, and the portfolio an average of at most 45 days. It buys no foreign currency or gold. Most of the money is shared between TL deposits and reverse repo. Reverse repo means lending for a very short time against bonds.",
+      "The share of deposits rises and falls with the interest banks offer. The fund’s return builds up in small steps from day to day. The management fee is reflected in the price every day, so it is not charged separately."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When stocks, gold or foreign currencies are falling: deposits and reverse repo are barely touched by those moves"
+    ],
+    "zor": [
+      "When interest rates fall: as maturities are short, the fund’s return also drops soon after",
+      "When inflation rises above interest rates: purchasing power may shrink even though your money grows",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who may need their money soon and want no fluctuation.",
+    "uzak": "On its own, far from the expectations of those who want to grow their savings over many years.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GAL": {
+    "tarih": "2026-12-28",
+    "ozet": "A second money market fund that invests in short-term TL instruments under the same rules as GTL.",
+    "strateji": [
+      "The rules are the same as for GTL: instruments of at most 184 days, an average maturity of at most 45 days, and TL only. The management fee is also the same. The difference lies in how the money is spread.",
+      "Unlike GTL, the portfolio also includes government bonds and some corporate bonds. The spread can change quite a lot during the year. Even so, the results of the two funds stay very close."
+    ],
+    "iyi": [
+      "When TL interest rates are high and stable",
+      "When the stock market is falling sharply: short-term interest instruments are barely touched by the stock market’s moves"
+    ],
+    "zor": [
+      "When the central bank cuts rates: its return shrinks soon after",
+      "When inflation runs above interest rates, purchasing power may shrink",
+      "If a company that issued a bond runs into payment trouble: the portfolio holds corporate bonds, though to a limited extent"
+    ],
+    "not": "It is unlikely to add much variety for someone who already holds GTL; the two funds do the same job.",
+    "yakin": "Close to the expectations of those who want to place their emergency money or savings they will use within a few months.",
+    "uzak": "Far from the expectations of those looking for high growth.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TGT": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that aims to earn interest from short-term government and corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in domestic government and corporate debt instruments. Average maturity is kept between 25 and 90 days, one step longer than in money market funds. It buys no foreign investment instruments.",
+      "The portfolio is split between government bonds and corporate bonds and bills. Corporate debt brings extra interest, while government bonds bring security. The management fee can be higher than in money market funds, so its return does not always beat theirs."
+    ],
+    "iyi": [
+      "When interest rates are falling slowly: the high-yield bonds it holds gain value for a while",
+      "When TL interest rates are high and stable"
+    ],
+    "zor": [
+      "When interest rates jump: bond prices fall, but the effect stays limited because maturities are short",
+      "When companies’ ability to repay debt weakens: about half of the portfolio is in corporate debt",
+      "When interest rates stay low for long: as the return shrinks, the fee weighs more"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who plan to keep their savings in TL for a few months and want low fluctuation.",
+    "uzak": "Far from the expectations of those looking for protection against currency moves or inflation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GUH": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund with sharp moves that invests in the stocks of foreign technology companies, mostly from the US.",
+    "strateji": [
+      "At least 80% of the fund is in foreign technology stocks; in practice the share is often much higher. The field is broad, from software and hardware to e-commerce, and from biotechnology to medical technology. It compares itself with the Nasdaq 100’s technology index.",
+      "Two things decide the result: the price of technology stocks and the dollar rate. When both move in the same direction, gains and losses both grow. Very strong and very weak months can occur within the same year."
+    ],
+    "iyi": [
+      "When artificial intelligence and software investments speed up",
+      "When US interest rates are falling: interest in stocks priced on growth expectations usually increases",
+      "When the dollar gains against the TL: the portfolio is in foreign currency"
+    ],
+    "zor": [
+      "When selling starts in technology stocks: almost all of the portfolio is in this field, so the fall is sharp",
+      "When company profits fall short of high expectations",
+      "When the market is flat: the effect of the management fee is felt more"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who believe in the future of technology and can wait for years through sharp falls.",
+    "uzak": "Far from the expectations of those who may need their money within a year or two or who are uncomfortable with fluctuation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GPL": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign currency fund for qualified investors who want to keep their savings in dollars.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency assets. The weight is in bonds that Turkish companies and banks issue abroad to borrow in foreign currency (eurobonds). The rest is spread across other funds, foreign currency deposits and reverse repo.",
+      "Its TL price follows the dollar rate very closely, with interest income added on top. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition. Besides TL units, there is also a unit class bought and sold in dollars."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When the dollar rate is calm but interest income continues: the fund’s value in dollar terms rises in small steps"
+    ],
+    "zor": [
+      "When TL interest rates stay above the rise in the exchange rate: it can lag far behind TL interest rates",
+      "When confidence in Türkiye weakens: eurobond prices fall",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "The risk level announced by the founder is 5 for units bought in TL and 2 for units bought in dollars; the difference comes from exchange rate moves.",
+    "yakin": "Close to the expectations of those who have spending or goals in dollars and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a high and regular return in TL.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GRO": {
+    "tarih": "2026-12-28",
+    "ozet": "A large foreign currency fund for qualified investors that aims to earn interest from dollar bonds.",
+    "strateji": [
+      "It is one of the largest foreign currency funds for qualified investors. The weight is in foreign currency bonds of Turkish companies and banks (eurobonds), alongside reverse repo and bonds of foreign companies.",
+      "Its goal is to do better than dollar deposits. Its return in TL has two parts: the dollar interest on the bonds and the rise in the dollar rate. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When Türkiye’s cost of borrowing abroad falls: the eurobonds it holds rise in price"
+    ],
+    "zor": [
+      "When the dollar rate rises slowly while TL interest rates stay high: it can lag far behind TL interest rates",
+      "When the TL gains value for a short time: the fund’s TL price may also fall temporarily",
+      "When it becomes harder for companies to roll over their foreign debt"
+    ],
+    "not": "The risk level announced by the founder is 5 for units bought in TL and 2 for units bought in dollars.",
+    "yakin": "Close to the expectations of those who want to place dollar savings in something other than deposits and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for stock-market-like growth.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GJH": {
+    "tarih": "2026-12-28",
+    "ozet": "A TL fund that works like a money market fund but can be bought only by qualified investors.",
+    "strateji": [
+      "All of the money is in TL instruments with at most 184 days left to maturity; average maturity cannot exceed 45 days. It buys no foreign currency or gold. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition.",
+      "Hedge funds can put more weight on a single instrument, and this fund uses that flexibility. Money can move on a large scale between deposits and reverse repo, depending on which offers the better rate."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When markets are choppy: short-term interest instruments are barely touched by those moves"
+    ],
+    "zor": [
+      "When interest rates fall: its return also drops soon after",
+      "When inflation rises above interest rates, purchasing power may shrink",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to place large TL savings for a short time with low fluctuation and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for long-term growth.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GBV": {
+    "tarih": "2026-12-28",
+    "ozet": "A thematic fund that invests in companies using and developing blockchain technology.",
+    "strateji": [
+      "The name may bring cryptocurrency to mind, but the fund targets companies doing business with this technology and not the direct purchase of cryptocurrency. At least 80% of the portfolio is in stocks, bonds and funds on this theme.",
+      "Most of the money is in foreign stocks and part of it in Turkish technology stocks. Its benchmark reflects this mix: 65% is Nasdaq’s blockchain index and 25% Borsa Istanbul’s technology index."
+    ],
+    "iyi": [
+      "When companies increase their blockchain and digital payment investments",
+      "When both foreign and Turkish technology stocks are rising",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When foreign technology stocks are falling: the theme’s stocks usually fall together",
+      "When rules on crypto assets tighten: companies doing business in this field are affected",
+      "When interest in the theme fades: recovery can take a long time in funds focused on a narrow field"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who think blockchain’s place in business will grow and want to set aside part of their savings for it.",
+    "uzak": "Far from the expectations of those who want to follow the Bitcoin price one to one and those who want no fluctuation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GAE": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that aims to follow the BIST 30 index, made up of Borsa Istanbul’s 30 largest companies.",
+    "strateji": [
+      "The manager does not try to pick individual stocks and tries to stay as close as possible to the movement of the index. At least 80% of the fund is invested in BIST 30 stocks. It buys only TL assets.",
+      "Most of the portfolio is directly in stocks, and part of it is set aside as futures margin. This margin is money used for contracts based on the index, so the fund does not follow the index only by buying stocks."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When large companies drive the climb: the fund does not hold small companies"
+    ],
+    "zor": [
+      "When the stock market is falling: because the fund follows the index, it does not leave stocks and wait",
+      "When TL interest rates are high: it can lag money market funds",
+      "When sectors with a heavy weight in the index, such as banks, are under strain"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to enter the market without picking individual stocks and can wait a few years.",
+    "uzak": "Far from the expectations of those expecting a result above the index.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GHS": {
+    "tarih": "2026-12-28",
+    "ozet": "A broad equity fund in which the manager picks the Borsa Istanbul companies.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of Turkish companies. It does not copy a particular index; the manager decides which company to buy and how much. It compares itself with a benchmark weighted towards the BIST 100.",
+      "Despite the stock picking, the fund does not break away from the market; it moves in a very similar direction to the BIST 100. The management fee is higher than in GAE, the same founder’s index fund; this difference is the price of the manager’s picks."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When the companies chosen by the manager stand apart"
+    ],
+    "zor": [
+      "When there is a general fall in the market: the picks may differ, but a wave of selling affects most of them together",
+      "When the manager’s choices do not work out: it can trail an index fund with a lower fee",
+      "When TL interest rates stay high: some savings move to interest instead of stocks"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to leave stock picking to a professional and can live with the market’s ups and downs for a few years.",
+    "uzak": "Far from the expectations of those who only want to follow the index at a low fee.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YLB": {
+    "tarih": "2026-12-28",
+    "ozet": "A money market fund with hundreds of thousands of investors that keeps most of its money in reverse repo and deposits.",
+    "strateji": [
+      "The fund’s aim is to be an alternative to overnight repo and short-term deposits. Instruments in the portfolio have a maturity of at most 184 days and an average of at most 45 days. Such short maturities make sudden price moves less likely.",
+      "Most of the money is in reverse repo and TL deposits, with the rest mainly in government bonds. Reverse repo means lending for a very short time with bonds as collateral. The spread changes from month to month, but reverse repo usually remains the largest share."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When other markets are choppy: overnight and short-term instruments are barely touched by those moves"
+    ],
+    "zor": [
+      "When rate cuts begin: its return also falls soon after",
+      "When inflation rises above the return: your money grows but its purchasing power may shrink",
+      "When stocks, gold or foreign currencies rise fast, it lags behind"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who will park their money for a short time and want to earn interest meanwhile.",
+    "uzak": "On its own, far from the expectations of those looking for long-term growth.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YVD": {
+    "tarih": "2026-12-28",
+    "ozet": "A second money market fund that invests in short-term TL instruments and uses the same benchmark as YLB.",
+    "strateji": [
+      "The maturity rules are those of all money market funds: at most 184 days for each instrument and at most 45 days on average. The fund buys only TL assets. The total share of deposits and the amount that can be placed with a single bank are also limited, so the money does not pile up in one bank.",
+      "The money is spread across reverse repo, deposits and government bonds. The share of government bonds can differ slightly from YLB. Even so, the results of the two funds stay almost the same."
+    ],
+    "iyi": [
+      "When TL interest rates are high and stable",
+      "When the stock market is falling: the portfolio holds no stocks, so those falls do not affect it"
+    ],
+    "zor": [
+      "When the central bank cuts rates: its return drops soon after",
+      "When inflation runs above interest rates, purchasing power may shrink",
+      "When stocks, gold or foreign currencies rise strongly, it lags behind"
+    ],
+    "not": "It does little to spread the risk of someone who already holds YLB; both funds invest in the same instruments.",
+    "yakin": "Close to the expectations of those who want to keep money they will use soon away from fluctuation.",
+    "uzak": "Far from the expectations of those willing to accept fluctuation for a high return.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YBS": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that lends to companies in search of interest income above that of government bonds.",
+    "strateji": [
+      "At least 80% of the fund is in debt instruments issued by companies. The money is shared between commercial paper and corporate bonds. Commercial paper is a form of borrowing that companies usually use for less than a year.",
+      "Companies are seen as riskier than the government, so they usually pay higher interest; the fund’s return feeds on this difference. The manager can change the weight of short-term paper and longer-term bonds according to interest rate expectations."
+    ],
+    "iyi": [
+      "When TL interest rates are high and companies repay their debt regularly: the interest difference adds to the fund’s return",
+      "When interest rates are falling slowly: the high-yield bonds it holds bring an advantage for a while"
+    ],
+    "zor": [
+      "When companies’ ability to repay debt weakens: a loss of this kind does not show in the calm price chart of the past",
+      "When interest rates jump: bond prices fall",
+      "When interest rates stay low for long, its return shrinks too"
+    ],
+    "not": "A risk level on the lowest step does not mean there is no corporate risk.",
+    "yakin": "Close to the expectations of investors who accept investing in corporate debt for slightly higher interest.",
+    "uzak": "Far from the expectations of those looking only for government backing.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YP4": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign currency fund for qualified investors that brings together dollar bonds and deposits.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency debt instruments of the government and Turkish companies and in similar assets. Most of the money is in corporate and bank eurobonds, with a significant part in foreign currency deposits. A eurobond is a bond issued abroad to borrow in foreign currency.",
+      "The balance between deposits and bonds can change over time. The fund compares itself with dollar deposits. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition. There are two separate unit classes, bought and sold in TL and in dollars."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When dollar interest rates stay high: income from both deposits and bonds grows"
+    ],
+    "zor": [
+      "When the dollar rate is flat while TL interest rates are high: it can lag far behind TL interest rates",
+      "When Türkiye’s borrowing cost rises: eurobond prices fall",
+      "If a company that issued a bond runs into payment trouble"
+    ],
+    "not": "The risk level announced by the founder is 5 for units bought in TL. In dollar terms its fluctuation is much lower; most of the movement in the TL price comes from the exchange rate.",
+    "yakin": "Close to the expectations of those who think of their savings in dollars and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a return above TL interest rates.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YTY": {
+    "tarih": "2026-12-28",
+    "ozet": "A foreign currency fund for qualified investors that invests in euro bonds and deposits.",
+    "strateji": [
+      "At least 80% of the fund is set aside for euro assets. The weight is in eurobonds of Turkish companies and banks, alongside foreign currency deposits and participation accounts. A eurobond is a bond issued abroad to borrow in foreign currency.",
+      "The fund was founded in April 2024, so its history is short compared with similar funds. Its TL price follows the euro rate very closely, with interest income added on top. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When the euro strengthens against the dollar: it moves apart from dollar funds",
+      "When companies repay their debt regularly: bond interest is added on top of the rise in the exchange rate"
+    ],
+    "zor": [
+      "When the euro rate is flat or falls: its TL price can go nowhere for months",
+      "When TL interest rates stay high: it can lag money market funds",
+      "When confidence in Türkiye weakens: eurobond prices fall"
+    ],
+    "not": "The risk level announced by the founder is 6 for units bought in TL.",
+    "yakin": "Close to the expectations of those who have spending or goals in euros and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for a regular return in TL.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YPT": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that invests in short-term TL instruments and can be bought only by qualified investors.",
+    "strateji": [
+      "Its rules are the same as for money market funds: instruments of at most 184 days, an average maturity of at most 45 days, and TL only. As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition.",
+      "The portfolio is quite simple: almost all of the money is in reverse repo and deposits. The manager can turn to whichever offers the better rate, so the weight between the two can change a great deal."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When markets are choppy: reverse repo and deposits are barely touched by those moves"
+    ],
+    "zor": [
+      "When interest rates fall: as maturities are short, its return also drops quickly",
+      "When inflation rises above interest rates, purchasing power may shrink",
+      "When most of the money is gathered in a few instruments: there is less variety than in money market funds that also buy bonds"
+    ],
+    "not": "No risk level is published on TEFAS; the instruments it invests in belong to the low-risk group.",
+    "yakin": "Close to the expectations of those who want to place large TL savings for a short time and meet the qualified-investor condition.",
+    "uzak": "Far from the expectations of those looking for long-term growth.",
+    "kaynak": "the prospectus on KAP"
+  },
+  "YHZ": {
+    "tarih": "2026-12-28",
+    "ozet": "An equity fund that follows Borsa Istanbul’s technology companies through a single index.",
+    "strateji": [
+      "The fund aims to follow the BIST Technology Capped index. “Capped” refers to the rule that stops a single large company from dominating the index. Most of the portfolio is directly in stocks, and part of it is held through mutual funds.",
+      "Because it focuses on a single sector, it moves more sharply than the market as a whole. A very strong month can be followed by an equally weak one."
+    ],
+    "iyi": [
+      "When technology companies stand out in a rising market",
+      "When defence, software and electronics orders grow",
+      "When TL interest rates are falling: interest in growing companies usually increases"
+    ],
+    "zor": [
+      "When selling starts in technology stocks: a large loss of value can happen within a few months",
+      "When the market’s interest shifts to other sectors, such as banks",
+      "When a decline drags on: because the fund follows the index, it does not leave stocks and wait"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who think Turkish technology companies will grow and can wait for years through sharp falls.",
+    "uzak": "Far from the expectations of those who want to spread evenly across the whole market.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YEF": {
+    "tarih": "2026-12-28",
+    "ozet": "An index fund that lets you become a shareholder in the large companies of the BIST 30 through one fund.",
+    "strateji": [
+      "At least 80% of the fund is set aside for BIST 30 stocks and exchange-traded funds that follow this index. The manager tries to stay close to the movement of the index instead of picking individual stocks.",
+      "Funds that follow the same index are therefore very similar. GAE, Garanti Portföy’s BIST 30 fund, and YEF move in almost the same direction. When choosing among such funds, the management fee can be a deciding difference."
+    ],
+    "iyi": [
+      "When Borsa Istanbul is rising",
+      "When foreign investors return to Türkiye: buying usually starts with large companies"
+    ],
+    "zor": [
+      "When the stock market is falling: falls in the index’s large companies reach the fund in full",
+      "When small and mid-sized companies stand out: these companies are not in the index",
+      "When TL interest rates are high: it can lag money market funds"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to be long-term shareholders in large Turkish companies without picking stocks.",
+    "uzak": "Far from the expectations of those expecting a quick result or aiming to beat the index.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YTD": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund with high fluctuation that gathers exchange-traded funds from abroad in one basket.",
+    "strateji": [
+      "At least 80% of the fund is invested in foreign exchange-traded funds and foreign mutual funds. Alongside these it can also buy foreign stocks directly.",
+      "The word “basket” may suggest a balanced spread, but the fund’s movement is not calm. It moves in a very similar direction to funds that invest in foreign technology stocks."
+    ],
+    "iyi": [
+      "When world stock markets, especially technology stocks, are rising",
+      "When the dollar gains against the TL: the assets are in foreign currency"
+    ],
+    "zor": [
+      "When selling starts on foreign exchanges: the funds in the basket often fall together",
+      "If foreign funds fall even while the dollar rises: the rise in the exchange rate may not be enough to cover the loss",
+      "Two layers of cost: the expenses of the funds in the basket come on top of its management fee"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of investors who want to reach foreign markets through one fund and can withstand large ups and downs for years.",
+    "uzak": "Far from the expectations of those who look at the word “basket” and expect a calm ride.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YBE": {
+    "tarih": "2026-12-28",
+    "ozet": "A eurobond fund that invests in Türkiye’s dollar-denominated government and corporate bonds.",
+    "strateji": [
+      "A eurobond is a bond that the government or companies issue abroad to borrow in foreign currency. At least 80% of the fund is in such dollar bonds. The weight is in government bonds, with most of the rest in corporate bonds.",
+      "Two sources affect the fund: the dollar rate and bond prices. Even if the exchange rate rises, the result can weaken when bonds fall. The fund can therefore end up ahead of or behind the dollar rate."
+    ],
+    "iyi": [
+      "When Türkiye’s credit rating and foreign borrowing conditions improve: the bonds it holds rise in price",
+      "When US interest rates are falling: dollar bonds usually gain value",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When confidence in Türkiye weakens: as Türkiye’s bonds are sold, their prices fall",
+      "When US interest rates rise: long-term bonds fall more in price",
+      "When TL interest rates stay high: it can lag money market funds"
+    ],
+    "not": "There is no qualified-investor condition.",
+    "yakin": "Close to the expectations of investors who want to keep part of their savings in dollar bonds for a few years.",
+    "uzak": "Far from the expectations of those who want to follow the dollar rate one to one, without fluctuation.",
+    "kaynak": "the investor information form on KAP"
+  }
+}

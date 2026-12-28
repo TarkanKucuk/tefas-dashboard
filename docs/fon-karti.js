@@ -131,7 +131,7 @@ function renderCard(data, benchmarks, index){
   renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
   paraSeciciKur();
-  renderYorum(data.yorum, data);
+  renderYorum(data.yorum, data, benchmarks || {});
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
@@ -162,17 +162,22 @@ function taniMadde(t){
   const li = document.createElement('li'), i = t.indexOf(': ');
   if (i < 0) li.innerHTML = '<b></b>'; else li.innerHTML = '<b></b><span></span>';
   li.firstChild.textContent = i < 0 ? t : t.slice(0, i);
-  if (i > 0) li.lastChild.textContent = t.slice(i + 2, i + 3).toLocaleUpperCase('tr') + t.slice(i + 3);
+  if (i > 0) li.lastChild.textContent = t.slice(i + 2, i + 3).toLocaleUpperCase(window.DIL || 'tr') + t.slice(i + 3);
   return li;
 }
-function taniKime(kutu, metin){
+function taniKime(kutu, m){
+  if (m.yakin) return kimeYaz(kutu, m.not, m.yakin, m.uzak);      // İngilizcede üç parça ayrı yazılıdır
+  const metin = m.kime;
   const cumle = metin.split(/(?<=\.)\s+(?=[A-ZÇĞİÖŞÜ“])/);
   const al = son => cumle.filter(c => c.endsWith(son)).join(' ');
   const yakin = al('yakın.'), uzak = al('uzak.');
   if (!yakin || !uzak){ kutu.innerHTML = '<p class="on"></p>'; kutu.firstChild.textContent = metin; return; }
+  kimeYaz(kutu, cumle.filter(c => !c.endsWith('yakın.') && !c.endsWith('uzak.') && !/^Risk değeri 7 üzerinden \d(, yani en (düşük|yüksek) basamak)?\.$/.test(c)).join(' '), yakin, uzak);   // risk değeri üstte çizili
+}
+function kimeYaz(kutu, not, yakin, uzak){
   kutu.innerHTML = '<p class="on"></p><div class="kim-iki"><div class="ykn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span></span></div>' +
     '<div class="uzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span></span></div></div>';
-  kutu.querySelector('.on').textContent = cumle.filter(c => !c.endsWith('yakın.') && !c.endsWith('uzak.') && !/^Risk değeri 7 üzerinden \d(, yani en (düşük|yüksek) basamak)?\.$/.test(c)).join(' ');   // risk değeri üstte çizili
+  kutu.querySelector('.on').textContent = not;
   kutu.querySelector('.ykn span').textContent = yakin; kutu.querySelector('.uzk span').textContent = uzak;
 }
 /* Tamamlanmış son 36 ay; ay = o ayın ilk fiyatından sonraki ayın ilk fiyatına (Aylık getiriler tablosuyla aynı hesap) */
@@ -213,14 +218,75 @@ function taniGorseller(y, d){
   }
   kutu.innerHTML = parca.join(''); kutu.hidden = !parca.length;
 }
-function renderYorum(y, d){
-  if (!y || window.DIL === 'en') return;      // yorumlar yalnızca Türkçe
-  document.getElementById('tani-ozet').textContent = y.ozet;
-  document.getElementById('tani-strateji').replaceChildren(...y.strateji.map(t => { const e = document.createElement('p'); e.textContent = t; return e; }));
-  for (const k of ['iyi', 'zor']) document.getElementById('tani-' + k).replaceChildren(...y[k].map(taniMadde));
-  taniKime(document.getElementById('tani-kime'), y.kime);
+/* "Rakamlarla": yazıya konmayan, zamanla değişen sayılar. Her açılışta güncel veriden hesaplanır. */
+const OLCUT = { BIST100: ['BIST 100', 'BIST 100 yükselen aylarda', 'BIST 100 düşen aylarda'], Altin: ['Gram altın', 'Altın yükselen aylarda', 'Altın düşen aylarda'],
+  USD: ['Dolar', 'Dolar yükselen aylarda', 'Dolar düşen aylarda'], EUR: ['Avro', 'Avro yükselen aylarda', 'Avro düşen aylarda'], TLREF: ['TL gecelik faiz (TLREF)'] };
+const ort = l => l.reduce((t, v) => t + v, 0) / l.length;
+function ilinti(a, b){
+  const x = ort(a), y = ort(b), t = f => a.reduce((s, _, i) => s + f(a[i] - x, b[i] - y), 0);
+  return t((p, q) => p * q) / Math.sqrt(t(p => p * p) * t((p, q) => q * q));
+}
+/* Fonun son 36 ayda en çok birlikte hareket ettiği ölçüt; belirgin bir bağ yoksa null.
+   Fonun t tarihli fiyatı borsa ve altının bir önceki kapanışını yansıtır; ölçüt o günden alınır. Döviz kuru aynı gündür. */
+function yonVeren(seri, aylar, olcutler){
+  const ilk = {}; let en = null;
+  seri.forEach(p => { const a = p.time.slice(0, 7); if (p.value > 0 && (!(a in ilk) || p.time < ilk[a])) ilk[a] = p.time; });
+  const sonrakiAy = a => { const y = +a.slice(0, 4), m = +a.slice(5); return m === 12 ? (y + 1) + '-01' : y + '-' + String(m + 1).padStart(2, '0'); };
+  for (const k of ['BIST100', 'Altin', 'USD', 'EUR']){
+    const l = olcutler[k] || [], onceki = k === 'BIST100' || k === 'Altin', o = {};
+    const deger = t => { let d = null; for (const p of l){ if (onceki ? p.time >= t : p.time > t) break; d = p.value; } return d; };
+    aylar.forEach(a => { const x = deger(ilk[a.ay]), y = deger(ilk[sonrakiAy(a.ay)]); if (x && y) o[a.ay] = (y / x - 1) * 100; });
+    const ortak = aylar.filter(a => a.ay in o);
+    if (ortak.length < 24) continue;
+    const r = ilinti(ortak.map(a => a.v), ortak.map(a => o[a.ay]));
+    const arti = ortak.filter(a => o[a.ay] > 0), eksi = ortak.filter(a => o[a.ay] < 0);
+    if (r >= .6 && (!en || r > en.r) && arti.length >= 4 && eksi.length >= 4) en = { k, r, arti: [ort(arti.map(a => a.v)), ort(arti.map(a => o[a.ay]))], eksi: [ort(eksi.map(a => a.v)), ort(eksi.map(a => o[a.ay]))] };
+  }
+  return en;
+}
+function enBuyukGerileme(seri){
+  const s = seri.filter(p => p.value > 0).slice().sort((a, b) => a.time < b.time ? -1 : 1); if (!s.length) return null;
+  const son = s[s.length - 1].time, bas = (+son.slice(0, 4) - 3) + son.slice(4), l = s.filter(p => p.time >= bas);
+  let tepe = l[0], en = { v: 0 };
+  for (const p of l){ if (p.value > tepe.value) tepe = p; const v = (p.value / tepe.value - 1) * 100; if (v < en.v) en = { v, bas: tepe.time, son: p.time }; }
+  return { ...en, tam: l[0].time <= (+son.slice(0, 4) - 3) + son.slice(4, 7) + '-31', ilk: l[0].time };
+}
+function taniRakamlar(d, olcutler){
+  const kutu = document.getElementById('tani-rak'), aylar = sonAylar(d.fiyat_grafigi || []), k = d.karsilastirma || {};
+  const g = enBuyukGerileme(d.fiyat_grafigi || []);
+  if (aylar.length < 12 || !g){ kutu.hidden = true; return; }
+  const donem = [['1Y', '1 yıl'], ['3Y', '3 yıl']].filter(p => k[p[0]] && k[p[0]].fon != null);
+  const yon = yonVeren(d.fiyat_grafigi, aylar, olcutler);
+  // Her dönem kendi ölçeğinde: çubuklar sıfır çizgisinden artı için sağa, eksi için sola uzar
+  const cubuk = p => {
+    const l = ['fon', 'BIST100', 'Altin', yon && yon.k === 'EUR' ? 'EUR' : 'USD', 'TLREF'].map(o => [o === 'fon' ? 'Bu fon' : OLCUT[o][0], k[p[0]][o], o === 'fon']).filter(x => x[1] != null);
+    const alt = Math.min(0, ...l.map(x => x[1])), aralik = Math.max(0, ...l.map(x => x[1])) - alt || 1, sifir = -alt / aralik * 100;
+    return '<div><h4>' + p[1] + '</h4><ul>' + l.map(([ad, v, bu]) => { const en = Math.max(.8, Math.abs(v) / aralik * 100);
+      return '<li' + (bu ? ' class="bu"' : '') + '><span>' + ad + '</span><i style="--sifir:' + sifir.toFixed(1) + '%"><b class="' + (v < 0 ? 'eks' : 'art') + '" style="left:' + (v < 0 ? sifir - en : sifir).toFixed(1) + '%;width:' + en.toFixed(1) + '%"></b></i><strong>' + trPct(v, 1) + '</strong></li>'; }).join('') + '</ul></div>';
+  };
+  const tablo = donem.length ? '<h4 class="rak-b">Getiri kıyası</h4><div class="rak-g">' + donem.map(cubuk).join('') + '</div>' : '';
+  const kalem = (ad, v, alt) => '<li><span>' + ad + '</span><b class="' + (v >= 0 ? 'pos' : 'neg') + '">' + (v === 0 ? 'Yok' : trPct(v, 1)) + '</b>' + (alt ? '<small>' + alt + '</small>' : '') + '</li>';
+  const ay = t => AY_KISA[+t.slice(5, 7) - 1] + ' ' + t.slice(0, 4);
+  if (g.v > -.05) g.v = 0;      // yuvarlanınca sıfır görünen gerileme "Yok" yazılır
+  const l = [kalem(g.tam ? 'Son 3 yılda en büyük gerileme' : 'Kuruluşundan beri en büyük gerileme', g.v, g.v < 0 ? (ay(g.bas) === ay(g.son) ? ay(g.son) : ay(g.bas) + ' – ' + ay(g.son)) : '')];
+  if (yon) for (const [a, i] of [['arti', 1], ['eksi', 2]]) l.push(kalem(OLCUT[yon.k][i] + ' ortalama', yon[a][0], OLCUT[yon.k][0] + ': ' + trPct(yon[a][1], 1)));
+  else {
+    const yil = aylar.slice(11).map((_, i) => ({ v: (aylar.slice(i, i + 12).reduce((c, a) => c * (1 + a.v / 100), 1) - 1) * 100, ad: ay(aylar[i].ay) + ' – ' + ay(aylar[i + 11].ay) }));
+    if (yil.length >= 6) l.push(kalem('En iyi 12 ay', ...Object.values(yil.reduce((x, a) => a.v > x.v ? a : x))), kalem('En zayıf 12 ay', ...Object.values(yil.reduce((x, a) => a.v < x.v ? a : x))));
+  }
+  kutu.innerHTML = '<h3>Rakamlarla</h3>' + tablo + '<div class="rak-l"><h4 class="rak-b">Nasıl davrandı?</h4><ul>' + l.join('') + '</ul></div>';
+  kutu.hidden = false;
+}
+function renderYorum(y, d, olcutler){
+  const en = window.DIL === 'en', m = en ? (y || {}).en : y;      // İngilizce metinler fon_yorumlari_en.json'dan
+  if (!m) return;
+  document.getElementById('tani-ozet').textContent = m.ozet;
+  document.getElementById('tani-strateji').replaceChildren(...m.strateji.map(t => { const e = document.createElement('p'); e.textContent = t; return e; }));
+  for (const k of ['iyi', 'zor']) document.getElementById('tani-' + k).replaceChildren(...m[k].map(taniMadde));
+  taniKime(document.getElementById('tani-kime'), m);
   taniGorseller(y, d);
-  document.getElementById('tani-not').textContent = `Yazı ${trDate(y.tarih)} tarihli; üstteki grafikler her gün güncelleniyor. Dayanak: ${y.kaynak}, TEFAS varlık dağılımı ve fiyat geçmişi. ` +
+  taniRakamlar(d, olcutler);
+  document.getElementById('tani-not').textContent = `Yazı ${trDate(y.tarih)} tarihli; grafikler ve rakamlar her gün güncelleniyor. Dayanak: ${m.kaynak}, TEFAS varlık dağılımı ve fiyat geçmişi. ` +
     'Genel bilgi amaçlıdır, kişiye özel yatırım tavsiyesi değildir. Geçmişte görülen davranış gelecekte tekrarlanmayabilir.';
   document.getElementById('tani').hidden = false;
 }
