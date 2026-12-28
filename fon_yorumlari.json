@@ -1263,5 +1263,356 @@
     ],
     "kime": "Nitelikli yatırımcı koşulu yok. Birikiminin bir bölümünü dolar tahvillerinde, birkaç yıllığına değerlendirmek isteyen yatırımcıların beklentisine yakın. Dolar kurunu dalgalanma olmadan, birebir izlemek isteyenlerin beklentisine uzak.",
     "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TUA": {
+    "tarih": "2026-12-28",
+    "ozet": "Altın fiyatındaki değişimi yatırımcısına yüksek oranda yansıtmayı amaçlayan, 2007’den beri satışta olan bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Karşılaştırma ölçütünün tamamı altın fiyatı endeksi. Birçok altın fonunun ölçütünde küçük bir faiz payı bulunurken burada o da yok.",
+      "Altını birkaç yoldan birden tutuyor: fiziki altın, devletin altına dayalı tahvilleri ve kira sertifikaları, yerli ve yabancı altın fonları. Bu araçların ağırlığı zaman içinde belirgin biçimde değişebiliyor, altına bağlılık ise aynı kalıyor."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gram altının fiyatı dolar kuruyla birlikte artıyor"
+    ],
+    "zor": [
+      "Ons altın gerilediğinde: ölçütte altın dışında bir şey olmadığı için düşüş neredeyse aynen yansıyor",
+      "TL hızla değer kazandığında: ons altın düşmese bile gram altın gerileyebiliyor"
+    ],
+    "kime": "Aralık 2021’de TL bir hafta içinde hızla değer kazanınca fon değerinin yaklaşık üçte birini kaybetti. Birikiminin bir bölümünü uzun yıllar altında tutmak isteyenlerin beklentisine yakın. Kısa sürede ihtiyaç duyacağı parayı değerlendirmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "OJK": {
+    "tarih": "2026-12-28",
+    "ozet": "Ağırlığı altında olan, kalan küçük bölümünü başka kıymetli madenlerde ve araçlarda değerlendirebilen bir fon.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Karşılaştırma ölçütünün %95’i altın fiyatı endeksi, %5’i repo endeksi.",
+      "Kalan bölümde yöneticiye geniş bir alan bırakılmış: uzun vadeli getiriyi artırmak için gümüş gibi diğer madenlere, tahvillere ve hisselere yatırım yapabiliyor, vadeli işlem de kullanabiliyor. Bu yüzden sonucu altından bir miktar ayrışabiliyor."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında",
+      "Yöneticinin altın dışındaki seçimleri isabetli olduğunda: küçük bölüm sonucu biraz yukarı çekebiliyor"
+    ],
+    "zor": [
+      "Altın düşerken: portföyün büyük bölümü altına bağlı",
+      "Altın dışındaki seçimler tutmadığında: fon altının gerisinde kalabiliyor"
+    ],
+    "kime": "Altının TL fiyatı sert dalgalandığı için fonun risk değeri de yüksek. Altına yatırım yaparken yöneticiye küçük bir hareket alanı bırakmayı kabul edenlerin beklentisine yakın. Fiyatın gram altını birebir izlemesini bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DBA": {
+    "tarih": "2026-12-28",
+    "ozet": "Altını üç ayrı yoldan tutan ve türev araçları yalnızca korunma amacıyla kullanabilen bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Fiziki altın, devletin altına dayalı tahvilleri ve altına dayalı kira sertifikaları arasında geçiş yapıyor; hangisinin öne çıktığı dönemden döneme değişiyor.",
+      "Bazı altın fonları vadeli işlemleri getiri aramak için de kullanabiliyor. Bu fonun kuralları ise buna yalnızca riskten korunmak için izin veriyor. Ölçütünün %95’i altın fiyatı endeksi, %5’i repo endeksi."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde: küresel belirsizlik dönemlerinde altına talep çoğu zaman artıyor",
+      "TL, dolar karşısında değer kaybettiğinde"
+    ],
+    "zor": [
+      "Ons altın gerilediğinde ya da dolar kuru düştüğünde: ikisi birlikte olursa etkisi büyüyor",
+      "TL faizleri yüksekken altın yerinde saydığında: altın faiz ödemiyor"
+    ],
+    "kime": "Aralık 2021’de dolar kuru birkaç günde sert gerileyince fon da değerinin yaklaşık üçte birini kaybetti. Evde altın saklamadan altına yatırım yapmak ve yıllarca beklemek isteyenlerin beklentisine yakın. Düzenli gelir arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FIB": {
+    "tarih": "2026-12-28",
+    "ozet": "Altının yanında küçük bir hisse senedi payı da taşıyabilen bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Karşılaştırma ölçütü onu benzerlerinden ayırıyor: %90 altının yanında %5 BIST 30 hisseleri ve %5 repo var.",
+      "Altını çoğunlukla fiziki olarak değil, devletin altına dayalı tahvilleri ve kira sertifikaları üzerinden tutuyor. Bu kağıtların değeri altınla birlikte hareket ediyor, üzerine küçük bir getiri de ödeyebiliyor."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gram altın da artıyor",
+      "Altın ve Borsa İstanbul birlikte yükselirken: küçük hisse payı da katkı veriyor"
+    ],
+    "zor": [
+      "Altın gerilediğinde: portföyün büyük bölümü altına bağlı",
+      "Borsa düşerken altın yükseldiğinde: hisse payı fonu altının biraz gerisinde bırakabiliyor"
+    ],
+    "kime": "Fonun yönünü altın belirliyor; hisse payı yalnızca küçük bir fark yaratıyor. Birikiminin bir bölümünü altında tutup küçük bir hisse payını da sorun etmeyenlerin beklentisine yakın. Yalnızca altın tutan sade bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GOL": {
+    "tarih": "2026-12-28",
+    "ozet": "Neredeyse tamamı fiziki altından oluşan, faizsiz finans kurallarına göre yönetilen bir altın fonu.",
+    "strateji": [
+      "Kural olarak fonun en az %80’i altında ve altına dayalı araçlarda duruyor; uygulamada portföyün neredeyse tamamı fiziki altın. Kısa süreli nakit ise katılım hesabında değerlendiriliyor.",
+      "Fon vadeli işlem gibi türev araçları hiç kullanmıyor. Portföyün faizsiz finans ilkelerine uygunluğunu bir danışma komitesi onaylıyor. Ölçütünün %90’ı altın, %10’u bir aylık kâr payı endeksi."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Altın düşerken: portföyde altın dışında neredeyse hiçbir şey yok",
+      "Altın uzun süre yatay kaldığında: fiziki altın gelir üretmiyor, yönetim ücreti ise işlemeye devam ediyor"
+    ],
+    "kime": "Satışına Mart 2024’te başlandı; bu yüzden daha önceki altın dalgalanmalarını yaşamış bir geçmişi yok. Faizsiz finans kurallarına önem veren ve altını uzun süre tutmak isteyenlerin beklentisine yakın. Parasını dalgalanmadan korumak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "HBF": {
+    "tarih": "2026-12-28",
+    "ozet": "Altın fiyatındaki değişime paralel bir getiri amaçlayan, 1998’de satışa çıkmış bir fon.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Ağırlık fiziki altında; yanında devletin altına dayalı tahvilleri ve yabancı altın borsa yatırım fonları bulunuyor.",
+      "Kalan bölüm ters repo, mevduat ve para piyasası gibi sakin araçlarda bekliyor. Fon, altın ve döviz üzerine vadeli işlem de yapabiliyor. Ölçütünün %95’i altın fiyatı endeksi, %5’i repo endeksi."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "TL değer kaybettiğinde: gram altının fiyatı dolar kurunu da içeriyor"
+    ],
+    "zor": [
+      "Altın gerilediğinde: sakin araçların payı düşüşü ancak biraz yumuşatabiliyor",
+      "Para piyasası fonları yüksek getiri sağlarken altın durgun kaldığında"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. Aralık 2021’de TL’nin birkaç günde hızla değer kazanmasıyla fon, değerinin yaklaşık üçte birini kaybetti. Altını birikiminin kalıcı bir parçası olarak görenlerin beklentisine yakın. Birkaç ay içinde kullanacağı para için yer arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GGK": {
+    "tarih": "2026-12-28",
+    "ozet": "Dünya altın piyasasındaki fiyat hareketini TL olarak yatırımcısına yansıtmayı amaçlayan bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında, altına dayalı araçlarda ve altın borsa yatırım fonlarında duruyor. Ölçütünün %95’i altın fiyatı endeksi, %5’i repo endeksi.",
+      "Altını tutma biçimini köklü şekilde değiştirebiliyor: devletin altına dayalı tahvillerine ağırlık verdiği dönemler de oldu, neredeyse tamamen fiziki altına geçtiği dönemler de. Vadeli işlemleri hem korunmak hem getiri aramak için kullanabiliyor."
+    ],
+    "iyi": [
+      "Dünyada altın fiyatı yükseldiğinde: düşen ABD faizleri ve belirsizlik genellikle altını destekliyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Ons altın düşerken: fon da ona yakın oranda geriliyor",
+      "ABD faizleri yükseldiğinde: faiz ödemeyen altın yatırımcının gözünde cazibesini yitirebiliyor"
+    ],
+    "kime": "Aralık 2021’de TL’nin hızla değer kazandığı hafta, fon değerinin yaklaşık üçte biri silindi. Altındaki sert iniş çıkışları göze alıp uzun süre bekleyebileceklerin beklentisine yakın. Anaparasının oynamasını istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "MKG": {
+    "tarih": "2026-12-28",
+    "ozet": "Altını ağırlıkla devletin altına dayalı kira sertifikaları üzerinden tutan, faizsiz bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor. Portföyde öne çıkan araç, devletin altına dayalı kira sertifikaları: değeri altınla birlikte değişiyor, ayrıca kira geliri ödeyebiliyor. Fiziki altın kasada beklerken böyle bir gelir üretmiyor.",
+      "Faizsiz finans kuralları gereği repo, ters repo ve faize dayalı işlemler yapamıyor, faiz ödeyen tahvil alamıyor. Ölçütünün %90’ı altın, %10’u bir aylık kâr payı endeksi."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gram altın da artıyor",
+      "Altın yatay seyrettiğinde: kira sertifikalarının geliri küçük bir destek olabiliyor"
+    ],
+    "zor": [
+      "Altın gerilediğinde: kira geliri düşüşü karşılamaya yetmiyor",
+      "TL hızla değer kazandığında"
+    ],
+    "kime": "Kira geliri olsa da fonun yönünü altın belirliyor ve fiyatı sert dalgalanabiliyor. Faizsiz finans kurallarına uygun biçimde altın biriktirmek isteyenlerin beklentisine yakın. Sabit bir kira geliri bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "NAU": {
+    "tarih": "2026-12-28",
+    "ozet": "Fiziki altının yanında altına dayalı vadeli işlemleri de kullanabilen bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında ve altına dayalı araçlarda duruyor; ağırlık fiziki altında ve altın fonlarında. Ölçütünün %90’ı altın, %10’u bir aylık TL mevduat endeksi.",
+      "Yöneticiye tanınan alan, birçok altın fonundan geniş. Piyasa beklentisine göre altının yükselişinden de düşüşünden de yararlanmayı amaçlayan işlemler yapabiliyor, kaldıraçlı altın ürünleri alabiliyor. Kaldıraç, küçük bir fiyat hareketinin etkisini büyütmek demek; bu iki yönde de çalışıyor."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Altın düşerken: portföyün büyük bölümü altına bağlı",
+      "Yöneticinin altın beklentisi tutmadığında: vadeli işlemler fonu altının gerisinde bırakabiliyor"
+    ],
+    "kime": "Satışına Mart 2024’te başlandı. Sonucu yalnızca altın değil, yöneticinin kararları da etkiliyor. Altına yatırım yaparken yöneticinin aktif kararlar almasını isteyenlerin beklentisine yakın. Gram altını olabildiğince yakından izleyen sade bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "VFO": {
+    "tarih": "2026-12-28",
+    "ozet": "Haziran 2026’da satışa çıkan, faizsiz finans kurallarına göre yönetilen bir altın fonu.",
+    "strateji": [
+      "Fonun en az %80’i altında, altın borsa yatırım fonlarında ve altına dayalı katılım hesaplarında duruyor. Ağırlık fiziki altında; yanında altın sertifikaları ve kira sertifikaları bulunabiliyor.",
+      "Vadeli işlem gibi türev araçlar kullanmıyor. Ölçütünün %90’ı altın, %10’u bir aylık kâr payı endeksi. Kalan bölüm de yalnızca faizsiz finans ilkelerine uygun araçlara yatırılabiliyor."
+    ],
+    "iyi": [
+      "Altının ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gram altın hem ons fiyatına hem dolar kuruna bağlı"
+    ],
+    "zor": [
+      "Altın gerilediğinde: düşüş fona doğrudan yansıyor",
+      "TL’de kâr payı oranları yüksekken altın yatay kaldığında"
+    ],
+    "kime": "Haziran 2026 öncesine ait bir geçmişi olmadığı için farklı piyasa koşullarındaki davranışı görülmedi. Faizsiz finans kurallarına önem veren ve altını uzun vadeli düşünenlerin beklentisine yakın. Karar verirken uzun bir geçmişe bakmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KGM": {
+    "tarih": "2026-12-28",
+    "ozet": "Gümüşün fiyatını başka fonlar üzerinden izleyen, faizsiz finans kurallarına uygun bir fon.",
+    "strateji": [
+      "Bu bir “fon sepeti” fonu: en az %80’i gümüşe dayalı yatırım fonlarında ve borsa yatırım fonlarında duruyor. Ağırlık yurt dışındaki gümüş fonlarında, ama kural gereği yabancı araçların payı %80’e ulaşamıyor.",
+      "Aldığı her varlığın faizsiz finans ilkelerine uygunluğu aranıyor. Ölçütünün %90’ı gümüşün TL fiyatı, %10’u bir aylık kâr payı endeksi."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde",
+      "Güneş paneli ve elektronik üretimi arttığında: gümüş bu alanlarda ham madde olarak kullanılıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Gümüş düşerken: gümüş altından çok daha sert gerileyebiliyor",
+      "Dünya ekonomisi yavaşladığında: sanayinin gümüş talebi azalıyor"
+    ],
+    "kime": "Değerinin yarısından fazlasını kaybettiği bir dönem yaşandı; risk değeri en yüksek basamakta. Faizsiz finans kurallarına önem veren ve gümüşe birikiminin küçük bir bölümünü ayıranların beklentisine yakın. Altın kadar sakin bir maden arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GMC": {
+    "tarih": "2026-12-28",
+    "ozet": "Gümüş piyasasındaki fiyat hareketini yatırımcısına yüksek oranda yansıtmayı amaçlayan bir fon sepeti.",
+    "strateji": [
+      "Fon gümüşü doğrudan almıyor; ağırlıkla yurt dışındaki gümüş borsa yatırım fonlarına, yanında yerli gümüş fonlarına yatırım yapıyor. Yabancı araçların payı kural gereği %80’in altında kalmak zorunda.",
+      "Ölçütünün %90’ı gümüşün TL fiyatı, %10’u repo endeksi. Yönetim ücreti benzer gümüş fonlarının çoğundan yüksek. Ücret her yıl kesildiği için uzun vadede gümüşle aradaki farkı büyütebiliyor."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde: gümüş çoğu zaman altınla aynı yönde, ama daha sert hareket ediyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Gümüş düşerken: yükselişteki sertlik düşüşte de görülüyor",
+      "Uzun süre elde tutulup gümüş yatay kaldığında: yönetim ücreti getiriyi aşındırıyor"
+    ],
+    "kime": "Değerinin yaklaşık üçte ikisini kaybettiği bir dönem yaşandı. Gümüşteki büyük dalgalanmaları bilerek küçük bir tutarla yatırım yapanların beklentisine yakın. Birikiminin ana bölümü için yer arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IOG": {
+    "tarih": "2026-12-28",
+    "ozet": "Gümüşü fiziki olarak da fonlar üzerinden de tutabilen, nitelikli yatırımcılara yönelik bir gümüş fonu.",
+    "strateji": [
+      "Fonun en az %80’i gümüşe bağlı: fiziki gümüş, yerli ve yabancı gümüş borsa yatırım fonları. Bu araçların ağırlığı zaman içinde belirgin biçimde değişebiliyor, hedef ise aynı kalıyor: gümüş fiyatındaki değişimi yüksek oranda yansıtmak.",
+      "“Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor. Bu yapı yöneticiye esneklik de veriyor: gümüşün düşüşünden yararlanmayı amaçlayan işlemler de yapabiliyor."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında",
+      "Sanayide gümüş talebi arttığında: güneş paneli ve elektronik üretimi başlıca kullanım alanları arasında"
+    ],
+    "zor": [
+      "Gümüş düşerken: portföyün büyük bölümü gümüşe bağlı olduğu için kayıp hızla büyüyebiliyor",
+      "Yöneticinin gümüş beklentisi tutmadığında: esnek yapı fonu gümüşün gerisinde bırakabiliyor"
+    ],
+    "kime": "Değerinin yarısından fazlasını kaybettiği bir dönem yaşandı; risk değeri en yüksek basamakta. Nitelikli yatırımcı koşulunu sağlayan ve gümüşte sert düşüşlere dayanabileceklerin beklentisine yakın. Öngörülebilir bir getiri arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DMG": {
+    "tarih": "2026-12-28",
+    "ozet": "Yerli ve yabancı gümüş fonlarını bir araya getirerek gümüş fiyatını izlemeyi amaçlayan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i gümüşe dayalı yatırım fonlarında ve borsa yatırım fonlarında duruyor. Ölçütünün %95’i gümüşün TL fiyatı, %5’i repo endeksi.",
+      "İçindeki fonların hepsi kasasında gümüş tutmuyor: bir kısmı fiziki gümüş alıyor, bir kısmı vadeli sözleşmelerle gümüşü izliyor. Vadeli sözleşmelerin yenilenme maliyeti, sonucun gümüşün ons fiyatından biraz farklı çıkmasına yol açabiliyor."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde",
+      "Altın güçlü bir yükselişe geçtiğinde: gümüş çoğu zaman onu daha sert izliyor",
+      "TL, dolar karşısında değer kaybettiğinde"
+    ],
+    "zor": [
+      "Gümüş düşerken: kısa sürede büyük kayıplar görülebiliyor",
+      "Sanayi üretimi yavaşladığında: gümüş talebinin önemli bölümü sanayiden geliyor"
+    ],
+    "kime": "Değerinin yarısından fazlasını kaybettiği bir dönem yaşandı. Gümüşe birikiminin küçük bir bölümüyle, uzun vadeli yatırım yapmak isteyenlerin beklentisine yakın. Düşüşte satmak zorunda kalabileceklerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FMG": {
+    "tarih": "2026-12-28",
+    "ozet": "Ağırlıkla fiziki gümüş tutan, nitelikli yatırımcılara yönelik bir gümüş fonu.",
+    "strateji": [
+      "Fonun en az %80’i fiziki gümüşte ve gümüşe dayalı araçlarda duruyor. Varlık dağılımında “hisse” olarak görünen bir bölüm olabiliyor; buna rağmen fonun fiyatı borsayı değil, gümüşü yakından izliyor.",
+      "“Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor. Kendini, %95’i gümüşün TL fiyatından ve %5’i repo endeksinden oluşan bir eşikle karşılaştırıyor."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: gümüşün TL fiyatı da artıyor"
+    ],
+    "zor": [
+      "Gümüş düşerken: gümüş altından daha sert dalgalanıyor",
+      "Dünya ekonomisi yavaşladığında: sanayiden gelen gümüş talebi zayıflıyor"
+    ],
+    "kime": "Değerinin yarısından fazlasını kaybettiği bir dönem yaşandı. Nitelikli yatırımcı koşulunu sağlayan ve gümüşü yıllarca tutmayı planlayanların beklentisine yakın. Kısa sürede sonuç almak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "MJG": {
+    "tarih": "2026-12-28",
+    "ozet": "Gümüş fonlarına yatırım yapan, kalan bölümünde başka varlıklara da yer verebilen bir fon sepeti.",
+    "strateji": [
+      "Fonun en az %80’i gümüşe dayalı yatırım fonlarında ve gümüş endekslerini izleyen borsa yatırım fonlarında duruyor. Ağırlık yurt dışındaki gümüş borsa yatırım fonlarında.",
+      "Kalan bölümde diğer kıymetli madenlere, yabancı tahvillere ve hisselere yatırım yapan fonları da alabiliyor. Ölçütünün %95’i gümüşün TL fiyatı, %5’i bir aylık mevduat endeksi; yani sonucu belirleyen yine gümüş."
+    ],
+    "iyi": [
+      "Gümüşün ons fiyatı yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında",
+      "Yatırımcılar kıymetli madenlere yöneldiğinde: küçük bir piyasa olduğu için gümüş bu ilgiye hızlı tepki veriyor"
+    ],
+    "zor": [
+      "Gümüş düşerken: küçük piyasa olmanın etkisi bu kez aşağı yönde görülüyor",
+      "Sert bir yükselişin ardından alındığında: gümüş kazandırdığını kısa sürede geri alabiliyor"
+    ],
+    "kime": "Değerinin yarısından fazlasını kaybettiği bir dönem yaşandı; risk değeri en yüksek basamakta. Yüksek dalgalanmayı kabul edip gümüşe küçük bir pay ayıranların beklentisine yakın. İlk ciddi düşüşte tedirgin olacakların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KUT": {
+    "tarih": "2026-12-28",
+    "ozet": "Altın ve gümüşü birlikte tutan, faizsiz finans kurallarına göre yönetilen bir kıymetli maden fonu.",
+    "strateji": [
+      "Fonun en az %80’i borsada işlem gören kıymetli madenlerde ve bunlara dayalı araçlarda duruyor; ağırlık fiziki madende. Kalan bölüm kira sertifikaları, katılım hesapları ve faizsiz finans ilkelerine uygun fonlarda değerlendirilebiliyor.",
+      "Bu bir altın fonu değil. Fiyatı gümüşü de yakından izliyor; bu yüzden altın fonlarından daha sert yükselip daha sert düşebiliyor."
+    ],
+    "iyi": [
+      "Altın ve gümüş birlikte yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: iki maden de dünyada dolarla fiyatlanıyor"
+    ],
+    "zor": [
+      "Gümüş altından daha hızlı düşerken: fon altın fonlarının belirgin biçimde gerisinde kalabiliyor",
+      "Kıymetli madenler yatay, TL kâr payı oranları yüksek olduğunda"
+    ],
+    "kime": "Değerinin yaklaşık beşte ikisini kaybettiği bir dönem yaşandı. Faizsiz finans kurallarına önem veren ve altının yanında gümüşün dalgalanmasını da kabul edenlerin beklentisine yakın. Yalnızca altına yatırım yapmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "OTJ": {
+    "tarih": "2026-12-28",
+    "ozet": "Altın, gümüş, platin ve paladyumu tek sepette toplayan, faizsiz finans kurallarına uygun bir fon.",
+    "strateji": [
+      "Fonun en az %80’i kıymetli madenlere dayalı yatırım fonlarında ve borsa yatırım fonlarında duruyor. Ölçütü sepetin mantığını gösteriyor: %35 altın, %35 gümüş, %10 platin, %10 paladyum ve %10 kâr payı endeksi.",
+      "Yönetici, ekonomik koşullara göre öne çıkardığı madeni değiştirebiliyor. Varlık dağılımında “yabancı hisse” görünen büyük bir bölüm olabiliyor; fonun fiyatı ise kıymetli madenlerle birlikte hareket ediyor."
+    ],
+    "iyi": [
+      "Altın ve gümüş birlikte yükseldiğinde: sepetin büyük bölümünü bu iki maden oluşturuyor",
+      "Otomobil üretimi canlandığında: platin ve paladyum araçların egzoz sistemlerinde kullanılıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Gümüş sert düşerken: payı yüksek olduğu için bütün sepeti aşağı çekebiliyor",
+      "Yalnızca altın yükselirken: diğer madenler fonu altın fonlarının gerisinde bırakabiliyor"
+    ],
+    "kime": "Değerinin neredeyse yarısını kaybettiği bir dönem yaşandı; madenlerin çeşitli olması düşüşü engellemedi. Faizsiz finans kurallarına önem veren ve tek bir maden yerine sepet tercih edenlerin beklentisine yakın. Yalnızca altının hareketini izlemek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TPC": {
+    "tarih": "2026-12-28",
+    "ozet": "Altın ve gümüşün yanına sanayide kullanılan platin ve paladyumu da ekleyen bir kıymetli maden sepeti.",
+    "strateji": [
+      "Fonun en az %80’i kıymetli madenlere dayalı yerli ve yabancı fonlarda duruyor. Ölçütünde %30 altın ve %30 gümüşün yanında %15 platin ve %15 paladyum var. Yani sanayi madenlerinin payı benzer fonlara göre yüksek.",
+      "Yönetici, piyasa koşullarına göre madenlerin ağırlığını değiştirebiliyor. Bu yüzden sonucu hem maden fiyatları hem de yapılan seçimler belirliyor."
+    ],
+    "iyi": [
+      "Kıymetli madenler topluca yükseldiğinde",
+      "Dünya sanayisi ve otomobil üretimi canlandığında: gümüş, platin ve paladyum talebi artıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Elektrikli araçlar yaygınlaştığında: egzoz sisteminde kullanılan paladyum ve platine talep azalabiliyor",
+      "Altın tek başına yükselirken: sanayi madenleri fonu geride bırakabiliyor"
+    ],
+    "kime": "Değerinin yaklaşık beşte ikisini kaybettiği bir dönem yaşandı. Altının ötesinde farklı madenlere yayılmak isteyen ve uzun süre bekleyebileceklerin beklentisine yakın. Altın fonu benzeri bir seyir bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
   }
 }

@@ -1393,5 +1393,394 @@
     "yakin": "Close to the expectations of investors who want to keep part of their savings in dollar bonds for a few years.",
     "uzak": "Far from the expectations of those who want to follow the dollar rate one to one, without fluctuation.",
     "kaynak": "the investor information form on KAP"
+  },
+  "TUA": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund on sale since 2007 that aims to pass most of the change in the gold price on to its investors.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. Its benchmark is made up entirely of a gold price index. Many gold funds have a small interest component in their benchmark; this one has none.",
+      "It holds gold in several ways at once: physical gold, the government’s gold-linked bonds and lease certificates, and domestic and foreign gold funds. The weights of these instruments can change noticeably over time, while the link to gold stays the same."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL: the price of gram gold rises with the dollar rate"
+    ],
+    "zor": [
+      "When ounce gold falls: with nothing but gold in the benchmark, the drop shows up almost in full",
+      "When the TL gains value quickly: gram gold can fall even if ounce gold does not"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a week, the fund lost about a third of its value.",
+    "yakin": "Close to the expectations of those who want to keep part of their savings in gold for many years.",
+    "uzak": "Far from the expectations of those investing money they will need soon.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "OJK": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund weighted towards gold that can put its small remainder into other precious metals and instruments.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. A gold price index makes up 95% of its benchmark and a repo index 5%.",
+      "The manager has wide room in the remaining part: to raise the long-term return it can invest in other metals such as silver, in bonds and in stocks, and can also use futures. So its result can drift somewhat from gold."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL",
+      "When the manager’s choices outside gold turn out well: the small part can lift the result a little"
+    ],
+    "zor": [
+      "When gold is falling: most of the portfolio is tied to gold",
+      "When the choices outside gold do not work out: the fund can lag behind gold"
+    ],
+    "not": "Because the TL price of gold swings sharply, the fund’s risk level is high too.",
+    "yakin": "Close to the expectations of those who invest in gold and accept leaving the manager a little room to move.",
+    "uzak": "Far from the expectations of those who expect the price to match gram gold exactly.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DBA": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund that holds gold in three different ways and may use derivatives only for protection.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. It moves between physical gold, the government’s gold-linked bonds and gold-linked lease certificates; which of them leads changes from period to period.",
+      "Some gold funds can also use futures to seek return. This fund’s rules allow them only for protection against risk. A gold price index makes up 95% of its benchmark and a repo index 5%."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises: demand for gold often grows in times of global uncertainty",
+      "When the TL loses value against the dollar"
+    ],
+    "zor": [
+      "When ounce gold or the dollar rate falls: the effect grows if both happen together",
+      "When TL interest rates are high and gold goes nowhere: gold pays no interest"
+    ],
+    "not": "In December 2021, when the dollar rate fell sharply in a few days, the fund lost about a third of its value too.",
+    "yakin": "Close to the expectations of those who want to invest in gold without storing it at home and wait for years.",
+    "uzak": "Far from the expectations of those looking for regular income.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FIB": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund that can also carry a small share of stocks alongside gold.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. Its benchmark sets it apart from similar funds: alongside 90% gold there is 5% BIST 30 stocks and 5% repo.",
+      "It holds gold mostly through the government’s gold-linked bonds and lease certificates rather than physically. The value of these papers moves with gold, and they can also pay a small return on top."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL: gram gold rises too",
+      "When gold and Borsa İstanbul rise together: the small stock share contributes as well"
+    ],
+    "zor": [
+      "When gold falls: most of the portfolio is tied to gold",
+      "When stocks fall while gold rises: the stock share can leave the fund slightly behind gold"
+    ],
+    "not": "Gold sets the fund’s direction; the stock share makes only a small difference.",
+    "yakin": "Close to the expectations of those who want part of their savings in gold and do not mind a small stock share.",
+    "uzak": "Far from the expectations of those looking for a plain fund that holds only gold.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GOL": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund made up almost entirely of physical gold and managed by interest-free finance rules.",
+    "strateji": [
+      "By rule at least 80% of the fund is in gold and gold-based instruments; in practice almost the whole portfolio is physical gold. Short-term cash is kept in a participation account.",
+      "The fund uses no derivatives such as futures at all. An advisory committee approves the portfolio’s compliance with interest-free finance principles. Its benchmark is 90% gold and 10% a one-month profit-share index."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When gold is falling: there is almost nothing in the portfolio apart from gold",
+      "When gold stays flat for a long time: physical gold produces no income, while the management fee keeps running"
+    ],
+    "not": "It went on sale in March 2024, so it has no record of living through earlier swings in gold.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and want to hold gold for a long time.",
+    "uzak": "Far from the expectations of those who want to shield their money from fluctuation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "HBF": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund launched in 1998 that aims for a return in parallel with the change in the gold price.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. The weight is in physical gold, joined by the government’s gold-linked bonds and foreign gold exchange-traded funds.",
+      "The remainder sits in calm instruments such as reverse repo, deposits and the money market. The fund can also trade futures on gold and foreign currency. A gold price index makes up 95% of its benchmark and a repo index 5%."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the TL loses value: the price of gram gold also includes the dollar rate"
+    ],
+    "zor": [
+      "When gold falls: the calm instruments can soften the drop only a little",
+      "When money market funds bring high returns while gold stands still"
+    ],
+    "not": "In December 2021, as the TL gained sharply in a few days, the fund lost about a third of its value.",
+    "yakin": "Close to the expectations of those who see gold as a permanent part of their savings.",
+    "uzak": "Far from the expectations of those looking for a place for money they will use within a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GGK": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund that aims to pass price moves in the world gold market on to its investors in TL.",
+    "strateji": [
+      "At least 80% of the fund is in gold, gold-based instruments and gold exchange-traded funds. A gold price index makes up 95% of its benchmark and a repo index 5%.",
+      "It can change the way it holds gold quite radically: there have been periods weighted towards the government’s gold-linked bonds and periods when it moved almost entirely to physical gold. It can use futures both for protection and to seek return."
+    ],
+    "iyi": [
+      "When the world gold price rises: falling US interest rates and uncertainty usually support gold",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When ounce gold is falling: the fund falls by a similar amount",
+      "When US interest rates rise: gold, which pays no interest, can lose its appeal to investors"
+    ],
+    "not": "In December 2021, in the week the TL gained sharply, about a third of the fund’s value was wiped out.",
+    "yakin": "Close to the expectations of those who can accept gold’s sharp ups and downs and wait a long time.",
+    "uzak": "Far from the expectations of those who do not want their capital to fluctuate.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "MKG": {
+    "tarih": "2026-12-28",
+    "ozet": "An interest-free gold fund that holds gold mainly through the government’s gold-linked lease certificates.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments. The leading instrument is the government’s gold-linked lease certificate: its value changes with gold, and it can also pay lease income. Physical gold in a vault produces no such income.",
+      "Under interest-free finance rules it cannot do repo, reverse repo or interest-based transactions, and cannot buy interest-paying bonds. Its benchmark is 90% gold and 10% a one-month profit-share index."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL: gram gold rises too",
+      "When gold is flat: income from the lease certificates can be a small support"
+    ],
+    "zor": [
+      "When gold falls: the lease income is not enough to make up for the drop",
+      "When the TL gains value quickly"
+    ],
+    "not": "Even with lease income, gold sets the fund’s direction and its price can swing sharply.",
+    "yakin": "Close to the expectations of those who want to accumulate gold in line with interest-free finance rules.",
+    "uzak": "Far from the expectations of those expecting a fixed lease income.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "NAU": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund that can use gold futures alongside physical gold.",
+    "strateji": [
+      "At least 80% of the fund is in gold and gold-based instruments, with the weight in physical gold and gold funds. Its benchmark is 90% gold and 10% a one-month TL deposit index.",
+      "The manager has more room than in many gold funds. Depending on its view of the market, it can make trades meant to benefit from either a rise or a fall in gold, and can buy leveraged gold products. Leverage means magnifying the effect of a small price move, and it works in both directions."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When gold is falling: most of the portfolio is tied to gold",
+      "When the manager’s view on gold proves wrong: futures can leave the fund behind gold"
+    ],
+    "not": "It went on sale in March 2024. The result depends not only on gold but also on the manager’s decisions.",
+    "yakin": "Close to the expectations of those who want the manager to take active decisions while investing in gold.",
+    "uzak": "Far from the expectations of those looking for a plain fund that follows gram gold as closely as possible.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "VFO": {
+    "tarih": "2026-12-28",
+    "ozet": "A gold fund launched in June 2026 and managed by interest-free finance rules.",
+    "strateji": [
+      "At least 80% of the fund is in gold, gold exchange-traded funds and gold-based participation accounts. The weight is in physical gold, which can be joined by gold certificates and lease certificates.",
+      "It does not use derivatives such as futures. Its benchmark is 90% gold and 10% a one-month profit-share index. The remaining part too can go only into instruments that comply with interest-free finance principles."
+    ],
+    "iyi": [
+      "When the ounce price of gold rises",
+      "When the dollar gains against the TL: gram gold depends on both the ounce price and the dollar rate"
+    ],
+    "zor": [
+      "When gold falls: the drop shows up in the fund directly",
+      "When profit-share rates in TL are high and gold is flat"
+    ],
+    "not": "With no record before June 2026, its behaviour in different market conditions has not been seen.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and think of gold as long term.",
+    "uzak": "Far from the expectations of those who want a long track record to look at when deciding.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KGM": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that follows the price of silver through other funds, in line with interest-free finance rules.",
+    "strateji": [
+      "This is a “fund of funds”: at least 80% is in silver-based funds and exchange-traded funds. The weight is in silver funds abroad, but by rule the share of foreign instruments cannot reach 80%.",
+      "Every asset it buys must comply with interest-free finance principles. Its benchmark is 90% the TL price of silver and 10% a one-month profit-share index."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises",
+      "When production of solar panels and electronics grows: silver is used there as a raw material",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When silver is falling: silver can fall much harder than gold",
+      "When the world economy slows: industry’s demand for silver shrinks"
+    ],
+    "not": "There has been a period when it lost more than half of its value; its risk level is on the highest step.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and set aside a small part of their savings for silver.",
+    "uzak": "Far from the expectations of those looking for a metal as calm as gold.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GMC": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund of funds that aims to pass most of the price moves in the silver market on to its investors.",
+    "strateji": [
+      "The fund does not buy silver directly; it invests mainly in silver exchange-traded funds abroad, along with domestic silver funds. By rule the share of foreign instruments has to stay below 80%.",
+      "Its benchmark is 90% the TL price of silver and 10% a repo index. Its management fee is higher than in most similar silver funds. Because the fee is charged every year, it can widen the gap with silver over the long term."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises: silver often moves in the same direction as gold, but more sharply",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When silver is falling: the sharpness seen on the way up appears on the way down too",
+      "When held for a long time while silver stays flat: the management fee erodes the return"
+    ],
+    "not": "There has been a period when it lost about two thirds of its value.",
+    "yakin": "Close to the expectations of those who know how widely silver swings and invest a small amount.",
+    "uzak": "Far from the expectations of those looking for a place for the main part of their savings.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IOG": {
+    "tarih": "2026-12-28",
+    "ozet": "A silver fund for qualified investors that can hold silver both physically and through funds.",
+    "strateji": [
+      "At least 80% of the fund is tied to silver: physical silver and domestic and foreign silver exchange-traded funds. The weights of these instruments can change noticeably over time, while the goal stays the same: to pass on most of the change in the silver price.",
+      "As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition. This structure also gives the manager flexibility: it can make trades meant to benefit from a fall in silver as well."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises",
+      "When the dollar gains against the TL",
+      "When industrial demand for silver grows: solar panels and electronics are among its main uses"
+    ],
+    "zor": [
+      "When silver is falling: most of the portfolio is tied to silver, so losses can grow quickly",
+      "When the manager’s view on silver proves wrong: the flexible structure can leave the fund behind silver"
+    ],
+    "not": "There has been a period when it lost more than half of its value; its risk level is on the highest step.",
+    "yakin": "Close to the expectations of those who meet the qualified-investor condition and can withstand sharp falls in silver.",
+    "uzak": "Far from the expectations of those looking for a predictable return.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DMG": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that aims to follow the silver price by bringing together domestic and foreign silver funds.",
+    "strateji": [
+      "At least 80% of the fund is in silver-based funds and exchange-traded funds. Its benchmark is 95% the TL price of silver and 5% a repo index.",
+      "Not all of the funds inside it keep silver in a vault: some buy physical silver, others follow silver through futures contracts. The cost of renewing futures can make the result differ slightly from the ounce price of silver."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises",
+      "When gold enters a strong climb: silver often follows it more sharply",
+      "When the TL loses value against the dollar"
+    ],
+    "zor": [
+      "When silver is falling: large losses can appear in a short time",
+      "When industrial production slows: a large part of silver demand comes from industry"
+    ],
+    "not": "There has been a period when it lost more than half of its value.",
+    "yakin": "Close to the expectations of those who want to invest in silver for the long term with a small part of their savings.",
+    "uzak": "Far from the expectations of those who might be forced to sell during a fall.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FMG": {
+    "tarih": "2026-12-28",
+    "ozet": "A silver fund for qualified investors that holds mainly physical silver.",
+    "strateji": [
+      "At least 80% of the fund is in physical silver and silver-based instruments. Part of its asset allocation can appear as “stocks”; even so, the fund’s price closely follows silver, not the stock market.",
+      "As a “hedge fund” (serbest fon), it can be bought only by investors who meet the qualified-investor condition. It compares itself with a threshold made up of 95% the TL price of silver and 5% a repo index."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises",
+      "When the dollar gains against the TL: the TL price of silver rises too"
+    ],
+    "zor": [
+      "When silver is falling: silver swings more sharply than gold",
+      "When the world economy slows: industrial demand for silver weakens"
+    ],
+    "not": "There has been a period when it lost more than half of its value.",
+    "yakin": "Close to the expectations of those who meet the qualified-investor condition and plan to hold silver for years.",
+    "uzak": "Far from the expectations of those who want results in a short time.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "MJG": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund of funds that invests in silver funds and can hold other assets in its remaining part.",
+    "strateji": [
+      "At least 80% of the fund is in silver-based funds and exchange-traded funds that follow silver indices. The weight is in silver exchange-traded funds abroad.",
+      "In the remaining part it can also buy funds that invest in other precious metals, foreign bonds and stocks. Its benchmark is 95% the TL price of silver and 5% a one-month deposit index, so silver is still what decides the result."
+    ],
+    "iyi": [
+      "When the ounce price of silver rises",
+      "When the dollar gains against the TL",
+      "When investors turn to precious metals: as a small market, silver reacts quickly to that interest"
+    ],
+    "zor": [
+      "When silver is falling: the effect of being a small market now works downwards",
+      "When bought after a steep climb: silver can quickly take back what it has given"
+    ],
+    "not": "There has been a period when it lost more than half of its value; its risk level is on the highest step.",
+    "yakin": "Close to the expectations of those who accept high fluctuation and give silver a small share.",
+    "uzak": "Far from the expectations of those who would be uneasy at the first serious fall.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KUT": {
+    "tarih": "2026-12-28",
+    "ozet": "A precious metals fund that holds gold and silver together and is managed by interest-free finance rules.",
+    "strateji": [
+      "At least 80% of the fund is in exchange-traded precious metals and instruments based on them, with the weight in the physical metal. The remainder can go into lease certificates, participation accounts and funds that comply with interest-free finance principles.",
+      "This is not a gold fund. Its price also follows silver closely, so it can rise and fall more sharply than gold funds."
+    ],
+    "iyi": [
+      "When gold and silver rise together",
+      "When the dollar gains against the TL: both metals are priced in dollars worldwide"
+    ],
+    "zor": [
+      "When silver falls faster than gold: the fund can lag clearly behind gold funds",
+      "When precious metals are flat and TL profit-share rates are high"
+    ],
+    "not": "There has been a period when it lost about two fifths of its value.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and accept silver’s swings alongside gold.",
+    "uzak": "Far from the expectations of those who want to invest only in gold.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "OTJ": {
+    "tarih": "2026-12-28",
+    "ozet": "A fund that brings gold, silver, platinum and palladium into one basket, in line with interest-free finance rules.",
+    "strateji": [
+      "At least 80% of the fund is in funds and exchange-traded funds based on precious metals. Its benchmark shows the logic of the basket: 35% gold, 35% silver, 10% platinum, 10% palladium and 10% a profit-share index.",
+      "The manager can change which metal it favours according to economic conditions. A large part of the asset allocation can appear as “foreign stocks”, yet the fund’s price moves together with precious metals."
+    ],
+    "iyi": [
+      "When gold and silver rise together: these two metals make up most of the basket",
+      "When car production picks up: platinum and palladium are used in vehicle exhaust systems",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When silver falls sharply: with its large share it can pull the whole basket down",
+      "When only gold is rising: the other metals can leave the fund behind gold funds"
+    ],
+    "not": "There has been a period when it lost almost half of its value; holding a variety of metals did not prevent the fall.",
+    "yakin": "Close to the expectations of those who care about interest-free finance rules and prefer a basket to a single metal.",
+    "uzak": "Far from the expectations of those who want to follow gold alone.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TPC": {
+    "tarih": "2026-12-28",
+    "ozet": "A precious metals basket that adds platinum and palladium, both used in industry, to gold and silver.",
+    "strateji": [
+      "At least 80% of the fund is in domestic and foreign funds based on precious metals. Alongside 30% gold and 30% silver, its benchmark has 15% platinum and 15% palladium. So the share of industrial metals is high compared with similar funds.",
+      "The manager can change the weights of the metals according to market conditions. So the result depends on both metal prices and the choices made."
+    ],
+    "iyi": [
+      "When precious metals rise as a group",
+      "When world industry and car production pick up: demand for silver, platinum and palladium grows",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When electric vehicles spread: demand for palladium and platinum, used in exhaust systems, can shrink",
+      "When gold rises alone: the industrial metals can hold the fund back"
+    ],
+    "not": "There has been a period when it lost about two fifths of its value.",
+    "yakin": "Close to the expectations of those who want to spread beyond gold into different metals and can wait a long time.",
+    "uzak": "Far from the expectations of those expecting it to behave like a gold fund.",
+    "kaynak": "the investor information form on KAP"
   }
 }
