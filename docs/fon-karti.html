@@ -10,11 +10,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="tema.css?v=9">
-<script src="tema.js?v=9"></script>
+<link rel="stylesheet" href="tema.css?v=10">
+<script src="tema.js?v=10"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="fon-karti.css?v=9">
+<link rel="stylesheet" href="fon-karti.css?v=10">
 </head>
 <body>
 <script>ustMenu('fon-karti.html')</script>
@@ -47,7 +47,7 @@
     <div class="iki">
     <div class="card grafik-kart">
       <div class="kb"><h2 id="price-chart-title">Fiyat grafiği</h2>
-        <div class="seg" id="para-secici" title="Getiriler, grafik ve aylık tablo bu para birimiyle gösterilir">
+        <div class="seg" id="para-secici" title="Grafik ve getiriler bu para birimiyle gösterilir">
           <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button>
         </div>
       </div>
@@ -81,6 +81,12 @@
         <span id="fund-compare-error" class="fund-compare-error"></span>
       </div>
       <div class="returns" id="returns-table"></div>
+      <div class="yat" id="yatirsaydim" hidden>
+        <div class="yat-s"><select id="yat-donem" aria-label="Ne kadar önce"><option value="3">3 ay önce</option><option value="6">6 ay önce</option><option value="12" selected>1 yıl önce</option><option value="36">3 yıl önce</option><option value="60">5 yıl önce</option></select>
+        <span class="yat-t"><input id="yat-tutar" type="text" inputmode="numeric" autocomplete="off" value="100.000" aria-label="Yatırılan tutar (TL)"><span>TL</span></span>
+        <span>yatırsaydım bugün</span> <b id="yat-sonuc" aria-live="polite"></b> <span>olurdu.</span></div>
+        <p><span id="yat-enf"></span> <span>Enflasyonu henüz açıklanmayan günler için son ayın hızı varsayılıyor.</span> <span>Stopaj düşülmemiştir. Geçmiş getiri geleceği göstermez.</span></p>
+      </div>
     </div>
 
     <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl></div>
@@ -108,10 +114,15 @@
 
     <!-- AYLIK GETİRİLER -->
     <div class="card">
-      <h3 id="aylik-baslik">Aylık getiriler</h3>
+      <div class="kb yakin"><h3 id="aylik-baslik">Aylık getiriler</h3>
+        <div class="seg" id="aylik-secici" title="Aylık tablo bu seçime göre gösterilir">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button><button type="button" data-para="REEL" title="Enflasyondan arındırılmış">Reel</button>
+        </div>
+      </div>
       <div class="monthly-table-wrap">
         <table class="monthly-table" id="monthly-returns-table"></table>
       </div>
+      <div class="aylik-not" id="aylik-not" aria-live="polite"></div>
     </div>
   </div>
 
@@ -218,6 +229,6 @@
 
 </div>
 
-<script src="fon-karti.js?v=9"></script>
+<script src="fon-karti.js?v=10"></script>
 </body>
 </html>

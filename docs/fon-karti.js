@@ -96,8 +96,10 @@ Promise.all([
   fetch(`${DATA_BASE}/_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
   fetch(`${DATA_BASE}/_byf_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
   fetch(`${DATA_BASE}/_emk_index.json`).then(r => r.ok ? r.json() : []).catch(()=>([])),
+  fetch('data/tufe.json').then(r => r.ok ? r.json() : {}).catch(()=>({})),
 ])
-  .then(async ([data, benchmarks, index, byfIndex, emkIndex]) => {
+  .then(async ([data, benchmarks, index, byfIndex, emkIndex, tufe]) => {
+    TUFE = (tufe && tufe.seri) || [];
     BYF_INDEX = byfIndex || [];
     EMK_INDEX = emkIndex || [];
     if (!data){
@@ -131,6 +133,7 @@ function renderCard(data, benchmarks, index){
   renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
   paraSeciciKur();
+  yatirsaydimKur();
   renderYorum(data.yorum, data, benchmarks || {});
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
@@ -486,11 +489,27 @@ function renderKapRapor(kod){
   }).catch(() => {});
 }
 
-/* ---------- TL / USD seçici ----------
+/* ---------- Grafik ve getiriler: TL / USD seçici ----------
    USD karşılığı: her günün fiyatı o günün (yoksa önceki en yakın günün) TCMB döviz alış kuruna bölünür.
-   Kur verisinin başladığı günden önceki fiyatlar USD görünümünde yer almaz. */
-let PARA = 'TL', KART_TL = null, USD_KUR = [];
+   Kur verisinin başladığı günden önceki fiyatlar USD görünümünde yer almaz.
+   Aylık tablonun kendi seçicisi vardır (aylikSeciciKur); ikisi birbirinden bağımsızdır. */
+let PARA = 'TL', KART_TL = null, USD_KUR = [], TUFE = [];
 
+/* Verilen gündeki fiyat düzeyi ("yatırsaydım" satırı için). TUFE: [["2020-12", 100], ...] -> o ayın sonundaki düzey.
+   TÜFE ayda bir açıklandığı için ay içi günler oransal ilerler; açıklanmayan günlerde son ayın hızı sürüyor sayılır. */
+let TUFE_HARITA = null;
+function tufeDuzeyi(gun){
+  if (!TUFE_HARITA) TUFE_HARITA = new Map(TUFE);
+  const y = +gun.slice(0, 4), a = +gun.slice(5, 7), g = +gun.slice(8, 10);
+  const ay = (yy, aa) => new Date(Date.UTC(yy, aa - 1, 1)).toISOString().slice(0, 7);
+  const bas = TUFE_HARITA.get(ay(y, a - 1)), bit = TUFE_HARITA.get(ay(y, a));
+  const pay = g / new Date(Date.UTC(y, a, 0)).getUTCDate();
+  if (bas && bit) return bas * Math.pow(bit / bas, pay);
+  const n = TUFE.length, [sonAy, son] = TUFE[n - 1];
+  if (ay(y, a) <= sonAy) return null;                                   // verinin başlangıcından önce
+  const gecen = (y - +sonAy.slice(0, 4)) * 12 + a - 1 - +sonAy.slice(5) + pay;
+  return son * Math.pow(son / TUFE[n - 2][1], gecen);
+}
 function usdSerisi(seri){
   const out = [];
   let j = -1;
@@ -504,7 +523,7 @@ function usdSerisi(seri){
 function paraSerisi(seri){ return PARA === 'USD' ? usdSerisi(seri) : seri; }
 
 /* export_fon_kartlari.py'deki period_return ile aynı kural (takvim ayı/yılı; yılbaşı = yılın ilk kaydı) */
-function donemGetirisi(pts, ay, gun){
+function donemBasi(pts, ay, gun){
   if (pts.length < 2) return null;
   const son = pts[pts.length - 1], d = new Date(son.time + 'T00:00:00Z');
   let geri;
@@ -523,8 +542,11 @@ function donemGetirisi(pts, ay, gun){
     const kesim = c.toISOString().slice(0, 10);
     for (let i = pts.length - 1; i >= 0; i--) if (pts[i].time <= kesim){ geri = pts[i]; break; }
   }
-  if (!geri || !geri.value) return null;
-  return Math.round((son.value / geri.value - 1) * 10000) / 100;
+  return geri && geri.value ? geri : null;
+}
+function donemGetirisi(pts, ay, gun){
+  const geri = donemBasi(pts, ay, gun);
+  return geri ? Math.round((pts[pts.length - 1].value / geri.value - 1) * 10000) / 100 : null;
 }
 function getirilerHesapla(pts){
   const n = pts.length;
@@ -537,9 +559,39 @@ function getirilerHesapla(pts){
 
 function paraSeciciKur(){
   const kutu = document.getElementById('para-secici');
-  if (!USD_KUR.length || !KART_TL.seri.length){ kutu.style.display = 'none'; return; }
-  kutu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => paraDegistir(b.dataset.para)));
+  if (!USD_KUR.length || !KART_TL.seri.length) kutu.style.display = 'none';
+  else kutu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => paraDegistir(b.dataset.para)));
+  aylikSeciciKur();
 }
+
+/* ---------- Aylık getiriler: TL / USD / Reel seçici ----------
+   Reel: (1 + ayın getirisi) / (1 + aynı ayın enflasyonu) - 1. Enflasyonu açıklanmayan aylar boş kalır. */
+function aylikEnflasyon(ym){
+  const i = TUFE.findIndex(t => t[0] === ym);
+  return i > 0 ? TUFE[i][1] / TUFE[i - 1][1] - 1 : null;
+}
+function aylikSeciciKur(){
+  const kutu = document.getElementById('aylik-secici'), usd = USD_KUR.length > 0, reel = TUFE.length > 1;
+  if (!KART_TL.seri.length || (!usd && !reel)){ kutu.style.display = 'none'; return; }
+  kutu.querySelector('[data-para="USD"]').hidden = !usd;
+  kutu.querySelector('[data-para="REEL"]').hidden = !reel;
+  kutu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const p = b.dataset.para, not = document.getElementById('aylik-not');
+    kutu.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('aylik-baslik').textContent = 'Aylık getiriler' + (p === 'USD' ? ' (USD)' : p === 'REEL' ? ' (reel)' : '');
+    const ornek = renderMonthlyReturnsTable(p === 'USD' ? usdSerisi(KART_TL.seri) : KART_TL.seri, p === 'REEL');
+    not.replaceChildren();
+    const ekle = t => { const e = document.createElement('p'); e.textContent = t; not.append(e); };
+    if (p === 'USD') ekle(usdNotu());
+    if (p === 'REEL'){
+      ekle('Reel getiri, fonun getirisinden enflasyonun etkisi çıkarıldığında kalan kısmı gösteriyor. Artıysa fon o ay enflasyonu geçmiş, eksiyse enflasyonun gerisinde kalmış oluyor.');
+      ekle('Hesap: (1 + fonun aylık getirisi) ÷ (1 + aynı ayın enflasyonu) − 1');
+      if (ornek) ekle(`Örnek, ${ayYil(ornek.ay)}: fonun getirisi ${trPct(ornek.getiri, 2)}, enflasyon ${trPct(ornek.enflasyon, 2)}, reel getiri ${trPct(ornek.reel, 2)}.`);
+      ekle('Toplam sütunu, o yıl gösterilen ayların birleşik sonucu. Enflasyonu henüz açıklanmayan aylar boş kalıyor. Enflasyon: TÜİK tüketici fiyat endeksi (TÜFE), TCMB’den.');
+    }
+  }));
+}
+function usdNotu(){ return `USD karşılığı: fon fiyatı, aynı günün TCMB döviz alış kuruna bölünür (kur verisi ${trDate(USD_KUR[0].time)} tarihinden itibaren).`; }
 
 function paraDegistir(para){
   if (para === PARA) return;
@@ -548,12 +600,8 @@ function paraDegistir(para){
   const usd = para === 'USD';
   const seri = paraSerisi(KART_TL.seri);
   renderReturns(usd ? getirilerHesapla(seri) : KART_TL.getiriler);
-  renderMonthlyReturnsTable(seri);
   document.getElementById('price-chart-title').textContent = KART_TL.baslik + (usd ? ' (USD)' : '');
-  document.getElementById('aylik-baslik').textContent = 'Aylık getiriler' + (usd ? ' (USD)' : '');
-  document.getElementById('para-not').textContent = usd
-    ? `USD karşılığı: fon fiyatı, aynı günün TCMB döviz alış kuruna bölünür (kur verisi ${trDate(USD_KUR[0].time)} tarihinden itibaren).`
-    : '';
+  document.getElementById('para-not').textContent = usd ? usdNotu() : '';
   // Grafik: fon ve karşılaştırmalar aynı para biriminde. USD görünümünde "USD" karşılaştırması anlamsız (düz çizgi).
   fundRawData = seri;
   const usdBtn = document.querySelector('#chart-mode-tabs .tab[data-bench="USD"]');
@@ -564,6 +612,35 @@ function paraDegistir(para){
   activeCompares.forEach(c => { c.rawSeries = paraSerisi(c.rawTL); });
   drawChart();
   zamanAraligiUygula(aktifZamanAraligi);
+}
+
+/* ---------- "Yatırsaydım" satırı ----------
+   Hep TL üzerinden, seçili görünümden bağımsız. */
+function ayYil(ym){ return new Date(ym + '-15T00:00:00Z').toLocaleDateString(window.DIL || 'tr', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+function yatirsaydimKur(){
+  const kutu = document.getElementById('yatirsaydim'), seri = KART_TL.seri;
+  const secim = document.getElementById('yat-donem'), tutar = document.getElementById('yat-tutar');
+  let uygun = 0;
+  [...secim.options].forEach(o => { const var_ = !!donemBasi(seri, +o.value); o.hidden = o.disabled = !var_; if (var_) uygun++; });
+  if (!uygun) return;                                                    // üç aydan yeni fon
+  if (secim.selectedOptions[0].disabled) secim.value = [...secim.options].filter(o => !o.disabled).pop().value;
+  const yaz = () => {
+    const n = +tutar.value.replace(/\D/g, ''), son = seri[seri.length - 1], bas = donemBasi(seri, +secim.value);
+    const sonuc = document.getElementById('yat-sonuc'), enf = document.getElementById('yat-enf');
+    if (!n){ sonuc.textContent = '—'; enf.textContent = 'Bir tutar yazın.'; return; }
+    sonuc.textContent = trNum(n * son.value / bas.value, 0) + ' TL';
+    const a = TUFE.length > 1 && tufeDuzeyi(bas.time), b = a && tufeDuzeyi(son.time);
+    enf.textContent = a ? `Enflasyon kadar artsaydı ${trNum(n * b / a, 0)} TL olurdu.` : '';
+  };
+  tutar.addEventListener('input', () => {
+    const r = tutar.value.replace(/\D/g, '').slice(0, 12);
+    tutar.value = r ? trNum(+r, 0) : '';
+    yaz();
+  });
+  secim.addEventListener('change', yaz);
+  tutar.value = trNum(100000, 0);
+  yaz();
+  kutu.hidden = false;
 }
 
 /* ---------- getiri tablosu ---------- */
@@ -584,7 +661,8 @@ function renderReturns(getiriler){
 
 /* ---------- Aylık Getiriler tablosu ---------- */
 
-function renderMonthlyReturnsTable(series){
+/* reel: aylar o ayın enflasyonundan arındırılır; açıklamada örnek olacak son ayı döndürür */
+function renderMonthlyReturnsTable(series, reel){
   const table = document.getElementById('monthly-returns-table');
   if (!series || !series.length){ table.innerHTML = ''; return; }
 
@@ -638,14 +716,28 @@ function renderMonthlyReturnsTable(series){
     return (last / first - 1) * 100;
   }
 
+  let ornek = null;
+  // Reelde: enflasyonu açıklanmamış aylar ve fonun ay ortasında başladığı ilk ay (tam ay olmadığı için) boş kalır
+  function ayReel(year, month){
+    const ym = `${year}-${String(month).padStart(2,'0')}`, enf = aylikEnflasyon(ym), v = ayGetirisi(year, month);
+    if (enf == null || v == null || (pts[0].time.slice(0,7) === ym && +pts[0].time.slice(8) > 7)) return null;
+    const r = ((1 + v / 100) / (1 + enf) - 1) * 100;
+    if (!ornek || ym > ornek.ay) ornek = { ay: ym, getiri: v, enflasyon: enf * 100, reel: r };
+    return r;
+  }
+  function yilReel(year){
+    const d = AY_KISA.map((_, i) => ayReel(year, i+1)).filter(v => v != null);
+    return d.length ? (d.reduce((c, v) => c * (1 + v / 100), 1) - 1) * 100 : null;
+  }
+
   const thead = `<tr><th>Yıl</th>${AY_KISA.map(a=>`<th>${a}</th>`).join('')}<th>Toplam</th></tr>`;
   const rows = years.map(year => {
     const cells = AY_KISA.map((_, i) => {
-      const v = ayGetirisi(year, i+1);
+      const v = reel ? ayReel(year, i+1) : ayGetirisi(year, i+1);
       if (v == null) return `<td>-</td>`;
       return `<td class="${v>=0?'pos':'neg'}">${trNum(v,2)}</td>`;
     }).join('');
-    const total = yearTotal(year);
+    const total = reel ? yilReel(year) : yearTotal(year);
     const totalCell = total == null
       ? `<td class="toplam">-</td>`
       : `<td class="toplam ${total>=0?'pos':'neg'}" style="background:transparent;">${trPct(total,2)}</td>`;
@@ -653,6 +745,7 @@ function renderMonthlyReturnsTable(series){
   }).join('');
 
   table.innerHTML = thead + rows;
+  return ornek;
 }
 
 /* ---------- fiyat grafiği + çoklu benchmark / fon karşılaştırma ---------- */

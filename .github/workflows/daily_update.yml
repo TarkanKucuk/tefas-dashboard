@@ -14,7 +14,7 @@ env:
     tefas_gecmis_veri.parquet benchmarklar.parquet fon_bilgileri.parquet
     tefas_portfoy_dagilim.parquet tefas_acik_fonlar.parquet skor_gecmisi.parquet
     docs/data/piyasa_fiyatlari.json docs/data/valor.json docs/data/kap_fonlar.json
-    docs/data/vergi_sarti.json
+    docs/data/vergi_sarti.json docs/data/tufe.json
     byf_gecmis.parquet byf_dagilim.parquet byf_bilgileri.parquet
     emk_gecmis.parquet emk_dagilim.parquet emk_bilgileri.parquet
     emk_skor_gecmisi.parquet yorum_takip.json
@@ -61,6 +61,9 @@ jobs:
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python scripts/update_benchmarks.py
+      - name: Aylik enflasyonu guncelle (ayda bir kez, yeni ay aciklaninca)
+        continue-on-error: true
+        run: python scripts/update_tufe.py
       - name: Hisse fiyatlarini guncelle (Portfoyum - yerli ve yabanci hisse)
         continue-on-error: true
         env:
