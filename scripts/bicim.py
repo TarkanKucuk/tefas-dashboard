@@ -18,6 +18,12 @@ KISA_KELIME = {"FON", "İŞ", "AK", "PAY", "GÜN", "YIL", "TEK", "KAR", "NAR", "
                "CAN", "ADA", "ALA", "ATA", "ARK", "ARZ", "EGE", "ECE", "DIŞ", "KOÇ", "KOR", "KOZ", "NEV", "NİL", "ÇİP",
                "SKY", "SU", "ÜNİ", "YAZ", "TAÇ", "THE", "ONE"}
 
+# Türkçe küçültmede "I" -> "ı" olur; yabancı adlar ve TEFAS'ın "İ" yerine "I" yazdığı kelimeler düzeltilir.
+DUZELT = {"Allıanz": "Allianz", "Zurıch": "Zurich", "Fıntech": "Fintech", "Blockchaın": "Blockchain", "Trıve": "Trive",
+          "Capıtal": "Capital", "Azımut": "Azimut", "Değışken": "Değişken", "Vadelı": "Vadeli", "Yönelık": "Yönelik",
+          "Dövız": "Döviz", "Sepetı": "Sepeti", "S&p/Oıc": "S&P/OIC"}
+_DUZELT = re.compile("|".join(map(re.escape, DUZELT)))
+
 _BYF = re.compile(r"\bBORSA\s+YATIRIM\s+FONU\b|\bBorsa\s+Yatırım\s+Fonu\b", re.IGNORECASE)
 
 
@@ -46,7 +52,7 @@ def okunur_ad(ad):
             out += c if bas else _kucult(c)
             bas = c in "(-/."
         return out
-    return " ".join(kelime(w) for w in byf_kisalt(ad).split())
+    return _DUZELT.sub(lambda m: DUZELT[m[0]], " ".join(kelime(w) for w in byf_kisalt(ad).split()))
 
 
 def sayi(v, hane=2):

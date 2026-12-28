@@ -73,7 +73,7 @@ const MENU = {
              // Sayfası hazır olunca açılacak:
              // ['abd', 'ABD ETF’leri', 'Amerikan borsalarındaki fonlar', ''],
              ['skor', 'Fonlarca Skoru', 'Her kategorinin en iyi ve en kötü fonları', 'kategori-ozeti.html'],
-             ['yeni', 'Yeni fonlar', 'Son 30 günde TEFAS’a açılanlar', 'yeni-fonlar.html']],
+             ['yeni', 'Yeni fonlar', 'Yeni açılan yatırım, borsa ve emeklilik fonları', 'yeni-fonlar.html']],
     Araçlar: [['kars', 'Fon karşılaştırma', '3 fona kadar yan yana inceleyin', 'karsilastirma.html'],
               ['opt', 'Portföy optimizasyonu', 'Fonlarınızın dağılım oranlarını görün', 'optimizasyon.html']],
 };

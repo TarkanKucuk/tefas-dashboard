@@ -79,7 +79,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 5
+TEMA_SURUM = 6
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -97,7 +97,7 @@ ACIKLAMA = {
     'piyasa-gorunumu.html': 'Fon türlerine göre getiri ve para akışı: hangi fon türü kazandırdı, para hangi türe girdi?',
     'fon-listeleme.html': 'Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin.',
     'kategori-ozeti.html': 'Fonlarca Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.',
-    'yeni-fonlar.html': 'Son 30 günde TEFAS\u2019ta işlem görmeye başlayan yeni yatırım fonları.',
+    'yeni-fonlar.html': 'Yeni açılan yatırım fonları, borsa yatırım fonları ve emeklilik fonları.',
     'karsilastirma.html': 'En fazla 3 fonu getiri, risk, ücret ve varlık dağılımına göre yan yana karşılaştırın.',
     'optimizasyon.html': 'Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın.',
 }
@@ -745,6 +745,28 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 # Sayfa 4: En Son Eklenen Fonlar
 # ------------------------------------------------------------------
 
+def yeni_diger_fonlar(tur, ay=6):
+    """BYF ("byf") veya emeklilik ("emk") fonlarından son `ay` ayda açılanlar: (sayı, tablo satırları).
+    Bu türlerde yeni fon seyrek açıldığı için pencere yatırım fonlarından geniştir.
+    Satışa başlamadan önceki kurulum kayıtları (tedavülde 1 pay) ilk işlem günü sayılmaz."""
+    d = pd.read_parquet(f"{tur}_gecmis.parquet", columns=["Fon Kodu", "Tarih", "Fiyat", "Tedavüldeki Pay Sayısı"])
+    bilgi = pd.read_parquet(f"{tur}_bilgileri.parquet").set_index("Fon Kodu")
+    d["Tarih"] = pd.to_datetime(d["Tarih"])
+    sinir = d["Tarih"].max() - pd.DateOffset(months=ay)
+    ilk = d[(d["Fiyat"] > 0) & (d["Tedavüldeki Pay Sayısı"] > 1)].groupby("Fon Kodu")["Tarih"].min()
+    ilk = ilk[ilk >= sinir].sort_values(ascending=False)
+    metin = lambda kod, kolon: (str(bilgi.at[kod, kolon]) if kod in bilgi.index and kolon in bilgi.columns
+                                and pd.notna(bilgi.at[kod, kolon]) else "")
+    satirlar = ""
+    for kod, tarih in ilk.items():
+        bist = metin(kod, "BIST Kodu")
+        kod_html = (f'<a href="fon/{kod}/" target="_blank">{bist}</a><div style="color:var(--ink-dim);font-size:11px;">TEFAS: {kod}</div>'
+                    if bist else fonlarca_link(kod))
+        satirlar += (f"<tr><td>{kod_html}</td><td>{kisalt_unvan(metin(kod, 'Fon Adı'))}</td>"
+                     f"<td>{metin(kod, 'Fon Türü')}</td><td style='white-space:nowrap'>{tarih_kisa(tarih)}</td></tr>")
+    return len(ilk), satirlar
+
+
 def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
     fon_adlari = fon_adlari or {}
     anchor = df['Tarih'].max()
@@ -779,16 +801,41 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
         rows += (f"<tr><td>{fonlarca_link(r['Fon Kodu'])}</td><td>{ad}</td>"
                  f"<td>{kat}</td><td style='white-space:nowrap'>{tarih_kisa(r['İlk İşlem Tarihi'])}</td></tr>")
 
-    table_html = f"""<table class="mini" style="font-size:14px;">
-<tr><th>Kod</th><th>Fon Adı</th><th>Alt Kategori</th><th>İlk İşlem Tarihi</th></tr>
-{rows if rows else '<tr><td colspan="4" style="color:var(--ink-dim); padding:16px;">Son 30 günde yeni eklenen fon bulunamadı.</td></tr>'}
-</table>"""
+    listeler = [("yat", "Yatırım Fonları", "Son 30 günde TEFAS’a açılan yatırım fonları", "Alt Kategori", len(yeni), rows)]
+    for tur, dugme, baslik, yol in (
+            ("byf", "Borsa Yatırım Fonları (BYF)", "Son 6 ayda açılan borsa yatırım fonları", "byf"),
+            ("emk", "Emeklilik Fonları (EYF)", "Son 6 ayda açılan emeklilik fonları", "emk")):
+        try:
+            sayi, satirlar = yeni_diger_fonlar(yol)
+            listeler.append((tur, dugme, baslik, "Fon Türü", sayi, satirlar))
+        except Exception as e:  # bu listeler okunamazsa sayfa yatırım fonlarıyla üretilir
+            print(f"::warning title=Yeni Fonlar {tur} listesi hazırlanamadı::{str(e)[:300]}")
+
+    dugmeler = "".join(f'<button data-tur="{t}"{" class=" + chr(34) + "aktif" + chr(34) if t == "yat" else ""}>{d} ({n})</button>'
+                       for t, d, _, _, n, _ in listeler)
+    paneller = "".join(f"""<div class="card yeni-panel" data-tur="{t}"{"" if t == "yat" else " hidden"}>
+    <h2>{b} <span class="kat-count">({n} fon)</span></h2>
+    <div style="overflow-x:auto;"><table class="mini" style="font-size:14px;">
+<tr><th>Kod</th><th>Fon Adı</th><th>{k}</th><th>İlk İşlem Tarihi</th></tr>
+{r or '<tr><td colspan="4" style="color:var(--ink-dim); padding:16px;">Bu dönemde yeni açılan fon bulunamadı.</td></tr>'}
+</table></div>
+</div>""" for t, _, b, k, n, r in listeler)
 
     body = f"""{page_header('yeni-fonlar.html', 'Yeni Fonlar', anchor)}
-<div class="card">
-    <h2>Son 30 Günde TEFAS'a Açılan Fonlar <span class="kat-count">({len(yeni)} fon)</span></h2>
-    {table_html}
-</div>"""
+<div class="tur-secim" id="tur-secim">{dugmeler}</div>
+{paneller}
+<script>
+(() => {{
+    const dugmeler = [...document.querySelectorAll('#tur-secim button')];
+    const sec = t => {{
+        dugmeler.forEach(b => b.classList.toggle('aktif', b.dataset.tur === t));
+        document.querySelectorAll('.yeni-panel').forEach(p => {{ p.hidden = p.dataset.tur !== t; }});
+    }};
+    dugmeler.forEach(b => b.addEventListener('click', () => sec(b.dataset.tur)));
+    const ilk = new URLSearchParams(location.search).get('tur');
+    if (dugmeler.some(b => b.dataset.tur === ilk)) sec(ilk);
+}})();
+</script>"""
 
     with open("docs/yeni-fonlar.html", "w", encoding="utf-8") as f:
         f.write(page_shell("FONLARCA — Yeni Fonlar", "yeni-fonlar.html", body))

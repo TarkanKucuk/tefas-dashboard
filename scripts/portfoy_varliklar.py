@@ -143,11 +143,11 @@ HTML_UST = """
 <div class="period-tabs" id="vk-sekmeler">
     <button class="period-tab active" data-sek="fonlar">Fonlar</button>
     <button class="period-tab" data-sek="mevduat">Mevduat</button>
-    <button class="period-tab" data-sek="tahvil">Tahvil / Bono</button>
+    <button class="period-tab" data-sek="altin">Altın</button>
     <button class="period-tab" data-sek="yerli">Yerli Hisse / BYF</button>
     <button class="period-tab" data-sek="yabanci">Yabancı Hisse / ETF</button>
+    <button class="period-tab" data-sek="tahvil">Tahvil / Bono</button>
     <button class="period-tab" data-sek="kripto">Kripto</button>
-    <button class="period-tab" data-sek="altin">Altın</button>
 </div>
 
 <div id="sek-fonlar" class="vk-sek">
