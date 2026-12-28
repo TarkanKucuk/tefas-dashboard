@@ -88,6 +88,15 @@ def sablon_hazirla():
     return s
 
 
+def _madde(t):
+    """"koşul: açıklama" maddesi; koşul kalın yazılır (docs/fon-karti.js: taniMadde ile aynı)."""
+    kosul, ayrac, aciklama = t.partition(": ")
+    if not ayrac:
+        return f"<li><b>{escape(t)}</b></li>"
+    ilk = {"i": "İ", "ı": "I"}.get(aciklama[:1], aciklama[:1].upper())
+    return f"<li><b>{escape(kosul)}</b><span>{escape(ilk + aciklama[1:])}</span></li>"
+
+
 def sayfa(sablon, d):
     kod, gorunen, tur = d["fon_kodu"], _kod(d), d.get("tur")
     ad, okunur = byf_kisalt(d["fon_adi"]), okunur_ad(d["fon_adi"])
@@ -120,9 +129,10 @@ def sayfa(sablon, d):
     if y:
         h = h.replace('id="tani" hidden', 'id="tani"')
         h = _doldur(h, "tani-ozet", escape(y["ozet"]))
-        h = _doldur(h, "tani-kime", escape(y["kime"]))
-        for alan, etiket in (("strateji", "p"), ("iyi", "li"), ("zor", "li")):
-            h = _doldur(h, f"tani-{alan}", "".join(f"<{etiket}>{escape(t)}</{etiket}>" for t in y[alan]))
+        h = _doldur(h, "tani-kime", f'<p class="on">{escape(y["kime"])}</p>')
+        h = _doldur(h, "tani-strateji", "".join(f"<p>{escape(t)}</p>" for t in y["strateji"]))
+        for alan in ("iyi", "zor"):
+            h = _doldur(h, f"tani-{alan}", "".join(_madde(t) for t in y[alan]))
     return h
 
 

@@ -131,7 +131,7 @@ function renderCard(data, benchmarks, index){
   renderPriceChart(data.fiyat_grafigi || [], benchmarks || {}, gorunenKod, tumListe);
   renderMonthlyReturnsTable(data.fiyat_grafigi || []);
   paraSeciciKur();
-  renderYorum(data.yorum);
+  renderYorum(data.yorum, data);
   renderAllocation(data.varlik_dagilimi || {});
   renderFlows(data.akislar || {});
   if (isByf) byfDuzeni(data);
@@ -143,16 +143,84 @@ function renderCard(data, benchmarks, index){
   wirePageTabs();
 }
 
-/* ---------- Fonu tanıyalım: yorumu olan fonlarda görünür ---------- */
-function renderYorum(y){
+/* ---------- Fonu tanıyalım: yorumu olan fonlarda görünür ----------
+   Metinler fon_yorumlari.json'dan, üstteki üç görsel kartın güncel verisinden gelir.
+   Madde "koşul: açıklama" biçimindeyse koşul kalın yazılır; "kime" metni "yakın." ve "uzak." cümlelerine
+   ayrılır. Aynı ayırma scripts/fon_sayfalari.py'de de vardır; ikisi birlikte değiştirilmeli. */
+const VARLIK_ADI = {
+  'His.Sen.':'Türk hisseleri', 'Yab.His.Sen.':'Yabancı hisseler', 'BYF':'Borsa yatırım fonları', 'Yab.BYF':'Yabancı borsa yatırım fonları',
+  'YF Kat.Pay.':'Yatırım fonları', 'GSYF':'Girişim sermayesi fonları', 'GYF':'Gayrimenkul fonları', 'Dev.Tah.':'Devlet tahvili', 'Haz.Bon.':'Hazine bonosu',
+  'ÖS Tahvil':'Şirket tahvilleri', 'Fin.Bon.':'Finansman bonosu', 'VDMK':'Varlığa dayalı menkul kıymet', 'Kam.Dış Borç.':'Devlet eurobondu', 'ÖS Dış Borç.':'Şirket eurobondu',
+  'Yab.ÖS Bor.':'Yabancı şirket tahvilleri', 'Yab.Kamu Borç.':'Yabancı devlet tahvilleri', 'Döv.Cins.Kam.İç Borç.':'Döviz cinsi devlet tahvili',
+  'Ters Repo':'Ters repo', 'TPP':'Takasbank para piyasası', 'BPP':'Borsa para piyasası', 'Mevd.(TL)':'TL mevduat', 'Mevd.(Döviz)':'Döviz mevduatı', 'Mevd.(Altın)':'Altın mevduatı',
+  'Kat.Hes.(TL)':'TL katılma hesabı', 'Kat.Hes.(Döviz)':'Döviz katılma hesabı', 'Kat.Hes.(Altın)':'Altın katılma hesabı', 'Vad.İşl.Nak.Tem.':'Vadeli işlem teminatı',
+  'Kıy.Maden':'Kıymetli madenler', 'Kıy.Mad.Cins.BYF':'Kıymetli maden borsa fonları', 'Kıy.Mad.Cins.Kam.Borç.':'Altına dayalı devlet tahvili', 'Kıy.Mad.Cins.Kam.Kira Sert.':'Altına dayalı kira sertifikası',
+  'Ö.S.Kira Sert.':'Şirket kira sertifikası', 'ÖS Y.Dışı Kira Sert.':'Şirket kira sertifikası (döviz)', 'Kam.Kira Sert. (TL)':'Kamu kira sertifikası (TL)', 'Kam.Kira Sert. (Döviz)':'Kamu kira sertifikası (döviz)',
+  'Kam.Y.Dışı Kira Sert.':'Kamu kira sertifikası (yurt dışı)',
+};
+function taniMadde(t){
+  const li = document.createElement('li'), i = t.indexOf(': ');
+  if (i < 0) li.innerHTML = '<b></b>'; else li.innerHTML = '<b></b><span></span>';
+  li.firstChild.textContent = i < 0 ? t : t.slice(0, i);
+  if (i > 0) li.lastChild.textContent = t.slice(i + 2, i + 3).toLocaleUpperCase('tr') + t.slice(i + 3);
+  return li;
+}
+function taniKime(kutu, metin){
+  const cumle = metin.split(/(?<=\.)\s+(?=[A-ZÇĞİÖŞÜ“])/);
+  const al = son => cumle.filter(c => c.endsWith(son)).join(' ');
+  const yakin = al('yakın.'), uzak = al('uzak.');
+  if (!yakin || !uzak){ kutu.innerHTML = '<p class="on"></p>'; kutu.firstChild.textContent = metin; return; }
+  kutu.innerHTML = '<p class="on"></p><div class="kim-iki"><div class="ykn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span></span></div>' +
+    '<div class="uzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span></span></div></div>';
+  kutu.querySelector('.on').textContent = cumle.filter(c => !c.endsWith('yakın.') && !c.endsWith('uzak.') && !/^Risk değeri 7 üzerinden \d(, yani en (düşük|yüksek) basamak)?\.$/.test(c)).join(' ');   // risk değeri üstte çizili
+  kutu.querySelector('.ykn span').textContent = yakin; kutu.querySelector('.uzk span').textContent = uzak;
+}
+/* Tamamlanmış son 36 ay; ay = o ayın ilk fiyatından sonraki ayın ilk fiyatına (Aylık getiriler tablosuyla aynı hesap) */
+function sonAylar(seri){
+  const ilk = {};
+  seri.filter(p => p.value > 0).slice().sort((a, b) => a.time < b.time ? -1 : 1).forEach(p => { const a = p.time.slice(0, 7); if (!(a in ilk)) ilk[a] = p.value; });
+  const sonraki = a => { let [y, m] = a.split('-').map(Number); if (++m > 12){ m = 1; y++; } return y + '-' + String(m).padStart(2, '0'); };
+  return Object.keys(ilk).filter(a => sonraki(a) in ilk).map(a => ({ ay: a, v: (ilk[sonraki(a)] / ilk[a] - 1) * 100 })).slice(-36);
+}
+function taniGorseller(y, d){
+  const kutu = document.getElementById('tani-gor'), parca = [];
+  const aylar = sonAylar(d.fiyat_grafigi || []);
+  if (aylar.length >= 12){
+    // Ölçek en az ±%10: sakin fonun çubukları kısa kalsın, oynaklık gözle karşılaştırılabilsin
+    const ust = Math.max(4, ...aylar.map(a => a.v)), alt = Math.max(0, ...aylar.map(a => -a.v)), birim = 72 / Math.max(10, ust + alt), taban = Math.min(71, 72 - alt * birim);
+    const ad = a => AY_KISA[+a.ay.slice(5) - 1] + ' ' + a.ay.slice(0, 4), arti = aylar.filter(a => a.v >= 0).length;
+    const iyi = aylar.reduce((x, a) => a.v > x.v ? a : x), kotu = aylar.reduce((x, a) => a.v < x.v ? a : x);
+    parca.push('<div><h3>Son ' + aylar.length + ' ayın seyri</h3><svg class="nabiz" viewBox="0 0 ' + aylar.length * 10 + ' 72" preserveAspectRatio="none" role="img" aria-label="Aylık getiriler: ' + arti + ' ay artı, ' + (aylar.length - arti) + ' ay eksi">' +
+      aylar.map((a, i) => { const h = Math.max(1, Math.abs(a.v) * birim); return '<rect class="' + (a.v >= 0 ? 'art' : 'eks') + '" x="' + (i * 10 + 1.5) + '" width="7" y="' + (a.v >= 0 ? taban - h : taban).toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + ad(a) + ': ' + trPct(a.v, 1) + '</title></rect>'; }).join('') +
+      '<line x1="0" x2="' + aylar.length * 10 + '" y1="' + taban.toFixed(1) + '" y2="' + taban.toFixed(1) + '"/></svg>' +
+      '<p class="alt"><b>' + (arti === aylar.length ? 'Her ay artıda</b>' : arti + ' ay artı, ' + (aylar.length - arti) + ' ay eksi</b>') + '. En yüksek <span>' + trPct(iyi.v, 1) + '</span> (' + ad(iyi) + '), en düşük <span>' + trPct(kotu.v, 1) + '</span> (' + ad(kotu) + ')</p></div>');
+  }
+  const yazili = /üzerinden (\d)|paylarda (\d)/.exec(y.kime || ''), risk = d.risk_degeri || (yazili && +(yazili[1] || yazili[2]));
+  if (risk){
+    // İbre 1'de en solda, 7'de en sağda; renk sınırları 2-3 ve 5-6 arasında, ibre hep yazdığı düzeyin renginde durur
+    const duzey = risk <= 2 ? ['dusuk', 'Düşük Riskli'] : risk <= 5 ? ['orta', 'Orta Riskli'] : ['yuksek', 'Yüksek Riskli'];
+    parca.push('<div class="risk-k"><h3>Risk değeri</h3><svg class="ibre" viewBox="0 0 200 108" role="img" aria-label="Risk değeri 7 üzerinden ' + risk + '">' +
+      '<path class="r1" d="M12.0 100.0A88 88 0 0 1 37.8 37.8"/><path class="r2" d="M37.8 37.8A88 88 0 0 1 162.2 37.8"/><path class="r3" d="M162.2 37.8A88 88 0 0 1 188.0 100.0"/>' +
+      '<g transform="rotate(' + (risk - 1) * 30 + ' 100 100)"><line x1="100" y1="100" x2="26" y2="100"/></g><circle cx="100" cy="100" r="7.5"/></svg>' +
+      '<p class="risk-s">' + risk + '/7</p><p class="risk-d ' + duzey[0] + '">' + duzey[1] + '</p></div>');
+  }
+  const pay = Object.entries((d.varlik_dagilimi || {}).son_tarihli || {}).filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (pay.length){
+    const top = pay.reduce((t, p) => t + p[1], 0), ilk = pay.slice(0, 3), diger = top - ilk.reduce((t, p) => t + p[1], 0);
+    const dilim = ilk.map(([k, v], i) => ({ ad: VARLIK_ADI[k] || k, v, r: [SERI[0], SERI[2], SERI[3]][i] })); if (diger >= .5) dilim.push({ ad: 'Diğer', v: diger, r: renk('--ink-dim') });
+    parca.push('<div><h3>Para nerede?</h3><div class="pay" aria-hidden="true">' + dilim.map(p => '<i style="flex:' + p.v.toFixed(2) + ';background:' + p.r + '"></i>').join('') + '</div><ul class="pay-ad">' +
+      dilim.map(p => '<li><i style="background:' + p.r + '"></i>' + p.ad + '<b>%' + trNum(p.v, p.v < 1 ? 1 : 0) + '</b></li>').join('') + '</ul></div>');
+  }
+  kutu.innerHTML = parca.join(''); kutu.hidden = !parca.length;
+}
+function renderYorum(y, d){
   if (!y) return;
-  const yaz = (id, dizi, etiket) => document.getElementById(id).replaceChildren(...(dizi || []).map(t => {
-    const e = document.createElement(etiket); e.textContent = t; return e;
-  }));
   document.getElementById('tani-ozet').textContent = y.ozet;
-  yaz('tani-strateji', y.strateji, 'p'); yaz('tani-iyi', y.iyi, 'li'); yaz('tani-zor', y.zor, 'li');
-  document.getElementById('tani-kime').textContent = y.kime;
-  document.getElementById('tani-not').textContent = `${trDate(y.tarih)} tarihinde yazıldı. Dayanak: ${y.kaynak}, TEFAS varlık dağılımı ve fiyat geçmişi. ` +
+  document.getElementById('tani-strateji').replaceChildren(...y.strateji.map(t => { const e = document.createElement('p'); e.textContent = t; return e; }));
+  for (const k of ['iyi', 'zor']) document.getElementById('tani-' + k).replaceChildren(...y[k].map(taniMadde));
+  taniKime(document.getElementById('tani-kime'), y.kime);
+  taniGorseller(y, d);
+  document.getElementById('tani-not').textContent = `Yazı ${trDate(y.tarih)} tarihli; üstteki grafikler her gün güncelleniyor. Dayanak: ${y.kaynak}, TEFAS varlık dağılımı ve fiyat geçmişi. ` +
     'Genel bilgi amaçlıdır, kişiye özel yatırım tavsiyesi değildir. Geçmişte görülen davranış gelecekte tekrarlanmayabilir.';
   document.getElementById('tani').hidden = false;
 }

@@ -10,11 +10,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="tema.css?v=6">
-<script src="tema.js?v=6"></script>
+<link rel="stylesheet" href="tema.css?v=7">
+<script src="tema.js?v=7"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="fon-karti.css?v=6">
+<link rel="stylesheet" href="fon-karti.css?v=7">
 </head>
 <body>
 <script>ustMenu('fon-karti.html')</script>
@@ -88,16 +88,20 @@
 
     <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
     <section class="card tani" id="tani" hidden>
-      <h2>Fonu tanıyalım</h2>
-      <p class="tani-ozet" id="tani-ozet"></p>
-      <h3>Strateji</h3>
-      <div id="tani-strateji"></div>
-      <div class="tani-iki">
-        <div><h3>Hangi koşullarda avantajlı olabilir?</h3><ul class="iyi" id="tani-iyi"></ul></div>
-        <div><h3>Hangi koşullarda zorlanabilir?</h3><ul class="zor" id="tani-zor"></ul></div>
+      <div class="tani-bas">
+        <h2>Fonu tanıyalım</h2>
+        <p class="tani-ozet" id="tani-ozet"></p>
       </div>
-      <h3>Kimlerin beklentisine yakın?</h3>
-      <p id="tani-kime"></p>
+      <div class="tani-gor" id="tani-gor" hidden></div>
+      <div class="tani-str"><h3>Strateji</h3><div id="tani-strateji"></div></div>
+      <div class="tani-iki">
+        <div class="tani-k iyi"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9"/></svg>Hangi koşullarda avantajlı olabilir?</h3><ul id="tani-iyi"></ul></div>
+        <div class="tani-k zor"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l12 12M17 10v9H8"/></svg>Hangi koşullarda zorlanabilir?</h3><ul id="tani-zor"></ul></div>
+      </div>
+      <div class="tani-kim">
+        <h3>Kimlerin beklentisine yakın?</h3>
+        <div id="tani-kime"></div>
+      </div>
       <p class="tani-not" id="tani-not"></p>
     </section>
 
@@ -213,6 +217,6 @@
 
 </div>
 
-<script src="fon-karti.js?v=6"></script>
+<script src="fon-karti.js?v=7"></script>
 </body>
 </html>
