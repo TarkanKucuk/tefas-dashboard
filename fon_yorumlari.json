@@ -1614,5 +1614,443 @@
     ],
     "kime": "Değerinin yaklaşık beşte ikisini kaybettiği bir dönem yaşandı. Altının ötesinde farklı madenlere yayılmak isteyen ve uzun süre bekleyebileceklerin beklentisine yakın. Altın fonu benzeri bir seyir bekleyenlerin beklentisine uzak.",
     "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KTJ": {
+    "tarih": "2026-12-29",
+    "ozet": "Yerli ve yabancı teknoloji hisselerine faizsiz finans ilkelerine uyarak yatırım yapan bir katılım fonu.",
+    "strateji": [
+      "Fonun en az %80’i teknoloji ve iletişim şirketlerinin hisselerinde, bu şirketlerin kira sertifikalarında ve teknoloji temalı fonlarda duruyor. Alınan her varlığın katılım finans ilkelerine uygun olması gerekiyor; faiz geliri ağır basan ya da borcu yüksek şirketler bu elemeden geçemeyebiliyor.",
+      "Karşılaştırma ölçütünün %80’i Borsa İstanbul’un teknoloji endeksi, %20’si dolar cinsi kâr payı endeksi. Portföyde ise yabancı hisselere de geniş yer verilebiliyor. Bu yüzden fonun sonucu ölçütünden belirgin biçimde ayrışabiliyor."
+    ],
+    "iyi": [
+      "Dünyada teknoloji hisseleri yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: yabancı hisselerin TL karşılığı artıyor",
+      "Türk teknoloji şirketleri yeni sipariş ve sözleşmeler aldığında"
+    ],
+    "zor": [
+      "Teknoloji hisselerinde satış başladığında: portföyün büyük bölümü aynı sektöre bağlı",
+      "Katılım ilkelerine uymayan büyük teknoloji şirketleri öne çıktığında: fon bu yükselişe katılamıyor"
+    ],
+    "kime": "2026 sonbaharında iki aydan kısa sürede değerinin yaklaşık beşte birini kaybetti. Teknoloji şirketlerine faizsiz finans ilkelerine uygun biçimde ve uzun vadeli yatırım yapmak isteyenlerin beklentisine yakın. Birikimini kısa süre içinde kullanacak olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IJZ": {
+    "tarih": "2026-12-29",
+    "ozet": "Şirketleri ve kurumları siber saldırılardan koruyan firmalara odaklanan bir teknoloji fonu.",
+    "strateji": [
+      "Fonun en az %80’i siber güvenlik alanında çalışan şirketlerin, onlara hizmet verenlerin ve bu alana yatırım yapan fonların araçlarında duruyor. Yabancı varlıkların payı %80’in altında kalmak zorunda olduğu için portföyde Türk teknoloji hisselerine de yer açılıyor.",
+      "Karşılaştırma ölçütünün %65’i küresel bir siber güvenlik endeksi, %35’i Borsa İstanbul’un teknoloji endeksi. Ölçütte faiz ya da repo payı bulunmuyor; fon bütünüyle hisse piyasasıyla kıyaslanıyor."
+    ],
+    "iyi": [
+      "Büyük siber saldırıların ardından şirketler ve devletler güvenlik harcamalarını artırdığında",
+      "Yazılım şirketlerine ilgi arttığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Şirketler bilişim bütçelerini kıstığında: yeni güvenlik yazılımı alımları ertelenebiliyor",
+      "Dünyada faizler yükseldiğinde: hızlı büyümesi beklenen şirketlerin hisseleri daha çok etkilenebiliyor",
+      "Borsa İstanbul’daki teknoloji hisseleri gerilediğinde"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca fon değerinin yaklaşık üçte birini kaybetti. Siber güvenliğe olan ihtiyacın yıllar içinde büyüyeceğini düşünen ve dar bir temanın inişlerine dayanabilecek olanların beklentisine yakın. Farklı sektörlere dağılmış tek bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "CPU": {
+    "tarih": "2026-12-29",
+    "ozet": "Teknoloji hisselerini katılım esaslarına göre seçen ve ağırlığı Amerikan şirketleriyle Türk şirketleri arasında paylaştırabilen bir fon.",
+    "strateji": [
+      "Fonun en az %80’i yurt dışında bilgi teknolojisi sektöründe, yurt içinde ise Borsa İstanbul’un teknoloji endeksinde yer alan şirketlerin hisselerinde ve bu alana yatırım yapan fonlarda duruyor. Portföy faizsiz finans ilkelerine göre yönetiliyor.",
+      "Karşılaştırma ölçütünün %60’ı NASDAQ-100’ün teknoloji endeksi, %30’u BIST Teknoloji Ağırlık Sınırlamalı Endeksi, %10’u bir aylık kâr payı endeksi. Bu dağılım, fonun yönünü en çok Amerikan teknoloji şirketlerinin belirlediğini gösteriyor."
+    ],
+    "iyi": [
+      "Amerikan teknoloji hisseleri yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "ABD’de teknoloji hisseleri gerilediğinde",
+      "Katılım esaslarına uymadığı için alınamayan şirketler piyasayı yukarı taşıdığında: fon benzerlerinin gerisinde kalabiliyor",
+      "TL hızla değer kazandığında: yabancı hisselerin TL karşılığı azalıyor"
+    ],
+    "kime": "2025 başında, birkaç ay süren düşüşte değerinin altıda birinden fazlasını kaybetti. Hem Amerikan hem Türk teknoloji şirketlerine tek fonla, katılım esaslarına uygun biçimde yatırım yapmak isteyenlerin beklentisine yakın. Fiyatında sert iniş çıkış görmek istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "JET": {
+    "tarih": "2026-12-29",
+    "ozet": "Uçak, insansız hava aracı ve savunma sistemi üreten şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i havacılık, insansız hava araçları ve savunma teknolojileri alanlarındaki şirketlerin hisselerinde ve bu temaya yatırım yapan fonlarda duruyor. Yönetici, TL ile döviz varlıkları arasındaki dengeyi piyasa görüşüne göre değiştirebiliyor; yabancı varlıkların payı ise %80’in altında kalıyor.",
+      "Karşılaştırma ölçütünün %65’i Amerikan havacılık ve savunma endeksi, %35’i Borsa İstanbul’un teknoloji endeksi. Bu sektörde işler çoğunlukla devletlerle yapılan uzun süreli sözleşmelere dayanıyor. Bu yüzden siyasi kararlar şirketlerin gelirini doğrudan etkileyebiliyor."
+    ],
+    "iyi": [
+      "Ülkeler savunma bütçelerini artırdığında",
+      "Türk savunma şirketleri yurt içinden ve yurt dışından yeni siparişler aldığında",
+      "Hava yolu trafiği ve uçak siparişleri arttığında"
+    ],
+    "zor": [
+      "Gerilimler yatıştığında ya da barış beklentisi güçlendiğinde: savunma hisselerine ilgi azalabiliyor",
+      "Devlet bütçeleri kısıldığında ya da büyük projeler ertelendiğinde"
+    ],
+    "kime": "2024’te satışa sunulduğu için uzun bir geçmişi yok. Savunma ve havacılığın payını portföyünde küçük bir tema olarak tutmak isteyenlerin beklentisine yakın. Silah sanayisine yatırım yapmak istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZFB": {
+    "tarih": "2026-12-29",
+    "ozet": "Dijital ödeme, elektronik finans ve blok zinciri alanındaki şirketleri bir araya getiren bir fon.",
+    "strateji": [
+      "Fonun en az %80’i finansal teknolojiler ve blok zinciri teknolojileri alanında çalışan şirketlerde duruyor. Adında blok zinciri geçse de kripto para almıyor; kripto borsası işleten şirketlerin hisseleri de portföye giremiyor.",
+      "Karşılaştırma ölçütünün %35’i küresel fintek, %30’u blok zinciri, %20’si Borsa İstanbul teknoloji endeksi, %15’i repo endeksi. Fintek payı biraz önde olduğu için ödeme ve finans yazılımı şirketleri sonucu belirgin biçimde etkiliyor."
+    ],
+    "iyi": [
+      "İnsanlar ve şirketler nakitten dijital ödemeye geçtikçe",
+      "Dünyada faizler gerilediğinde: büyümesi beklenen finans teknolojisi şirketlerine ilgi genellikle artıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Ekonomi yavaşladığında: harcamalar azalınca ödeme şirketlerinin geliri de düşebiliyor",
+      "Finans kurallarını sıkılaştıran yeni düzenlemeler geldiğinde",
+      "Blok zinciri şirketlerine güven sarsıldığında"
+    ],
+    "kime": "Aralık 2021 ile Temmuz 2022 arasında değerinin üçte birinden fazlasını kaybetti. Finansın dijitalleşmesine uzun vadeli yatırım yapmak isteyenlerin beklentisine yakın. Kripto paranın fiyatını izleyen bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YIT": {
+    "tarih": "2026-12-29",
+    "ozet": "Telefondan otomobile, yapay zekâdan veri merkezlerine kadar her yerde kullanılan çipleri üreten şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i yarı iletken üreten, bu teknolojiyi geliştiren ya da üreticilere makine ve hizmet sağlayan şirketlerin araçlarında duruyor. Yabancı varlıkların payı %80’in altında kalmak zorunda; kalan bölümde Türk teknoloji hisselerine ve TL araçlara yer veriliyor.",
+      "Karşılaştırma ölçütünün %65’i Amerikan borsasındaki yarı iletken endeksi, %25’i Borsa İstanbul’un teknoloji endeksi, %10’u repo endeksi. Çip sektöründe bolluk ve kıtlık dönemleri birbirini izliyor. Bu döngü hisselerin de sert inip çıkmasına yol açabiliyor."
+    ],
+    "iyi": [
+      "Yapay zekâ ve veri merkezi yatırımları hızlandığında",
+      "Çip talebi üretimin önüne geçtiğinde: şirketler fiyatlarını artırabiliyor"
+    ],
+    "zor": [
+      "Müşteriler stok biriktirip yeni siparişleri kestiğinde",
+      "Ülkeler çip ticaretine kısıtlama getirdiğinde: şirketler önemli pazarlarını kaybedebiliyor",
+      "TL hızla değer kazandığında"
+    ],
+    "kime": "2026’da haziran sonu ile kasım sonu arasında değerinin üçte birinden fazlasını kaybetti. Çip sektörünün geleceğine inanan ve büyük düşüşlerde fonda kalabilecek olanların beklentisine yakın. Parasına birkaç yıl içinde ihtiyaç duyacak olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "MTV": {
+    "tarih": "2026-12-29",
+    "ozet": "Sanal dünyalar, dijital eğlence ve yeni nesil internet üzerine çalışan şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i metaverse ve dijital yaşam teknolojileri alanındaki şirketlerde duruyor. Bu tanım oldukça geniş: sanal gerçeklik gözlüğü üretenler, oyun geliştirenler, grafik çipi yapanlar ve sosyal medya şirketleri aynı temanın içinde sayılabiliyor.",
+      "Karşılaştırma ölçütünün %50’si Amerikan metaverse endeksi, %15’i yeni nesil internet endeksi, %20’si Borsa İstanbul teknoloji endeksi, %15’i repo endeksi. Yani tema dar görünse de fon, pratikte geniş bir teknoloji fonuna yakın davranabiliyor."
+    ],
+    "iyi": [
+      "Büyük internet ve oyun şirketleri beklenenden iyi sonuç açıkladığında",
+      "Yeni cihazlar ve dijital hizmetler geniş kitlelere ulaştığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Metaverse gibi yeni fikirlere duyulan heyecan söndüğünde: şirketler bu alandaki yatırımlarını kısabiliyor",
+      "Reklam ve eğlence harcamaları azaldığında"
+    ],
+    "kime": "Metaverse kavramının nereye varacağı hâlâ belirsiz; şirketlerin planları kısa sürede değişebiliyor. Dijital yaşamın büyüyeceğine inanan ve temanın zamanla şekil değiştirmesini kabul edenlerin beklentisine yakın. Kazancı bugünden belli, yerleşik sektörleri tercih edenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YJK": {
+    "tarih": "2026-12-29",
+    "ozet": "Robotik, yapay zekâ ve çip alanındaki borsa yatırım fonlarını tek pakette toplayan bir fon sepeti.",
+    "strateji": [
+      "Fon, şirket hisselerini tek tek seçmek yerine bu alanlara yatırım yapan yerli ve yabancı fonları alıyor. Portföyün en az %80’i fonlardan oluşuyor. Böylece tek bir şirkete bağlılık azalıyor, ancak içerideki fonların kendi giderleri de sonuca dolaylı olarak yansıyor.",
+      "Karşılaştırma ölçütünde yarı iletken endeksinin payı %35, iki ayrı robotik ve yapay zekâ endeksinin payı %15’er, Borsa İstanbul teknoloji endeksinin payı %15, repo endeksinin payı %20. En büyük pay çiplerde olduğu için sonuç en çok bu sektörden etkileniyor."
+    ],
+    "iyi": [
+      "Fabrikalar ve depolar otomasyona daha çok yatırım yaptığında",
+      "Yapay zekâ için çip talebi arttığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Sanayi üretimi yavaşladığında: şirketler robot ve makine alımlarını erteleyebiliyor",
+      "Çip hisselerinde sert satış yaşandığında"
+    ],
+    "kime": "Aralık 2021 ile Mayıs 2022 arasında değerinin yaklaşık üçte birini kaybetti. Robotik ve çip temasına tek tek hisse yerine fonlar aracılığıyla yatırım yapmayı tercih edenlerin beklentisine yakın. Hangi şirketlere yatırım yaptığını yakından izlemek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "VCY": {
+    "tarih": "2026-12-29",
+    "ozet": "Elektrikli otomobil, pil ve sürücüsüz araç teknolojileri üzerine çalışan şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i pil ve güç teknolojileriyle sürücüsüz araç teknolojileri alanındaki şirketlerde duruyor. Yalnızca otomobil üreticileri değil, onlara pil, çip, yazılım ve parça sağlayanlar da bu temaya giriyor.",
+      "Karşılaştırma ölçütünün %45’i geleceğin ulaşımı, %20’si otonom teknoloji endeksi, %10’u repo endeksi. Türkiye tarafında ise teknoloji endeksi yerine %25 payla BIST Sürdürülebilirlik Endeksi kullanılıyor. Bu, fonu diğer teknoloji fonlarından ayıran bir özellik."
+    ],
+    "iyi": [
+      "Elektrikli araç satışları hızlandığında ve devletler alımları desteklediğinde",
+      "Pil maliyetleri gerilediğinde: elektrikli araçlar daha çok kişinin alabileceği fiyatlara iniyor"
+    ],
+    "zor": [
+      "Üreticiler arasında fiyat savaşı başladığında: satışlar artsa bile kârlar azalabiliyor",
+      "Teşvikler kaldırıldığında ya da taşıt kredisi faizleri yükseldiğinde"
+    ],
+    "kime": "2023’te ağustos ile kasım arasında değerinin beşte birinden fazlasını kaybetti. Ulaşımın elektrikli ve sürücüsüz araçlara döneceğini düşünen, bunun yıllar süreceğini kabul edenlerin beklentisine yakın. Kısa vadede düzenli bir artış bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IJP": {
+    "tarih": "2026-12-29",
+    "ozet": "Blok zinciri teknolojisini geliştiren ve kullanan şirketlerin hisselerini özel sektör tahvilleriyle birleştiren bir karma fon.",
+    "strateji": [
+      "“Karma” sözü önemli: fon hem hisselerin hem borçlanma araçlarının her birinde en az %20 pay bulundurmak zorunda. Tahvil bölümü sürekli bir faiz geliri sağlıyor ve hisselerdeki sert hareketleri bir miktar yumuşatabiliyor.",
+      "Kripto para almıyor; kripto borsası işleten şirketlerin hisseleri de portföye giremiyor. Karşılaştırma ölçütünün %65’i blok zinciri endeksi, %25’i özel sektör tahvili endeksi, %10’u Borsa İstanbul teknoloji endeksi."
+    ],
+    "iyi": [
+      "Bankalar ve büyük şirketler blok zinciri uygulamalarını yaygınlaştırdığında",
+      "Dolar, TL karşısında değer kazandığında",
+      "TL faizleri yüksek seyrettiğinde: tahvil bölümünün geliri artıyor"
+    ],
+    "zor": [
+      "Teknoloji ve finans hisseleri birlikte gerilediğinde",
+      "Tahvilini aldığı bir şirket ödeme güçlüğüne düştüğünde"
+    ],
+    "kime": "Tahvil bölümü düşüşleri ortadan kaldırmıyor: Aralık 2021’de TL hızla değer kazanınca fon birkaç günde değerinin yaklaşık üçte birini kaybetti. Blok zinciri temasını tahville dengelenmiş biçimde taşımak isteyenlerin beklentisine yakın. Adına bakıp kripto para getirisi bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YZC": {
+    "tarih": "2026-12-29",
+    "ozet": "Finans teknolojisi ile blok zinciri şirketlerine eşit ağırlıkla bakan bir teknoloji fonu.",
+    "strateji": [
+      "Fonun en az %80’i finansal teknolojiler ve blok zinciri alanındaki şirketlerin hisselerinde, tahvillerinde ve bu alana yatırım yapan fonlarda duruyor. Kripto para ve kripto borsası şirketlerinin hisseleri portföye alınamıyor.",
+      "Karşılaştırma ölçütünde blok zinciri ve küresel fintek endekslerinin payı %30’ar. Kalan %40, Borsa İstanbul teknoloji endeksi ile repo endeksi arasında yarı yarıya bölünüyor. Fon, türev araçlarla kaldıraç da kullanabiliyor; bu, sonucun ölçütten ayrışmasına yol açabiliyor."
+    ],
+    "iyi": [
+      "Dijital bankacılık ve ödeme hizmetleri yaygınlaştığında",
+      "Dünyada faizler gerilediğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Yatırımcılar büyüme hikâyelerinden uzaklaşıp yerleşik şirketlere yöneldiğinde",
+      "Fintek şirketleri arasındaki rekabet kârları aşağı çektiğinde"
+    ],
+    "kime": "2022’de mart sonundan aralık sonuna kadar değerinin üçte birinden fazlasını kaybetti. Finans teknolojilerine uzun vadeli bakan ve aylarca sürebilen düşüşlere dayanabilecek olanların beklentisine yakın. Değer kaybı yaşamadan bekletmek istediği bir parası olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IVY": {
+    "tarih": "2026-12-29",
+    "ozet": "Blok zinciri alanındaki şirketleri iki ayrı küresel endeksi ölçüt alarak izleyen bir tema fonu.",
+    "strateji": [
+      "Fonun en az %80’i blok zinciri teknolojisini geliştiren, destekleyen ya da kullanan şirketlerin hisselerinde, özel sektör tahvillerinde ve kira sertifikalarında duruyor. Bu temaya yatırım yapan fonları da alabiliyor.",
+      "Karşılaştırma ölçütünün %35’i ve %30’u iki farklı blok zinciri endeksinden geliyor. Kalanı %20 Borsa İstanbul teknoloji endeksi ile %15 özel sektör tahvili endeksi. Ölçütteki tahvil payı, fonun bir bölümünün faiz geliri getiren araçlarda durmasına zemin hazırlıyor."
+    ],
+    "iyi": [
+      "Blok zinciri şirketlerine ilgi arttığında",
+      "Dolar, TL karşısında değer kazandığında",
+      "TL faizleri yüksek seyrettiğinde: tahvil ve bono bölümünün geliri artıyor"
+    ],
+    "zor": [
+      "Dijital varlıklara güven azaldığında: blok zinciri şirketlerinin hisseleri de bundan etkilenebiliyor",
+      "Dünyada faizler hızla yükseldiğinde"
+    ],
+    "kime": "2022’de mart sonundan aralık sonuna kadar değerinin yarısına yakınını kaybetti; bu, temanın ne kadar oynak olabildiğini gösteriyor. Blok zincirine küçük bir pay ayırıp uzun yıllar beklemeyi kabul edenlerin beklentisine yakın. Birikiminin tamamını tek fona koymak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ITP": {
+    "tarih": "2026-12-29",
+    "ozet": "Dünyanın büyük teknoloji şirketlerini özel sektör tahvilleriyle bir arada tutan bir karma fon.",
+    "strateji": [
+      "Fonun en az %80’i yazılım, donanım, telekomünikasyon, elektronik ticaret ve sağlık teknolojisi gibi alanlardaki şirketlerin hisselerinde ve tahvillerinde duruyor. Karma fon olduğu için hisselerin ve borçlanma araçlarının her birine en az %20 pay ayrılıyor.",
+      "Karşılaştırma ölçütünün %50’si NASDAQ-100, %25’i dünyadaki bilgi teknolojisi şirketlerinin endeksi, %20’si özel sektör tahvili endeksi. Borsa İstanbul’un teknoloji endeksi yalnızca %5 yer tutuyor; fonun yönünü dünya devleri belirliyor."
+    ],
+    "iyi": [
+      "Büyük teknoloji şirketleri kârlarını artırdığında",
+      "Dolar, TL karşısında değer kazandığında",
+      "TL faizleri yüksek seyrettiğinde: tahvil bölümü düzenli gelir ekliyor"
+    ],
+    "zor": [
+      "Dünya borsalarında teknoloji hisseleri gerilediğinde",
+      "Teknoloji hisseleri çok hızlı yükseldiğinde: tahvil bölümü yüzünden fon bu yükselişe tam katılamıyor"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin yaklaşık üçte birini kaybetti. Dünya teknoloji devlerine yatırım yaparken bir bölümün tahvilde durmasını tercih edenlerin beklentisine yakın. Portföyünün tamamının hisse senedinde olmasını isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "OJT": {
+    "tarih": "2026-12-29",
+    "ozet": "Teknoloji sektörüne, bu alandaki yatırım fonları ve borsa yatırım fonları üzerinden ulaşmayı amaçlayan bir fon sepeti.",
+    "strateji": [
+      "Bilgi formuna göre fonun en az %80’i, teknolojiye yatırım yapan yerli ve yabancı fonlardan oluşuyor. Ağırlık ABD ve Türkiye piyasalarında. Fon, orta ve uzun vadede kendi ölçütünün üzerinde getiri elde etmeyi hedefliyor; bu bir hedef, güvence değil.",
+      "Karşılaştırma ölçütünün %65’i NASDAQ-100’ün teknoloji endeksi, %20’si BIST Teknoloji Ağırlık Sınırlamalı Endeksi, %15’i repo endeksi. NASDAQ-100’ün teknoloji endeksi, perakende ve sağlık gibi alanlardaki şirketleri dışarıda bıraktığı için ana endeksten daha dar."
+    ],
+    "iyi": [
+      "ABD’de teknoloji hisseleri yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında",
+      "Yöneticinin fon seçimleri isabetli olduğunda"
+    ],
+    "zor": [
+      "Amerikan teknoloji hisseleri gerilediğinde: ölçütün büyük bölümü bu şirketlere bağlı",
+      "TL hızla değer kazandığında"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin dörtte birinden fazlasını kaybetti. Teknoloji sektörüne uzun vadeli yatırım yapıp seçimleri yöneticiye bırakmak isteyenlerin beklentisine yakın. Ücret konusunda çok hassas olan ve en sade ürünü arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "CPT": {
+    "tarih": "2026-12-29",
+    "ozet": "Çip üreticilerine ve onlara makine, malzeme ve hizmet sağlayan şirketlere odaklanan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i çip teknolojileri alanındaki şirketlerin hisselerinde, tahvillerinde ve bu temaya yatırım yapan fonlarda duruyor. Çipi tasarlayan, üreten ve üretim makinelerini yapan şirketler farklı ülkelerde olabiliyor; bu yüzden sektör, ülkeler arasındaki ticaret ilişkilerine çok duyarlı.",
+      "Yabancı şirketlerin yanında Türk teknoloji hisselerine de yer veriyor. Türkiye’de borsaya açık bir çip üretim devi bulunmadığı için bu bölüm daha çok genel teknoloji şirketlerinden oluşabiliyor. Fon türev araçları hem korunmak hem getiri aramak için kullanabiliyor."
+    ],
+    "iyi": [
+      "Yapay zekâ, telefon ve otomobil üreticileri daha çok çip aldığında",
+      "Çip üreticileri yeni fabrikalar kurduğunda: makine ve malzeme sağlayan şirketlerin siparişleri artıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Üretim talebin önüne geçtiğinde: çip fiyatları ve kârlar gerileyebiliyor",
+      "Ülkeler arasında teknoloji ve ticaret gerilimi arttığında"
+    ],
+    "kime": "2026’da haziran sonu ile kasım sonu arasında değerinin yaklaşık üçte birini kaybetti. Çip sektörüne uzun vadeli bakan ve sert düşüşleri göze alabilenlerin beklentisine yakın. Portföyünü tek bir sektöre bağlamak istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DVT": {
+    "tarih": "2026-12-29",
+    "ozet": "Dijital yaşam, oyun, iletişim ve sanal dünya teknolojilerine yatırım yapan geniş kapsamlı bir teknoloji fonu.",
+    "strateji": [
+      "Fonun en az %80’i metaverse ve dijital yaşam alanındaki şirketlerde ya da bu alana yatırım yapan fonlarda duruyor. Kripto para, NFT ve dijital arsa gibi varlıklara doğrudan yatırım yapmıyor. Kripto borsası işleten şirketlerin hisseleri de portföye giremiyor.",
+      "Karşılaştırma ölçütünün %55’i metaverse, %10’u internet şirketleri endeksi. Türkiye tarafında teknoloji ve iletişim endekslerinin payı %10’ar, repo endeksinin payı %15. İletişim endeksi, telefon operatörlerinin de sonuçta söz sahibi olduğu anlamına geliyor."
+    ],
+    "iyi": [
+      "Dijital hizmetlere yapılan harcamalar arttığında",
+      "Dolar, TL karşısında değer kazandığında",
+      "Türk iletişim ve teknoloji hisseleri yükseldiğinde"
+    ],
+    "zor": [
+      "Dünyada teknoloji hisselerine ilgi azaldığında",
+      "Metaverse yatırımları beklenen geliri getirmediğinde"
+    ],
+    "kime": "2026 sonbaharında iki aydan kısa sürede değerinin yaklaşık beşte birini kaybetti. Tek bir teknoloji dalı yerine dijital yaşamın bütününe yatırım yapmak isteyenlerin beklentisine yakın. Doğrudan kripto varlık ya da NFT yatırımı arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TFF": {
+    "tarih": "2026-12-29",
+    "ozet": "Amerikan teknoloji sektörünü izleyen yabancı borsa yatırım fonlarını TL ile almayı sağlayan bir fon sepeti.",
+    "strateji": [
+      "Fonun en az %80’i, Amerikan teknoloji şirketlerine yatırım yapan yabancı borsa yatırım fonlarından oluşuyor. Yönetici şirketleri tek tek seçmiyor, hazır fonları bir araya getiriyor. Türk teknoloji hisselerine geniş pay ayıran birçok benzerinden bu yönüyle ayrılıyor.",
+      "Başarısı, NASDAQ-100’ün teknoloji endeksinin TL karşılığıyla ölçülüyor. Bu yüzden iki şey belirleyici: Amerikan teknoloji hisselerinin gidişi ve dolar kuru. Fon Nisan 2016’dan beri satışta."
+    ],
+    "iyi": [
+      "Amerikan teknoloji hisseleri yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında: hisseler yerinde saysa bile fonun TL fiyatı artabiliyor"
+    ],
+    "zor": [
+      "ABD’de faizler yükseldiğinde: teknoloji hisseleri bundan çoğunlukla olumsuz etkileniyor",
+      "TL değer kazandığında ya da dolar uzun süre yatay kaldığında"
+    ],
+    "kime": "Aralık 2021 ile Mayıs 2022 arasında değerinin yaklaşık üçte birini kaybetti. Amerikan teknoloji sektörüne sade bir yapıyla, uzun vadeli yatırım yapmak isteyenlerin beklentisine yakın. Türk şirketlerine yatırım yapmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YZT": {
+    "tarih": "2026-12-29",
+    "ozet": "Yapay zekâyı geliştiren, çalıştıran ve işinde yoğun kullanan şirketlere yatırım yapan yeni bir fon.",
+    "strateji": [
+      "Fon yapay zekâyı büyük teknoloji şirketleriyle sınırlı görmüyor. Çip üreticileri, yazılım geliştirenler, bulut hizmeti verenler, veri merkezi kuranlar ve bu merkezlere enerji sağlayanlar da temanın içinde. Portföyün en az %51’i küresel bir yapay zekâ endeksindeki hisselerden oluşuyor.",
+      "Karşılaştırma ölçütünün %65’i bu yapay zekâ endeksi, %30’u BIST Teknoloji Ağırlık Sınırlamalı Endeksi, %5’i repo endeksi. Türk teknoloji hisselerinin payı birçok benzerinden yüksek; Borsa İstanbul’daki dalgalanma da sonuca belirgin biçimde yansıyor."
+    ],
+    "iyi": [
+      "Şirketler yapay zekâ yatırımlarını artırdığında",
+      "Veri merkezleri çoğaldığında: çipten enerjiye kadar birçok alana yeni sipariş geliyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Yapay zekâ harcamalarının beklenen kazancı getirmeyeceği endişesi yayıldığında",
+      "Aynı şirketlere ilgi çok yoğunlaştığında: küçük bir hayal kırıklığı bile sert satışlara yol açabiliyor"
+    ],
+    "kime": "Haziran 2026’da satışa sunuldu; ilk altı ayı içinde değerinin dörtte birinden fazlasını kaybettiği bir dönem yaşandı. Yapay zekânın iş dünyasını değiştireceğine inanan ve kısa geçmişli bir fonu kabul edenlerin beklentisine yakın. Karar vermeden önce uzun yılların sonuçlarını görmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DTZ": {
+    "tarih": "2026-12-29",
+    "ozet": "Yapay zekâ ve robot teknolojileri geliştiren, üreten ve bu alanda hizmet veren şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i yapay zekâ ve robotik alanındaki şirketlerde ve bu temaya yatırım yapan fonlarda duruyor. Yönetici, TL ve döviz varlıkları arasındaki dağılımı piyasa görüşüne göre değiştirebiliyor; yabancı varlıkların payı %80’in altında kalıyor.",
+      "Karşılaştırma ölçütünün %65’i Amerikan robotik ve yapay zekâ endeksi, %15’i BIST Bilişim, %10’u BIST Teknoloji endeksi, %10’u repo endeksi. Fon bu temaya Ağustos 2024’te geçti. Öncesinde daha geniş bir teknoloji fonuydu; eski yılların sonuçları bugünkü stratejiyi yansıtmıyor."
+    ],
+    "iyi": [
+      "Şirketler üretimde ve hizmette robot kullanımını artırdığında",
+      "Yapay zekâ alanındaki şirketler beklentileri aştığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Yatırım harcamaları kısıldığında: robot ve otomasyon projeleri ilk ertelenenler arasında olabiliyor",
+      "Türk bilişim hisseleri gerilediğinde"
+    ],
+    "kime": "Tema değiştirdiği için geçmiş getirilerine bakarken Ağustos 2024 sonrasını ayrı tutmak gerekiyor. Otomasyonun iş hayatında yayılacağını düşünen ve uzun vadeli yatırım yapanların beklentisine yakın. Kısa vadeli birikimi için sakin bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IJB": {
+    "tarih": "2026-12-29",
+    "ozet": "Bilgisayar, konsol ve telefon oyunlarının arkasındaki şirketleri özel sektör tahvilleriyle birleştiren bir karma fon.",
+    "strateji": [
+      "Fonun en az %80’i oyun geliştiren, oyun platformu işleten, oyun cihazlarının donanımını üreten ve oyun etkinlikleri düzenleyen şirketlerin hisselerinde ve tahvillerinde duruyor. Karma fon olduğu için hisselerin ve borçlanma araçlarının her birine en az %20 pay ayrılıyor.",
+      "Karşılaştırma ölçütünün %65’i küresel oyun ve e-spor endeksi, %20’si özel sektör tahvili endeksi, %15’i Borsa İstanbul teknoloji endeksi. Oyun şirketlerinin geliri çoğu zaman birkaç büyük oyunun başarısına dayanıyor."
+    ],
+    "iyi": [
+      "Merakla beklenen büyük oyunlar ve yeni konsollar piyasaya çıktığında",
+      "Oyun içi satışlar ve abonelikler arttığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Büyük bir oyun ertelendiğinde ya da beklenen ilgiyi görmediğinde",
+      "Ülkeler oyun süresine ya da oyun içi satışlara sınır getirdiğinde",
+      "İnsanlar eğlence harcamalarını kıstığında"
+    ],
+    "kime": "Tahvil bölümüne rağmen Aralık 2021’de TL hızla değer kazanınca birkaç günde değerinin yaklaşık üçte birini kaybetti. Oyun sektörünü tanıyan ve bu temaya küçük bir pay ayırmak isteyenlerin beklentisine yakın. Tek bir eğlence sektörüne bağlı kalmak istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TAR": {
+    "tarih": "2026-12-29",
+    "ozet": "Tohumdan sulamaya, tarım makinesinden gıda üretimine kadar soframıza gelen zincirdeki şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i tarım ve gıda teknolojileri alanındaki yerli ve yabancı şirketlerde ve bu temaya yatırım yapan fonlarda duruyor. Teknoloji grubunda yer alsa da bağlı olduğu dünya farklı: ekin fiyatları, hava koşulları ve gıda talebi çip ya da yazılım haberlerinden daha belirleyici olabiliyor.",
+      "Karşılaştırma ölçütünün %35’i tarım ve gıda zinciri, %30’u gıda dönüşümü endeksi. Türkiye tarafında teknoloji endeksi değil, %30 payla BIST Gıda, İçecek Endeksi kullanılıyor; kalan %5 repo endeksi."
+    ],
+    "iyi": [
+      "Gıda ve tarım ürünü fiyatları yükseldiğinde: gübre, tohum ve makine şirketlerinin satışları artabiliyor",
+      "Borsa İstanbul’daki gıda hisseleri yükseldiğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Çiftçilerin geliri azaldığında: yeni makine ve teknoloji alımları erteleniyor",
+      "Ham madde pahalandığında: gıda üreticileri bu artışı fiyatlarına hemen yansıtamayabiliyor"
+    ],
+    "kime": "Kuraklık, sel ve ihracat yasakları gibi önceden kestirilemeyen olaylar sektörü bir anda etkileyebiliyor. Teknoloji fonlarından farklı davranabilecek bir tema arayan ve sabırlı olanların beklentisine yakın. Yapay zekâ ya da yazılım şirketlerine yatırım yapmayı bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "MET": {
+    "tarih": "2026-12-29",
+    "ozet": "Sanal dünya teknolojileriyle birlikte yazılım, iletişim ve internet şirketlerine de yatırım yapabilen bir fon.",
+    "strateji": [
+      "Fonun iki ayağı var: metaverse ve yeni teknolojiler. En az %80’i bu iki alandaki şirketlerin hisselerinde ve ilgili fonlarda duruyor. İkinci ayak bilgi teknolojisi ve iletişim sektörlerinin tamamına açık olduğu için yönetici, metaverse zayıfladığında diğer teknoloji şirketlerine yönelebiliyor.",
+      "Karşılaştırma ölçütünün %65’i küresel metaverse endeksi, %15’i BIST Teknoloji, %10’u BIST İletişim, %10’u repo endeksi. Kripto para ve kripto borsası şirketlerinin hisseleri portföye alınamıyor."
+    ],
+    "iyi": [
+      "Büyük teknoloji ve internet şirketleri büyüdüğünde",
+      "Yöneticinin iki tema arasındaki tercihi isabetli olduğunda",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Teknoloji hisseleri topluca gerilediğinde: iki ayak da aynı yönde hareket edebiliyor",
+      "TL hızla değer kazandığında"
+    ],
+    "kime": "Satışa sunulduktan hemen sonra, 2022 baharında iki aydan kısa sürede değerinin yaklaşık dörtte birini kaybetti. Yeni teknolojilere geniş bir çerçeveden bakan ve yöneticiye hareket alanı bırakanların beklentisine yakın. Hangi alana ne kadar yatırım yapılacağını baştan bilmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZIH": {
+    "tarih": "2026-12-29",
+    "ozet": "Havacılık, savunma ve insansız sistemler alanındaki yerli ve yabancı şirketlere yatırım yapan yeni bir fon.",
+    "strateji": [
+      "Fonun en az %80’i havacılık, insansız otonom sistemler, savunma teknolojileri ve elektronik sistemler alanındaki şirketlerin hisselerinde, tahvillerinde ve bu temaya yatırım yapan fonlarda duruyor. Yabancı varlıkların payı %80’in altında kalmak zorunda.",
+      "Karşılaştırma ölçütünün %65’i Amerikan havacılık ve savunma endeksi, %30’u BIST Teknoloji Ağırlık Sınırlamalı Endeksi, %5’i repo endeksi. Fon yalnızca savunmaya bağlı değil; yolcu uçağı ve motor üreten şirketler de aynı sektörde sayılıyor."
+    ],
+    "iyi": [
+      "Dünyada savunma harcamaları arttığında",
+      "Hava yolu şirketleri filolarını yenilediğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Uçak üretiminde parça sıkıntısı ya da güvenlik sorunu yaşandığında: teslimatlar gecikebiliyor",
+      "Savunma siparişleri azaldığında ya da barış beklentisi güçlendiğinde"
+    ],
+    "kime": "Ağustos 2026’da satışa sunulduğu için sonuçlarını değerlendirmek için henüz erken. Havacılık ve savunmaya uzun vadeli bakan ve fonun yeni olmasını sorun etmeyenlerin beklentisine yakın. Geçmişte farklı dönemlerden geçmiş, sınanmış bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
   }
 }

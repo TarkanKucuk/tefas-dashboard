@@ -1782,5 +1782,489 @@
     "yakin": "Close to the expectations of those who want to spread beyond gold into different metals and can wait a long time.",
     "uzak": "Far from the expectations of those expecting it to behave like a gold fund.",
     "kaynak": "the investor information form on KAP"
+  },
+  "KTJ": {
+    "tarih": "2026-12-29",
+    "ozet": "A participation fund that invests in Turkish and foreign technology stocks in line with interest-free finance principles.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of technology and communication companies, in their lease certificates and in technology-themed funds. Every asset it buys has to comply with participation finance principles; companies with heavy interest income or high debt may not pass this screening.",
+      "Borsa Istanbul’s technology index makes up 80% of its benchmark and a dollar profit-share index 20%. The portfolio, however, can also give wide room to foreign stocks. So the fund’s result can differ clearly from its benchmark."
+    ],
+    "iyi": [
+      "When technology stocks rise around the world",
+      "When the dollar gains against the TL: the TL value of foreign stocks increases",
+      "When Turkish technology companies win new orders and contracts"
+    ],
+    "zor": [
+      "When a sell-off starts in technology stocks: most of the portfolio is tied to the same sector",
+      "When large technology companies that do not meet participation principles lead the market: the fund cannot join that rise"
+    ],
+    "not": "In autumn 2026 it lost about a fifth of its value in less than two months.",
+    "yakin": "Close to the expectations of those who want to invest in technology companies for the long term in line with interest-free finance principles.",
+    "uzak": "Far from the expectations of those who will use their savings soon.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IJZ": {
+    "tarih": "2026-12-29",
+    "ozet": "A technology fund focused on firms that protect companies and institutions from cyber attacks.",
+    "strateji": [
+      "At least 80% of the fund is in the instruments of companies working in cyber security, of those serving them and of funds investing in this field. Because foreign assets have to stay below 80%, the portfolio also makes room for Turkish technology stocks.",
+      "A global cyber security index makes up 65% of its benchmark and Borsa Istanbul’s technology index 35%. There is no interest or repo component in the benchmark; the fund is compared entirely with the stock market."
+    ],
+    "iyi": [
+      "When companies and governments raise security spending after major cyber attacks",
+      "When interest in software companies grows",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When companies cut their IT budgets: purchases of new security software can be postponed",
+      "When interest rates rise around the world: the stocks of companies expected to grow fast can be hit harder",
+      "When technology stocks on Borsa Istanbul fall"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, the fund lost about a third of its value.",
+    "yakin": "Close to the expectations of those who think the need for cyber security will grow over the years and can withstand the falls of a narrow theme.",
+    "uzak": "Far from the expectations of those looking for a single fund spread across different sectors.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "CPU": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that picks technology stocks under participation rules and can share its weight between American and Turkish companies.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies in the information technology sector abroad and in Borsa Istanbul’s technology index at home, and in funds investing in this field. The portfolio is managed under interest-free finance principles.",
+      "The technology index of the NASDAQ-100 makes up 60% of its benchmark, the BIST Technology Capped Index 30% and a one-month profit-share index 10%. This mix shows that American technology companies do most to set the fund’s direction."
+    ],
+    "iyi": [
+      "When American technology stocks rise",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When technology stocks fall in the US",
+      "When the market is lifted by companies it cannot buy because of participation rules: the fund can lag behind its peers",
+      "When the TL gains value quickly: the TL value of foreign stocks decreases"
+    ],
+    "not": "In early 2025 it lost more than a sixth of its value in a fall that lasted a few months.",
+    "yakin": "Close to the expectations of those who want to invest in both American and Turkish technology companies through one fund and under participation rules.",
+    "uzak": "Far from the expectations of those who do not want to see sharp swings in the price.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "JET": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in companies producing aircraft, drones and defence systems.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies in aviation, drones and defence technologies and in funds investing in this theme. The manager can change the balance between TL and foreign currency assets according to its market view, while the share of foreign assets stays below 80%.",
+      "An American aerospace and defence index makes up 65% of its benchmark and Borsa Istanbul’s technology index 35%. Business in this sector mostly rests on long contracts with governments. So political decisions can directly affect the companies’ income."
+    ],
+    "iyi": [
+      "When countries raise their defence budgets",
+      "When Turkish defence companies win new orders at home and abroad",
+      "When air traffic and aircraft orders increase"
+    ],
+    "zor": [
+      "When tensions ease or hopes of peace grow: interest in defence stocks can fade",
+      "When government budgets are cut or large projects are postponed"
+    ],
+    "not": "It has no long track record because it went on sale in 2024.",
+    "yakin": "Close to the expectations of those who want to keep defence and aviation as a small theme in their portfolio.",
+    "uzak": "Far from the expectations of those who do not want to invest in the arms industry.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZFB": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that brings together companies in digital payments, electronic finance and blockchain.",
+    "strateji": [
+      "At least 80% of the fund is in companies working in financial technologies and blockchain technologies. Although blockchain is in its name, it does not buy cryptocurrency; the stocks of companies that run crypto exchanges cannot enter the portfolio either.",
+      "A global fintech index makes up 35% of its benchmark, a blockchain index 30%, Borsa Istanbul’s technology index 20% and a repo index 15%. With fintech slightly ahead, payment and financial software companies clearly affect the result."
+    ],
+    "iyi": [
+      "As people and companies move from cash to digital payments",
+      "When interest rates fall around the world: interest in financial technology companies expected to grow usually increases",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When the economy slows down: as spending falls, the income of payment companies can fall too",
+      "When new regulations tighten financial rules",
+      "When confidence in blockchain companies is shaken"
+    ],
+    "not": "Between December 2021 and July 2022 it lost more than a third of its value.",
+    "yakin": "Close to the expectations of those who want to invest in the digitalisation of finance for the long term.",
+    "uzak": "Far from the expectations of those looking for a fund that follows the price of cryptocurrency.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YIT": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in the companies making the chips used everywhere from phones to cars and from artificial intelligence to data centres.",
+    "strateji": [
+      "At least 80% of the fund is in the instruments of companies that make semiconductors, develop this technology or supply producers with machinery and services. The share of foreign assets has to stay below 80%; the rest makes room for Turkish technology stocks and TL instruments.",
+      "A US-listed semiconductor index makes up 65% of its benchmark, Borsa Istanbul’s technology index 25% and a repo index 10%. In the chip industry, periods of glut and shortage follow one another. This cycle can cause sharp swings in the stocks too."
+    ],
+    "iyi": [
+      "When investment in artificial intelligence and data centres speeds up",
+      "When demand for chips outpaces production: companies can raise their prices"
+    ],
+    "zor": [
+      "When customers build up stocks and cut new orders",
+      "When countries restrict the chip trade: companies can lose important markets",
+      "When the TL gains value quickly"
+    ],
+    "not": "In 2026 it lost more than a third of its value between late June and late November.",
+    "yakin": "Close to the expectations of those who believe in the future of the chip industry and can stay in the fund through large falls.",
+    "uzak": "Far from the expectations of those who will need their money within a few years.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "MTV": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in companies working on virtual worlds, digital entertainment and the next-generation internet.",
+    "strateji": [
+      "At least 80% of the fund is in companies in metaverse and digital life technologies. This definition is quite broad: makers of virtual reality headsets, game developers, graphics chip producers and social media companies can all count as part of the same theme.",
+      "A US metaverse index makes up 50% of its benchmark, a next-generation internet index 15%, Borsa Istanbul’s technology index 20% and a repo index 15%. So although the theme looks narrow, in practice the fund can behave much like a broad technology fund."
+    ],
+    "iyi": [
+      "When large internet and gaming companies report better results than expected",
+      "When new devices and digital services reach a wide audience",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When excitement about new ideas such as the metaverse fades: companies can cut their investment in this area",
+      "When spending on advertising and entertainment falls"
+    ],
+    "not": "Where the metaverse idea will lead is still uncertain; companies’ plans can change in a short time.",
+    "yakin": "Close to the expectations of those who believe digital life will grow and accept that the theme may change shape over time.",
+    "uzak": "Far from the expectations of those who prefer established sectors with proven earnings.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YJK": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund of funds that gathers ETFs in robotics, artificial intelligence and chips in one package.",
+    "strateji": [
+      "Instead of picking company stocks one by one, the fund buys domestic and foreign funds that invest in these fields. At least 80% of the portfolio consists of funds. This reduces dependence on any single company, but the costs of the funds inside also show up indirectly in the result.",
+      "In its benchmark a semiconductor index has a 35% share, two separate robotics and artificial intelligence indices 15% each, Borsa Istanbul’s technology index 15% and a repo index 20%. As chips have the largest share, that sector affects the result most."
+    ],
+    "iyi": [
+      "When factories and warehouses invest more in automation",
+      "When demand for chips for artificial intelligence grows",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When industrial production slows: companies can postpone buying robots and machinery",
+      "When chip stocks go through a sharp sell-off"
+    ],
+    "not": "Between December 2021 and May 2022 it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who prefer to invest in the robotics and chip theme through funds rather than single stocks.",
+    "uzak": "Far from the expectations of those who want to follow closely which companies they are invested in.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "VCY": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in companies working on electric cars, batteries and self-driving technology.",
+    "strateji": [
+      "At least 80% of the fund is in companies in battery and power technologies and in self-driving technology. The theme covers not only carmakers but also those who supply them with batteries, chips, software and parts.",
+      "A future mobility index makes up 45% of its benchmark, an autonomous technology index 20% and a repo index 10%. On the Turkish side, instead of the technology index it uses the BIST Sustainability Index with a 25% share. This sets the fund apart from other technology funds."
+    ],
+    "iyi": [
+      "When sales of electric vehicles speed up and governments support purchases",
+      "When battery costs fall: electric vehicles reach prices more people can afford"
+    ],
+    "zor": [
+      "When a price war starts among producers: profits can shrink even if sales rise",
+      "When incentives are removed or car loan rates rise"
+    ],
+    "not": "In 2023 it lost more than a fifth of its value between August and November.",
+    "yakin": "Close to the expectations of those who think transport will turn to electric and self-driving vehicles and accept that this will take years.",
+    "uzak": "Far from the expectations of those who expect a steady rise in the short term.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IJP": {
+    "tarih": "2026-12-29",
+    "ozet": "A mixed fund that combines the stocks of companies developing and using blockchain technology with corporate bonds.",
+    "strateji": [
+      "The word “mixed” matters: the fund has to keep at least 20% in stocks and at least 20% in debt instruments. The bond part brings in steady interest income and can soften sharp moves in stocks to some extent.",
+      "It does not buy cryptocurrency; the stocks of companies that run crypto exchanges cannot enter the portfolio either. A blockchain index makes up 65% of its benchmark, a corporate bond index 25% and Borsa Istanbul’s technology index 10%."
+    ],
+    "iyi": [
+      "When banks and large companies spread the use of blockchain applications",
+      "When the dollar gains against the TL",
+      "When TL interest rates stay high: the income of the bond part increases"
+    ],
+    "zor": [
+      "When technology and financial stocks fall together",
+      "When a company whose bonds it holds runs into payment trouble"
+    ],
+    "not": "The bond part does not remove falls: in December 2021, when the TL gained sharply, the fund lost about a third of its value in a few days.",
+    "yakin": "Close to the expectations of those who want to hold the blockchain theme balanced with bonds.",
+    "uzak": "Far from the expectations of those who look at the name and expect cryptocurrency returns.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YZC": {
+    "tarih": "2026-12-29",
+    "ozet": "A technology fund that looks at financial technology and blockchain companies with equal weight.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies in financial technologies and blockchain, and in funds investing in this field. Cryptocurrency and the stocks of crypto exchange companies cannot be bought.",
+      "In its benchmark the blockchain and global fintech indices have a 30% share each. The remaining 40% is split evenly between Borsa Istanbul’s technology index and a repo index. The fund can also use leverage through derivatives; this can make its result differ from the benchmark."
+    ],
+    "iyi": [
+      "When digital banking and payment services become more widespread",
+      "When interest rates fall around the world",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When investors move away from growth stories towards established companies",
+      "When competition among fintech companies drags profits down"
+    ],
+    "not": "In 2022 it lost more than a third of its value from late March to late December.",
+    "yakin": "Close to the expectations of those who take a long-term view of financial technologies and can withstand falls that may last for months.",
+    "uzak": "Far from the expectations of those with money they want to park without losing value.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IVY": {
+    "tarih": "2026-12-29",
+    "ozet": "A theme fund that follows companies in blockchain, using two separate global indices as its yardstick.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks, corporate bonds and lease certificates of companies that develop, support or use blockchain technology. It can also buy funds that invest in this theme.",
+      "Two different blockchain indices supply 35% and 30% of its benchmark. The rest is Borsa Istanbul’s technology index with 20% and a corporate bond index with 15%. The bond share in the benchmark paves the way for part of the fund to sit in interest-bearing instruments."
+    ],
+    "iyi": [
+      "When interest in blockchain companies grows",
+      "When the dollar gains against the TL",
+      "When TL interest rates stay high: the income of the bond and bill part increases"
+    ],
+    "zor": [
+      "When confidence in digital assets falls: the stocks of blockchain companies can be affected too",
+      "When interest rates rise quickly around the world"
+    ],
+    "not": "In 2022 it lost close to half of its value from late March to late December; this shows how volatile the theme can be.",
+    "yakin": "Close to the expectations of those who set aside a small share for blockchain and accept waiting for many years.",
+    "uzak": "Far from the expectations of those who want to put all their savings into one fund.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ITP": {
+    "tarih": "2026-12-29",
+    "ozet": "A mixed fund that holds the world’s large technology companies together with corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies in fields such as software, hardware, telecommunications, e-commerce and medical technology. As a mixed fund, it sets aside at least 20% for stocks and at least 20% for debt instruments.",
+      "The NASDAQ-100 makes up 50% of its benchmark, an index of information technology companies worldwide 25% and a corporate bond index 20%. Borsa Istanbul’s technology index takes only 5%; the world’s giants set the fund’s direction."
+    ],
+    "iyi": [
+      "When large technology companies increase their profits",
+      "When the dollar gains against the TL",
+      "When TL interest rates stay high: the bond part adds regular income"
+    ],
+    "zor": [
+      "When technology stocks fall on world markets",
+      "When technology stocks rise very fast: because of the bond part, the fund cannot fully join the rise"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who invest in the world’s technology giants but prefer to keep part of the money in bonds.",
+    "uzak": "Far from the expectations of those who want their whole portfolio in stocks.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "OJT": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund of funds that aims to reach the technology sector through mutual funds and ETFs in this field.",
+    "strateji": [
+      "According to its information form, at least 80% of the fund consists of domestic and foreign funds that invest in technology. The focus is on the US and Turkish markets. The fund aims to earn more than its own benchmark over the medium and long term; this is a goal, not a guarantee.",
+      "The technology index of the NASDAQ-100 makes up 65% of its benchmark, the BIST Technology Capped Index 20% and a repo index 15%. The technology index of the NASDAQ-100 is narrower than the main index because it leaves out companies in areas such as retail and healthcare."
+    ],
+    "iyi": [
+      "When technology stocks rise in the US",
+      "When the dollar gains against the TL",
+      "When the manager’s choice of funds turns out well"
+    ],
+    "zor": [
+      "When American technology stocks fall: most of the benchmark is tied to these companies",
+      "When the TL gains value quickly"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost more than a quarter of its value.",
+    "yakin": "Close to the expectations of those who want to invest in the technology sector for the long term and leave the choices to the manager.",
+    "uzak": "Far from the expectations of those who are very sensitive to fees and look for the simplest product.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "CPT": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund focused on chip makers and on the companies that supply them with machinery, materials and services.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies in chip technologies and in funds investing in this theme. The companies that design chips, make them and build the production machinery can be in different countries; so the sector is very sensitive to trade relations between countries.",
+      "Alongside foreign companies it also makes room for Turkish technology stocks. As Türkiye has no listed chip-making giant, this part may consist mostly of general technology companies. The fund can use derivatives both for protection and to seek returns."
+    ],
+    "iyi": [
+      "When artificial intelligence, phone and car makers buy more chips",
+      "When chip makers build new plants: orders rise for the companies supplying machinery and materials",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When production outpaces demand: chip prices and profits can fall",
+      "When technology and trade tensions grow between countries"
+    ],
+    "not": "In 2026 it lost about a third of its value between late June and late November.",
+    "yakin": "Close to the expectations of those who take a long-term view of the chip industry and can accept sharp falls.",
+    "uzak": "Far from the expectations of those who do not want to tie their portfolio to a single sector.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DVT": {
+    "tarih": "2026-12-29",
+    "ozet": "A broad technology fund that invests in digital life, gaming, communication and virtual world technologies.",
+    "strateji": [
+      "At least 80% of the fund is in companies in the metaverse and digital life field or in funds investing in it. It does not invest directly in assets such as cryptocurrency, NFTs and digital land. The stocks of companies that run crypto exchanges cannot enter the portfolio either.",
+      "A metaverse index makes up 55% of its benchmark and an internet companies index 10%. On the Turkish side the technology and communication indices have a 10% share each and a repo index 15%. The communication index means that phone operators also have a say in the result."
+    ],
+    "iyi": [
+      "When spending on digital services increases",
+      "When the dollar gains against the TL",
+      "When Turkish communication and technology stocks rise"
+    ],
+    "zor": [
+      "When interest in technology stocks fades around the world",
+      "When metaverse investments do not bring the expected income"
+    ],
+    "not": "In autumn 2026 it lost about a fifth of its value in less than two months.",
+    "yakin": "Close to the expectations of those who want to invest in digital life as a whole rather than in one branch of technology.",
+    "uzak": "Far from the expectations of those looking for a direct investment in crypto assets or NFTs.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TFF": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund of funds that lets you buy, in TL, foreign ETFs that follow the American technology sector.",
+    "strateji": [
+      "At least 80% of the fund consists of foreign ETFs that invest in American technology companies. The manager does not pick companies one by one but brings ready-made funds together. In this respect it differs from many peers that give a wide share to Turkish technology stocks.",
+      "Its success is measured against the TL value of the technology index of the NASDAQ-100. So two things are decisive: the course of American technology stocks and the dollar rate. The fund has been on sale since April 2016."
+    ],
+    "iyi": [
+      "When American technology stocks rise",
+      "When the dollar gains against the TL: the fund’s TL price can rise even if stocks stand still"
+    ],
+    "zor": [
+      "When interest rates rise in the US: technology stocks are mostly affected negatively",
+      "When the TL gains value or the dollar stays flat for a long time"
+    ],
+    "not": "Between December 2021 and May 2022 it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who want to invest in the American technology sector for the long term through a simple structure.",
+    "uzak": "Far from the expectations of those who want to invest in Turkish companies.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YZT": {
+    "tarih": "2026-12-29",
+    "ozet": "A new fund that invests in companies that develop artificial intelligence, keep it running and use it heavily in their business.",
+    "strateji": [
+      "The fund does not see artificial intelligence as limited to large technology companies. Chip makers, software developers, cloud providers, data centre builders and those supplying these centres with energy are all part of the theme. At least 51% of the portfolio consists of stocks in a global artificial intelligence index.",
+      "This artificial intelligence index makes up 65% of its benchmark, the BIST Technology Capped Index 30% and a repo index 5%. The share of Turkish technology stocks is higher than in many peers; swings on Borsa Istanbul also show up clearly in the result."
+    ],
+    "iyi": [
+      "When companies increase their investment in artificial intelligence",
+      "When data centres multiply: new orders reach many fields from chips to energy",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When worries spread that spending on artificial intelligence will not bring the expected gains",
+      "When interest is crowded into the same companies: even a small disappointment can lead to sharp sell-offs"
+    ],
+    "not": "It went on sale in June 2026; within its first six months there was a period when it lost more than a quarter of its value.",
+    "yakin": "Close to the expectations of those who believe artificial intelligence will change business and accept a fund with a short track record.",
+    "uzak": "Far from the expectations of those who want to see many years of results before deciding.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DTZ": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in companies that develop, produce and provide services in artificial intelligence and robot technologies.",
+    "strateji": [
+      "At least 80% of the fund is in companies in artificial intelligence and robotics and in funds investing in this theme. The manager can change the split between TL and foreign currency assets according to its market view; the share of foreign assets stays below 80%.",
+      "A US robotics and artificial intelligence index makes up 65% of its benchmark, the BIST Information Technology index 15%, the BIST Technology index 10% and a repo index 10%. The fund moved to this theme in August 2024. Before that it was a broader technology fund; the results of earlier years do not reflect today’s strategy."
+    ],
+    "iyi": [
+      "When companies use more robots in production and services",
+      "When companies in artificial intelligence beat expectations",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When investment spending is cut: robot and automation projects can be among the first to be postponed",
+      "When Turkish IT stocks fall"
+    ],
+    "not": "Because it changed theme, the period after August 2024 should be viewed separately when looking at past returns.",
+    "yakin": "Close to the expectations of those who think automation will spread in working life and invest for the long term.",
+    "uzak": "Far from the expectations of those looking for a calm fund for short-term savings.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IJB": {
+    "tarih": "2026-12-29",
+    "ozet": "A mixed fund that combines the companies behind computer, console and phone games with corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies that develop games, run gaming platforms, make the hardware of gaming devices and organise gaming events. As a mixed fund, it sets aside at least 20% for stocks and at least 20% for debt instruments.",
+      "A global video game and esports index makes up 65% of its benchmark, a corporate bond index 20% and Borsa Istanbul’s technology index 15%. The income of gaming companies often rests on the success of a few big games."
+    ],
+    "iyi": [
+      "When eagerly awaited big games and new consoles are released",
+      "When in-game sales and subscriptions increase",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When a big game is delayed or does not attract the expected interest",
+      "When countries limit playing time or in-game sales",
+      "When people cut their spending on entertainment"
+    ],
+    "not": "Despite the bond part, it lost about a third of its value in a few days in December 2021 when the TL gained sharply.",
+    "yakin": "Close to the expectations of those who know the gaming industry and want to set aside a small share for this theme.",
+    "uzak": "Far from the expectations of those who do not want to depend on a single entertainment sector.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TAR": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that invests in companies along the chain that brings food to our table, from seeds and irrigation to farm machinery and food production.",
+    "strateji": [
+      "At least 80% of the fund is in domestic and foreign companies in agriculture and food technologies and in funds investing in this theme. Although it sits in the technology group, its world is different: crop prices, weather and food demand can matter more than news about chips or software.",
+      "An agriculture and food chain index makes up 35% of its benchmark and a food revolution index 30%. On the Turkish side it uses not the technology index but the BIST Food, Beverage Index with a 30% share; the remaining 5% is a repo index."
+    ],
+    "iyi": [
+      "When food and crop prices rise: sales of fertiliser, seed and machinery companies can increase",
+      "When food stocks on Borsa Istanbul rise",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When farmers’ income falls: purchases of new machinery and technology are postponed",
+      "When raw materials become expensive: food producers may not be able to pass the increase on to prices at once"
+    ],
+    "not": "Unpredictable events such as droughts, floods and export bans can affect the sector all at once.",
+    "yakin": "Close to the expectations of those who are patient and look for a theme that can behave differently from technology funds.",
+    "uzak": "Far from the expectations of those who expect to invest in artificial intelligence or software companies.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "MET": {
+    "tarih": "2026-12-29",
+    "ozet": "A fund that can invest in software, communication and internet companies alongside virtual world technologies.",
+    "strateji": [
+      "The fund stands on two legs: the metaverse and new technologies. At least 80% is in the stocks of companies in these two fields and in related funds. As the second leg is open to the whole information technology and communication sectors, the manager can turn to other technology companies when the metaverse weakens.",
+      "A global metaverse index makes up 65% of its benchmark, the BIST Technology index 15%, the BIST Communication index 10% and a repo index 10%. Cryptocurrency and the stocks of crypto exchange companies cannot be bought."
+    ],
+    "iyi": [
+      "When large technology and internet companies grow",
+      "When the manager’s choice between the two themes turns out well",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When technology stocks fall as a group: both legs can move in the same direction",
+      "When the TL gains value quickly"
+    ],
+    "not": "Right after it went on sale, in spring 2022, it lost about a quarter of its value in less than two months.",
+    "yakin": "Close to the expectations of those who look at new technologies from a broad angle and leave the manager room to move.",
+    "uzak": "Far from the expectations of those who want to know from the start how much will be invested in which field.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZIH": {
+    "tarih": "2026-12-29",
+    "ozet": "A new fund that invests in domestic and foreign companies in aviation, defence and unmanned systems.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies in aviation, unmanned autonomous systems, defence technologies and electronic systems, and in funds investing in this theme. The share of foreign assets has to stay below 80%.",
+      "A US aerospace and defence index makes up 65% of its benchmark, the BIST Technology Capped Index 30% and a repo index 5%. The fund does not depend on defence alone; companies making passenger aircraft and engines count as part of the same sector."
+    ],
+    "iyi": [
+      "When defence spending rises around the world",
+      "When airlines renew their fleets",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When aircraft production faces parts shortages or safety problems: deliveries can be delayed",
+      "When defence orders fall or hopes of peace grow"
+    ],
+    "not": "As it went on sale in August 2026, it is still too early to judge its results.",
+    "yakin": "Close to the expectations of those who take a long-term view of aviation and defence and do not mind that the fund is new.",
+    "uzak": "Far from the expectations of those looking for a tested fund that has been through different periods.",
+    "kaynak": "the investor information form on KAP"
   }
 }
