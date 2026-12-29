@@ -22,6 +22,7 @@ from karsilastirma_sayfasi import yaz as karsilastirma_sayfasi_yaz
 from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 from ana_sayfa import yaz as ana_sayfa_yaz
 from bilgi_sayfalari import yaz as bilgi_sayfalari_yaz
+from rehber import aciklamalar as rehber_aciklamalari, yaz as rehber_yaz
 from bicim import SITE, okunur_ad, sayi, tarih as tarih_kisa
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
@@ -80,7 +81,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 13
+TEMA_SURUM = 14
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -104,6 +105,7 @@ ACIKLAMA = {
     'yontem.html': 'Fonlarca’daki verilerin kaynağı, getirilerin ve Fonlarca Skoru’nun nasıl hesaplandığı.',
     'gizlilik.html': 'Fonlarca’nın hangi bilgileri sakladığı, hangilerini saklamadığı ve kullandığı dış hizmetler.',
     'optimizasyon.html': 'Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın.',
+    **rehber_aciklamalari(),
 }
 
 
@@ -2379,6 +2381,7 @@ def main():
     write_favoriler_page(anchor)
     write_portfoyum_page(anchor)
     bilgi_sayfalari_yaz(page_shell)
+    rehber_yaz(page_shell, dict(puanli)['yat'])
     buyukluk = son_buyuklukler()
     ana_sayfa_yaz(anchor, page_shell, AYLAR, bench=bench_df, hareketler=hareketler, buyukluk=buyukluk,
                   puanli=puanli, fon_sayisi=len({k for k in mapping['Fon Kodu'] if k in buyukluk['yat']}) + len(buyukluk['byf']) + len(buyukluk['emk']))

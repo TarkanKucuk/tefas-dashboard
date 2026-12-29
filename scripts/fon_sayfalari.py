@@ -13,6 +13,7 @@ import shutil
 from html import escape
 
 from bicim import SITE, byf_kisalt, okunur_ad, sayi, tarih, yuzde
+from rehber import sayfa_listesi as rehber_sayfalari
 
 KART_DIR = "docs/data/fon-kartlari"
 SABLON = "docs/fon-karti.html"
@@ -20,7 +21,7 @@ CIKTI = "docs/fon"
 DONEMLER = ("Günlük", "Haftalık", "Aylık", "3 Ay", "6 Ay", "Yılbaşı", "1 Yıl", "3 Yıl")
 # Site haritasına girecek diğer sayfalar (Favoriler ve Portföyüm kişiseldir, girmez)
 SAYFALAR = ("", "hareketler", "piyasa-gorunumu", "fon-listeleme", "kategori-ozeti", "yeni-fonlar",
-            "karsilastirma", "optimizasyon", "hakkimizda", "yontem", "gizlilik")
+            "karsilastirma", "optimizasyon", "hakkimizda", "yontem", "gizlilik", *(d for d, _ in rehber_sayfalari()))
 
 
 def _kod(d):

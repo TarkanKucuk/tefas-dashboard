@@ -119,7 +119,7 @@ window.ustMenu = function (etkin) {
     // Her sayfanın altındaki bilgi bağlantıları (scripts/bilgi_sayfalari.py)
     document.addEventListener('DOMContentLoaded', () => {
         const s = document.querySelector('.sayfa');
-        if (s) s.insertAdjacentHTML('beforeend', `<footer class="alt-bilgi"><nav aria-label="Site bilgileri">${[['hakkimizda', 'Hakkımızda'], ['yontem', 'Yöntem'], ['gizlilik', 'Gizlilik']]
+        if (s) s.insertAdjacentHTML('beforeend', `<footer class="alt-bilgi"><nav aria-label="Site bilgileri">${[['rehber', 'Rehber'], ['sozluk', 'Sözlük'], ['hakkimizda', 'Hakkımızda'], ['yontem', 'Yöntem'], ['gizlilik', 'Gizlilik']]
             .map(([a, ad]) => `<a href="${a}.html"${etkin === a + '.html' ? ' aria-current="page"' : ''}>${ad}</a>`).join('')}</nav><span>Bilgi amaçlıdır, yatırım tavsiyesi değildir.</span></footer>`);
     });
 

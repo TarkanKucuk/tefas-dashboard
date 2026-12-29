@@ -5,12 +5,21 @@ import fs from 'fs';
 import '../docs/en.js';
 
 const D = 'docs/', SITE = /^SITE = "(.+)"/m.exec(fs.readFileSync('scripts/bicim.py', 'utf8'))[1];
+// Rehber ve sözlük metinleri iki dilde birlikte rehber.json'dadır (["Türkçe", "English"] çiftleri)
+const REHBER = JSON.parse(fs.readFileSync('rehber.json', 'utf8')), CIFT = new Map();
+(function topla(d) {
+    if (Array.isArray(d) && d.length === 2 && d.every(x => typeof x === 'string')) CIFT.set(d[0], d[1]);
+    else if (d && typeof d === 'object') Object.values(d).forEach(topla);
+})(REHBER);
+for (const s of [REHBER.rehber, REHBER.sozluk_sayfasi, ...REHBER.yazilar]) CIFT.set(s.ad[0] + ' | Fonlarca', s.ad[1] + ' | Fonlarca');
+const REHBER_SAYFA = new Set(['rehber', 'sozluk', ...REHBER.yazilar.map(y => y.dosya)]);
+let rehberde = false;
 const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kategori-ozeti', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
-    'hakkimizda', 'yontem', 'gizlilik', 'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
+    'hakkimizda', 'yontem', 'gizlilik', 'rehber', 'sozluk', ...REHBER.yazilar.map(y => y.dosya), 'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
 const oku = f => fs.readFileSync(D + f, 'utf8');
 const coz = s => s.replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
 const kac = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\u00a0/g, '&nbsp;');
-const cv = s => kac(cevirSabit(coz(s)));
+const cv = s => kac((rehberde && CIFT.get(coz(s).trim())) || cevirSabit(coz(s)));
 
 // Betik ve stil dışında kalan metinleri ve öznitelikleri çevirir
 function metinler(h) {
@@ -42,13 +51,18 @@ let n = 0;
 for (const ad of SAYFALAR) {
     if (!fs.existsSync(D + ad + '.html')) { console.log(`Uyarı: ${ad}.html yok, İngilizcesi yazılmadı`); continue; }
     cevirSayfa(ad);
+    rehberde = REHBER_SAYFA.has(ad);
     const yol = ad === 'index' ? '' : ad, tr = oku(ad + '.html');
     let en = ingilizce(tr, ad);
     if (ad === '404') en = en.replace(`KOK_YOL + '">'`, `KOK_YOL + 'en/">'`);
+    // Sözlük İngilizce sayfada İngilizce alfabeye göre dizilir
+    if (ad === 'sozluk') en = en.replace(/<dl>([\s\S]*?)<\/dl>/, (m, ic) => '<dl>' + ic.match(/<dt>[\s\S]*?<\/dd>\n?/g).sort((a, b) => a.localeCompare(b, 'en')).join('') + '</dl>');
     yaz(`en/${ad}.html`, bagla(en, yol));
     const b = bagla(tr, yol); if (b !== tr) fs.writeFileSync(D + ad + '.html', b);
     n++;
 }
+
+rehberde = false;
 
 // "Fonu tanıyalım": Türkçe metin çıkarılır; yorumun İngilizcesi varsa çeviriden sonra yerine yazılır
 const YORUM = fs.existsSync('fon_yorumlari_en.json') ? JSON.parse(fs.readFileSync('fon_yorumlari_en.json', 'utf8')) : {};
