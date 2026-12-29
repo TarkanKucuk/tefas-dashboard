@@ -234,7 +234,7 @@ HTML_ALT = """
 <div class="card" id="vk-yedek">
     <h3 style="color:var(--ink); margin-top:0;">Yedekleme</h3>
     <p class="vk-not" style="margin-bottom:8px;">Fon, mevduat, tahvil, hisse, kripto ve altın bilgileriniz yalnızca bu cihazda, bu tarayıcıda saklanır; başka bir cihazda görünmez
-        ve tarayıcı verisi silinirse kaybolur. Yedek dosyası alıp başka cihaza veya tarayıcıya yükleyebilirsiniz.</p>
+        ve tarayıcı verisi silinirse kaybolur. Yedek dosyası alıp başka cihaza veya tarayıcıya yükleyebilirsiniz. Favori fonlarınız da yedeğe eklenir.</p>
     <button class="vk-btn ghost" id="vk-yedek-al" style="margin-top:0;">⬇ Yedek al</button>
     <button class="vk-btn ghost" id="vk-yedek-yukle" style="margin-top:0;">⬆ Yedekten yükle</button>
     <input type="file" id="vk-yedek-dosya" accept="application/json,.json" style="display:none;">
@@ -247,6 +247,7 @@ JS = r"""
 'use strict';
 const VK_KEY = 'fonlarca_varliklar_v1';
 const FON_KEY = 'fonlarca_portfoy';
+const FAV_KEY = 'fonlarca_favoriler';
 const STOPAJ = __STOPAJ_JSON__;
 
 // ============================================================ SAF HESAP FONKSİYONLARI
@@ -515,7 +516,7 @@ const fiyatBirlesik = () => ({ yerli: Object.assign({}, LIVE.yerli, FIYAT.yerli)
 
 // Günlük kayıtta olmayan bir sembol yazılınca Worker'dan (/api/fiyat) anında sorgulanır.
 // GitHub Pages'te Worker olmadığı için istek Cloudflare'deki kopyaya gönderilir (yalnızca sembol kodu gider).
-const API_KOK = location.hostname.endsWith('.github.io') ? 'https://tefas-dashboard.tarkankucuk.workers.dev/' : '';
+const API_KOK = location.hostname.endsWith('.github.io') ? 'https://kiyasso.com/' : '';
 function canliAra(sekme, kod) {
     const k = sekme + ':' + kod;
     if (DENENDI[k]) return;
@@ -945,7 +946,8 @@ function takvimEkle(sekme, btn) {
 // ---- yedek al / yükle
 document.getElementById('vk-yedek-al').addEventListener('click', () => {
     let fonlar = {}; try { fonlar = JSON.parse(localStorage.getItem(FON_KEY)) || {}; } catch (e) {}
-    const blob = new Blob([JSON.stringify({ surum: 1, tarih: new Date().toISOString(), fonlar: fonlar, varliklar: S }, null, 1)], { type: 'application/json' });
+    let favoriler = []; try { favoriler = JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) {}
+    const blob = new Blob([JSON.stringify({ surum: 1, tarih: new Date().toISOString(), fonlar: fonlar, varliklar: S, favoriler: favoriler }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kiyasso-portfoy-yedek-' + BUGUN + '.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
@@ -960,6 +962,10 @@ document.getElementById('vk-yedek-dosya').addEventListener('change', e => {
             if (!confirm('Bu cihazdaki mevcut portföy bilgilerinin üzerine yazılacak. Devam edilsin mi?')) return;
             localStorage.setItem(VK_KEY, JSON.stringify(o.varliklar));
             if (o.fonlar && typeof o.fonlar === 'object') localStorage.setItem(FON_KEY, JSON.stringify(o.fonlar));
+            if (Array.isArray(o.favoriler)) {       // favoriler silinmez, yedektekiler eklenir
+                let fav = []; try { fav = JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) {}
+                localStorage.setItem(FAV_KEY, JSON.stringify([...new Set(fav.concat(o.favoriler.filter(k => typeof k === 'string' && /^[A-Z0-9.]{2,12}$/.test(k))))]));
+            }
             location.reload();
         } catch (err) { alert('Bu dosya geçerli bir Kiyasso yedeği değil.'); }
     };
