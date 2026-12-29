@@ -102,11 +102,11 @@ def sayfa(sablon, d):
     kod, gorunen, tur = d["fon_kodu"], _kod(d), d.get("tur")
     ad, okunur = byf_kisalt(d["fon_adi"]), okunur_ad(d["fon_adi"])
     adres, acik = f"{SITE}/fon/{kod}/", escape(aciklama(d))
-    baslik = escape(f"{gorunen} - {okunur} | Fonlarca")
+    baslik = escape(f"{gorunen} - {okunur} | Kiyasso")
     bas = (f'<title>{baslik}</title>\n<meta name="description" content="{acik}">\n<link rel="canonical" href="{adres}">\n'
            f'<meta property="og:title" content="{baslik}">\n<meta property="og:description" content="{acik}">\n'
            f'<meta property="og:url" content="{adres}">\n<meta property="og:type" content="website">\n'
-           f'<meta property="og:site_name" content="Fonlarca">\n<meta property="og:image" content="{SITE}/icon-512.png">\n'
+           f'<meta property="og:site_name" content="Kiyasso">\n<meta property="og:image" content="{SITE}/icon-512.png">\n'
            f"<script>window.FON_KODU = {json.dumps(kod)};</script>")
     h = sablon.replace("<!--BAS-->", bas)
 

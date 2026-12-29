@@ -483,7 +483,7 @@ H.icsKacis = t => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g
 // olaylar: [{tarih:'YYYY-MM-DD', baslik, aciklama}] — tüm gün olayı; 1 gün önce 09:00 ve o gün 09:00 uyarısı
 H.icsOlustur = (olaylar, damga) => {
     const k = s => s.replace(/-/g, '');
-    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FONLARCA//Portfoyum//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kiyasso//Portfoyum//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     olaylar.forEach((o, i) => {
         L.push('BEGIN:VEVENT', 'UID:' + k(o.tarih) + '-' + i + '-' + Math.abs(H.icsKacis(o.baslik).length * 7919 + i) + '@fonlarca',
             'DTSTAMP:' + damga, 'DTSTART;VALUE=DATE:' + k(o.tarih), 'DTEND;VALUE=DATE:' + k(H.gunEkle(o.tarih, 1)),
@@ -915,15 +915,15 @@ function takvimOlaylari(sekme, r) {
         const h = H.mevduatHesapla(r, BUGUN); if (!h) return null;
         const pb = r.para, ana = H.sayi(r.ana);
         return [{ tarih: r.bit, baslik: 'Vadeli mevduat vadesi: ' + para(ana, pb, 0),
-            aciklama: 'Vade bitişi: ' + trTarih(r.bit) + '. Ana para ' + para(ana, pb) + ', faiz %' + fmt(H.sayi(r.faiz), 2) + ', vade sonu net bakiye ' + para(h.vadeSonu, pb) + '. (FONLARCA Portföyüm)' }];
+            aciklama: 'Vade bitişi: ' + trTarih(r.bit) + '. Ana para ' + para(ana, pb) + ', faiz %' + fmt(H.sayi(r.faiz), 2) + ', vade sonu net bakiye ' + para(h.vadeSonu, pb) + '. (Kiyasso Portföyüm)' }];
     }
     const h = H.tahvilHesapla(r, BUGUN); if (!h) return null;
     const pb = r.para, ad = (r.ad || '').trim() || (r.tur === 'kuponlu' ? 'Tahvil' : 'Bono'), out = [];
     if (r.tur === 'kuponlu') {
         const sik = Number(r.sik) || 2, kt = h.nominal * H.sayi(r.kupon) / 100 / sik;
-        H.kuponTarihleri(r.alis, r.vade, sik).forEach(t => { if (t < r.vade) out.push({ tarih: t, baslik: ad + ' kupon ödemesi', aciklama: 'Brüt kupon ≈ ' + para(kt, pb) + ' (stopaj öncesi). (FONLARCA Portföyüm)' }); });
+        H.kuponTarihleri(r.alis, r.vade, sik).forEach(t => { if (t < r.vade) out.push({ tarih: t, baslik: ad + ' kupon ödemesi', aciklama: 'Brüt kupon ≈ ' + para(kt, pb) + ' (stopaj öncesi). (Kiyasso Portföyüm)' }); });
     }
-    out.push({ tarih: r.vade, baslik: ad + ' vadesi', aciklama: 'Vade: ' + trTarih(r.vade) + '. Nominal ' + para(h.nominal, pb, 0) + ', vade sonu net geri dönüş ≈ ' + para(h.vadeSonuNet, pb) + '. (FONLARCA Portföyüm)' });
+    out.push({ tarih: r.vade, baslik: ad + ' vadesi', aciklama: 'Vade: ' + trTarih(r.vade) + '. Nominal ' + para(h.nominal, pb, 0) + ', vade sonu net geri dönüş ≈ ' + para(h.vadeSonuNet, pb) + '. (Kiyasso Portföyüm)' });
     return out;
 }
 function takvimEkle(sekme, btn) {
@@ -946,7 +946,7 @@ function takvimEkle(sekme, btn) {
 document.getElementById('vk-yedek-al').addEventListener('click', () => {
     let fonlar = {}; try { fonlar = JSON.parse(localStorage.getItem(FON_KEY)) || {}; } catch (e) {}
     const blob = new Blob([JSON.stringify({ surum: 1, tarih: new Date().toISOString(), fonlar: fonlar, varliklar: S }, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fonlarca-portfoy-yedek-' + BUGUN + '.json';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kiyasso-portfoy-yedek-' + BUGUN + '.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
 document.getElementById('vk-yedek-yukle').addEventListener('click', () => document.getElementById('vk-yedek-dosya').click());
@@ -961,7 +961,7 @@ document.getElementById('vk-yedek-dosya').addEventListener('change', e => {
             localStorage.setItem(VK_KEY, JSON.stringify(o.varliklar));
             if (o.fonlar && typeof o.fonlar === 'object') localStorage.setItem(FON_KEY, JSON.stringify(o.fonlar));
             location.reload();
-        } catch (err) { alert('Bu dosya geçerli bir Fonlarca yedeği değil.'); }
+        } catch (err) { alert('Bu dosya geçerli bir Kiyasso yedeği değil.'); }
     };
     rd.readAsText(f); e.target.value = '';
 });

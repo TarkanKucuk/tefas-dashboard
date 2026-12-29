@@ -81,7 +81,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 14
+TEMA_SURUM = 15
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -98,12 +98,12 @@ ACIKLAMA = {
     'hareketler.html': 'Fonlarda günlük, haftalık ve aylık hareketler: en çok artan, azalan ve yatırımcı çeken fonlar.',
     'piyasa-gorunumu.html': 'Fon türlerine göre getiri ve para akışı: hangi fon türü kazandırdı, para hangi türe girdi?',
     'fon-listeleme.html': 'Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin.',
-    'kategori-ozeti.html': 'Fonlarca Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.',
+    'kategori-ozeti.html': 'Kiyasso Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.',
     'yeni-fonlar.html': 'Yeni açılan yatırım fonları, borsa yatırım fonları ve emeklilik fonları.',
     'karsilastirma.html': 'En fazla 3 fonu getiri, risk, ücret ve varlık dağılımına göre yan yana karşılaştırın.',
-    'hakkimizda.html': 'Fonlarca hakkında: site ne sunuyor, fon yazıları nasıl hazırlanıyor, neler yapılmıyor.',
-    'yontem.html': 'Fonlarca’daki verilerin kaynağı, getirilerin ve Fonlarca Skoru’nun nasıl hesaplandığı.',
-    'gizlilik.html': 'Fonlarca’nın hangi bilgileri sakladığı, hangilerini saklamadığı ve kullandığı dış hizmetler.',
+    'hakkimizda.html': 'Kiyasso hakkında: site ne sunuyor, fon yazıları nasıl hazırlanıyor, neler yapılmıyor.',
+    'yontem.html': 'Kiyasso’daki verilerin kaynağı, getirilerin ve Kiyasso Skoru’nun nasıl hesaplandığı.',
+    'gizlilik.html': 'Kiyasso’nun hangi bilgileri sakladığı, hangilerini saklamadığı ve kullandığı dış hizmetler.',
     'optimizasyon.html': 'Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın.',
     **rehber_aciklamalari(),
 }
@@ -219,7 +219,7 @@ def write_category_summary(listeler, anchor):
     <select id="kategori-filter" style="background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; min-width:220px; max-width:100%;"></select>
 </div>
 <details class="card" style="color:var(--ink-dim); font-size:13px; line-height:1.6;">
-    <summary style="cursor:pointer; color:var(--ink);">Fonlarca Skoru nasıl hesaplanıyor?</summary>
+    <summary style="cursor:pointer; color:var(--ink);">Kiyasso Skoru nasıl hesaplanıyor?</summary>
     <p>Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; 100'e yakın skor, grubunun en iyileri arasında olduğunu gösterir.
     Ağırlıklar: riske göre düzeltilmiş getiri %45 (1 yıl %35, 3 yıl %10), istikrar %20, son 6 ay getirisi %20, en büyük düşüş %10, ücret %5.</p>
     <p>12 aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur.</p>
@@ -251,13 +251,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>""".replace("__KATEGORILER__", json.dumps(secenekler, ensure_ascii=False))
 
-    body = f"""{page_header('kategori-ozeti.html', 'Fonlarca Skoru', anchor)}
+    body = f"""{page_header('kategori-ozeti.html', 'Kiyasso Skoru', anchor)}
 {ACIK_FON_UYARISI}
 {filtre_kutusu}
 {''.join(sections)}"""
 
     with open("docs/kategori-ozeti.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Fonlarca Skoru", "kategori-ozeti.html", body))
+        f.write(page_shell("Kiyasso Skoru — Fon kategorilerine göre", "kategori-ozeti.html", body))
     print("Kategori özeti oluşturuldu: docs/kategori-ozeti.html")
 
 
@@ -740,7 +740,7 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 {script_js}"""
 
     with open("docs/hareketler.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Hareketler", "hareketler.html", body, extra_style))
+        f.write(page_shell("Kiyasso — Hareketler", "hareketler.html", body, extra_style))
     print("Hareketler sayfası oluşturuldu: docs/hareketler.html")
     # ana sayfa için: günlük listeler + yükselen/düşen sayıları için bütün dönemler
     return {"yat": movers_json['gunluk'], "byf": byf_movers['gunluk'], "emk": emk_movers['gunluk'],
@@ -844,7 +844,7 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
 </script>"""
 
     with open("docs/yeni-fonlar.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Yeni Fonlar", "yeni-fonlar.html", body))
+        f.write(page_shell("Kiyasso — Yeni Fonlar", "yeni-fonlar.html", body))
     print("En Son Eklenen Fonlar sayfası oluşturuldu: docs/yeni-fonlar.html")
 
 
@@ -1181,7 +1181,7 @@ loadAll();
 </script>"""
 
     with open("docs/favoriler.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Favorilerim", "favoriler.html", body))
+        f.write(page_shell("Kiyasso — Favorilerim", "favoriler.html", body))
     print("Favorilerim sayfası oluşturuldu: docs/favoriler.html")
 
 
@@ -1648,7 +1648,7 @@ fetch('data/fon-kartlari/_index.json').then(r => r.ok ? r.json() : []).then(inde
 
     body = portfoy_varliklar_entegre(body)
     with open("docs/portfoyum.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Portföyüm", "portfoyum.html", body))
+        f.write(page_shell("Kiyasso — Portföyüm", "portfoyum.html", body))
     print("Portföyüm sayfası oluşturuldu: docs/portfoyum.html")
 
 
@@ -2279,7 +2279,7 @@ def write_fon_listeleme_page(anchor):
             + f'<script>const FL_SON_TARIH="{anchor.date()}";</script>'
             + FON_LISTELEME_JS)
     with open("docs/fon-listeleme.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Fonlar", "fon-listeleme.html", body,
+        f.write(page_shell("Kiyasso — Fonlar", "fon-listeleme.html", body,
                            FON_LISTELEME_STYLE, flatpickr_head))
     print("Fon Listeleme sayfası oluşturuldu: docs/fon-listeleme.html")
 

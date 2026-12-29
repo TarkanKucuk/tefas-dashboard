@@ -1,4 +1,4 @@
-"""Fonlarca Skoru hesabı (2. yöntem) — yatırım fonları ve emeklilik fonları için ORTAK.
+"""Kiyasso Skoru hesabı (2. yöntem) — yatırım fonları ve emeklilik fonları için ORTAK.
 
 Her fon yalnızca kendi grubundaki fonlarla kıyaslanır: her ölçütte grup içi yüzdelik (0-100)
 alınır, AGIRLIKLAR ile ortalanır. Yatırım fonlarında grup = Alt Kategori, emeklilikte emk_gruplari().

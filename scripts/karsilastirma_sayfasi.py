@@ -418,7 +418,7 @@ function tablolarCiz() {
         { ad: 'Yatırımcı sayısı', deger: al(v => v.yatirimci_sayisi), yaz: v => sayi(v, 0) },
         { ad: 'Net para girişi', not: 'son 3 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 3)), yaz: buyukPara, isaret: true },
         { ad: 'Net para girişi', not: 'son 12 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 12)), yaz: buyukPara, isaret: true },
-        { ad: 'Fonlarca skoru', not: 'kendi grubundaki fonlar arasında, 100 üzerinden', deger: al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null), yaz: v => sayi(v, 1), iyi: ayniKategori ? 'yuksek' : null },
+        { ad: 'Kiyasso Skoru', not: 'kendi grubundaki fonlar arasında, 100 üzerinden', deger: al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null), yaz: v => sayi(v, 1), iyi: ayniKategori ? 'yuksek' : null },
         { ad: 'Veri tarihi', deger: al(v => tarih(v.veri_tarihi)) },
     ]);
 }
@@ -547,7 +547,7 @@ ORNEK_KODLAR = ["TTA", "ZGD", "BGL"]
 def yaz(anchor, page_shell, page_header, yol="docs/karsilastirma.html"):
     js = SAYFA_JS.replace("__ORNEK__", json.dumps(ORNEK_KODLAR))
     govde = (page_header("karsilastirma.html", "Fon Karşılaştırma", anchor) + SAYFA_GOVDE + f"<script>{js}</script>")
-    html = page_shell("FONLARCA — Fon Karşılaştırma", "karsilastirma.html", govde, extra_style=SAYFA_STIL,
+    html = page_shell("Kiyasso — Fon Karşılaştırma", "karsilastirma.html", govde, extra_style=SAYFA_STIL,
                       extra_head='<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/'
                                  'lightweight-charts.standalone.production.js"></script>')
     with open(yol, "w", encoding="utf-8") as f:

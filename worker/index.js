@@ -1,4 +1,4 @@
-// FONLARCA fiyat sorgusu (Cloudflare Worker)
+// Kiyasso fiyat sorgusu (Cloudflare Worker)
 // GET /api/fiyat?tip=yerli|yabanci|kripto&kod=THYAO
 //  - Kripto (USD, son 24 saatlik değişim): TradingView, yedek Finnhub (BINANCE:<KOD>USDT)
 //  - Ana kaynak TradingView tarayıcısı: ad + son TAMAMLANMIŞ seansın resmi kapanışı (seans tarihiyle)

@@ -1,6 +1,6 @@
 """Ana sayfa (docs/index.html): piyasa şeridi, günün hareketleri, yükselen/düşen fon sayısı, yüksek skorlu fonlar, araçlar.
 
-Veriyi kendisi hesaplamaz; Hareketler ve Fonlarca Skoru sayfalarının sonuçlarını özetler.
+Veriyi kendisi hesaplamaz; Hareketler ve Kiyasso Skoru sayfalarının sonuçlarını özetler.
 Bir bölümün verisi yoksa yalnızca o bölüm görünmez, sayfa yine üretilir.
 """
 
@@ -159,7 +159,7 @@ def _skor(puanli, buyukluk):
     if t.empty:
         return ""
     satirlar = "".join(_satir(k, k, r["Grup"], r["Fon Adı"], f'<span class="sk">{_sayi(r["TEFAS_Skoru"], 1)}</span>') for k, r in t.iterrows())
-    return ('<section class="card"><div class="kb"><h2>Fonlarca Skoru en yüksek fonlar</h2><a class="baglan" href="kategori-ozeti.html">Tüm kategoriler</a></div>'
+    return ('<section class="card"><div class="kb"><h2>Kiyasso Skoru en yüksek fonlar</h2><a class="baglan" href="kategori-ozeti.html">Tüm kategoriler</a></div>'
             '<p class="alt">Her fon kendi kategorisiyle kıyaslanır. Büyüklüğü 500 milyon TL’nin üzerindeki yatırım fonları.</p>'
             f'{satirlar}</section>')
 
@@ -260,5 +260,5 @@ def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, p
 <p class="yasal">Bu sayfadaki bilgiler geçmiş verilerin özetidir, yatırım tavsiyesi değildir.</p>
 {JS}"""
     with open(yol, "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Günün fon piyasası", "index.html", govde, STIL))
+        f.write(page_shell("Kiyasso — Günün fon piyasası", "index.html", govde, STIL))
     print(f"Ana sayfa oluşturuldu: {yol}")

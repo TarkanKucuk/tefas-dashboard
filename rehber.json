@@ -23,7 +23,7 @@
          ["Fonlar mevduat değil, bu yüzden mevduat sigortasının kapsamına girmiyor.", "Funds are not deposits, so deposit insurance does not cover them."],
          ["Her fon, yönetim karşılığında ücret alıyor.", "Every fund charges a fee for being managed."]],
   ["h", ["Nereden alınıyor?", "Where can you buy one?"]],
-  ["p", ["Fonların büyük bölümü TEFAS adlı ortak platformda işlem görüyor. Bir bankada ya da aracı kurumda yatırım hesabınız varsa, TEFAS’taki farklı şirketlerin fonlarını da aynı hesaptan alabiliyorsunuz. Fonlarca’da fon satılmıyor.", "Most funds trade on a shared platform called TEFAS. With an investment account at a bank or brokerage, you can buy funds from different companies on TEFAS through that same account. Fonlarca does not sell funds."]],
+  ["p", ["Fonların büyük bölümü TEFAS adlı ortak platformda işlem görüyor. Bir bankada ya da aracı kurumda yatırım hesabınız varsa, TEFAS’taki farklı şirketlerin fonlarını da aynı hesaptan alabiliyorsunuz. Kiyasso’da fon satılmıyor.", "Most funds trade on a shared platform called TEFAS. With an investment account at a bank or brokerage, you can buy funds from different companies on TEFAS through that same account. Kiyasso does not sell funds."]],
   ["a", "fon-listeleme.html", ["Fonları inceleyin", "Explore the funds"]]
  ]},
 {"dosya": "risk-degeri-nedir", "ad": ["Risk değeri ne anlatıyor?", "What does the risk rating tell you?"],
@@ -150,11 +150,11 @@
   ["p", ["Aynı varlıklara yatırım yapan iki fon birlikte düşüyor. Farklı fon almak her zaman riski dağıtmak anlamına gelmiyor.", "Two funds that invest in the same assets fall together. Owning different funds does not always mean spreading your risk."]],
   ["a", "karsilastirma.html", ["Fonları yan yana karşılaştırın", "Compare funds side by side"]]
  ]},
-{"dosya": "fonlarca-skoru-nasil-okunur", "ad": ["Fonlarca Skoru nasıl okunuyor?", "How do you read the Fonlarca Score?"],
+{"dosya": "kiyasso-skoru-nasil-okunur", "ad": ["Kiyasso Skoru nasıl okunuyor?", "How do you read the Kiyasso Score?"],
  "alt": ["Skorun anlattıkları ve anlatmadıkları", "What the score tells you and what it does not"],
- "aciklama": ["Fonlarca Skoru ne anlama geliyor, neden değişiyor, bazı fonların skoru neden yok? Skoru doğru okumak için kısa bir rehber.", "What does the Fonlarca Score mean, why does it change and why do some funds have no score? A short guide to reading it."],
+ "aciklama": ["Kiyasso Skoru ne anlama geliyor, neden değişiyor, bazı fonların skoru neden yok? Skoru doğru okumak için kısa bir rehber.", "What does the Kiyasso Score mean, why does it change and why do some funds have no score? A short guide to reading it."],
  "govde": [
-  ["p", ["Fonlarca Skoru, fonun kendi kategorisindeki fonlar arasında nerede durduğunu 0 ile 100 arasında bir sayıyla gösteriyor. Getiri, risk, istikrar ve ücret birlikte değerlendiriliyor.", "The Fonlarca Score shows where a fund stands among the funds in its own category, as a number from 0 to 100. It considers return, risk, consistency and fees together."]],
+  ["p", ["Kiyasso Skoru, fonun kendi kategorisindeki fonlar arasında nerede durduğunu 0 ile 100 arasında bir sayıyla gösteriyor. Getiri, risk, istikrar ve ücret birlikte değerlendiriliyor.", "The Kiyasso Score shows where a fund stands among the funds in its own category, as a number from 0 to 100. It considers return, risk, consistency and fees together."]],
   ["h", ["Farklı kategoriler karşılaştırılabiliyor mu?", "Can you compare different categories?"]],
   ["p", ["Hayır. Skoru 85 olan bir para piyasası fonu ile 60 olan bir hisse fonunu düşünelim. Bu, ilkinin daha iyi bir yatırım olduğu anlamına gelmiyor; ikisi ayrı gruplarda yarışıyor.", "No. Imagine a money market fund with a score of 85 and a stock fund with a score of 60. This does not make the first a better investment; the two compete in separate groups."]],
   ["h", ["Yüksek skor kazanç sözü mü?", "Does a high score promise a gain?"]],
@@ -185,7 +185,7 @@
  [["Fon sepeti fonu", "Fund of funds"], ["Doğrudan varlık almak yerine başka fonlara yatırım yapan fon.", "A fund that invests in other funds instead of buying assets directly."]],
  [["Fon toplam değeri", "Total fund value"], ["Fondaki bütün varlıkların, giderler düşüldükten sonraki değeri. Fonun büyüklüğü olarak da anılıyor.", "The value of everything in the fund after expenses. Also called the size of the fund."]],
  [["İhraççı", "Issuer"], ["Hisse ya da tahvil gibi bir yatırım aracını çıkaran şirket veya kurum.", "The company or institution that issues an investment product such as a stock or bond."]],
- [["İstikrar", "Consistency"], ["Fonlarca Skoru’nda, fonun kaç ayda kategorisinin ortasındaki fondan iyi sonuç aldığını gösteren ölçüt.", "In the Fonlarca Score, the measure of how many months a fund did better than the middle fund in its category."]],
+ [["İstikrar", "Consistency"], ["Kiyasso Skoru’nda, fonun kaç ayda kategorisinin ortasındaki fondan iyi sonuç aldığını gösteren ölçüt.", "In the Kiyasso Score, the measure of how many months a fund did better than the middle fund in its category."]],
  [["İzahname", "Prospectus"], ["Fonun stratejisini, risklerini, ücretlerini ve alım satım kurallarını anlatan resmî belge.", "The official document describing a fund's strategy, risks, fees and trading rules."]],
  [["Kaldıraç", "Leverage"], ["Borç ya da türev ürün kullanarak elindeki paradan daha büyük işlem yapmak. Kazancı da kaybı da büyütüyor.", "Using borrowing or derivatives to trade with more money than you have. It magnifies both gains and losses."]],
  [["KAP", "KAP"], ["Kamuyu Aydınlatma Platformu. Şirketlerin ve fonların resmî duyurularının yayımlandığı site.", "The Public Disclosure Platform, the website where companies and funds publish their official announcements."]],

@@ -49,12 +49,12 @@ def _iletisim():
 
 def hakkimizda():
     return (
-        _bolum("Fonlarca nedir?", _p(
-            "Fonlarca; yatırım fonlarını, borsa yatırım fonlarını ve emeklilik fonlarını sade bir dille tanıtan bir bilgi sitesi.",
+        _bolum("Kiyasso nedir?", _p(
+            "Kiyasso; yatırım fonlarını, borsa yatırım fonlarını ve emeklilik fonlarını sade bir dille tanıtan bir bilgi sitesi.",
             "Amacımız, fon seçmeden önce sorulan temel soruları kolayca yanıtlamak: Bu fon neye yatırım yapıyor? Ne kadar riskli? Benzerlerine göre nerede duruyor?"))
         + _bolum("Neler bulabilirsiniz?", _li(
             "Her fonun fiyatı, getirisi, riski, ücreti ve varlık dağılımı",
-            "Fonları kendi kategorisinde karşılaştıran Fonlarca Skoru",
+            "Fonları kendi kategorisinde karşılaştıran Kiyasso Skoru",
             "Seçili fonlar için, stratejisini ve hangi koşullarda zorlanabileceğini anlatan yazılar",
             "Fon karşılaştırma, portföy takibi ve portföy optimizasyonu araçları"))
         + _bolum("Neler yapmıyoruz?", _li(
@@ -86,7 +86,7 @@ def yontem():
             "Borsa yatırım fonlarında borsadaki fiyat kullanılıyor.",
             "Dolar getirisinde fonun fiyatı, o günkü TCMB döviz alış kuruna bölünüyor.",
             "Reel getiri, getiriden enflasyonun etkisi çıkarıldığında kalan kısımdır."))
-        + _bolum("Fonlarca Skoru nasıl hesaplanıyor?", _p(
+        + _bolum("Kiyasso Skoru nasıl hesaplanıyor?", _p(
             "Her fon yalnızca kendi kategorisindeki fonlarla kıyaslanıyor. Aşağıdaki her ölçütte fonun kategorisindeki yeri 0 ile 100 arasında puanlanıyor, sonra bu puanların ağırlıklı ortalaması alınıyor.")
                + f'<table><tr><th>Ölçüt</th><th>Neye bakılıyor?</th><th class="say">Ağırlık</th></tr>{satir}</table>'
                + _li("80 puan, fonun kategorisindeki fonların çoğundan iyi durumda olduğu anlamına gelir; gelecekte kazandıracağı anlamına gelmez.",
@@ -94,7 +94,7 @@ def yontem():
                      f"{puanlama.EN_AZ_AY} aydan yeni fonlar puanlanmıyor.",
                      "Verisi eksik ölçütün ağırlığı diğer ölçütlere dağıtılıyor.",
                      "TEFAS’ta alım satıma kapalı fonlar puanlanmıyor.")
-               + '<p><a href="fonlarca-skoru-nasil-okunur.html">Fonlarca Skoru nasıl okunuyor?</a></p>')
+               + '<p><a href="kiyasso-skoru-nasil-okunur.html">Kiyasso Skoru nasıl okunuyor?</a></p>')
         + _bolum("Benzer fonlar nasıl seçiliyor?", _p(
             "Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden, dalgalanması ve varlık dağılımı en yakın fonlar seçiliyor. Getirinin yüksekliği bu seçimi etkilemiyor."))
         + _bolum("Hata görürseniz", _p("Verileri kaynaktan geldiği gibi alıyor, belirgin kayıt hatalarını ayıklıyoruz. Yine de hata olabilir. İşlem yapmadan önce TEFAS’tan ya da aracı kurumunuzdan kontrol edin.")))
@@ -127,7 +127,7 @@ def gizlilik():
 
 
 SAYFALAR = {
-    "hakkimizda.html": ("Hakkımızda", "Fonlarca nedir, ne sunar, ne yapmaz?", hakkimizda),
+    "hakkimizda.html": ("Hakkımızda", "Kiyasso nedir, ne sunar, ne yapmaz?", hakkimizda),
     "yontem.html": ("Yöntem", "Verilerin kaynağı ve hesapların nasıl yapıldığı", yontem),
     "gizlilik.html": ("Gizlilik", "Hangi bilgiler nerede duruyor?", gizlilik),
 }
@@ -137,5 +137,5 @@ def yaz(page_shell):
     for dosya, (ad, alt, govde) in SAYFALAR.items():
         html = f'<div class="sayfa-bas"><h1>{ad}</h1><p>{alt}</p></div>\n<article class="card yazi-sayfa">{govde()}</article>'
         with open(f"docs/{dosya}", "w", encoding="utf-8") as f:
-            f.write(page_shell(f"{ad} | Fonlarca", dosya, html, extra_style=STIL))
+            f.write(page_shell(f"{ad} | Kiyasso", dosya, html, extra_style=STIL))
     print("Hakkımızda, Yöntem ve Gizlilik sayfaları oluşturuldu.")

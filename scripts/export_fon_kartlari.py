@@ -20,7 +20,7 @@ Varsayımlar / DOĞRULA:
   * fon_kategori_eslestirme.xlsx içindeki kolon adları: "Fon Kodu", "Fon Adı",
     "Şemsiye Fon Türü", "Alt Kategori". Gerçek adlar farklıysa aşağıdaki
     MAPPING_COLS sözlüğünü güncelle.
-  * Fonlarca Skoru puanlama.py'de hesaplanır (aynı klasörde olmalı).
+  * Kiyasso Skoru puanlama.py'de hesaplanır (aynı klasörde olmalı).
 """
 
 import json
@@ -373,7 +373,7 @@ def main():
         except Exception as e:
             print(f"[export] {ACIK_PATH} okunamadı ({e}), açık/kapalı durumu işaretlenmeyecek.")
 
-    # Fonlarca Skoru geçmişi — fon kartındaki skor grafiği için. Kapalı fonlar
+    # Kiyasso Skoru geçmişi — fon kartındaki skor grafiği için. Kapalı fonlar
     # zaten skor_gecmisi.parquet'e hiç girmiyor (puanlanmıyorlar), bu yüzden
     # onlar için sözlükte doğal olarak bir kayıt olmayacak.
     skor_gecmisi_by_kod = skor_gecmisi_oku("skor_gecmisi.parquet")
@@ -401,7 +401,7 @@ def main():
     with open(os.path.join(OUT_DIR, "_benchmarks.json"), "w", encoding="utf-8") as f:
         json.dump(build_benchmark_series(bench_df), f, ensure_ascii=False, allow_nan=False)
 
-    # Fonlarca Skoru: kapalı fonlar puanlanmaz (kartlarında skor None olur)
+    # Kiyasso Skoru: kapalı fonlar puanlanmaz (kartlarında skor None olur)
     skorlar = puanlama.puanla(*puanlama.yatirim_girdileri(price_df, bench_df, acik_fon_kodlari))
 
     yorumlar = yorumlari_oku()

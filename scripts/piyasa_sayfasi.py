@@ -388,7 +388,7 @@ def yaz(anchor, sonuc: dict, page_shell, page_header, yol="docs/piyasa-gorunumu.
     emk_json = json.dumps(emk_sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = SAYFA_JS.replace("__PIYASA_JSON__", veri_json).replace("__BYF_JSON__", byf_json).replace("__EMK_JSON__", emk_json)
     govde = SAYFA_GOVDE.replace("{header}", page_header("piyasa-gorunumu.html", "Piyasa Görünümü", anchor)).replace("{js}", js)
-    html = page_shell("FONLARCA — Piyasa Görünümü", "piyasa-gorunumu.html", govde, extra_style=SAYFA_STIL)
+    html = page_shell("Kiyasso — Piyasa Görünümü", "piyasa-gorunumu.html", govde, extra_style=SAYFA_STIL)
     with open(yol, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"Piyasa Görünümü sayfası oluşturuldu: {yol}")

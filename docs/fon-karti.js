@@ -13,7 +13,7 @@ let BYF_INDEX = [], EMK_INDEX = [];
 const AY_KISA = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
 const PERIOD_LABELS = {"1H":"Haftalık","1A":"Aylık","3A":"3 Aylık","6A":"6 Aylık","YB":"Yılbaşından İtibaren","1Y":"1 Yıllık","3Y":"3 Yıllık","5Y":"5 Yıllık"};
 const PERIOD_MONTHS = {"1H":1,"1A":1,"3A":3,"6A":6,"YB":8,"1Y":12,"3Y":36,"5Y":60};
-// Fonlarca Skoru ölçütleri (hesap: scripts/puanlama.py). [radar etiketi, ad, açıklama]
+// Kiyasso Skoru ölçütleri (hesap: scripts/puanlama.py). [radar etiketi, ad, açıklama]
 const SKOR_OLCUT = {
   RiskGetiri1Y: ["RİSKE GÖRE GETİRİ 1Y", "Riske göre getiri (1 yıl)", "TLREF faizine göre yıllık getiri; kötü aylar daha ağır sayılır"],
   RiskGetiri3Y: ["RİSKE GÖRE GETİRİ 3Y", "Riske göre getiri (3 yıl)", "Aynı hesap, son 36 ay"],
@@ -152,7 +152,7 @@ function renderKiyas(d){
   const k = d.kiyas || {}, s = d.fonlarca_skoru || {}, sira = k.sira || {};
   const satir = [['3 Ay', '3 aylık getiri'], ['1 Yıl', '1 yıllık getiri'], ['3 Yıl', '3 yıllık getiri']]
     .filter(([p]) => sira[p]).map(([p, ad]) => [ad, ...sira[p]]);
-  if (satir.length && s.kategori_sirasi && s.kategori_fon_sayisi >= 5) satir.push(['Fonlarca Skoru', s.kategori_sirasi, s.kategori_fon_sayisi]);
+  if (satir.length && s.kategori_sirasi && s.kategori_fon_sayisi >= 5) satir.push(['Kiyasso Skoru', s.kategori_sirasi, s.kategori_fon_sayisi]);
   if (satir.length){
     const yer = document.getElementById('yer');
     yer.innerHTML = `<h3>Kategorisindeki yeri</h3><p>${kacis(k.kategori)}</p><p>1. sıra en yüksek olandır</p>` + satir.map(([ad, n, top]) =>
@@ -449,7 +449,7 @@ function renderHeader(d){
   }
   const emk = d.tur === 'EMK', yer = emk ? 'BEFAS' : 'TEFAS';
   bilgiYaz([
-    skorSatiri(d, emk ? 'Fonlarca Skoru (grubunda)' : 'Fonlarca Skoru'),
+    skorSatiri(d, emk ? 'Kiyasso Skoru (grubunda)' : 'Kiyasso Skoru'),
     ['Risk değeri', risk, 'stat-risk'],
     ['Fon büyüklüğü', paraYaz(d.toplam_fon_degeri)],
     ['Yatırımcı sayısı', d.yatirimci_sayisi != null ? trInt(d.yatirimci_sayisi) : null],
@@ -1279,9 +1279,9 @@ function renderScore(skor, skorGecmisi, isEmk){
     el('score-history-card').style.display = 'none';
     el('skor-yeni').hidden = false;
     el('skor-yeni').textContent = skor.durum === 'yeni'
-      ? 'Bu fonun 12 aylık geçmişi henüz dolmadı. Kısa bir dönem yanıltıcı olabileceği için Fonlarca Skoru, fon 12 ayını doldurunca hesaplanacak.'
-      : isEmk ? 'Bu fon için yeterli sayıda benzer fon (en az 6) olmadığından Fonlarca Skoru hesaplanmıyor.'
-      : 'Bu fon için Fonlarca Skoru hesaplanmıyor. Yalnızca TEFAS\'ta alım satıma açık fonlar puanlanır.';
+      ? 'Bu fonun 12 aylık geçmişi henüz dolmadı. Kısa bir dönem yanıltıcı olabileceği için Kiyasso Skoru, fon 12 ayını doldurunca hesaplanacak.'
+      : isEmk ? 'Bu fon için yeterli sayıda benzer fon (en az 6) olmadığından Kiyasso Skoru hesaplanmıyor.'
+      : 'Bu fon için Kiyasso Skoru hesaplanmıyor. Yalnızca TEFAS\'ta alım satıma açık fonlar puanlanır.';
     return;
   }
   el('gauge-num').textContent = trNum(score, 1);

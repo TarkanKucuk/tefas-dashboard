@@ -3,7 +3,7 @@
 :root {
     --bg:#f4f6f8; --card:#ffffff; --panel:#f3f6f8; --line:#dde3e8; --satir:#e9edf1;
     --ink:#14232e; --ink-dim:#586874;
-    --blue:#0b5563; --ana-yazi:#ffffff; --ana-z:#e2eff1; --teal:#0b5563; --teal-bright:#0b5563;
+    --blue:#0d4557; --ana-yazi:#ffffff; --ana-z:#e1ecf0; --teal:#0d4557; --teal-bright:#0d4557; --altin:#d99500;
     --green:#11773d; --green-z:#e3f3e9; --green-rgb:17,119,61;
     --red:#bd2c2c; --red-z:#fbe8e7; --red-rgb:189,44,44;
     --amber:#8a5a00; --amber-z:#fdf2d8; --amber-c:#e8cf94;
@@ -11,9 +11,9 @@
     color-scheme:light;
 }
 :root[data-tema=koyu] {
-    --bg:#0d141a; --card:#151f27; --panel:#1d2a34; --line:#2b3a45; --satir:#22303a;
-    --ink:#e9eff2; --ink-dim:#9aaab5;
-    --blue:#4fb9c6; --ana-yazi:#08191d; --ana-z:#17353c; --teal:#4fb9c6; --teal-bright:#4fb9c6;
+    --bg:#071d26; --card:#0d2833; --panel:#143541; --line:#234856; --satir:#1a3b48;
+    --ink:#e9eff2; --ink-dim:#a9bcc4;
+    --blue:#7cc3d6; --ana-yazi:#071d26; --ana-z:#17404e; --teal:#7cc3d6; --teal-bright:#7cc3d6; --altin:#ffcb45;
     --green:#4cc481; --green-z:#153226; --green-rgb:76,196,129;
     --red:#f07f79; --red-z:#3a2023; --red-rgb:240,127,121;
     --amber:#e5b65a; --amber-z:#332a17; --amber-c:#5b4a22;
@@ -39,13 +39,18 @@ svg.ik { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1
 .ust-ic { max-width:1280px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:4px; }
 .ust-bar a { color:inherit; text-decoration:none; }
 .ust-logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; letter-spacing:.02em; margin-right:16px; }
-.ust-logo img { width:32px; height:32px; border-radius:8px; }
+.ust-logo svg { height:31px; width:auto; color:var(--blue); } :root[data-tema=koyu] .ust-logo svg { color:#fff; } .ust-logo img { display:none; width:34px; height:34px; }
+.ust-logo .s1 { fill:currentColor; } .ust-logo .s2 { fill:var(--altin); transform:translateY(-24.42px); }
+.ust-logo.oyna .s1 { animation:logo-s1 1.7s cubic-bezier(.6,0,.3,1) .4s both; } .ust-logo.oyna .s2 { animation:logo-s2 1.7s cubic-bezier(.6,0,.3,1) .4s both; }
+@keyframes logo-s1 { 0%,8%,88%,100% { transform:translateY(0); fill:currentColor; } 40%,56% { transform:translateY(-24.42px); fill:var(--altin); } }
+@keyframes logo-s2 { 0%,8%,88%,100% { transform:translateY(-24.42px); fill:var(--altin); } 40%,56% { transform:translateY(0); fill:currentColor; } }
+@media (prefers-reduced-motion:reduce) { .ust-logo.oyna path { animation:none !important; } }
 .ust-grup { position:relative; }
 .ust-d { display:flex; align-items:center; gap:6px; background:none; border:0; border-radius:8px; padding:9px 12px; font-size:15px;
          font-weight:500; color:var(--ink-dim); white-space:nowrap; cursor:pointer; }
 .ust-bar a.ust-d { color:var(--ink-dim); }
 .ust-bar .ust-d:hover, .ust-bar .ust-d[aria-expanded=true] { color:var(--ink); background:var(--panel); }
-.ust-bar .ust-d.etkin { color:var(--ink); background:linear-gradient(var(--blue),var(--blue)) 12px 100%/calc(100% - 24px) 2px no-repeat; }
+.ust-bar .ust-d.etkin { color:var(--ink); background:linear-gradient(var(--altin),var(--altin)) 12px 100%/calc(100% - 24px) 2px no-repeat; }
 .ust-d .ok { width:14px; height:14px; }
 .acilir { background:var(--card); color:var(--ink); padding:8px; }
 .ust-bar .acilir { position:absolute; top:calc(100% + 8px); left:0; width:330px; border:1px solid var(--line); border-radius:12px; box-shadow:var(--golge); }
@@ -82,7 +87,7 @@ svg.ik { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1
     .sayfa { padding:20px 14px 96px; }
     .sayfa-bas { margin-bottom:16px; } .sayfa-bas h1 { font-size:24px; } .sayfa-bas p { font-size:14px; }
     .ust-ic { height:58px; padding:0 12px; gap:8px; }
-    .ust-logo { margin:0; } .ust-logo span, .ust-grup, .ust-bar a.ust-d { display:none; }
+    .ust-logo { margin:0; } .ust-logo img { display:block; } .ust-logo svg, .ust-grup, .ust-bar a.ust-d { display:none; }
     .ust-ara { max-width:none; } .ust-ara input { font-size:16px; }
     .ust-sonuc { left:-48px; right:auto; width:calc(100vw - 24px); max-width:none; }
     .alt-menu { display:grid; grid-template-columns:repeat(5,1fr); position:fixed; bottom:0; left:0; right:0; z-index:102; background:var(--card);

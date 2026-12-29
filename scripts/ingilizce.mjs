@@ -11,7 +11,7 @@ const REHBER = JSON.parse(fs.readFileSync('rehber.json', 'utf8')), CIFT = new Ma
     if (Array.isArray(d) && d.length === 2 && d.every(x => typeof x === 'string')) CIFT.set(d[0], d[1]);
     else if (d && typeof d === 'object') Object.values(d).forEach(topla);
 })(REHBER);
-for (const s of [REHBER.rehber, REHBER.sozluk_sayfasi, ...REHBER.yazilar]) CIFT.set(s.ad[0] + ' | Fonlarca', s.ad[1] + ' | Fonlarca');
+for (const s of [REHBER.rehber, REHBER.sozluk_sayfasi, ...REHBER.yazilar]) CIFT.set(s.ad[0] + ' | Kiyasso', s.ad[1] + ' | Kiyasso');
 const REHBER_SAYFA = new Set(['rehber', 'sozluk', ...REHBER.yazilar.map(y => y.dosya)]);
 let rehberde = false;
 const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kategori-ozeti', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
@@ -84,7 +84,7 @@ for (const kod of fs.existsSync(D + 'fon') ? fs.readdirSync(D + 'fon') : []) {
     if (yorum) en = yorumYaz(en, yorum);
     const al = (re) => (re.exec(en) || [])[1], deger = ad => al(new RegExp(`<dt>${ad.replace(/[()]/g, '\\$&')}</dt><dd>([^<]+)</dd>`));
     const yil = al(/<div class="h">1 year<\/div><div class="v[^"]*">([^<]+)</), risk = deger('Risk level'), ucret = deger('Management fee (annual)');
-    const baslik = al(/<title>(.*?) \| Fonlarca<\/title>/) || kod;
+    const baslik = al(/<title>(.*?) \| Kiyasso<\/title>/) || kod;
     const bilgi = [yil && yil !== '—' && `1-year return ${yil}`, risk && `risk level ${risk.replace(/ /g, '')}`, ucret && `annual management fee ${ucret}`].filter(Boolean).join(', ');
     const acik = `${baslik}: ${yorum ? kac(yorum.ozet) + ' ' : ''}${bilgi ? bilgi[0].toUpperCase() + bilgi.slice(1) + '. ' : ''}${yorum ? '' : 'Latest price, return chart and asset allocation of this Turkish fund.'}`.trim();
     en = en.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (m, b) => b + acik + '"')
@@ -99,6 +99,6 @@ if (fs.existsSync(D + 'sitemap.xml')) {
     const ek = [...h.matchAll(/<url><loc>.*\n/g)].map(m => m[0].replace(`<loc>${SITE}/`, `<loc>${SITE}/en/`)).join('');
     fs.writeFileSync(D + 'sitemap.xml', h.replace('</urlset>', ek + '</urlset>'));
 }
-const eksik = cevrilmeyenler().filter(s => !/Portföy|PORTFÖY|EYF|BYF|FONU|EMEKLİLİK| - .* \| Fonlarca/.test(s));
+const eksik = cevrilmeyenler().filter(s => !/Portföy|PORTFÖY|EYF|BYF|FONU|EMEKLİLİK| - .* \| Kiyasso/.test(s));
 console.log(`[ingilizce] ${n} sayfa yazıldı, sözlükte olmayan ${eksik.length} metin`);
 for (const s of eksik.slice(0, 40)) console.log('  - ' + s.slice(0, 300));

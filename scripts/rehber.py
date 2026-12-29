@@ -107,5 +107,5 @@ def yaz(page_shell, yat):
                              + '<li><a href="sozluk.html">Terimler için sözlüğe bakın</a></li></ul></nav>')
     for d, s in sayfa_listesi():
         with open(f"docs/{d}.html", "w", encoding="utf-8") as f:
-            f.write(page_shell(f"{escape(s['ad'][0])} | Fonlarca", f"{d}.html", govde[d], extra_style=YAZI_STIL + STIL))
+            f.write(page_shell(f"{escape(s['ad'][0])} | Kiyasso", f"{d}.html", govde[d], extra_style=YAZI_STIL + STIL))
     print(f"Rehber: {len(yazilar)} yazı, {len(VERI['sozluk'])} terim; risk tablosu {({r: round(v, 2) for r, v in risk.items()})}")

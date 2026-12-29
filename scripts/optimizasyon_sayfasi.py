@@ -275,5 +275,5 @@ Promise.all(Object.keys(TURLER).map(t => fetch(VERI + TURLER[t][0]).then(r => r.
 def yaz(anchor, page_shell, page_header, yol="docs/optimizasyon.html"):
     govde = page_header("optimizasyon.html", "Portföy Optimizasyonu", anchor) + SAYFA_GOVDE + f"<script>{SAYFA_JS.replace('__SON_VERI__', anchor.strftime('%Y-%m-%d'))}</script>"
     with open(yol, "w", encoding="utf-8") as f:
-        f.write(page_shell("FONLARCA — Portföy Optimizasyonu", "optimizasyon.html", govde, extra_style=SAYFA_STIL))
+        f.write(page_shell("Kiyasso — Portföy Optimizasyonu", "optimizasyon.html", govde, extra_style=SAYFA_STIL))
     print(f"Portföy Optimizasyonu sayfası oluşturuldu: {yol}")

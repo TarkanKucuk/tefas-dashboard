@@ -1,5 +1,5 @@
 """
-Fonlarca Skoru + sıra GEÇMİŞ ARŞİVİ: yatırım fonları (skor_gecmisi.parquet) ve
+Kiyasso Skoru + sıra GEÇMİŞ ARŞİVİ: yatırım fonları (skor_gecmisi.parquet) ve
 emeklilik fonları (emk_skor_gecmisi.parquet).
 
 Her iş günü için, o gün "bugünmüş" gibi hesaplanmış skor ve sıraları biriktirir (hesap: puanlama.py).
