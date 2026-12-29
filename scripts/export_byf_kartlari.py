@@ -213,6 +213,7 @@ def main():
             "kategori": fon_turu,
             "pys": card["kurucu"],
             "risk": None if card["risk_degeri"] is None else int(card["risk_degeri"]),
+            "ucret": card["yonetim_ucreti"], "stopaj": card["stopaj_orani"],   # hazır filtreler
             "getiriler": card["getiriler"],
         })
 

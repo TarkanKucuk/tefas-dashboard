@@ -80,7 +80,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 12
+TEMA_SURUM = 13
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -1682,6 +1682,12 @@ FON_LISTELEME_STYLE = """
 .fl-kapali { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:600; background:var(--red-z); color:var(--red); }
 .fl-badge { display:inline-block; min-width:40px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
 .fl-kod-link { color:var(--blue); text-decoration:none; font-weight:600; }
+.fl-hazir { display:flex; gap:8px; align-items:center; overflow-x:auto; padding:2px 0 8px; }
+.fl-hazir { scrollbar-width:none; } .fl-hazir > span { font-size:13px; color:var(--ink-dim); white-space:nowrap; margin-right:2px; }
+.fl-hazir button { flex:none; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:14px; cursor:pointer; white-space:nowrap; }
+.fl-hazir button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:var(--ana-yazi); }
+.fl-hazir-acik { margin:2px 2px 8px; font-size:13.5px; line-height:1.55; color:var(--ink); }
+.fl-hazir-acik p { margin:0; } .fl-hazir-acik p:last-child { color:var(--ink-dim); }
 .fl-mesaj { color:var(--ink-dim); font-size:13px; min-height:18px; margin:6px 2px; }
 .fl-sayfalama { display:flex; gap:8px; align-items:center; justify-content:center; margin-top:14px; flex-wrap:wrap; color:var(--ink-dim); font-size:13px; }
 .fl-sayfalama button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 11px; cursor:pointer; font-size:13px; }
@@ -1745,6 +1751,8 @@ FON_LISTELEME_HTML = """
 </div>
 
 <div class="card">
+  <div class="fl-hazir" id="fl-hazir" role="group" aria-label="Hazır filtreler"></div>
+  <div class="fl-hazir-acik" id="fl-hazir-acik" aria-live="polite" hidden></div>
   <div class="fl-mesaj" id="fl-mesaj"></div>
   <div class="fl-tablo-sar">
     <table id="fl-tablo"><thead id="fl-thead"></thead><tbody id="fl-tbody"></tbody></table>
@@ -1843,6 +1851,48 @@ FON_LISTELEME_JS = """
   };
   var METIN_KOLON = {kod:1, tefas:1, ad:1, kategori:1, cesit:1};
 
+  // Hazır filtreler: listenin üstündeki düğmeler. Birden fazlası seçilirse hepsine uyan fonlar kalır.
+  var enflasyon = null;     // yayımlanan son yıllık enflasyon (%), data/tufe.json
+  function ucretAl(f){ return f.ucret === undefined ? f.gider : f.ucret; }
+  function sayi(v){ return typeof v === 'number' && !isNaN(v); }
+  var HAZIR = [
+    {id:'risk', ad:'Düşük riskli', uygun:function(f){ return sayi(f.risk) && f.risk <= 2; },
+     acik:function(){ return 'Risk değeri 1 veya 2 olan fonlar.'; }},
+    {id:'ucret', ad:'Düşük ücretli', uygun:function(f){ return ucretAl(f) > 0 && ucretAl(f) <= 1; },   // 0: TEFAS'ta ücret girilmemiş olabilir
+     acik:function(){ return 'Yıllık ücreti %1 veya daha az olan fonlar.'; }},
+    {id:'skor', ad:'Skoru yüksek', turler:['yat', 'emk'], uygun:function(f){ return sayi(f.skor) && f.skor >= 80; },
+     acik:function(){ return tur === 'emk' ? 'Benzer fonlardan oluşan grubunda skoru 80 ve üzeri olan fonlar.' : 'Kendi kategorisinde skoru 80 ve üzeri olan fonlar.'; }},
+    {id:'enf', ad:'Enflasyonu geçen', uygun:function(f){ return enflasyon !== null && sayi(f.getiriler['1 Yıl']) && f.getiriler['1 Yıl'] > enflasyon; },
+     acik:function(){ return 'Son 1 yıldaki getirisi, açıklanan son yıllık enflasyondan (%' + trNum(enflasyon, 2) + ') yüksek olan fonlar.'; }},
+    {id:'stopaj', ad:'Stopajı %0', turler:['yat', 'byf'], uygun:function(f){ return f.stopaj === 0; },
+     acik:function(){ return 'Kazancından stopaj kesilmeyen fonlar.'; }}
+  ];
+  var hazirSecili = {};
+  function hazirlar(){ return HAZIR.filter(function(h){ return (!h.turler || h.turler.indexOf(tur) !== -1) && (h.id !== 'enf' || enflasyon !== null); }); }
+  function hazirAktif(){ return hazirlar().filter(function(h){ return hazirSecili[h.id]; }); }
+  function hazirCiz(toplam){
+    var kutu = $('fl-hazir');
+    if(kutu.getAttribute('data-tur') !== tur){
+      kutu.setAttribute('data-tur', tur);
+      kutu.innerHTML = '<span>Hazır filtreler</span>' + hazirlar().map(function(h){
+        return '<button type="button" data-hazir="' + h.id + '">' + h.ad + '</button>'; }).join('');
+      kutu.querySelectorAll('button').forEach(function(b){
+        b.onclick = function(){
+          var id = b.getAttribute('data-hazir');
+          hazirSecili[id] = !hazirSecili[id];
+          if(id === 'risk') $('fl-risk').value = '';                 // alttaki risk seçimiyle çelişmesin
+          if(id === 'ucret' && !hazirSecili.ucret && sortKey === 'ucret'){ sortKey = '1 Yıl'; sortDir = 'desc'; }
+          sayfa = 1; render();
+        };
+      });
+    }
+    kutu.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(!!hazirSecili[b.getAttribute('data-hazir')])); });
+    var a = hazirAktif(), k = $('fl-hazir-acik');
+    k.hidden = !a.length;
+    k.innerHTML = !a.length ? '' : a.map(function(h){ return '<p>' + h.acik() + '</p>'; }).join('')
+      + '<p>' + toplam + ' fon bulundu. Bu bir süzme aracıdır, öneri değildir.</p>';
+  }
+
   var tumFonlar = [];
   var veriler = {yat: null, byf: null, emk: null};   // her liste ilk seçimde yüklenir
   var tur = 'yat';
@@ -1896,7 +1946,7 @@ FON_LISTELEME_JS = """
     var durum = $('fl-durum').value, pys = $('fl-pys').value,
         sem = $('fl-semsiye').value, kat = $('fl-kategori').value, risk = $('fl-risk').value,
         cesit = $('fl-cesit').value;
-    var durumVar = !!GORUNUM[tur].durum;
+    var durumVar = !!GORUNUM[tur].durum, hazir = hazirAktif();
     return tumFonlar.filter(function(f){
       if(durumVar && durum === 'acik' && f.acik !== true) return false;
       if(durumVar && durum === 'kapali' && f.acik !== false) return false;
@@ -1905,6 +1955,7 @@ FON_LISTELEME_JS = """
       if(tur === 'emk' && cesit && f.cesit !== cesit) return false;
       if(kat && f.kategori !== kat) return false;
       if(risk && String(f.risk) !== risk) return false;
+      if(!hazir.every(function(h){ return h.uygun(f); })) return false;
       return true;
     });
   }
@@ -1925,11 +1976,18 @@ FON_LISTELEME_JS = """
   }
 
   function aktifKolonlar(){
-    return KOLONLAR[tur][mod].filter(function(k){
+    var liste = KOLONLAR[tur][mod].filter(function(k){
       if(k.key === 'fav') return true;
       if(mod === 'ikitarih') return true;
       return kolonGorunur[k.key] !== false;
     });
+    // "Düşük ücretli" seçiliyken ücret de görünsün (emeklilikte gider kolonu zaten var)
+    if(hazirSecili.ucret && tur !== 'emk'){
+      var i = liste.findIndex(function(k){ return k.key === 'risk'; });
+      if(i === -1) i = liste.findIndex(function(k){ return k.key === 'ad' || k.key === 'kod'; });
+      liste.splice(i + 1, 0, {key:'ucret', label:'Yıllık Ücret', hizala:'right', tip:'pct'});
+    }
+    return liste;
   }
 
   function hucre(f, k){
@@ -1962,7 +2020,7 @@ FON_LISTELEME_JS = """
     if(k.key === 'sira') return '<td class="' + cls + '"' + (f.grup ? ' title="' + f.grup + '"' : '') + '>' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
     if(k.tip === 'pct'){
       var pv = deger(f, k.key);
-      if(k.key === 'gider') return '<td class="' + cls + '">' + (pv == null || isNaN(pv) ? '—' : '%' + trNum(pv, 2)) + '</td>';
+      if(k.key === 'gider' || k.key === 'ucret') return '<td class="' + cls + '">' + (pv == null || isNaN(pv) ? '—' : '%' + trNum(pv, 2)) + '</td>';
       return '<td class="' + cls + (pv > 0 ? ' pos' : pv < 0 ? ' neg' : '') + '">' + fYuzde(pv) + '</td>';
     }
     var dv = deger(f, k.key);
@@ -1974,6 +2032,7 @@ FON_LISTELEME_JS = """
     var kolonlar = aktifKolonlar();
     var veri = sirala(uygula());
     var toplam = veri.length;
+    hazirCiz(toplam);
     var toplamSayfa = Math.max(1, Math.ceil(toplam / SAYFA_BOYUT));
     if(sayfa > toplamSayfa) sayfa = toplamSayfa;
     if(sayfa < 1) sayfa = 1;
@@ -2148,6 +2207,7 @@ FON_LISTELEME_JS = """
     doldurDropdown('fl-semsiye', benzersiz('semsiye'));
     doldurDropdown('fl-kategori', benzersiz('kategori'));
     $('fl-risk').value = '';
+    hazirSecili = {};
     kolonSeciciKur();
     mod = 'normal'; sortKey = '1 Yıl'; sortDir = 'desc'; sayfa = 1; ikitarihGetiri = {};
     $('fl-normal').style.display = 'none';
@@ -2170,8 +2230,10 @@ FON_LISTELEME_JS = """
   // Başlat
   var ilkTur = new URLSearchParams(location.search).get('tur');
   if(ilkTur !== 'byf' && ilkTur !== 'emk') ilkTur = 'yat';
-  Promise.resolve()
-    .then(function(){
+  fetch('data/tufe.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    .then(function(t){
+      var s = t && t.seri;
+      if(s && s.length > 12) enflasyon = (s[s.length - 1][1] / s[s.length - 13][1] - 1) * 100;
       if(typeof FL_SON_TARIH === 'string'){
         $('fl-t2').value = FL_SON_TARIH;
         var d1 = new Date(FL_SON_TARIH); d1.setFullYear(d1.getFullYear() - 1);
@@ -2187,7 +2249,7 @@ FON_LISTELEME_JS = """
         flatpickr('#fl-t2', fpAyar);
       }
       ['fl-durum', 'fl-pys', 'fl-semsiye', 'fl-kategori', 'fl-risk'].forEach(function(id){
-        $(id).addEventListener('change', function(){ sayfa = 1; render(); });
+        $(id).addEventListener('change', function(){ if(id === 'fl-risk') hazirSecili.risk = false; sayfa = 1; render(); });
       });
       $('fl-cesit').addEventListener('change', cesitDegisti);
       $('fl-hesapla').addEventListener('click', hesapla);

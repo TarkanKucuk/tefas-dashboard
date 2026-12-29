@@ -478,6 +478,7 @@ def main():
                             card["fon_adi"]),
             "risk": (None if card["risk_degeri"] is None else int(card["risk_degeri"])),
             "acik": card["tefas_acik"],
+            "ucret": card["yonetim_ucreti"], "stopaj": card["stopaj_orani"],   # hazır filtreler
             "getiriler": card["getiriler"],
             "skor": None if skor_obj is None else skor_obj["kategori_skoru"],
             "sira": None if skor_obj is None else skor_obj["kategori_sirasi"],
