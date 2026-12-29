@@ -8,8 +8,8 @@ from html import escape
 
 import puanlama
 
-ILETISIM = ""           # yayımlanacak iletişim e-postası; boşken "İletişim" bölümü görünmez
-GUNCELLEME = "28 Aralık 2026"      # Gizlilik metni son ne zaman değişti
+ILETISIM = "iletisim@kiyasso.com"           # yayımlanacak iletişim e-postası; boşken "İletişim" bölümü görünmez
+GUNCELLEME = "29 Aralık 2026"      # Gizlilik metni son ne zaman değişti
 
 STIL = """
 .yazi-sayfa{max-width:760px;} .yazi-sayfa section{margin:0 0 26px;} .yazi-sayfa h2{margin:0 0 8px;font-size:19px;font-weight:600;}
@@ -97,7 +97,8 @@ def yontem():
                + '<p><a href="kiyasso-skoru-nasil-okunur.html">Kiyasso Skoru nasıl okunuyor?</a></p>')
         + _bolum("Benzer fonlar nasıl seçiliyor?", _p(
             "Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden, dalgalanması ve varlık dağılımı en yakın fonlar seçiliyor. Getirinin yüksekliği bu seçimi etkilemiyor."))
-        + _bolum("Hata görürseniz", _p("Verileri kaynaktan geldiği gibi alıyor, belirgin kayıt hatalarını ayıklıyoruz. Yine de hata olabilir. İşlem yapmadan önce TEFAS’tan ya da aracı kurumunuzdan kontrol edin.")))
+        + _bolum("Hata görürseniz", _p("Verileri kaynaktan geldiği gibi alıyor, belirgin kayıt hatalarını ayıklıyoruz. Yine de hata olabilir. İşlem yapmadan önce TEFAS’tan ya da aracı kurumunuzdan kontrol edin."))
+        + _iletisim())
 
 
 def gizlilik():
@@ -119,6 +120,9 @@ def gizlilik():
             "Portföyüm sayfasında, günlük listemizde olmayan bir sembol yazarsanız ya da kripto eklerseniz fiyatını bulmak için sembolün kodu sunucumuza gönderiliyor. Adet ve tutar gönderilmiyor.",
             "Bir hatırlatmayı Google Takvim’e eklemek isterseniz hatırlatmanın metni ve tarihi Google’a iletiliyor.",
             "KAP, TEFAS gibi dış bağlantılara tıkladığınızda o sitenin kuralları geçerli oluyor."))
+        + _bolum("Bize yazarsanız", _p(
+            "Bize e-posta gönderdiğinizde e-posta adresiniz ve mesajınız bize ulaşıyor. Bunları yalnızca size yanıt vermek ve bildirdiğiniz konuyla ilgilenmek için kullanıyoruz.",
+            "Mesajlar Cloudflare üzerinden Gmail’deki posta kutumuza iletiliyor. Silinmesini isterseniz aynı adrese yazmanız yeterli."))
         + _bolum("Haklarınız", _p(
             "6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi, kişisel verilerinizle ilgili bilgi alma, düzeltme ve silme isteme hakkı veriyor. Tarayıcınızda duran bilgileri tarayıcı ayarlarından istediğiniz an kendiniz silebilirsiniz."))
         + _bolum("Değişiklikler", _p(
