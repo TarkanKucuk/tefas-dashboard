@@ -12,7 +12,11 @@ const digerDil = () => {
     const tam = location.href.split('#')[0], kok = SITE_KOK + (EN ? 'en/' : '');
     return tam.startsWith(kok) ? SITE_KOK + (EN ? '' : 'en/') + tam.slice(kok.length) : SITE_KOK + (EN ? '' : 'en/');
 };
-try { if (!EN && !document.title.startsWith('Sayfa bulunamadı') && localStorage.getItem(DIL_ANAHTAR) === 'en') location.replace(digerDil()); } catch (e) {}
+/* --- eski adresler: aynı sayfanın kiyasso.com'daki karşılığına gider --- */
+const ESKI = ['tefas-dashboard.tarkankucuk.workers.dev', 'tarkankucuk.github.io', 'www.kiyasso.com'].includes(location.hostname);
+if (ESKI) location.replace('https://kiyasso.com/' + (location.href.startsWith(SITE_KOK) ? location.href.slice(SITE_KOK.length) : ''));
+
+try { if (!ESKI && !EN && !document.title.startsWith('Sayfa bulunamadı') && localStorage.getItem(DIL_ANAHTAR) === 'en') location.replace(digerDil()); } catch (e) {}
 
 /* Grafikler için: renk('--ink') -> tema.css'teki değer; SERI -> sıralı seri renkleri (ilk 8'i renk körlüğüne göre sınanmış) */
 const stil = {};
