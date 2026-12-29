@@ -89,6 +89,54 @@ const MENU = {
 };
 const FAV = 'favoriler.html', PORT = 'portfoyum.html';
 
+/* --- fon araması: kod ya da adın içindeki kelimeler. Üst menüde fonun sayfasını açar;
+   `sec` verilirse (Favoriler sayfası) seçilen fonun kodu ona iletilir, `ekli(kod)` listede işaretlenir --- */
+const kacis = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sade = s => String(s || '').toLocaleLowerCase('tr').replace(/[ıçğöşü]/g, c => ({ ı: 'i', ç: 'c', ğ: 'g', ö: 'o', ş: 's', ü: 'u' }[c]));
+let fonlar = null;
+const al = yol => fetch('data/fon-kartlari/' + yol).then(r => r.ok ? r.json() : []).catch(() => []);
+const yukle = () => fonlar || (fonlar = Promise.all([al('_index.json'), al('_byf_index.json'), al('_emk_index.json')]).then(l => {
+    if (!l[0].length) fonlar = null;      // bağlantı koptuysa sonraki yazışta yeniden denenir
+    return l.flatMap((liste, i) => liste.map(f => ({
+        kod: f.kod, goster: f.bist || f.kod, ad: fonAdi(f.ad),
+        not: i === 1 ? 'BYF' : i === 2 ? 'Emeklilik' : f.acik === false ? 'TEFAS’a kapalı' : '',
+        k: [sade(f.bist || f.kod), sade(f.kod)], a: ' ' + sade(f.ad).replace(/[^a-z0-9&]+/g, ' ') })));
+}));
+window.fonArama = function (giris, sonuc, sec, ekli) {
+    let sira = 0;
+    async function ara() {
+        const q = sade(giris.value).trim(), no = ++sira;
+        if (!q) { sonuc.hidden = true; return; }
+        const liste = await yukle();
+        if (no !== sira) return;
+        const kelime = q.split(/\s+/);
+        const puan = f => f.k.includes(q) ? 0 : f.k.some(k => k.startsWith(q)) ? 1 : kelime.every(w => f.a.includes(' ' + w)) ? (f.not.startsWith('TEFAS') ? 3 : 2) : 9;
+        const bulunan = liste.map(f => [puan(f), f]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12);
+        sonuc.innerHTML = bulunan.map(([, f], i) => `<a href="fon/${encodeURIComponent(f.kod)}/" data-kod="${kacis(f.kod)}" aria-selected="${i === 0}"><b>${kacis(f.goster)}</b>${f.not ? `<i>${f.not}</i>` : ''}${ekli && ekli(f.kod) ? '<i>Favorilerde</i>' : ''}<small>${kacis(f.ad)}</small></a>`).join('')
+            || `<p>${liste.length ? 'Bu kod veya adda fon bulunamadı.' : 'Fon listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.'}</p>`;
+        sonuc.hidden = false;
+    }
+    giris.addEventListener('focus', () => { yukle(); if (giris.value) ara(); });
+    giris.addEventListener('input', ara);
+    giris.addEventListener('keydown', async e => {
+        const s = [...sonuc.querySelectorAll('a')], i = s.findIndex(a => a.getAttribute('aria-selected') === 'true');
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            await ara();
+            const hedef = sonuc.querySelectorAll('a')[Math.max(i, 0)];
+            if (giris.value.trim() && hedef) { if (sec) sec(hedef.dataset.kod); else location.href = hedef.href; }
+        } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && s.length) {
+            e.preventDefault();
+            const y = (i + (e.key === 'ArrowDown' ? 1 : -1) + s.length) % s.length;
+            s.forEach((a, n) => a.setAttribute('aria-selected', n === y));
+            s[y].scrollIntoView({ block: 'nearest' });
+        }
+    });
+    if (sec) sonuc.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); sec(a.dataset.kod); } });
+    document.addEventListener('click', e => { if (!giris.parentElement.contains(e.target)) sonuc.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') sonuc.hidden = true; });
+};
+
 window.ustMenu = function (etkin) {
     const sayfa = adres => adres.split('?')[0];
     const grup = etkin === 'fon-karti.html' ? 'Fonlar' : Object.keys(MENU).find(g => MENU[g].some(m => sayfa(m[3]) === etkin));
@@ -148,9 +196,8 @@ window.ustMenu = function (etkin) {
     }));
     document.addEventListener('click', e => {
         if (!e.target.closest('[data-grup],.acilir')) kapat();
-        if (!e.target.closest('.ust-ara')) sonuc.hidden = true;
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { kapat(); sonuc.hidden = true; } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
     window.addEventListener('pageshow', kapat);
     document.getElementById('ust-tema').addEventListener('click', () => {
         try { localStorage.setItem(ANAHTAR, koyu ? 'acik' : 'koyu'); } catch (e) {}
@@ -161,46 +208,6 @@ window.ustMenu = function (etkin) {
         try { localStorage.setItem(DIL_ANAHTAR, e.currentTarget.dataset.dil); } catch (x) {}
         e.currentTarget.href = digerDil();      // adres, sayfada yapılan seçimlerle değişmiş olabilir (?tur=, ?kodlar=)
     });
-
-    /* --- fon araması: kod ya da adın içindeki kelimeler --- */
-    const kacis = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const sade = s => String(s || '').toLocaleLowerCase('tr').replace(/[ıçğöşü]/g, c => ({ ı: 'i', ç: 'c', ğ: 'g', ö: 'o', ş: 's', ü: 'u' }[c]));
-    let fonlar = null, sira = 0;
-    const al = yol => fetch('data/fon-kartlari/' + yol).then(r => r.ok ? r.json() : []).catch(() => []);
-    const yukle = () => fonlar || (fonlar = Promise.all([al('_index.json'), al('_byf_index.json'), al('_emk_index.json')]).then(l => {
-        if (!l[0].length) fonlar = null;      // bağlantı koptuysa sonraki yazışta yeniden denenir
-        return l.flatMap((liste, i) => liste.map(f => ({
-            kod: f.kod, goster: f.bist || f.kod, ad: fonAdi(f.ad),
-            not: i === 1 ? 'BYF' : i === 2 ? 'Emeklilik' : f.acik === false ? 'TEFAS’a kapalı' : '',
-            k: [sade(f.bist || f.kod), sade(f.kod)], a: ' ' + sade(f.ad).replace(/[^a-z0-9&]+/g, ' ') })));
-    }));
-    async function ara() {
-        const q = sade(giris.value).trim(), no = ++sira;
-        if (!q) { sonuc.hidden = true; return; }
-        const liste = await yukle();
-        if (no !== sira) return;
-        const kelime = q.split(/\s+/);
-        const puan = f => f.k.includes(q) ? 0 : f.k.some(k => k.startsWith(q)) ? 1 : kelime.every(w => f.a.includes(' ' + w)) ? (f.not.startsWith('TEFAS') ? 3 : 2) : 9;
-        const bulunan = liste.map(f => [puan(f), f]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12);
-        sonuc.innerHTML = bulunan.map(([, f], i) => `<a href="fon/${encodeURIComponent(f.kod)}/" aria-selected="${i === 0}"><b>${kacis(f.goster)}</b>${f.not ? `<i>${f.not}</i>` : ''}<small>${kacis(f.ad)}</small></a>`).join('')
-            || `<p>${liste.length ? 'Bu kod veya adda fon bulunamadı.' : 'Fon listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.'}</p>`;
-        sonuc.hidden = false;
-    }
-    giris.addEventListener('focus', () => { yukle(); if (giris.value) ara(); });
-    giris.addEventListener('input', ara);
-    giris.addEventListener('keydown', async e => {
-        const s = [...sonuc.querySelectorAll('a')], i = s.findIndex(a => a.getAttribute('aria-selected') === 'true');
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            await ara();
-            const hedef = sonuc.querySelectorAll('a')[Math.max(i, 0)];
-            if (giris.value.trim() && hedef) location.href = hedef.href;
-        } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && s.length) {
-            e.preventDefault();
-            const y = (i + (e.key === 'ArrowDown' ? 1 : -1) + s.length) % s.length;
-            s.forEach((a, n) => a.setAttribute('aria-selected', n === y));
-            s[y].scrollIntoView({ block: 'nearest' });
-        }
-    });
+    fonArama(giris, sonuc);
 };
 })();

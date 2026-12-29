@@ -65,7 +65,12 @@ Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını 
 
 Kiyasso — Favorilerim => Kiyasso — My favourites
 Favorilerim => My favourites
-Henüz favori fon eklemediniz. Bir fon kartındaki “Favorilere ekle” düğmesiyle ya da Fonlar listesindeki yıldızla ekleyebilirsiniz. => You have no favourite funds yet. Add one with the “Add to favourites” button on a fund page or the star in the fund list.
+Henüz favori fon eklemediniz. Yukarıdaki kutuya fonun kodunu ya da adını yazarak ekleyebilirsiniz. => You have no favourite funds yet. Type a fund code or name in the box above to add one.
+Fon ekleyin: kod veya ad yazın => Add a fund: type a code or name
+Favorilere fon ekleyin => Add a fund to favourites
+¤ favorilerinize eklendi. => ¤ added to your favourites.
+¤ zaten favorilerinizde. => ¤ is already in your favourites.
+Tarayıcınız kayda izin vermediği için fon eklenemedi. => The fund could not be added because your browser does not allow saving.
 Günlük => Daily
 Haftalık => Weekly
 Aylık => Monthly

@@ -81,7 +81,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 16
+TEMA_SURUM = 17
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -853,11 +853,14 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
 # ------------------------------------------------------------------
 
 def write_favoriler_page(anchor):
-    body = f"""{page_header('favoriler.html', 'Favorilerim', anchor)}
+    body = f"""<div class="fav-bas">
+{page_header('favoriler.html', 'Favorilerim', anchor)}
+<div><div class="ust-ara fon-ekle"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input id="fav-ara" type="text" placeholder="Fon ekleyin: kod veya ad yazın" aria-label="Favorilere fon ekleyin" autocomplete="off" spellcheck="false"><div class="ust-sonuc" id="fav-sonuc" hidden></div></div><p id="fav-mesaj" role="status"></p></div>
+</div>
 
 <div class="card">
     <div id="fav-empty" style="display:none; color:var(--ink-dim); padding:16px 0;">
-        Henüz favori fon eklemediniz. Bir fon kartındaki “Favorilere ekle” düğmesiyle ya da Fonlar listesindeki yıldızla ekleyebilirsiniz.
+        Henüz favori fon eklemediniz. Yukarıdaki kutuya fonun kodunu ya da adını yazarak ekleyebilirsiniz.
     </div>
     <div id="fav-body" style="display:none;">
         <div class="mini-table-wrap" style="overflow-x:auto;">
@@ -919,8 +922,24 @@ function getFavorites() {{
 function removeFavorite(kod) {{
     const favs = getFavorites().filter(f => f !== kod);
     try {{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }} catch(e) {{}}
+    favMesaj('');
     loadAll();
 }}
+function favMesaj(m) {{ document.getElementById('fav-mesaj').textContent = m; }}
+// Sayfadaki arama kutusundan ekleme (arama: docs/tema.js, fonArama)
+const favAra = document.getElementById('fav-ara'), favSonuc = document.getElementById('fav-sonuc');
+fonArama(favAra, favSonuc, kod => {{
+    const favs = getFavorites(), vardi = favs.includes(kod);
+    const ad = (favSonuc.querySelector('a[data-kod="' + kod + '"] b') || {{}}).textContent || kod;
+    if (!vardi) {{
+        favs.push(kod);
+        try {{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }}
+        catch(e) {{ favMesaj('Tarayıcınız kayda izin vermediği için fon eklenemedi.'); return; }}
+    }}
+    favMesaj(ad + (vardi ? ' zaten favorilerinizde.' : ' favorilerinize eklendi.'));
+    favAra.value = ''; favSonuc.hidden = true; favAra.focus();
+    if (!vardi) loadAll();
+}}, kod => getFavorites().includes(kod));
 
 function fmtPct(v, hane) {{
     if (v == null) return '—';
@@ -1151,6 +1170,7 @@ function loadAll() {{
     Promise.all(favs.map(kod =>
         fetch('data/fon-kartlari/' + kod + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
     )).then(results => {{
+        if (getFavorites().join() !== favs.join()) return;      // arada liste değişti; yeni yükleme gösterecek
         fundsData = {{}};
         favs.forEach((kod, i) => {{
             fundsData[kod] = results[i];
