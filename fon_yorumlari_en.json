@@ -2727,5 +2727,414 @@
     "yakin": "Close to the expectations of those who invest in Turkish stocks with participation principles in mind and can wait through sharp falls.",
     "uzak": "Far from the expectations of those who do not want to see swings in their savings.",
     "kaynak": "the investor information form on KAP"
+  },
+  "IPJ": {
+    "tarih": "2026-12-30",
+    "ozet": "A mixed fund that combines electric vehicle makers, battery producers and lithium miners with corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of companies that make electric vehicles or support their production. Spare parts, vehicle technology, batteries and mining are also part of the theme. So the fund does not depend on car brands alone.",
+      "In its benchmark two electric and self-driving vehicle indices have a 25% share each and a global lithium index 20%. The rest is 25% floating-rate corporate bonds and 5% BIST 100. Lithium having its own share makes the fund sensitive to metal prices too."
+    ],
+    "iyi": [
+      "When sales of electric vehicles increase",
+      "When the lithium price rises: mining companies’ income increases",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When lithium and battery prices fall",
+      "When competition among vehicle makers erodes profits"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who want to invest in the whole electric vehicle chain through a fund that keeps part of its money in bonds.",
+    "uzak": "Far from the expectations of those who want results in a short time.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "BUY": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in the Turkish companies that have grown their sales and profits the most over the last three years.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of the “Growing Companies” index calculated for Ak Portföy. Companies enter the index according to the growth in sales and profits in their financial statements of the last three years. Banks, insurers and brokerage firms are screened out from the start and so are not in the portfolio.",
+      "This index makes up 90% of its benchmark and a repo index 10%. The method looks at past growth. It is not certain that a fast-growing company will keep the same pace in the future, and the market may already have put a high price on such companies."
+    ],
+    "iyi": [
+      "When growing industrial, technology and trading companies keep increasing their profits",
+      "When TL interest rates fall: borrowing costs of growing companies decrease"
+    ],
+    "zor": [
+      "When the economy slows: the stocks of companies whose growth stops can fall sharply",
+      "When banks lift the stock market: the fund stays out of that rise"
+    ],
+    "not": "Between October 2023 and October 2024 it lost about a third of its value in a fall that lasted a year.",
+    "yakin": "Close to the expectations of those who want to be long-term shareholders in growing Turkish companies.",
+    "uzak": "Far from the expectations of those who prefer established large companies that pay dividends.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KNJ": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that brings together Turkish electricity companies and foreign clean energy companies in line with interest-free finance principles.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies in the BIST Electricity Index and of foreign companies that produce, develop or distribute clean and renewable energy. Every asset it buys has to comply with participation principles.",
+      "The BIST Electricity Index makes up 80% of its benchmark and a dollar profit-share index 20%. In the portfolio, however, foreign companies can take up a large part. Because of this difference, the fund’s result can move clearly away from its benchmark."
+    ],
+    "iyi": [
+      "When electricity demand grows around the world: data centres and electric vehicles add to this demand",
+      "When governments support clean energy investment",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When interest rates rise: costs increase because power plants are mostly built with loans",
+      "When electricity prices fall or incentives are cut"
+    ],
+    "not": "It went on sale in February 2024.",
+    "yakin": "Close to the expectations of those who want to invest in the energy transition in line with participation principles.",
+    "uzak": "Far from the expectations of those looking for a single fund spread across different sectors.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IKP": {
+    "tarih": "2026-12-30",
+    "ozet": "A mixed fund that combines solar, wind and other renewable energy companies with corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of renewable energy companies and those serving them. As a mixed fund, it sets aside at least 20% for stocks and at least 20% for debt instruments.",
+      "A global clean energy index makes up 65% of its benchmark, a corporate bond index 25% and the BIST 100 10%. The bond part brings in interest income. As clean energy stocks are very volatile, this income can only soften sharp falls to some extent."
+    ],
+    "iyi": [
+      "When countries give more support to renewable energy",
+      "When interest rates fall around the world: investment in new power plants becomes cheaper",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When governments cut incentives",
+      "When solar panel and turbine makers slash prices: profits can melt away"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who want to invest in clean energy for the long term and accept the swings caused by political decisions.",
+    "uzak": "Far from the expectations of those looking to invest in oil and natural gas companies.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "BIO": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in Turkish companies whose environmental, social and governance score is above a certain level.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of the BIST Sustainability Index and in ETFs tracking it. To enter this index, companies are assessed on their environmental impact, their approach to employees and the way they are managed.",
+      "This index makes up 90% of its benchmark, the rest being repo and short-term government bonds. As the index includes many of Türkiye’s large companies, in practice the fund can move close to the BIST 100. It buys only TL assets."
+    ],
+    "iyi": [
+      "When large companies on Borsa Istanbul rise",
+      "When foreign funds that value sustainability turn to Turkish stocks"
+    ],
+    "zor": [
+      "When the stock market falls as a whole: a sustainability score does not protect a stock from the fall",
+      "When small companies lead"
+    ],
+    "not": "In 2026 it lost more than a quarter of its value between February and December.",
+    "yakin": "Close to the expectations of those who care about companies’ environmental and social record when investing in Turkish stocks.",
+    "uzak": "Far from the expectations of those looking for a fund that moves independently of the stock market.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "URA": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that invests in energy companies, led by nuclear energy and uranium.",
+    "strateji": [
+      "At least 80% of the fund is in the instruments of companies in nuclear, solar, wind, hydroelectric and biomass energy and of those serving them. Although its name says only “energy”, its centre of gravity is nuclear power. The share of foreign assets stays below 80%.",
+      "An index of global uranium and nuclear component producers makes up 65% of its benchmark and the BIST Electricity Index 35%. There is no interest component. The stocks of uranium companies can swing even more sharply than the uranium price itself."
+    ],
+    "iyi": [
+      "When countries decide to build new nuclear plants",
+      "When the uranium price rises",
+      "When data centres turn to nuclear power for uninterrupted electricity"
+    ],
+    "zor": [
+      "When the uranium price falls",
+      "When there is a nuclear accident or safety concern anywhere in the world",
+      "When power plant projects are delayed: these projects take many years"
+    ],
+    "not": "In 2026 it lost more than a third of its value between early June and late November.",
+    "yakin": "Close to the expectations of those who believe nuclear energy will make a comeback and can accept sharp swings.",
+    "uzak": "Far from the expectations of those who do not want to invest in nuclear energy.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "NLE": {
+    "tarih": "2026-12-30",
+    "ozet": "A property fund that invests in real estate investment trusts on Borsa Istanbul.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of real estate investment trusts and of companies with “Gayrimenkul” (real estate) in their name. These companies develop or rent out homes, offices, shopping centres and land.",
+      "The fund does not buy homes or land directly; it buys the stocks of listed property companies. So its price moves more like the stock market than like house prices. The BIST Real Estate Investment Trusts Index makes up 90% of its threshold and a repo index 10%."
+    ],
+    "iyi": [
+      "When mortgage rates fall: home sales pick up",
+      "When rental income and property values rise"
+    ],
+    "zor": [
+      "When interest rates stay high: borrowing becomes harder for both buyers and property companies",
+      "When construction costs rise quickly",
+      "When there is a sell-off across the stock market"
+    ],
+    "not": "It went on sale in May 2025. In 2026 it lost about a quarter of its value between late August and late December.",
+    "yakin": "Close to the expectations of those who want to invest in the property sector with small amounts and without dealing with title deeds.",
+    "uzak": "Far from the expectations of those looking for a calm investment to replace owning a home.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GZL": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that can hold funds tracking crop prices alongside agriculture and food companies.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of domestic and foreign companies in agriculture and food and in funds investing in this theme. Funds tracking indices of crops such as wheat and corn can also be bought.",
+      "A global agriculture index makes up 40% of its benchmark, a food and beverage companies index 25%, the BIST Food index 25% and a repo index 10%. As people keep buying food even in hard times, sales in this sector can fluctuate less than in the rest of the economy."
+    ],
+    "iyi": [
+      "When crop prices rise",
+      "When Turkish food companies increase their profits",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "In years of abundant harvest: crop prices can fall",
+      "When investors turn to fast-growing sectors: calm sectors such as food lag behind"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost more than a quarter of its value.",
+    "yakin": "Close to the expectations of those who want to add a theme based on basic needs, outside technology, to their portfolio.",
+    "uzak": "Far from the expectations of those looking for a fast growth story.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IKL": {
+    "tarih": "2026-12-30",
+    "ozet": "A mixed fund that combines pharmaceutical, medical device and healthcare companies with corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks and bonds of healthcare companies and those serving them. As a mixed fund, it sets aside at least 20% for stocks and at least 20% for debt instruments.",
+      "An index of the world’s large healthcare companies makes up 70% of its benchmark, a corporate bond index 20% and the BIST 100 10%. As health spending continues even when the economy slows, these stocks can be calmer than technology stocks."
+    ],
+    "iyi": [
+      "When new drugs win approval",
+      "When economic uncertainty grows: investors can turn to basic sectors such as healthcare",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When large countries cap drug prices",
+      "When an important drug’s patent expires or its trial fails"
+    ],
+    "not": "In December 2021, when the TL gained sharply within a few days, it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who think health spending will grow as the world’s population ages.",
+    "uzak": "Far from the expectations of those looking for a fund made up entirely of Turkish companies.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TGR": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that invests in companies that earn when people travel, such as airlines, hotels, restaurants and travel websites.",
+    "strateji": [
+      "The fund went on sale in April 2021 on the idea that people would start travelling again after the pandemic. At least 80% is in the instruments of aviation, accommodation, tour and transport companies. Technology companies selling travel online are also part of the theme.",
+      "A global hotels, restaurants and leisure index makes up 65% of its benchmark. On the Turkish side BIST Transportation has 15%, real estate investment trusts 10% and BIST Tourism 5%; the remaining 5% is repo. So Turkish airline stocks also show up clearly in the result."
+    ],
+    "iyi": [
+      "When the number of travellers grows around the world",
+      "When the oil price falls: one of the airlines’ biggest costs decreases",
+      "When the number of tourists coming to Türkiye rises"
+    ],
+    "zor": [
+      "When war, an epidemic or safety concerns keep people at home",
+      "When families cut their budgets: holidays are among the first expenses given up"
+    ],
+    "not": "Between December 2021 and March 2022 it lost more than a quarter of its value.",
+    "yakin": "Close to the expectations of those who think tourism and travel will grow in the long term.",
+    "uzak": "Far from the expectations of those looking for a fund little affected by tensions in the world.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IPB": {
+    "tarih": "2026-12-30",
+    "ozet": "A flexible variable fund that can raise its stock weight or even take it below zero depending on the market.",
+    "strateji": [
+      "The fund has no fixed mix. When optimistic, the manager can use futures to raise the stock weight to 60%. When pessimistic, it can take it down to minus 30%; in that case the fund can gain if the stock market falls and lose if it rises.",
+      "Its threshold is the one-month TL deposit index. So its goal is to beat deposits, not the stock market. To do this it can use repo, lease certificates and venture capital funds alongside Turkish and foreign stocks."
+    ],
+    "iyi": [
+      "When the manager reads the market’s direction correctly",
+      "When stock markets move in a clear direction"
+    ],
+    "zor": [
+      "When the manager’s forecast does not hold: the fund can fall even while the stock market rises",
+      "When TL deposit rates are very high: beating the threshold becomes harder"
+    ],
+    "not": "Between December 2021 and February 2022 it lost more than a quarter of its value; flexible management does not always prevent a sharp fall.",
+    "yakin": "Close to the expectations of those who want to leave the stock weight decision to the manager and wait at least a few years.",
+    "uzak": "Far from the expectations of those who always want to know exactly what is in their portfolio.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TMC": {
+    "tarih": "2026-12-30",
+    "ozet": "A flexible variable fund that chooses companies with no environmental fines and no weapons or tobacco production.",
+    "strateji": [
+      "At least 51% of the fund is in the instruments of companies that pass a certain screening. Companies fined for pollution in the last two years, makers of weapons and tobacco, and miners using chemical methods cannot enter this part. Turkish companies are chosen from the BIST Sustainability Index.",
+      "Its threshold is 1 point above the one-month deposit index. The fund can move between stocks, repo, bonds and foreign ETFs; it can use futures to reduce part of the stock risk."
+    ],
+    "iyi": [
+      "When Turkish companies that pass the screening rise",
+      "When the manager manages to reduce stock risk ahead of falls"
+    ],
+    "zor": [
+      "When the stock market is flat and interest rates stay high: it can lag behind deposits",
+      "When the sectors it leaves out lead: for example, it cannot join a rise in defence stocks"
+    ],
+    "not": "In early 2020, during the pandemic, it lost about an eighth of its value; many stock funds fell far more in the same period.",
+    "yakin": "Close to the expectations of those who care which companies their money goes to and accept a moderate level of swings.",
+    "uzak": "Far from the expectations of those who want to invest in the defence industry.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TCD": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund on sale since 1996 whose weight is mostly in Turkish stocks.",
+    "strateji": [
+      "The fund aims to use opportunities in all markets; it can move between stocks, bonds, repo and other funds. Foreign assets can be at most 20%. It can invest at most 10% in one company; this limits dependence on a single stock.",
+      "Its threshold is 1.1 times the one-month TL deposit index. So the fund aims for one tenth more than deposits. As it leans towards stocks, whether it reaches this goal depends largely on the course of the stock market."
+    ],
+    "iyi": [
+      "When Borsa Istanbul rises",
+      "When the manager’s choice of companies and timing turns out well"
+    ],
+    "zor": [
+      "When the stock market falls",
+      "When deposit rates stay high: its target rises along with them"
+    ],
+    "not": "In early 2020, during the pandemic, it lost two fifths of its value in less than two months.",
+    "yakin": "Close to the expectations of those who can hold for a long time a stock-heavy fund in which the manager moves flexibly.",
+    "uzak": "Far from the expectations of those who read the word “variable” as low risk.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GPB": {
+    "tarih": "2026-12-30",
+    "ozet": "A cautious variable fund weighted towards bonds, bills and reverse repo that sets aside a small share for stocks.",
+    "strateji": [
+      "The fund’s risk score has to stay between 1 and 3 out of 7; the manager builds the portfolio accordingly. Turkish stocks can be at most 30% and foreign assets stay below 50%. The remaining large part is in interest instruments such as bonds, corporate bills and reverse repo.",
+      "Its threshold is the one-month TL deposit index. In a bad market the manager can use futures to take stock or currency risk below zero, down to minus 20%. This is a tool used to reduce losses in falls."
+    ],
+    "iyi": [
+      "When TL interest rates are high and steady",
+      "When interest rates start to fall: the value of the bonds in hand increases"
+    ],
+    "zor": [
+      "When interest rates jump suddenly: bond prices fall",
+      "When the stock market rises very fast: the fund lags behind because its stock share is small"
+    ],
+    "not": "In the sharp turmoil of December 2021 it lost only about a twentieth of its value.",
+    "yakin": "Close to the expectations of those who accept a little more fluctuation than deposits and want to put their money to work for a year or more.",
+    "uzak": "Far from the expectations of those who want a full share of stock market rises.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TI7": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund that balances different instruments such as repo, stocks and real estate funds at a medium risk level.",
+    "strateji": [
+      "The word “balanced” in its name has a concrete meaning: the manager has to keep the fund’s risk score between 3 and 4 out of 7. Foreign assets cannot exceed 70%. It can reduce stock risk with futures and even take it below zero.",
+      "Its threshold is 1.5 points above the deposit index. İş Portföy’s Dynamic Variable Fund (IBB) in the same family has a risk range of 4 to 5. The two funds use similar instruments; this one hits the brakes earlier."
+    ],
+    "iyi": [
+      "When stocks and interest instruments do well together",
+      "When the manager switches between instruments at the right time"
+    ],
+    "zor": [
+      "When stocks and bonds fall at the same time: spreading the money helps less",
+      "When TL deposit rates are very high: beating the threshold becomes harder"
+    ],
+    "not": "In 2025 it lost about a seventh of its value between mid-March and early April.",
+    "yakin": "Close to the expectations of those who want to leave decisions to the manager and invest for a few years at medium risk.",
+    "uzak": "Far from the expectations of those who will want their money back within a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IBB": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund with above-medium risk that can switch quickly between stocks, repo and foreign instruments.",
+    "strateji": [
+      "The manager keeps the fund’s risk score between 4 and 5 out of 7. That is one step above the Balanced Variable Fund coded TI7. The stock share can rise and fall noticeably with the market, while foreign assets cannot exceed 70%.",
+      "Its threshold is 2 points above the deposit index. The fund can also use leverage. Leverage magnifies the result when a decision is right and increases the loss when it is wrong."
+    ],
+    "iyi": [
+      "When the stock share is kept high while the stock market rises",
+      "When clear differences appear between markets: the manager has more to choose from"
+    ],
+    "zor": [
+      "When sudden news turns the market around in a day",
+      "When deposit rates stay high for a long time"
+    ],
+    "not": "In March 2025 it lost about a fifth of its value in only a few trading days.",
+    "yakin": "Close to the expectations of those who want to spread over different markets with one fund and take above-medium risk.",
+    "uzak": "Far from the expectations of those who expect a steady increase like a deposit.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZDZ": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund that invests in Turkish stocks at high risk, as aggressive as its name.",
+    "strateji": [
+      "At least 51% of the fund is always in Borsa Istanbul stocks. The rules ask the manager not to keep risk low but, on the contrary, to keep it between 5 and 7 out of 7. Foreign assets stay below 10%.",
+      "The BIST 100 makes up 75% of its benchmark and a repo index 25%. The fund can use leverage to raise its return. So when the stock market falls, the fund can drop more sharply than the market."
+    ],
+    "iyi": [
+      "When Borsa Istanbul rises strongly and steadily",
+      "When the stocks picked by the manager outpace the market"
+    ],
+    "zor": [
+      "When the stock market falls: leverage can magnify the loss",
+      "When the stocks picked by the manager lag behind: the fund can lose value even while the market is flat"
+    ],
+    "not": "Between September 2025 and December 2026 it lost close to half of its value. To recover from such a fall, the price has to nearly double.",
+    "yakin": "Close to the expectations of those who knowingly take more than ordinary stock market risk and can wait for years.",
+    "uzak": "Far from the expectations of those who would put a large part of their savings into one fund.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YSU": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund that builds on government bonds and adds stocks up to nearly a third.",
+    "strateji": [
+      "Unlike many variable funds, its limits are drawn from the start: debt instruments between 50% and 90%, stocks between 0% and 30%. This makes it easier for investors to know in advance what they are buying.",
+      "An index of government bonds of all maturities makes up 70% of its benchmark, the BIST 100 20% and a repo index 10%. As the bond share is large, the direction of interest rates affects the fund most."
+    ],
+    "iyi": [
+      "When TL interest rates fall: bonds gain value and interest in stocks grows",
+      "When inflation expectations fall"
+    ],
+    "zor": [
+      "When interest rates rise: the price of long-term bonds falls",
+      "When confidence in Türkiye is shaken: bonds and stocks can fall together"
+    ],
+    "not": "In March 2025 it lost about a tenth of its value within a week.",
+    "yakin": "Close to the expectations of those who think interest rates will fall but do not want to put all their money in stocks.",
+    "uzak": "Far from the expectations of those looking for a fund based on foreign currency or gold.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TGA": {
+    "tarih": "2026-12-30",
+    "ozet": "A high-risk variable fund that keeps at least half of its money in Turkish stocks and compares itself with the daily TL interest rate.",
+    "strateji": [
+      "At least 51% of the fund is constantly in Borsa Istanbul stocks. With the rest, the manager can also turn abroad, to foreign currency and to precious metals. The risk score is kept between 5 and 7 out of 7.",
+      "Although it leans towards stocks, its yardstick is not the stock market but the overnight TL rate. By taking opposite positions in futures it can reduce stock risk. So even if the portfolio shows many stocks, the fund’s link to the stock market can loosen in some periods."
+    ],
+    "iyi": [
+      "When the stocks picked by the manager outpace the market",
+      "When protective futures are in place while the market falls"
+    ],
+    "zor": [
+      "When the market falls quickly and the protection is not enough",
+      "When the market rises quickly: protective transactions can take back part of the gain"
+    ],
+    "not": "It took its current form after being converted from Garanti Portföy’s Fourth Variable Fund.",
+    "yakin": "Close to the expectations of those looking for a stock-heavy fund in which the manager controls the risk.",
+    "uzak": "Far from the expectations of those who expect a fund that rises as much as the stock market does.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FNO": {
+    "tarih": "2026-12-30",
+    "ozet": "A variable fund that brings together bonds, repo, stocks, foreign currency and precious metal instruments in small shares.",
+    "strateji": [
+      "The manager looks at economic data to decide how much room to give each asset. It can use both TL and foreign currency instruments; foreign assets stay below 80%. As the money is spread over many instruments, the effect of any single market is reduced.",
+      "Its threshold is the one-month TL deposit index. The manager first decides how much fluctuation to accept and then seeks the highest return within that limit. Futures are an important part of this balance."
+    ],
+    "iyi": [
+      "When different markets rise at different times: one can balance the other’s fall",
+      "When TL interest rates fall: the bond part gains value"
+    ],
+    "zor": [
+      "When all markets fall at the same time",
+      "When a single asset rises very fast: the fund benefits little because its share is small"
+    ],
+    "not": "In December 2021, when the TL gained sharply, it lost about a seventh of its value in a week.",
+    "yakin": "Close to the expectations of those who want to spread their money over many assets with one fund and leave the management to someone else.",
+    "uzak": "Far from the expectations of those who want to focus on a particular sector or asset.",
+    "kaynak": "the investor information form on KAP"
   }
 }

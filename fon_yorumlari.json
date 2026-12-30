@@ -2467,5 +2467,374 @@
     ],
     "kime": "2026’da ağustos sonu ile aralık ortası arasında değerinin yaklaşık dörtte birini kaybetti. Türk hisselerine katılım ilkelerini gözeterek yatırım yapan ve sert düşüşlerde bekleyebilenlerin beklentisine yakın. Birikiminde dalgalanma görmek istemeyenlerin beklentisine uzak.",
     "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IPJ": {
+    "tarih": "2026-12-30",
+    "ozet": "Elektrikli araç üretenleri, pil yapanları ve lityum çıkaranları özel sektör tahvilleriyle birleştiren bir karma fon.",
+    "strateji": [
+      "Fonun en az %80’i elektrikli araç üreten ya da bu üretimi destekleyen şirketlerin hisselerinde ve tahvillerinde duruyor. Yedek parça, araç teknolojisi, pil ve madencilik de temanın içinde. Yani fon yalnızca otomobil markalarına bağlı değil.",
+      "Karşılaştırma ölçütünde iki elektrikli ve sürücüsüz araç endeksinin payı %25’er, küresel lityum endeksinin payı %20. Kalanı %25 değişken faizli özel sektör tahvili ve %5 BIST 100. Lityumun ayrı bir payı olması, fonu maden fiyatlarına da duyarlı kılıyor."
+    ],
+    "iyi": [
+      "Elektrikli araç satışları arttığında",
+      "Lityum fiyatı yükseldiğinde: madencilik şirketlerinin geliri artıyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Lityum ve pil fiyatları gerilediğinde",
+      "Araç üreticileri arasındaki rekabet kârları erittiğinde"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin yaklaşık üçte birini kaybetti. Elektrikli araç zincirinin bütününe, bir bölümü tahvilde duran bir fonla yatırım yapmak isteyenlerin beklentisine yakın. Kısa sürede sonuç almak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "BUY": {
+    "tarih": "2026-12-30",
+    "ozet": "Satışlarını ve kârını son üç yılda en çok büyüten Türk şirketlerine yatırım yapan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i, Ak Portföy için hesaplanan “Büyüyen Şirketler” endeksindeki hisselerde duruyor. Endekse girecek şirketler, son üç yılın mali tablolarındaki satış ve kâr artışına göre belirleniyor. Bankalar, sigorta şirketleri ve aracı kurumlar baştan elendiği için portföyde bulunmuyor.",
+      "Karşılaştırma ölçütünün %90’ı bu endeks, %10’u repo endeksi. Yöntem geçmiş büyümeye bakıyor. Hızlı büyüyen bir şirketin gelecekte de aynı hızı koruyacağı kesin değil; piyasa da bu şirketlere önceden yüksek fiyat biçmiş olabiliyor."
+    ],
+    "iyi": [
+      "Büyüyen sanayi, teknoloji ve ticaret şirketleri kârlarını artırmayı sürdürdüğünde",
+      "TL faizleri gerilediğinde: büyüyen şirketlerin borçlanma maliyeti azalıyor"
+    ],
+    "zor": [
+      "Ekonomi yavaşladığında: büyümesi duran şirketlerin hisseleri sert gerileyebiliyor",
+      "Bankalar borsayı yukarı taşıdığında: fon bu yükselişin dışında kalıyor"
+    ],
+    "kime": "Ekim 2023 ile Ekim 2024 arasında, bir yıl süren düşüşte değerinin yaklaşık üçte birini kaybetti. Büyüyen Türk şirketlerine uzun vadeli ortak olmak isteyenlerin beklentisine yakın. Oturmuş, kâr payı dağıtan büyük şirketleri tercih edenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KNJ": {
+    "tarih": "2026-12-30",
+    "ozet": "Türk elektrik şirketleriyle yurt dışındaki temiz enerji şirketlerini faizsiz finans ilkelerine göre bir araya getiren bir fon.",
+    "strateji": [
+      "Fonun en az %80’i, BIST Elektrik Endeksi’ndeki şirketlerle yurt dışında temiz ve yenilenebilir enerji üreten, geliştiren ya da dağıtan şirketlerin hisselerinde duruyor. Alınan her varlığın katılım ilkelerine uygun olması gerekiyor.",
+      "Karşılaştırma ölçütünün %80’i BIST Elektrik Endeksi, %20’si dolar cinsi kâr payı endeksi. Portföyde ise yabancı şirketler büyük yer tutabiliyor. Bu fark yüzünden fonun sonucu ölçütünden belirgin biçimde uzaklaşabiliyor."
+    ],
+    "iyi": [
+      "Dünyada elektrik talebi arttığında: veri merkezleri ve elektrikli araçlar bu talebi büyütüyor",
+      "Devletler temiz enerji yatırımlarını desteklediğinde",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Faizler yükseldiğinde: enerji santralleri çoğunlukla krediyle kurulduğu için maliyet artıyor",
+      "Elektrik fiyatları gerilediğinde ya da teşvikler azaltıldığında"
+    ],
+    "kime": "Şubat 2024’te satışa sunuldu. Enerji dönüşümüne katılım ilkelerine uygun biçimde yatırım yapmak isteyenlerin beklentisine yakın. Farklı sektörlere dağılan tek bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IKP": {
+    "tarih": "2026-12-30",
+    "ozet": "Güneş, rüzgâr ve diğer yenilenebilir enerji şirketlerini özel sektör tahvilleriyle birleştiren bir karma fon.",
+    "strateji": [
+      "Fonun en az %80’i yenilenebilir enerji alanındaki şirketlerin ve onlara hizmet verenlerin hisselerinde ve tahvillerinde duruyor. Karma fon olduğu için hisselerin ve borçlanma araçlarının her birine en az %20 pay ayrılıyor.",
+      "Karşılaştırma ölçütünün %65’i küresel temiz enerji endeksi, %25’i özel sektör tahvili endeksi, %10’u BIST 100. Tahvil bölümü faiz geliri getiriyor. Temiz enerji hisseleri çok oynak olduğu için bu gelir sert düşüşleri ancak bir miktar yumuşatabiliyor."
+    ],
+    "iyi": [
+      "Ülkeler yenilenebilir enerjiye daha çok destek verdiğinde",
+      "Dünyada faizler gerilediğinde: yeni santral yatırımları ucuzluyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Hükûmetler teşvikleri kestiğinde",
+      "Güneş paneli ve türbin üreticileri fiyat kırdığında: kârlar eriyebiliyor"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin yaklaşık üçte birini kaybetti. Temiz enerjiye uzun vadeli yatırım yapmak isteyen ve siyasi kararların yarattığı dalgalanmayı kabul edenlerin beklentisine yakın. Petrol ve doğal gaz şirketlerine yatırım arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "BIO": {
+    "tarih": "2026-12-30",
+    "ozet": "Çevre, toplum ve yönetim konularındaki notu belirli bir düzeyin üzerinde olan Türk şirketlerine yatırım yapan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i BIST Sürdürülebilirlik Endeksi’ndeki hisselerde ve bu endeksi izleyen borsa yatırım fonlarında duruyor. Bu endekse girmek için şirketlerin çevreye etkisi, çalışanlarına yaklaşımı ve yönetim biçimi değerlendiriliyor.",
+      "Karşılaştırma ölçütünün %90’ı bu endeks, kalanı repo ve kısa vadeli devlet tahvili. Endekste Türkiye’nin birçok büyük şirketi yer aldığı için fon, uygulamada BIST 100’e yakın hareket edebiliyor. Yalnızca TL varlıklar alıyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul’daki büyük şirketler yükseldiğinde",
+      "Sürdürülebilirliğe önem veren yabancı fonlar Türk hisselerine yöneldiğinde"
+    ],
+    "zor": [
+      "Borsa genelinde düşüş yaşandığında: sürdürülebilirlik notu hisseyi düşüşten korumuyor",
+      "Küçük şirketler öne çıktığında"
+    ],
+    "kime": "2026’da şubat ile aralık arasında değerinin dörtte birinden fazlasını kaybetti. Türk hisselerine yatırım yaparken şirketlerin çevre ve toplum karnesine de önem verenlerin beklentisine yakın. Borsadan bağımsız hareket eden bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "URA": {
+    "tarih": "2026-12-30",
+    "ozet": "Başta nükleer enerji ve uranyum olmak üzere enerji üreten şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i nükleer, güneş, rüzgâr, hidroelektrik ve biyokütle alanlarındaki şirketlerin ve onlara hizmet verenlerin araçlarında duruyor. Adında yalnızca “enerji” geçse de ağırlık merkezi nükleer enerji. Yabancı varlıkların payı %80’in altında kalıyor.",
+      "Karşılaştırma ölçütünün %65’i küresel uranyum ve nükleer parça üreticileri endeksi, %35’i BIST Elektrik Endeksi. Ölçütte faiz payı bulunmuyor. Uranyum şirketlerinin hisseleri, uranyum fiyatından bile daha sert inip çıkabiliyor."
+    ],
+    "iyi": [
+      "Ülkeler yeni nükleer santral kararı aldığında",
+      "Uranyum fiyatı yükseldiğinde",
+      "Veri merkezleri kesintisiz elektrik için nükleere yöneldiğinde"
+    ],
+    "zor": [
+      "Uranyum fiyatı gerilediğinde",
+      "Dünyanın herhangi bir yerinde nükleer kaza ya da güvenlik kaygısı yaşandığında",
+      "Santral projeleri geciktiğinde: bu projeler uzun yıllar sürüyor"
+    ],
+    "kime": "2026’da haziran başı ile kasım sonu arasında değerinin üçte birinden fazlasını kaybetti. Nükleer enerjinin geri döneceğine inanan ve sert iniş çıkışları göze alabilenlerin beklentisine yakın. Nükleer enerjiye yatırım yapmak istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "NLE": {
+    "tarih": "2026-12-30",
+    "ozet": "Borsa İstanbul’daki gayrimenkul yatırım ortaklıklarına yatırım yapan bir emlak fonu.",
+    "strateji": [
+      "Fonun en az %80’i gayrimenkul yatırım ortaklıklarının ve adında “Gayrimenkul” geçen şirketlerin hisselerinde duruyor. Bu şirketler konut, ofis, alışveriş merkezi ve arsa geliştiriyor ya da kiraya veriyor.",
+      "Fon doğrudan ev ya da arsa almıyor; borsadaki emlak şirketlerinin hissesini alıyor. Bu yüzden fiyatı, konut fiyatlarından çok borsaya benzer biçimde inip çıkıyor. Eşik değerinin %90’ı BIST Gayrimenkul Yatırım Ortaklıkları Endeksi, %10’u repo endeksi."
+    ],
+    "iyi": [
+      "Konut kredisi faizleri gerilediğinde: konut satışları canlanıyor",
+      "Kira gelirleri ve mülk değerleri arttığında"
+    ],
+    "zor": [
+      "Faizler yüksek kaldığında: hem alıcıların hem emlak şirketlerinin borçlanması zorlaşıyor",
+      "İnşaat maliyetleri hızla arttığında",
+      "Borsa genelinde satış yaşandığında"
+    ],
+    "kime": "Mayıs 2025’te satışa sunuldu. 2026’da ağustos sonu ile aralık sonu arasında değerinin yaklaşık dörtte birini kaybetti. Emlak sektörüne tapu işlemleriyle uğraşmadan, küçük tutarlarla yatırım yapmak isteyenlerin beklentisine yakın. Ev sahibi olmanın yerini tutacak sakin bir yatırım arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GZL": {
+    "tarih": "2026-12-30",
+    "ozet": "Tarım ve gıda şirketlerinin yanında tarım ürünlerinin fiyatını izleyen fonlara da yer verebilen bir fon.",
+    "strateji": [
+      "Fonun en az %80’i tarım ve gıda sektöründeki yerli ve yabancı şirketlerin hisselerinde, tahvillerinde ve bu temaya yatırım yapan fonlarda duruyor. Buğday ve mısır gibi ürünlerin endekslerini izleyen fonlar da alınabiliyor.",
+      "Karşılaştırma ölçütünün %40’ı küresel tarım, %25’i yiyecek ve içecek şirketleri, %25’i BIST Gıda endeksi, %10’u repo endeksi. İnsanlar zor dönemde de gıda almayı sürdürdüğü için bu sektörün satışları ekonominin geri kalanından daha az oynayabiliyor."
+    ],
+    "iyi": [
+      "Tarım ürünlerinin fiyatı yükseldiğinde",
+      "Türk gıda şirketleri kârlarını artırdığında",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Bol ürün alınan yıllarda: ürün fiyatları gerileyebiliyor",
+      "Yatırımcılar hızlı büyüyen sektörlere yöneldiğinde: gıda gibi sakin sektörler geride kalıyor"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin dörtte birinden fazlasını kaybetti. Portföyüne teknoloji dışında, temel ihtiyaçlara dayanan bir tema eklemek isteyenlerin beklentisine yakın. Hızlı büyüme hikâyesi arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IKL": {
+    "tarih": "2026-12-30",
+    "ozet": "İlaç, tıbbi cihaz ve sağlık hizmeti şirketlerini özel sektör tahvilleriyle birleştiren bir karma fon.",
+    "strateji": [
+      "Fonun en az %80’i sağlık sektöründeki şirketlerin ve onlara hizmet verenlerin hisselerinde ve tahvillerinde duruyor. Karma fon olduğu için hisselerin ve borçlanma araçlarının her birine en az %20 pay ayrılıyor.",
+      "Karşılaştırma ölçütünün %70’i dünyanın büyük sağlık şirketlerinin endeksi, %20’si özel sektör tahvili endeksi, %10’u BIST 100. Sağlık harcamaları ekonomi yavaşlarken de sürdüğü için bu hisseler teknoloji hisselerinden daha sakin olabiliyor."
+    ],
+    "iyi": [
+      "Yeni ilaçlar onay aldığında",
+      "Ekonomik belirsizlik arttığında: yatırımcılar sağlık gibi temel sektörlere yönelebiliyor",
+      "Dolar, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Büyük ülkeler ilaç fiyatlarına sınır getirdiğinde",
+      "Önemli bir ilacın patenti dolduğunda ya da denemesi başarısız olduğunda"
+    ],
+    "kime": "Aralık 2021’de TL birkaç gün içinde hızla değer kazanınca değerinin yaklaşık üçte birini kaybetti. Dünya nüfusunun yaşlanmasıyla sağlık harcamalarının artacağını düşünenlerin beklentisine yakın. Tamamı Türk şirketlerinden oluşan bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TGR": {
+    "tarih": "2026-12-30",
+    "ozet": "Hava yolu, otel, restoran ve seyahat sitesi gibi insanların gezmesiyle kazanan şirketlere yatırım yapan bir fon.",
+    "strateji": [
+      "Fon, salgın sonrasında insanların yeniden gezmeye başlayacağı düşüncesiyle Nisan 2021’de satışa sunuldu. En az %80’i havacılık, konaklama, tur ve ulaşım şirketlerinin araçlarında duruyor. İnternet üzerinden seyahat satan teknoloji şirketleri de temanın içinde.",
+      "Karşılaştırma ölçütünün %65’i küresel otel, restoran ve eğlence endeksi. Türkiye tarafında BIST Ulaştırma %15, gayrimenkul yatırım ortaklıkları %10, BIST Turizm %5 pay alıyor; kalan %5 repo. Bu yüzden Türk hava yolu hisseleri de sonuca belirgin biçimde yansıyor."
+    ],
+    "iyi": [
+      "Dünyada seyahat eden kişi sayısı arttığında",
+      "Petrol fiyatı gerilediğinde: hava yollarının en büyük giderlerinden biri azalıyor",
+      "Türkiye’ye gelen turist sayısı yükseldiğinde"
+    ],
+    "zor": [
+      "Savaş, salgın ya da güvenlik kaygısı insanları evde tuttuğunda",
+      "Aileler bütçesini kıstığında: tatil ilk vazgeçilen harcamalar arasında yer alıyor"
+    ],
+    "kime": "Aralık 2021 ile Mart 2022 arasında değerinin dörtte birinden fazlasını kaybetti. Turizm ve seyahatin uzun vadede büyüyeceğini düşünenlerin beklentisine yakın. Dünyadaki gerilimlerden az etkilenen bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IPB": {
+    "tarih": "2026-12-30",
+    "ozet": "Hisse ağırlığını piyasaya göre artırıp sıfırın bile altına indirebilen esnek bir değişken fon.",
+    "strateji": [
+      "Fonun sabit bir dağılımı yok. Yönetici iyimser olduğunda vadeli işlemlerle hisse ağırlığını %60’a çıkarabiliyor. Karamsar olduğunda ise eksi %30’a indirebiliyor; bu durumda borsa düşerse fon kazanç sağlayabiliyor, yükselirse zarar edebiliyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksi. Yani amacı borsayı değil, mevduatı geçmek. Bunun için Türk ve yabancı hisselerin yanında repo, kira sertifikası ve girişim sermayesi fonlarını da kullanabiliyor."
+    ],
+    "iyi": [
+      "Yönetici piyasanın yönünü doğru okuduğunda",
+      "Hisse piyasaları belirgin bir yönde hareket ettiğinde"
+    ],
+    "zor": [
+      "Yöneticinin öngörüsü tutmadığında: borsa yükselirken bile fon gerileyebiliyor",
+      "TL mevduat faizleri çok yüksek olduğunda: eşik değerini geçmek zorlaşıyor"
+    ],
+    "kime": "Aralık 2021 ile Şubat 2022 arasında değerinin dörtte birinden fazlasını kaybetti; esnek yönetim sert düşüşü her zaman önlemiyor. Hisse ağırlığı kararını yöneticiye bırakmak ve en az birkaç yıl beklemek isteyenlerin beklentisine yakın. Portföyünde neyin ne kadar bulunduğunu hep bilmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TMC": {
+    "tarih": "2026-12-30",
+    "ozet": "Çevre cezası almamış, silah ve tütün üretmeyen şirketleri seçen esnek bir değişken fon.",
+    "strateji": [
+      "Fonun en az %51’i belirli bir elemeden geçen şirketlerin araçlarında duruyor. Son iki yılda çevre kirliliği nedeniyle para cezası alanlar, silah ve tütün üretenler ve kimyasal yöntemle maden çıkaranlar bu bölüme giremiyor. Türk şirketleri BIST Sürdürülebilirlik Endeksi’nden seçiliyor.",
+      "Eşik değeri, bir aylık mevduat endeksinin 1 puan üzeri. Fon hisse, repo, tahvil ve yabancı borsa yatırım fonları arasında geçiş yapabiliyor; vadeli işlemlerle hisse riskinin bir bölümünü azaltabiliyor."
+    ],
+    "iyi": [
+      "Elemeyi geçen Türk şirketleri yükseldiğinde",
+      "Yönetici düşüşlerden önce hisse riskini azaltabildiğinde"
+    ],
+    "zor": [
+      "Borsa yatay kalıp faizler yüksek seyrettiğinde: mevduatın gerisinde kalabiliyor",
+      "Dışarıda bıraktığı sektörler öne çıktığında: örneğin savunma hisselerinin yükselişine katılamıyor"
+    ],
+    "kime": "2020’nin başında, salgın döneminde değerinin yaklaşık sekizde birini kaybetti; aynı dönemde birçok hisse fonu çok daha fazla geriledi. Parasının hangi şirketlere gittiğine önem veren ve orta düzeyde dalgalanmayı kabul edenlerin beklentisine yakın. Savunma sanayisine yatırım yapmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TCD": {
+    "tarih": "2026-12-30",
+    "ozet": "1996’dan beri satışta olan, ağırlığı çoğunlukla Türk hisselerinde duran bir değişken fon.",
+    "strateji": [
+      "Fon bütün piyasalardaki fırsatlardan yararlanmayı amaçlıyor; hisse, tahvil, repo ve başka fonlar arasında geçiş yapabiliyor. Yabancı varlıkların payı en fazla %20. Bir şirkete en fazla %10 yatırım yapabiliyor; böylece tek bir hisseye bağlılık sınırlanıyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksinin 1,1 katı. Yani fon, mevduatın onda bir üzerini hedefliyor. Hisse ağırlıklı çalıştığı için bu hedefe ulaşıp ulaşmayacağı büyük ölçüde borsanın gidişine bağlı kalıyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükseldiğinde",
+      "Yöneticinin şirket ve zamanlama seçimleri isabetli olduğunda"
+    ],
+    "zor": [
+      "Borsa gerilediğinde",
+      "Mevduat faizleri yüksek kaldığında: hedefi de onunla birlikte yükseliyor"
+    ],
+    "kime": "2020’nin başında, salgın döneminde iki aydan kısa sürede değerinin beşte ikisini kaybetti. Yöneticinin esnek hareket ettiği, hisse ağırlıklı bir fonu uzun süre taşıyabilecek olanların beklentisine yakın. “Değişken” sözünü düşük risk olarak anlayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GPB": {
+    "tarih": "2026-12-30",
+    "ozet": "Tahvil, bono ve ters repo ağırlıklı, hisseye küçük bir pay ayıran temkinli bir değişken fon.",
+    "strateji": [
+      "Fonun risk değeri 7 üzerinden 1 ile 3 arasında kalmak zorunda; yönetici portföyü buna göre kuruyor. Türk hisselerinin payı en fazla %30, yabancı varlıkların payı %50’nin altında. Kalan büyük bölüm tahvil, şirket bonosu ve ters repo gibi faiz araçlarında duruyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksi. Yönetici olumsuz piyasada vadeli işlemlerle hisse ya da döviz riskini sıfırın altına, eksi %20’ye kadar indirebiliyor. Bu, düşüşlerde zararı azaltmak için kullanılan bir araç."
+    ],
+    "iyi": [
+      "TL faizleri yüksek ve durağan seyrettiğinde",
+      "Faizler gerilemeye başladığında: eldeki tahvillerin değeri artıyor"
+    ],
+    "zor": [
+      "Faizler aniden yükseldiğinde: tahvil fiyatları geriliyor",
+      "Borsa çok hızlı yükseldiğinde: hisse payı küçük olduğu için fon geride kalıyor"
+    ],
+    "kime": "Aralık 2021’deki sert dalgalanmada değerinin yalnızca yaklaşık yirmide birini kaybetti. Mevduata göre biraz daha fazla dalgalanmayı kabul ederek parasını bir yıl ve üzeri değerlendirmek isteyenlerin beklentisine yakın. Borsadaki yükselişten tam pay almak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TI7": {
+    "tarih": "2026-12-30",
+    "ozet": "Repo, hisse ve gayrimenkul fonu gibi farklı araçları orta risk düzeyinde dengeleyen bir değişken fon.",
+    "strateji": [
+      "Adındaki “dengeli” sözünün somut bir karşılığı var: yönetici, fonun risk değerini 7 üzerinden 3 ile 4 arasında tutmak zorunda. Yabancı varlıkların payı %70’i geçemiyor. Hisse riskini vadeli işlemlerle azaltabiliyor, hatta sıfırın altına indirebiliyor.",
+      "Eşik değeri, mevduat endeksinin 1,5 puan üzeri. İş Portföy’ün aynı ailedeki Atak Değişken Fonu’nda (IBB) risk aralığı 4 ile 5. İki fon benzer araçlar kullanıyor, bu fon frene daha erken basıyor."
+    ],
+    "iyi": [
+      "Hisseler ve faiz araçları birlikte iyi gittiğinde",
+      "Yönetici araçlar arasındaki geçişi doğru zamanda yaptığında"
+    ],
+    "zor": [
+      "Hisse ve tahvil aynı anda gerilediğinde: dağıtmanın faydası azalıyor",
+      "TL mevduat faizleri çok yüksek olduğunda: eşik değerini geçmek zorlaşıyor"
+    ],
+    "kime": "2025’te mart ortası ile nisan başı arasında değerinin yaklaşık yedide birini kaybetti. Kararları yöneticiye bırakıp orta düzeyde riskle birkaç yıl yatırım yapmak isteyenlerin beklentisine yakın. Parasını birkaç ay içinde geri isteyecek olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IBB": {
+    "tarih": "2026-12-30",
+    "ozet": "Hisse, repo ve yabancı araçlar arasında hızlı geçiş yapabilen, riski ortanın üzerinde bir değişken fon.",
+    "strateji": [
+      "Yönetici, fonun risk değerini 7 üzerinden 4 ile 5 arasında tutuyor. Bu, TI7 kodlu Dengeli Değişken Fon’dan bir basamak yukarısı. Hisse payı piyasaya göre belirgin biçimde artıp azalabiliyor; yabancı varlıkların payı ise %70’i geçemiyor.",
+      "Eşik değeri, mevduat endeksinin 2 puan üzeri. Fon kaldıraç da kullanabiliyor. Kaldıraç, doğru kararda sonucu büyütüyor, yanlış kararda zararı artırıyor."
+    ],
+    "iyi": [
+      "Borsa yükselirken hisse payı yüksek tutulduğunda",
+      "Piyasalar arasında belirgin farklar oluştuğunda: yöneticinin seçim alanı genişliyor"
+    ],
+    "zor": [
+      "Ani haberler piyasayı bir günde ters çevirdiğinde",
+      "Mevduat faizleri uzun süre yüksek kaldığında"
+    ],
+    "kime": "2025’in mart ayında yalnızca birkaç işlem gününde değerinin yaklaşık beşte birini kaybetti. Tek fonla farklı piyasalara yayılmak ve ortanın üzerinde risk almak isteyenlerin beklentisine yakın. Mevduat gibi düzenli bir artış bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZDZ": {
+    "tarih": "2026-12-30",
+    "ozet": "Türk hisselerine yüksek risk alarak yatırım yapan, adı gibi agresif bir değişken fon.",
+    "strateji": [
+      "Fonun en az %51’i her zaman Borsa İstanbul hisselerinde duruyor. Kurallar yöneticiden riski düşük tutmasını değil, tam tersine 7 üzerinden 5 ile 7 arasında tutmasını istiyor. Yabancı varlıkların payı %10’un altında kalıyor.",
+      "Karşılaştırma ölçütünün %75’i BIST 100, %25’i repo endeksi. Fon, getiriyi artırmak için kaldıraç kullanabiliyor. Bu yüzden borsa düştüğünde fon borsadan daha sert gerileyebiliyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul güçlü ve sürekli yükseldiğinde",
+      "Yöneticinin seçtiği hisseler piyasanın önüne geçtiğinde"
+    ],
+    "zor": [
+      "Borsa düştüğünde: kaldıraç zararı büyütebiliyor",
+      "Yöneticinin seçtiği hisseler geride kaldığında: borsa yatayken bile fon değer kaybedebiliyor"
+    ],
+    "kime": "Eylül 2025 ile Aralık 2026 arasında değerinin yarısına yakınını kaybetti. Böyle bir düşüşten çıkabilmek için fiyatın neredeyse iki katına yükselmesi gerekiyor. Borsa riskinin fazlasını bilerek alan ve yıllarca bekleyebilecek olanların beklentisine yakın. Birikiminin önemli bir bölümünü tek fona koyacak olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YSU": {
+    "tarih": "2026-12-30",
+    "ozet": "Devlet tahvilini temel alıp yanına en fazla üçte bire yakın hisse ekleyen bir değişken fon.",
+    "strateji": [
+      "Birçok değişken fonun aksine sınırları baştan çizilmiş: borçlanma araçlarının payı %50 ile %90, hisselerin payı %0 ile %30 arasında. Bu, yatırımcının ne aldığını önceden bilmesini kolaylaştırıyor.",
+      "Karşılaştırma ölçütünün %70’i bütün vadelerdeki devlet tahvillerinin endeksi, %20’si BIST 100, %10’u repo endeksi. Tahvil payı büyük olduğu için fonu en çok faizlerin yönü etkiliyor."
+    ],
+    "iyi": [
+      "TL faizleri gerilediğinde: hem tahviller değer kazanıyor hem hisselere ilgi artıyor",
+      "Enflasyon beklentisi düştüğünde"
+    ],
+    "zor": [
+      "Faizler yükseldiğinde: uzun vadeli tahvillerin fiyatı geriliyor",
+      "Türkiye’ye güven sarsıldığında: tahvil ve hisse birlikte düşebiliyor"
+    ],
+    "kime": "Mart 2025’te bir hafta içinde değerinin yaklaşık onda birini kaybetti. Faizlerin gerileyeceğini düşünen, ama parasının tamamını hisseye koymak istemeyenlerin beklentisine yakın. Dövize ya da altına dayanan bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TGA": {
+    "tarih": "2026-12-30",
+    "ozet": "En az yarısı Türk hisselerinde duran, kendini günlük TL faiziyle kıyaslayan yüksek riskli bir değişken fon.",
+    "strateji": [
+      "Fonun en az %51’i sürekli olarak Borsa İstanbul hisselerinde duruyor. Yönetici kalan bölümde yurt dışına, dövize ve kıymetli madenlere de yönelebiliyor. Risk değeri 7 üzerinden 5 ile 7 arasında tutuluyor.",
+      "Hisse ağırlıklı olduğu hâlde ölçütü borsa değil, gecelik TL faizi. Vadeli işlemlerde ters pozisyon alarak hisse riskini azaltabiliyor. Bu yüzden portföyde çok hisse görünse bile fonun borsayla bağı bazı dönemlerde gevşeyebiliyor."
+    ],
+    "iyi": [
+      "Yöneticinin seçtiği hisseler borsanın önüne geçtiğinde",
+      "Borsa düşerken koruma amaçlı vadeli işlemler devrede olduğunda"
+    ],
+    "zor": [
+      "Borsa hızla düşüp koruma yetersiz kaldığında",
+      "Borsa hızla yükseldiğinde: koruma işlemleri kazancın bir bölümünü geri alabiliyor"
+    ],
+    "kime": "Şimdiki yapısına Garanti Portföy Dördüncü Değişken Fon’dan dönüştürülerek geçti. Hisse ağırlıklı ama yöneticinin riski yönettiği bir fon arayanların beklentisine yakın. Borsa yükselince aynı oranda yükselen bir fon bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FNO": {
+    "tarih": "2026-12-30",
+    "ozet": "Tahvil, repo, hisse, döviz ve kıymetli maden araçlarını küçük paylarla bir araya getiren bir değişken fon.",
+    "strateji": [
+      "Yönetici ekonomik verilere bakarak hangi varlığa ne kadar yer vereceğini belirliyor. Hem TL hem döviz araçları kullanabiliyor; yabancı varlıkların payı %80’in altında kalıyor. Para çok sayıda araca dağıldığı için tek bir piyasanın etkisi azalıyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksi. Yönetici önce ne kadar dalgalanmayı kabul edeceğini belirliyor, sonra o sınırın içinde en yüksek getiriyi arıyor. Vadeli işlemler bu dengenin önemli bir parçası."
+    ],
+    "iyi": [
+      "Farklı piyasalar farklı zamanlarda yükseldiğinde: biri gerilerken diğeri dengeleyebiliyor",
+      "TL faizleri gerilediğinde: tahvil bölümü değer kazanıyor"
+    ],
+    "zor": [
+      "Bütün piyasalar aynı anda gerilediğinde",
+      "Tek bir varlık çok hızlı yükseldiğinde: payı küçük olduğu için fon bundan az yararlanıyor"
+    ],
+    "kime": "Aralık 2021’de TL hızla değer kazanınca bir haftada değerinin yaklaşık yedide birini kaybetti. Parasını tek fonla birçok varlığa yayıp yönetimi başkasına bırakmak isteyenlerin beklentisine yakın. Belirli bir sektöre ya da varlığa odaklanmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
   }
 }
