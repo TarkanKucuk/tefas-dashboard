@@ -3172,7 +3172,7 @@
       "When a company whose bill it holds runs into payment trouble",
       "When rates fall: maturing money is reinvested at a lower rate"
     ],
-    "not": "",
+    "not": "The information form gives its risk level as 1 out of 7.",
     "yakin": "Close to the expectations of those who want to put their money to work for a few months with little fluctuation.",
     "uzak": "Far from the expectations of those who expect high gains from falling interest rates.",
     "kaynak": "the investor information form on KAP"
@@ -3392,7 +3392,7 @@
       "When the TL gains value quickly",
       "When interest rates rise in the US: the price of dollar bonds falls"
     ],
-    "not": "In December 2021, when the dollar rate dropped quickly, it lost more than a sixth of its TL value in two weeks.",
+    "not": "The risk level of its TL share class is 6 out of 7. In December 2021, when the dollar rate dropped quickly, it lost more than a sixth of its TL value in two weeks.",
     "yakin": "Close to the expectations of qualified investors who can take corporate risk for a little more than dollar deposits.",
     "uzak": "Far from the expectations of those who want only state-backed instruments.",
     "kaynak": "the investor information form on KAP"
@@ -3452,7 +3452,7 @@
       "When the TL strengthens: the fund’s TL price falls",
       "When a company whose bonds it holds has payment problems"
     ],
-    "not": "",
+    "not": "The risk level of its TL share class is 5 out of 7.",
     "yakin": "Close to the expectations of qualified investors who want to spread their dollar savings over several instruments.",
     "uzak": "Far from the expectations of those looking for a plain fund that does not use derivatives.",
     "kaynak": "the investor information form on KAP"
@@ -3473,7 +3473,7 @@
       "When the perception of Türkiye’s risk worsens: bonds bought with borrowed money can magnify the loss",
       "When interest rates rise in the US"
     ],
-    "not": "It went on sale in March 2022.",
+    "not": "The risk level of its TL share class is 6 out of 7. It went on sale in March 2022.",
     "yakin": "Close to the expectations of qualified investors who accept price swings in dollar bonds.",
     "uzak": "Far from the expectations of those looking for a product as calm as a dollar deposit.",
     "kaynak": "the investor information form on KAP"
@@ -3513,7 +3513,7 @@
       "When the euro weakens against the dollar: it lags behind dollar funds",
       "When Türkiye’s foreign borrowing costs rise"
     ],
-    "not": "In 2024, as the euro rate fell between early October and late November, it lost about a twentieth of its TL value.",
+    "not": "The risk level of its TL share class is 5 out of 7. In 2024, as the euro rate fell between early October and late November, it lost about a twentieth of its TL value.",
     "yakin": "Close to the expectations of qualified investors who want to keep foreign currency savings in euros rather than dollars.",
     "uzak": "Far from the expectations of those who want to decide by looking at a long track record.",
     "kaynak": "the investor information form on KAP"
@@ -3533,7 +3533,7 @@
       "When the euro falls against the TL",
       "When confidence in corporate bonds falls: it can become hard to sell these bonds quickly"
     ],
-    "not": "It went on sale in March 2023.",
+    "not": "The risk level of its TL share class is 6 out of 7. It went on sale in March 2023.",
     "yakin": "Close to the expectations of qualified investors who want to add corporate bond income to euro savings.",
     "uzak": "Far from the expectations of those who want to keep their money only in a euro account at a bank.",
     "kaynak": "the investor information form on KAP"
@@ -3553,7 +3553,7 @@
       "When the perception of Türkiye’s risk worsens: bonds lose value in euro terms too",
       "When interest rates rise in Europe"
     ],
-    "not": "In 2026 it lost about one seventeenth of its TL value between September and December.",
+    "not": "The risk level of its TL share class is 5 out of 7. In 2026 it lost about one seventeenth of its TL value between September and December.",
     "yakin": "Close to the expectations of qualified investors who expect Türkiye’s borrowing conditions to improve, alongside the euro rate.",
     "uzak": "Far from the expectations of those who expect a steady result close to euro deposits.",
     "kaynak": "the investor information form on KAP"
