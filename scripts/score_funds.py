@@ -81,7 +81,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 20
+TEMA_SURUM = 21
 
 
 def page_header(active, subtitle, anchor, extra_meta=""):
@@ -1710,6 +1710,7 @@ FON_LISTELEME_STYLE = """
 .fl-hazir { scrollbar-width:none; } .fl-hazir > span { font-size:13px; color:var(--ink-dim); white-space:nowrap; margin-right:2px; }
 .fl-hazir button { flex:none; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:14px; cursor:pointer; white-space:nowrap; }
 .fl-hazir button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:var(--ana-yazi); }
+.fl-ipucu { position:fixed; z-index:60; max-width:min(340px, calc(100vw - 16px)); background:var(--ink); color:var(--card); border-radius:8px; padding:9px 12px; font-size:13px; line-height:1.5; pointer-events:none; } .fl-ipucu[hidden] { display:none; }
 .fl-hazir-acik { margin:2px 2px 8px; font-size:13.5px; line-height:1.55; color:var(--ink); }
 .fl-hazir-acik p { margin:0; } .fl-hazir-acik p:last-child { color:var(--ink-dim); }
 .fl-mesaj { color:var(--ink-dim); font-size:13px; min-height:18px; margin:6px 2px; }
@@ -1776,6 +1777,7 @@ FON_LISTELEME_HTML = """
 
 <div class="card">
   <div class="fl-hazir" id="fl-hazir" role="group" aria-label="Hazır filtreler"></div>
+  <div class="fl-ipucu" id="fl-ipucu" role="tooltip" hidden></div>
   <div class="fl-hazir-acik" id="fl-hazir-acik" aria-live="polite" hidden></div>
   <div class="fl-mesaj" id="fl-mesaj"></div>
   <div class="fl-tablo-sar">
@@ -1877,23 +1879,45 @@ FON_LISTELEME_JS = """
 
   // Hazır filtreler: listenin üstündeki düğmeler. Birden fazlası seçilirse hepsine uyan fonlar kalır.
   var enflasyon = null;     // yayımlanan son yıllık enflasyon (%), data/tufe.json
-  function ucretAl(f){ return f.ucret === undefined ? f.gider : f.ucret; }
   function sayi(v){ return typeof v === 'number' && !isNaN(v); }
+  var HAZIR_SIRA = {
+    yat: ['enf', 'usd', 'skor', 'faizsiz', 'banka', 'serbest', 'vergi'],
+    byf: ['enf', 'usd', 'risk', 'stopaj'],
+    emk: ['enf', 'usd', 'faizsiz', 'skor']
+  };
   var HAZIR = [
-    {id:'risk', ad:'Düşük riskli', uygun:function(f){ return sayi(f.risk) && f.risk <= 2; },
-     acik:function(){ return 'Risk değeri 1 veya 2 olan fonlar.'; }},
-    {id:'ucret', ad:'Düşük ücretli', uygun:function(f){ return ucretAl(f) > 0 && ucretAl(f) <= 1; },   // 0: TEFAS'ta ücret girilmemiş olabilir
-     acik:function(){ return 'Yıllık ücreti %1 veya daha az olan fonlar.'; }},
-    {id:'skor', ad:'Skoru yüksek', turler:['yat', 'emk'], uygun:function(f){ return sayi(f.skor) && f.skor >= 80; },
-     acik:function(){ return tur === 'emk' ? 'Benzer fonlardan oluşan grubunda skoru 80 ve üzeri olan fonlar.' : 'Kendi kategorisinde skoru 80 ve üzeri olan fonlar.'; }},
     {id:'enf', ad:'Enflasyonu geçen', uygun:function(f){ return enflasyon !== null && sayi(f.getiriler['1 Yıl']) && f.getiriler['1 Yıl'] > enflasyon; },
      acik:function(){ return 'Son 1 yıldaki getirisi, açıklanan son yıllık enflasyondan (%' + trNum(enflasyon, 2) + ') yüksek olan fonlar.'; }},
-    {id:'stopaj', ad:'Stopajı %0', turler:['yat', 'byf'], uygun:function(f){ return f.stopaj === 0; },
+    {id:'usd', ad:'Doları geçen', uygun:function(f){ return sayi(f.getiriler['1 Yıl']) && f.getiriler['1 Yıl'] > FL_USD_1Y; },
+     acik:function(){ return 'Son 1 yıldaki getirisi, dolar kurundaki artıştan (%' + trNum(FL_USD_1Y, 2) + ') yüksek olan fonlar.'; }},
+    {id:'risk', ad:'Düşük riskli', uygun:function(f){ return sayi(f.risk) && f.risk <= 2; },
+     acik:function(){ return 'Risk değeri 1 veya 2 olan fonlar.'; }},
+    {id:'faizsiz', ad:'Katılım', uygun:function(f){ return String(f.ad).toLocaleUpperCase('tr').indexOf('KATILIM') !== -1; },
+     acik:function(){ return 'Faizsiz finans ilkelerine göre yönetilen katılım fonları.'; }},
+    {id:'skor', ad:'Skoru yüksek', uygun:function(f){ return sayi(f.skor) && f.skor >= 80; },
+     acik:function(){ return tur === 'emk' ? 'Benzer fonlardan oluşan grubunda Kiyasso skoru 80 ve üzeri olan fonlar.' : 'Kendi kategorisinde Kiyasso skoru 80 ve üzeri olan fonlar.'; }},
+    {id:'banka', ad:'Banka fonları', uygun:function(f){ return f.banka === true; },
+     acik:function(){ return 'Kurucusu bir mevduat veya katılım bankasının grubunda olan fonlar.'; }},
+    {id:'serbest', ad:'Serbestler hariç', uygun:function(f){ return f.semsiye !== 'Serbest'; },
+     acik:function(){ return 'Yalnızca nitelikli yatırımcı koşulunu sağlayanların alabildiği serbest fonlar listeden çıkarıldı.'; }},
+    {id:'vergi', ad:'1 yıl sonra stopajsız', uygun:function(f){ return f.stopaj1y === true; },
+     acik:function(){ return 'Belgesinde en az %51 BIST hissesi tutma şartı olan fonlar. 1 yıldan fazla tutulursa kazancından stopaj kesilmiyor.'; }},
+    {id:'stopaj', ad:'Stopajı %0', uygun:function(f){ return f.stopaj === 0; },
      acik:function(){ return 'Kazancından stopaj kesilmeyen fonlar.'; }}
   ];
   var hazirSecili = {};
-  function hazirlar(){ return HAZIR.filter(function(h){ return (!h.turler || h.turler.indexOf(tur) !== -1) && (h.id !== 'enf' || enflasyon !== null); }); }
+  function hazirlar(){ return HAZIR_SIRA[tur].map(function(id){ return HAZIR.find(function(h){ return h.id === id; }); }).filter(function(h){ return (h.id !== 'enf' || enflasyon !== null) && (h.id !== 'usd' || FL_USD_1Y !== null); }); }
   function hazirAktif(){ return hazirlar().filter(function(h){ return hazirSecili[h.id]; }); }
+  // Düğmenin üzerine gelince açıklaması; seçiliyken zaten altta yazdığı için çıkmaz. Dokunmatikte görünmez.
+  function ipucu(b, h){
+    var k = $('fl-ipucu');
+    if(!b || hazirSecili[h.id]){ k.hidden = true; return; }
+    k.textContent = h.acik(); k.hidden = false;
+    var r = b.getBoundingClientRect();
+    k.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - k.offsetWidth - 8)) + 'px';
+    k.style.top = (r.bottom + 8) + 'px';
+  }
+  window.addEventListener('scroll', function(){ ipucu(null); }, {passive:true});
   function hazirCiz(toplam){
     var kutu = $('fl-hazir');
     if(kutu.getAttribute('data-tur') !== tur){
@@ -1901,11 +1925,16 @@ FON_LISTELEME_JS = """
       kutu.innerHTML = '<span>Hazır filtreler</span>' + hazirlar().map(function(h){
         return '<button type="button" data-hazir="' + h.id + '">' + h.ad + '</button>'; }).join('');
       kutu.querySelectorAll('button').forEach(function(b){
+        var h = HAZIR.find(function(x){ return x.id === b.getAttribute('data-hazir'); });
+        b.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') ipucu(b, h); });
+        b.addEventListener('pointerleave', function(){ ipucu(null); });
+        b.addEventListener('focus', function(){ if(b.matches(':focus-visible')) ipucu(b, h); });
+        b.addEventListener('blur', function(){ ipucu(null); });
         b.onclick = function(){
+          ipucu(null);
           var id = b.getAttribute('data-hazir');
           hazirSecili[id] = !hazirSecili[id];
           if(id === 'risk') $('fl-risk').value = '';                 // alttaki risk seçimiyle çelişmesin
-          if(id === 'ucret' && !hazirSecili.ucret && sortKey === 'ucret'){ sortKey = '1 Yıl'; sortDir = 'desc'; }
           sayfa = 1; render();
         };
       });
@@ -2005,12 +2034,6 @@ FON_LISTELEME_JS = """
       if(mod === 'ikitarih') return true;
       return kolonGorunur[k.key] !== false;
     });
-    // "Düşük ücretli" seçiliyken ücret de görünsün (emeklilikte gider kolonu zaten var)
-    if(hazirSecili.ucret && tur !== 'emk'){
-      var i = liste.findIndex(function(k){ return k.key === 'risk'; });
-      if(i === -1) i = liste.findIndex(function(k){ return k.key === 'ad' || k.key === 'kod'; });
-      liste.splice(i + 1, 0, {key:'ucret', label:'Yıllık Ücret', hizala:'right', tip:'pct'});
-    }
     return liste;
   }
 
@@ -2289,7 +2312,18 @@ FON_LISTELEME_JS = """
 """
 
 
-def write_fon_listeleme_page(anchor):
+def usd_yillik_artis(bench_df, anchor):
+    """Dolar kurunun son 1 yıldaki artışı (%); hesaplanamazsa None ("Doları geçen" düğmesi görünmez)."""
+    try:
+        s = bench_df.set_index(pd.to_datetime(bench_df["Tarih"]))["USD_Alis"].dropna().sort_index()
+        return round(float(s[:anchor].iloc[-1] / s[:anchor - pd.DateOffset(years=1)].iloc[-1] - 1) * 100, 4)
+    except Exception as e:
+        print(f"::warning title=Dolar yıllık artışı hesaplanamadı::{str(e)[:300]}")
+        return None
+
+
+def write_fon_listeleme_page(anchor, bench_df=None):
+    usd = usd_yillik_artis(bench_df, anchor)
     flatpickr_head = (
         '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">'
         '<link rel="stylesheet" id="fp-koyu" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">'
@@ -2298,7 +2332,7 @@ def write_fon_listeleme_page(anchor):
     )
     body = (page_header('fon-listeleme.html', 'Fonlar', anchor)
             + FON_LISTELEME_HTML
-            + f'<script>const FL_SON_TARIH="{anchor.date()}";</script>'
+            + f'<script>const FL_SON_TARIH="{anchor.date()}", FL_USD_1Y={"null" if usd is None else usd};</script>'
             + FON_LISTELEME_JS)
     with open("docs/fon-listeleme.html", "w", encoding="utf-8") as f:
         f.write(page_shell("Kiyasso — Fonlar", "fon-listeleme.html", body,
@@ -2408,7 +2442,7 @@ def main():
 
     os.makedirs("docs", exist_ok=True)
     hareketler = write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
-    write_fon_listeleme_page(anchor)
+    write_fon_listeleme_page(anchor, bench_df)
     karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
     optimizasyon_sayfasi_yaz(anchor, page_shell, page_header)
     puanli = puanli_fonlar()

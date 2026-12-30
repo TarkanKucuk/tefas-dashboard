@@ -27,6 +27,8 @@ import json
 import os
 import sys
 import pandas as pd
+
+from banka import banka_bul, banka_kuruculari
 import numpy as np
 from datetime import date
 
@@ -407,6 +409,7 @@ def main():
     yorumlar = yorumlari_oku()
     index_list = []
     listeleme_list = []
+    banka_liste = banka_kuruculari()
 
     for kod, fund_prices in price_df.groupby("Fon Kodu"):
         map_row = mapping[mapping[MAPPING_COLS["kod"]] == kod]
@@ -469,16 +472,17 @@ def main():
                             "acik": card["tefas_acik"]})
 
         skor_obj = card["fonlarca_skoru"]
+        pys = pys_bul(map_row.get(MAPPING_COLS["pys"]) if map_row is not None else None, card["fon_adi"])
         listeleme_list.append({
             "kod": kod,
             "ad": card["fon_adi"],
             "kategori": card["kategori"],
             "semsiye": card["semsiye"],
-            "pys": pys_bul(map_row.get(MAPPING_COLS["pys"]) if map_row is not None else None,
-                            card["fon_adi"]),
+            "pys": pys,
+            "banka": banka_bul(pys, banka_liste) is not None,   # arkasında mevduat/katılım bankası var mı
             "risk": (None if card["risk_degeri"] is None else int(card["risk_degeri"])),
             "acik": card["tefas_acik"],
-            "ucret": card["yonetim_ucreti"], "stopaj": card["stopaj_orani"],   # hazır filtreler
+            "ucret": card["yonetim_ucreti"], "stopaj": card["stopaj_orani"], "stopaj1y": bool(card["stopaj_1yil_sifir"]),   # hazır filtreler
             "getiriler": card["getiriler"],
             "skor": None if skor_obj is None else skor_obj["kategori_skoru"],
             "sira": None if skor_obj is None else skor_obj["kategori_sirasi"],
