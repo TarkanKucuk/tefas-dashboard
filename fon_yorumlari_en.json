@@ -3677,5 +3677,446 @@
     "yakin": "Close to the expectations of those who believe in the dividend approach and can wait for a few years.",
     "uzak": "Far from the expectations of those who expect the same amount in every payment period.",
     "kaynak": "the investor information form on KAP"
+  },
+  "AKE": {
+    "tarih": "2026-12-30",
+    "ozet": "A eurobond fund on sale since 2010 that invests in Türkiye’s dollar government and corporate bonds.",
+    "strateji": [
+      "At least 80% of the fund is in dollar eurobonds. A eurobond is a bond that a state or company issues abroad in a foreign currency. The fund is bought and sold in TL, but the value of what it holds is set in dollars.",
+      "Government eurobonds make up 65% of its benchmark and corporate ones 25%; the rest is dollar deposits and repo. The weight of government bonds makes the fund sensitive to Türkiye’s credit rating and borrowing conditions."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When Türkiye’s foreign borrowing costs fall: the price of the bonds in hand increases"
+    ],
+    "zor": [
+      "When the dollar rate falls",
+      "When interest rates rise in the US: dollar bonds lose value"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost close to a third of its TL value in a week.",
+    "yakin": "Close to the expectations of those who want to add bond income to dollar savings and can wait for a few years.",
+    "uzak": "Far from the expectations of those looking for a product that only follows the dollar rate.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IPV": {
+    "tarih": "2026-12-30",
+    "ozet": "A eurobond fund weighted towards dollar bonds issued abroad by Turkish banks and companies.",
+    "strateji": [
+      "At least 80% of the fund is in dollar eurobonds of the state, public institutions and Turkish companies. The manager can lengthen or shorten the maturity of the bonds according to its view on rates. Alongside TL there is also a share class traded in dollars.",
+      "Corporate eurobonds make up 90% of its benchmark and government ones 10%. This sets it apart, as many eurobond funds are weighted towards government bonds. Companies usually pay higher interest and carry the risk of not being able to pay in return."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When the financial strength of Turkish companies grows: the price of their bonds rises"
+    ],
+    "zor": [
+      "When the TL strengthens",
+      "When a company struggles to pay its debt"
+    ],
+    "not": "The risk level of its TL share class is 5 out of 7. In December 2021, when the dollar rate dropped quickly, it lost close to a third of its TL value in a week.",
+    "yakin": "Close to the expectations of foreign currency investors who prefer income from corporate rather than government bonds.",
+    "uzak": "Far from the expectations of those who do not want to take corporate risk.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DBH": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency bond fund bought in TL that balances government and corporate eurobonds, with dollar deposits in its benchmark.",
+    "strateji": [
+      "At least 80% of the fund is in bonds issued abroad by the state and the private sector. The rules allow up to 20% for foreign instruments. The split between government and corporate bonds is not fixed; it changes with the manager’s view.",
+      "A dollar eurobond index makes up 80% of its benchmark and a dollar deposit index 20%. The deposit share keeps the benchmark a little calmer than those made only of bonds. Even so, the largest effect on daily moves comes from the dollar rate."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When interest rates fall in the US: the value of dollar bonds in hand increases"
+    ],
+    "zor": [
+      "When Türkiye’s image abroad worsens: eurobonds are sold off",
+      "When the dollar rate stays flat for a long time: it can lag behind TL interest instruments"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost more than a quarter of its TL value in a week.",
+    "yakin": "Close to the expectations of those who want dollar bonds in a ready basket instead of picking them one by one.",
+    "uzak": "Far from the expectations of those who will spend in TL in a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GPA": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency bond fund weighted towards Türkiye’s dollar eurobonds, with a small amount of euro bonds as well.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency bonds of the Treasury and Turkish companies. It can also set aside up to 20% for bonds of other countries. It can use currency futures as well.",
+      "Dollar eurobonds make up 85% of its benchmark, euro ones 5% and repo 10%. Although there are two currencies, the dollar largely sets the result. As Treasury bonds can have long maturities, rate changes show up clearly in the price."
+    ],
+    "iyi": [
+      "When the dollar and the euro gain against the TL",
+      "When Türkiye’s credit rating is raised"
+    ],
+    "zor": [
+      "When interest rates rise worldwide: the price of long-term bonds falls more",
+      "When the exchange rate is calm while TL rates stay high"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost close to a third of its TL value in a week.",
+    "yakin": "Close to the expectations of those who want to benefit from both the exchange rate and better borrowing conditions for Türkiye.",
+    "uzak": "Far from the expectations of those who do not want to carry currency and bond risk together.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GUB": {
+    "tarih": "2026-12-30",
+    "ozet": "A debt fund that invests in TL bonds and bills of Turkish companies and aims for steady returns.",
+    "strateji": [
+      "At least 80% of the fund is in bonds, bills and lease certificates issued by companies. Income is higher because companies pay more interest than the state. In return, the fund depends on these companies being able to pay their debts.",
+      "Fixed-rate corporate bonds make up 70% of its benchmark, floating-rate ones 15% and repo 15%. The interest on floating-rate bonds is updated with the market; this protects the price when rates rise. The fund was set up in May 2024."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When companies pay their debts regularly: interest income builds up every day"
+    ],
+    "zor": [
+      "When a company cannot pay its debt: the price can drop in a single day",
+      "When rates fall: newly bought bills bring less income"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who accept corporate risk for a little more than money market funds.",
+    "uzak": "Far from the expectations of those who trust only government paper.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "AYR": {
+    "tarih": "2026-12-30",
+    "ozet": "A debt fund on sale since 2012 that brings together TL bills and bonds of banks and companies.",
+    "strateji": [
+      "At least 80% of the fund is in fixed and floating-rate corporate debt instruments. It works only with TL. It can also hold instruments such as lease certificates and securities backed by receivables.",
+      "Fixed-rate corporate bonds make up 70% of its benchmark and floating-rate ones 10%; the rest is split equally between repo and deposits. Its risk level looks low, but this measures daily price swings. It does not fully show the chance that a company runs into payment trouble."
+    ],
+    "iyi": [
+      "When corporate bills pay more interest than deposits",
+      "When the economy is lively: it is easier for companies to pay their debts"
+    ],
+    "zor": [
+      "When the value of a debt instrument in the portfolio is suddenly cut",
+      "When many investors want to leave at once: it can become hard to sell corporate bonds quickly"
+    ],
+    "not": "On 12 November 2026 it lost about one percent of its value in a day; this is an unusual fall for such funds.",
+    "yakin": "Close to the expectations of those who want to put TL savings to work for more than a few months as an alternative to deposits.",
+    "uzak": "Far from the expectations of those who do not want a single day to end with a loss.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TBV": {
+    "tarih": "2026-12-30",
+    "ozet": "A debt fund on sale since 2001 that picks TL debt instruments of Turkish companies.",
+    "strateji": [
+      "At least 80% of the fund is in bonds, bills and lease certificates of domestic companies. Priority goes to instruments with a good return for their risk that are easy to turn into cash. It does not buy foreign currency or gold.",
+      "Fixed-rate corporate bonds make up 65% of its benchmark, floating-rate ones 25% and repo 10%. The floating-rate share is high compared with similar funds; so its benchmark is less affected by rate increases."
+    ],
+    "iyi": [
+      "When TL interest rates stay high for a long time",
+      "When demand for corporate bonds grows: the price of the bonds in hand rises too"
+    ],
+    "zor": [
+      "When financing conditions tighten for companies",
+      "When the Central Bank cuts rates quickly: the fund’s income decreases over time"
+    ],
+    "not": "On 12 November 2026 it had a small but unusual fall in a single day.",
+    "yakin": "Close to the expectations of those looking for a debt portfolio spread over different companies in a TL fund with little fluctuation.",
+    "uzak": "Far from the expectations of those who expect a large rise in value from falling rates.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KSV": {
+    "tarih": "2026-12-30",
+    "ozet": "An interest-free fund for qualified investors that puts short-term savings into participation accounts and lease certificates.",
+    "strateji": [
+      "The average maturity of the portfolio is kept between 25 and 90 days and only TL assets are bought. An advisory committee checks compliance. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is 1 point above a one-month profit-share index. Being a hedge fund means it is not tied to set proportions. So in one period almost all of it can be in participation accounts, while in another lease certificates can come to the fore."
+    ],
+    "iyi": [
+      "When participation banks pay a high profit share",
+      "When the stock market and foreign currency fluctuate: it carries neither"
+    ],
+    "zor": [
+      "When profit-share rates fall: its return decreases in a short time",
+      "When a company that issued a lease certificate delays its payment"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of qualified investors who want to put sizeable TL savings to work interest-free for a short time.",
+    "uzak": "Far from the expectations of those looking for returns clearly above inflation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "PVK": {
+    "tarih": "2026-12-30",
+    "ozet": "An interest-free TL fund for qualified investors weighted towards short-term participation accounts.",
+    "strateji": [
+      "The average maturity is between 25 and 90 days. There is no fixed split between lease certificates, participation accounts and promise contracts; the manager shifts the weight with conditions. Only investors who meet the qualified investor condition can buy it.",
+      "Its benchmark is entirely a one-month TL profit-share index. So it compares itself with a short-term participation account. As it can be bought and sold daily, there is no need to lock money in for a month."
+    ],
+    "iyi": [
+      "When profit-share rates are high",
+      "When short-term returns are higher than long-term ones"
+    ],
+    "zor": [
+      "When profit-share rates fall quickly",
+      "When stocks or gold rise: it stays out of those gains"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of qualified investors who put business cash or waiting money to work under interest-free principles.",
+    "uzak": "Far from the expectations of those aiming for growth over many years.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YAC": {
+    "tarih": "2026-12-30",
+    "ozet": "A long-term fund basket that gathers gold, stock, bond and money market funds in one place.",
+    "strateji": [
+      "At least 80% of the fund consists of other funds. The aim is to reduce swings by holding assets that do not move the same way at the same time. The mix is built on long-term data and, in normal conditions, reviewed once a year.",
+      "Not trading often sets it apart from many fund baskets. Its threshold is a one-month TL deposit index. Because of the gold and foreign assets in the basket, the exchange rate affects the result too."
+    ],
+    "iyi": [
+      "When gold and stocks rise together",
+      "When assets move in different directions: one can balance the fall of another"
+    ],
+    "zor": [
+      "When markets are flat while TL deposit rates are high: it can lag behind its threshold",
+      "When the exchange rate falls quickly: the TL value of gold and foreign assets decreases"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost close to a fifth of its value in a few days.",
+    "yakin": "Close to the expectations of those who can leave the mix to the manager and wait for many years.",
+    "uzak": "Far from the expectations of those who want to set the proportions in the basket themselves.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GZP": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund basket that brings together domestic and foreign funds and aims to keep its risk at a medium level.",
+    "strateji": [
+      "At least 80% of the fund is in other funds. The manager moves between TL and foreign currency assets according to its market view. Even if the mix changes, the fund’s risk level has to stay between 3 and 4.",
+      "This risk limit also sets how much room the manager can give to volatile assets such as stocks. Its threshold is entirely a one-month TL deposit index. So success is measured by whether it moves ahead of deposits."
+    ],
+    "iyi": [
+      "When the manager gives weight to the right asset at the right time",
+      "When different markets rise together"
+    ],
+    "zor": [
+      "When TL interest rates are very high: it becomes harder to beat deposits",
+      "When many assets fall at the same time: diversification does not protect enough"
+    ],
+    "not": "In December 2021 it lost one fourteenth of its value in a few days.",
+    "yakin": "Close to the expectations of those who want to save for a few years with medium risk.",
+    "uzak": "Far from the expectations of those who want to take only stock risk or only currency risk.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ARL": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund basket on sale since 2015 that is managed to target a certain level of volatility.",
+    "strateji": [
+      "At least 80% of the fund is in other funds that invest in stocks, bonds and foreign assets. The manager first sets how much volatility to allow, then looks for the best return within that limit.",
+      "In periods when it gives weight to foreign assets, the exchange rate affects the result too; the information form points out this currency risk separately. Its threshold is a one-month TL deposit index."
+    ],
+    "iyi": [
+      "When stocks, bonds and foreign markets do well",
+      "When the exchange rate rises: the TL value of foreign funds increases"
+    ],
+    "zor": [
+      "When deposit rates are high and markets are flat",
+      "When the manager’s expectations turn out wrong"
+    ],
+    "not": "In December 2021 it lost about one eighteenth of its value in a few days.",
+    "yakin": "Close to the expectations of those who want to spread over many markets with a single fund and accept medium risk.",
+    "uzak": "Far from the expectations of those who want to know at every moment which asset their money is in.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ILZ": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund basket that has made low risk a rule and targets returns above inflation.",
+    "strateji": [
+      "At least 80% of the fund is in domestic and foreign funds. The word “cautious” in its name rests on a rule: it is managed so that its risk level stays between 1 and 2. So the weight is mostly in calm assets.",
+      "Its threshold is 1.5 points above one-month TL deposits. To beat this it can add small amounts of stocks, foreign currency or other funds. A low risk level does not mean the fund never falls."
+    ],
+    "iyi": [
+      "When TL interest rates are high and markets are calm",
+      "When the small stock and currency shares added to the basket gain value"
+    ],
+    "zor": [
+      "When the exchange rate falls suddenly",
+      "When the stock market rises strongly: its cautious structure limits the gain"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost more than a tenth of its value in a few days.",
+    "yakin": "Close to the expectations of those who want to spread over a few different assets with little risk.",
+    "uzak": "Far from the expectations of those who are willing to accept swings for high gains.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IDH": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that invests in stocks outside Borsa Istanbul’s 100 largest companies.",
+    "strateji": [
+      "At least 80% of the fund is in companies outside the BIST 100. Trading volume in these stocks is lower; prices can move more sharply than those of large companies. The manager makes the selection; the fund does not copy the index one to one.",
+      "It has an interesting rule: there is an upper limit on the number of shares. When that limit is reached new sales stop, while those who want to leave can still sell. The aim is to prevent a fund investing in small companies from growing too large. The BIST All-100 Index makes up 95% of its benchmark."
+    ],
+    "iyi": [
+      "When investors’ interest shifts to small and medium-sized companies",
+      "When the manager finds growing companies early"
+    ],
+    "zor": [
+      "When there is a sell-off: it becomes harder to find buyers for low-volume stocks",
+      "When only large companies drive the rise"
+    ],
+    "not": "In 2026 it lost two fifths of its value between May and December.",
+    "yakin": "Close to the expectations of those who can withstand sharp falls and wait at least a few years.",
+    "uzak": "Far from the expectations of those taking their first step into the stock market.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GOH": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund focused on smaller Turkish companies that are not in the BIST 100.",
+    "strateji": [
+      "At least 80% of the fund is in companies that trade on the stock exchange but are not on the BIST 100 list. Less research is done on these companies. This creates both opportunity and risk: a good company may have been overlooked, and a problem may be noticed late.",
+      "The BIST All-100 Index makes up 90% of its benchmark and a repo index 10%. As it is a stock-intensive fund, it cannot turn most of the money into cash when the stock market falls."
+    ],
+    "iyi": [
+      "When small company stocks rise faster than large ones",
+      "When TL interest rates fall: the burden on small companies with debt eases"
+    ],
+    "zor": [
+      "When investors turn to safe havens: small stocks are sold first",
+      "When the economy slows: small companies are affected sooner"
+    ],
+    "not": "In 2026 it lost more than a third of its value between May and December.",
+    "yakin": "Close to the expectations of experienced investors who want to add small companies alongside large ones.",
+    "uzak": "Far from the expectations of those who would put all their savings into one fund.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YHB": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund, on sale since September 2023, that invests in companies outside the BIST 100.",
+    "strateji": [
+      "At least 80% of the fund is in companies in the BIST All-100 Index. Although its name ends in “100”, this index is formed by taking the 100 largest companies out of all listed stocks.",
+      "This index makes up 90% of its benchmark and repo 10%. The manager can also use leverage through futures. Depending on the stocks chosen, its result can differ clearly from the benchmark in either direction."
+    ],
+    "iyi": [
+      "When the profits of small and medium-sized companies grow",
+      "When new investors enter the stock market"
+    ],
+    "zor": [
+      "When several of the chosen stocks lose value at once",
+      "When trading volume falls: it becomes harder to exit small stocks"
+    ],
+    "not": "In 2026 it lost more than a third of its value between late August and December.",
+    "yakin": "Close to the expectations of those who want to set aside a small part of their stock portfolio for riskier companies.",
+    "uzak": "Far from the expectations of those who expect a result close to the index.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "BDS": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that leaves out the 30 largest companies on the stock exchange and turns to medium and small ones.",
+    "strateji": [
+      "At least 80% of the fund is in companies outside the BIST 30. Unlike funds outside the BIST 100, it can also buy medium-sized companies ranked between 31 and 100. Trading volume in these companies is usually higher.",
+      "An index formed by taking the BIST 30 out of the BIST 100 makes up 80% of its benchmark; deposits are 20%. It buys only TL assets. As the fund was set up in May 2024, its track record is short."
+    ],
+    "iyi": [
+      "When medium-sized companies move ahead of large ones",
+      "When the stocks chosen by the manager stand out"
+    ],
+    "zor": [
+      "When foreign investors buy only the largest companies",
+      "When the stock market goes through a long decline"
+    ],
+    "not": "In 2026 it lost more than two fifths of its value between February and December.",
+    "yakin": "Close to the expectations of long-term stock investors who knowingly accept high volatility.",
+    "uzak": "Far from the expectations of those who prefer large companies such as banks and holdings.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "AFV": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign stock fund on sale since 2011 that makes it possible to invest in Europe’s large companies with TL.",
+    "strateji": [
+      "At least 80% of the fund is in stocks of companies based in Europe or doing an important part of their business there. Fields such as medicine, luxury goods, industry and banking take up a large part of European stock markets.",
+      "Its benchmark is entirely the MSCI Europe Index. Although it is bought in TL, two things set the result: European stock markets and the value of European currencies such as the euro against the TL."
+    ],
+    "iyi": [
+      "When Europe’s economy picks up and company profits grow",
+      "When the euro gains against the TL"
+    ],
+    "zor": [
+      "When Europe goes through an economic slump",
+      "When technology companies drive world markets: their share in Europe is smaller"
+    ],
+    "not": "In December 2021, when the exchange rate dropped quickly, it lost close to a third of its TL value in a week.",
+    "yakin": "Close to the expectations of those who want to spread their savings to a region beyond the US and Türkiye.",
+    "uzak": "Far from the expectations of those who do not want to take currency and stock risk together.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "AKU": {
+    "tarih": "2026-12-30",
+    "ozet": "An index fund on sale since 2001 that tracks the 30 largest companies on Borsa Istanbul.",
+    "strateji": [
+      "The fund’s aim is not to beat the index but to move in the same direction and by a similar amount as the BIST 30. For this it samples stocks from the index, and its price must have a correlation of at least 90% with it.",
+      "The BIST 30 makes up 90% of its benchmark and overnight repo 10%. As the manager does not try to make a difference by picking stocks, the result is easy to read: wherever the BIST 30 goes, the fund goes too."
+    ],
+    "iyi": [
+      "When banks, holdings and large industrial companies rise",
+      "When foreign investors enter Borsa Istanbul: they buy large companies first"
+    ],
+    "zor": [
+      "When the stock market falls: the fund does not try to avoid the drop",
+      "When small companies lead"
+    ],
+    "not": "In 2020, between late January and March during the pandemic, it lost about a third of its value.",
+    "yakin": "Close to the expectations of those who want a stake in Türkiye’s large companies without picking stocks.",
+    "uzak": "Far from the expectations of those looking for a result above the index.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "HMG": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund for qualified investors that tries to protect itself from the general direction of the stock market while buying Turkish stocks.",
+    "strateji": [
+      "At least 80% of the fund is in domestic stocks, but it also carries short positions in BIST 30 futures. If the market falls, this position gains; if it rises, it loses. What remains is how much better the chosen stocks do than the index.",
+      "Its goal is to go above TL deposits regardless of the stock market; its threshold is 3 points above a deposit index. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it."
+    ],
+    "iyi": [
+      "When the chosen stocks do better than the BIST 30: even if the market falls",
+      "When TL interest rates are high: the short futures position can bring an income close to interest"
+    ],
+    "zor": [
+      "When the chosen stocks lag behind the index",
+      "When the stock market rises quickly: the hedge limits the gain"
+    ],
+    "not": "In September 2022 it lost one fourteenth of its value in less than two weeks.",
+    "yakin": "Close to the expectations of qualified investors who trust stock picking but do not want to depend on the market’s direction.",
+    "uzak": "Far from the expectations of those who want to benefit fully from a rise in the stock market.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KCV": {
+    "tarih": "2026-12-30",
+    "ozet": "A multi-asset fund that can combine stocks, lease certificates, gold and participation accounts under interest-free principles.",
+    "strateji": [
+      "The manager changes the weights by looking at economic data and market conditions. There is no compulsory share for any particular asset. An advisory committee checks that every instrument chosen complies with interest-free finance principles.",
+      "Its threshold is split evenly between corporate lease certificates and the BIST Participation 100 Index. This describes a balanced approach. In practice the manager can lean to either side of this balance."
+    ],
+    "iyi": [
+      "When stocks in the participation index rise",
+      "When profit-share rates are high: income from the calm part increases"
+    ],
+    "zor": [
+      "When the manager raises the stock share at the wrong time",
+      "When a single asset rises very quickly: the spread-out structure lags behind"
+    ],
+    "not": "In early 2023 it lost about a twentieth of its value in three weeks.",
+    "yakin": "Close to the expectations of those looking for diversified savings in one fund in line with interest-free principles.",
+    "uzak": "Far from the expectations of those who want a participation fund made up entirely of stocks.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZCN": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund basket that gathers commodities such as oil, farm products, industrial metals and gold in a single fund.",
+    "strateji": [
+      "At least 80% of the fund is in domestic and foreign funds that invest in commodities. It does not buy physical goods; it follows energy, food and metal prices through these funds.",
+      "A broad commodity index makes up 60% of its benchmark, gold 30% and dollar deposits 10%. What sets it apart from funds tied only to gold is its variety, from wheat to copper. As commodities are priced in dollars, the exchange rate affects the result too."
+    ],
+    "iyi": [
+      "When inflation rises around the world: raw material prices can increase",
+      "When supply is short: drought or war can push up oil and food prices",
+      "When the dollar gains against the TL"
+    ],
+    "zor": [
+      "When the world economy slows: demand for energy and metals falls",
+      "When harvests are plentiful: farm prices fall"
+    ],
+    "not": "In 2026 it lost close to a sixth of its value between September and December.",
+    "yakin": "Close to the expectations of those who want to add a different asset alongside stocks and gold.",
+    "uzak": "Far from the expectations of those who expect regular interest or dividend income.",
+    "kaynak": "the investor information form on KAP"
   }
 }
