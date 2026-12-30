@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import json
 
+from ana_sayfa import SERIT_STIL, piyasa_seridi
+
 SAYFA_STIL = """
 .pg-kontrol { display:flex; flex-wrap:wrap; gap:18px 28px; align-items:flex-start; }
 .pg-grup { display:flex; flex-direction:column; gap:6px; }
@@ -380,15 +382,20 @@ SAYFA_GOVDE = """
 
 
 def yaz(anchor, sonuc: dict, page_shell, page_header, yol="docs/piyasa-gorunumu.html", byf_sonuc: dict | None = None,
-        emk_sonuc: dict | None = None):
+        emk_sonuc: dict | None = None, bench=None):
     """HTML dosyasını yazar. page_shell/page_header score_funds.py'den gelir.
     byf_sonuc / emk_sonuc verilirse sayfada ilgili fon grubu seçimi çıkar (gruplar ayrı tutulur)."""
     veri_json = json.dumps(sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     byf_json = json.dumps(byf_sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     emk_json = json.dumps(emk_sonuc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = SAYFA_JS.replace("__PIYASA_JSON__", veri_json).replace("__BYF_JSON__", byf_json).replace("__EMK_JSON__", emk_json)
-    govde = SAYFA_GOVDE.replace("{header}", page_header("piyasa-gorunumu.html", "Piyasa Görünümü", anchor)).replace("{js}", js)
-    html = page_shell("Kiyasso — Piyasa Görünümü", "piyasa-gorunumu.html", govde, extra_style=SAYFA_STIL)
+    try:
+        serit = "\n" + piyasa_seridi(bench)
+    except Exception as e:
+        print(f"::warning title=Piyasa şeridi üretilemedi::{str(e)[:300]}")
+        serit = ""
+    govde = SAYFA_GOVDE.replace("{header}", page_header("piyasa-gorunumu.html", "Piyasa Görünümü", anchor) + serit).replace("{js}", js)
+    html = page_shell("Kiyasso — Piyasa Görünümü", "piyasa-gorunumu.html", govde, extra_style=SAYFA_STIL + SERIT_STIL)
     with open(yol, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"Piyasa Görünümü sayfası oluşturuldu: {yol}")

@@ -1,4 +1,4 @@
-"""Ana sayfa (docs/index.html): piyasa şeridi, günün hareketleri, yükselen/düşen fon sayısı, yüksek skorlu fonlar, araçlar.
+"""Ana sayfa (docs/index.html): fon türlerinin toplamları, günün hareketleri, yükselen/düşen fon sayısı, yüksek skorlu fonlar, araçlar.
 
 Veriyi kendisi hesaplamaz; Hareketler ve Kiyasso Skoru sayfalarının sonuçlarını özetler.
 Bir bölümün verisi yoksa yalnızca o bölüm görünmez, sayfa yine üretilir.
@@ -28,7 +28,8 @@ def _satir(kod, gorunen, kat, ad, deger):
             f'<small title="{ad}">{ad}</small></span>{deger}</a>')
 
 
-def _piyasa(bench):
+def piyasa_seridi(bench):
+    """BIST 100, dolar, euro ve gram altın; Piyasa Görünümü sayfasının başında durur."""
     if bench is None:
         return ""
     kutular = []
@@ -45,10 +46,26 @@ def _piyasa(bench):
         renk = "green" if seri.iloc[-1] >= seri.iloc[0] else "red"
         t = s.index[-1]
         kutular.append(
-            f'<div><span>{ad}<b>{_sayi(son, 0 if son >= 1000 else 2)}</b><small><em class="{"pos" if g >= 0 else "neg"}">{_yuzde(g)}</em>'
-            f' {t.day} {AY_KISA[t.month - 1]}</small></span><svg width="76" height="32" viewBox="0 0 76 32" aria-hidden="true">'
+            f'<div><span>{ad} <small>{t.day} {AY_KISA[t.month - 1]}</small><strong><b>{_sayi(son, 0 if son >= 1000 else 2)}</b><em class="{"pos" if g >= 0 else "neg"}">{_yuzde(g)}</em></strong></span>'
+            f'<svg width="60" height="25" viewBox="0 0 76 32" aria-hidden="true">'
             f'<polyline fill="none" stroke="var(--{renk})" stroke-width="1.6" points="{nokta}"/></svg></div>')
     return f'<div class="piyasa">{"".join(kutular)}</div>' if kutular else ""
+
+
+def _tutar(v):
+    return f"{_sayi(v / 1e12, 2)} trilyon TL" if v >= 1e12 else f"{_sayi(v / 1e9, 0)} milyar TL"
+
+
+def _toplamlar(toplam):
+    kutular = []
+    for tur, ad in (("yat", "Yatırım fonları"), ("byf", "Borsa yatırım fonları"), ("emk", "Emeklilik fonları")):
+        o = toplam.get(tur)
+        if not o or not o["adet"]:
+            continue
+        acik = f' <small>{_sayi(o["acik"], 0)} fon alım satıma açık</small>' if o.get("acik") else ""
+        adres = "piyasa-gorunumu.html" + ("" if tur == "yat" else f"?tur={tur}")
+        kutular.append(f'<a href="{adres}"><span>{ad}<strong><b>{_tutar(o["tutar"])}</b><em>{_sayi(o["adet"], 0)} fon</em>{acik}</strong></span></a>')
+    return f'<div class="piyasa uc">{"".join(kutular)}</div>' if kutular else ""
 
 
 def _hareketler(hareketler, buyukluk):
@@ -209,14 +226,21 @@ document.querySelectorAll('#gen-tur button, #gen-don button').forEach(b => b.add
 }));
 </script>"""
 
-STIL = """
+SERIT_STIL = """
+.piyasa { display:grid; grid-template-columns:repeat(4,1fr); background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:20px; }
+.piyasa > * { padding:9px 18px; border-left:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:8px; color:inherit; text-decoration:none; } .piyasa > *:first-child { border-left:0; }
+.piyasa span { color:var(--ink-dim); font-size:13px; } .piyasa strong { display:flex; align-items:baseline; gap:8px; } .piyasa b { color:var(--ink); font-size:18px; font-weight:600; } .piyasa small { font-size:12px; margin-left:3px; } .piyasa em { font-style:normal; font-size:13px; }
+.piyasa.uc { grid-template-columns:repeat(3,1fr); } .piyasa.uc small { margin-left:0; } .piyasa.uc strong { flex-wrap:wrap; column-gap:8px; row-gap:0; } .piyasa.uc small, .piyasa.uc em { font-weight:400; } .piyasa a:hover b { color:var(--blue); text-decoration:underline; }
+@media (max-width:1000px) { .piyasa:not(.uc) { grid-template-columns:1fr 1fr; } .piyasa:not(.uc) > :nth-child(3) { border-left:0; } .piyasa:not(.uc) > :nth-child(n+3) { border-top:1px solid var(--line); } }
+@media (max-width:820px) { .piyasa { margin-bottom:14px; } }
+@media (max-width:640px) { .piyasa:not(.uc) { grid-template-columns:repeat(4,auto); } .piyasa svg, .piyasa small { display:none; } .piyasa > * { padding:8px 4px; justify-content:center; text-align:center; } .piyasa:not(.uc) > :nth-child(3) { border-left:1px solid var(--line); } .piyasa:not(.uc) > :nth-child(n+3) { border-top:0; } .piyasa span { font-size:12px; white-space:nowrap; } .piyasa strong { display:block; } .piyasa b { display:block; font-size:15.5px; line-height:1.3; } .piyasa em { font-size:12px; } .piyasa.uc { grid-template-columns:repeat(3,auto); } .piyasa.uc b { font-size:14.5px; } }
+"""
+
+STIL = SERIT_STIL + """
 .sayfa .card { margin:0; padding:20px 22px; }
 .kb { display:flex; justify-content:space-between; align-items:center; gap:8px 12px; margin-bottom:10px; flex-wrap:wrap; } .kb h2 { margin:0; }
 .baglan { color:var(--blue); font-weight:500; font-size:14px; text-decoration:none; } .baglan:hover { text-decoration:underline; }
 .alt, .dip { color:var(--ink-dim); font-size:14px; margin:-4px 0 10px; } .dip { margin:12px 0 0; font-size:13px; } .dip .baglan { font-size:13px; margin-left:4px; }
-.piyasa { display:grid; grid-template-columns:repeat(4,1fr); background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:20px; }
-.piyasa > div { padding:15px 20px; border-left:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:8px; } .piyasa > div:first-child { border-left:0; }
-.piyasa span { color:var(--ink-dim); font-size:13.5px; } .piyasa b { display:block; color:var(--ink); font-size:20px; font-weight:600; } .piyasa small { font-size:13px; } .piyasa em { font-style:normal; }
 .izgara { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:20px; margin-bottom:20px; } .izgara > :only-child { grid-column:1/-1; }
 #bulten { margin-bottom:20px; } #bulten .cumle { font-size:17px; margin:0; } #bulten ul { margin:12px 0 0; padding:0; list-style:none; } #bulten li { padding:9px 0; border-top:1px solid var(--satir); }
 #bulten li a { color:var(--ink); text-decoration:none; } #bulten li a:hover { color:var(--blue); text-decoration:underline; }
@@ -234,13 +258,13 @@ STIL = """
 .sayfa .arac { display:flex; gap:14px; align-items:center; color:var(--ink); text-decoration:none; } .arac:hover { border-color:var(--blue); } .arac svg.ik { width:24px; height:24px; color:var(--blue); }
 .arac b { font-weight:600; font-size:16px; } .arac small { display:block; color:var(--ink-dim); font-size:14px; margin-top:2px; }
 .yasal { color:var(--ink-dim); font-size:13px; margin:0; }
-@media (max-width:1000px) { .izgara { grid-template-columns:minmax(0,1fr); } .piyasa { grid-template-columns:1fr 1fr; } .piyasa > div:nth-child(3) { border-left:0; } .piyasa > div:nth-child(n+3) { border-top:1px solid var(--line); } }
-@media (max-width:820px) { .sayfa .card { padding:16px 14px; } .piyasa, .izgara, #bulten { margin-bottom:14px; } .izgara { gap:14px; } .araclar { gap:10px; } }
-@media (max-width:640px) { .ic2 { grid-template-columns:minmax(0,1fr); gap:18px; } .piyasa svg { display:none; } .piyasa > div { padding:12px 14px; } .piyasa b { font-size:18px; } .kb .seg { width:100%; } }
+@media (max-width:1000px) { .izgara { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:820px) { .sayfa .card { padding:16px 14px; } .izgara, #bulten { margin-bottom:14px; } .izgara { gap:14px; } .araclar { gap:10px; } }
+@media (max-width:640px) { .ic2 { grid-template-columns:minmax(0,1fr); gap:18px; } .kb .seg { width:100%; } }
 """
 
 
-def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, puanli=None, fon_sayisi=None,
+def yaz(anchor, page_shell, aylar, toplam=None, hareketler=None, buyukluk=None, puanli=None,
         yol="docs/index.html"):
     buyukluk = buyukluk or {}
 
@@ -251,12 +275,12 @@ def yaz(anchor, page_shell, aylar, bench=None, hareketler=None, buyukluk=None, p
             print(f"::warning title=Ana sayfa bölümü üretilemedi ({f.__name__})::{str(e)[:300]}")
             return ""
 
-    sayi = f" · {_sayi(fon_sayisi, 0)} fon izleniyor" if fon_sayisi else ""
-    govde = f"""<div class="sayfa-bas"><h1>Günün fon piyasası</h1><p>{anchor.day} {aylar[anchor.month - 1]} {anchor.year} verileri{sayi}</p></div>
-{bolum(_piyasa, bench)}
+    govde = f"""<div class="sayfa-bas"><h1>Günün fon piyasası</h1><p>{anchor.day} {aylar[anchor.month - 1]} {anchor.year} verileri</p></div>
+{bolum(_toplamlar, toplam or {})}
 {BULTEN if BULTEN_ACIK else ''}
 <div class="izgara">{bolum(_hareketler, hareketler or {}, buyukluk)}{bolum(_genislik, (hareketler or {}).get('donem') or {})}</div>
 <div class="izgara">{bolum(_skor, puanli, buyukluk)}{ARACLAR}</div>
+<p class="yasal">Toplam tutar, bazı fonlar başka fonlara yatırım yaptığı için bir miktar çift sayım içerir.</p>
 <p class="yasal">Bu sayfadaki bilgiler geçmiş verilerin özetidir, yatırım tavsiyesi değildir.</p>
 {JS}"""
     with open(yol, "w", encoding="utf-8") as f:

@@ -2332,7 +2332,7 @@ def write_piyasa_gorunumu_page(df, mapping, bench_df, acik_fon_kodlari, anchor):
         except Exception as e:
             traceback.print_exc()
             print(f"::warning title=Piyasa Görünümü emeklilik hesabı yapılamadı::{str(e)[:300]}")
-        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc, emk_sonuc=emk_sonuc)
+        piyasa_sayfasi_yaz(anchor, sonuc, page_shell, page_header, byf_sonuc=byf_sonuc, emk_sonuc=emk_sonuc, bench=bench_df)
         return sonuc  # ana sayfa için
     except Exception as e:
         traceback.print_exc()
@@ -2349,6 +2349,21 @@ def son_buyuklukler():
         except Exception as e:
             print(f"[ana sayfa] {yol} okunamadı: {e}")
             sonuc[tur] = {}
+    return sonuc
+
+
+def tur_toplamlari(acik):
+    """Ana sayfa için {tür: {tutar, adet, acik}}. Son 12 günde sıfırdan büyük değeri olan her fon sayılır (alıma kapalılar dâhil)."""
+    sonuc = {}
+    for tur, yol in (("yat", DATA_PATH), ("byf", "byf_gecmis.parquet"), ("emk", "emk_gecmis.parquet")):
+        try:
+            d = pd.read_parquet(yol, columns=["Fon Kodu", "Tarih", "Fon Toplam Değer"]).dropna()
+            d["Tarih"] = pd.to_datetime(d["Tarih"])
+            d = d[(d["Tarih"] >= d["Tarih"].max() - pd.Timedelta(days=12)) & (d["Fon Toplam Değer"] > 0)]
+            s = d.sort_values("Tarih").groupby("Fon Kodu")["Fon Toplam Değer"].last()
+            sonuc[tur] = {"tutar": float(s.sum()), "adet": len(s), "acik": int(s.index.isin(list(acik or [])).sum()) if tur == "yat" else 0}
+        except Exception as e:
+            print(f"[ana sayfa] {yol} toplamı alınamadı: {e}")
     return sonuc
 
 
@@ -2405,8 +2420,7 @@ def main():
     bilgi_sayfalari_yaz(page_shell)
     rehber_yaz(page_shell, dict(puanli)['yat'])
     buyukluk = son_buyuklukler()
-    ana_sayfa_yaz(anchor, page_shell, AYLAR, bench=bench_df, hareketler=hareketler, buyukluk=buyukluk,
-                  puanli=puanli, fon_sayisi=len({k for k in mapping['Fon Kodu'] if k in buyukluk['yat']}) + len(buyukluk['byf']) + len(buyukluk['emk']))
+    ana_sayfa_yaz(anchor, page_shell, AYLAR, toplam=tur_toplamlari(acik_fon_kodlari), hareketler=hareketler, buyukluk=buyukluk, puanli=puanli)
 
 
 if __name__ == "__main__":
