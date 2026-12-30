@@ -533,8 +533,11 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     controls = f"""
 <div class="tur-secim" id="tur-secim">
     <button data-tur="yat" class="aktif" onclick="turSec('yat')">Yatırım Fonları</button>
-    <button data-tur="byf" onclick="turSec('byf')">Borsa Yatırım Fonları (BYF)</button>
+    <button data-tur="byf" onclick="turSec('byf')">Borsa Yatırım Fonları</button>
     <button data-tur="emk" onclick="turSec('emk')">Emeklilik Fonları</button>
+</div>
+<div id="acik-fon-uyarisi" style="color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
+    Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır.
 </div>
 <div id="byf-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
     BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez.
@@ -734,7 +737,6 @@ if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 """
 
     body = f"""{page_header('hareketler.html', 'Hareketler', anchor)}
-{ACIK_FON_UYARISI}
 {controls}
 {''.join(panels)}
 {script_js}"""

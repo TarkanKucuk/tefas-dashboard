@@ -469,6 +469,7 @@ gg.aa.yyyy => dd.mm.yyyy
 # aylık geçmişi dolmadığı için henüz puanlanmıyor => Not scored yet because it has less than # months of history
 Kiyasso — Fonlar => Kiyasso — Funds
 Yatırım Fonları => Mutual funds
+Borsa Yatırım Fonları => Exchange-traded funds
 Borsa Yatırım Fonları (BYF) => Exchange-traded funds (ETFs)
 Emeklilik Fonları => Pension funds
 Tümü => All
