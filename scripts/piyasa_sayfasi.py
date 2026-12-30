@@ -295,7 +295,7 @@ SAYFA_GOVDE = """
     <div class="pg-kontrol">
         <div class="pg-grup" id="tur-grup"><label>Fon grubu</label>
             <div class="seg" data-k="tur">
-                <button data-v="yat">Yatırım Fonları</button><button data-v="byf">Borsa Yatırım Fonları (BYF)</button><button data-v="emk">Emeklilik Fonları</button>
+                <button data-v="yat">Yatırım Fonları</button><button data-v="byf">Borsa Yatırım Fonları</button><button data-v="emk">Emeklilik Fonları</button>
             </div></div>
         <div class="pg-grup" id="cesit-grup" style="display:none;"><label>Fon çeşidi</label>
             <div class="seg" data-k="cesit">

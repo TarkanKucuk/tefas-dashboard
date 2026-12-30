@@ -811,7 +811,7 @@ def write_yeni_fonlar_page(df, mapping, fon_adlari=None, acik_fon_kodlari=None):
 
     listeler = [("yat", "Yatırım Fonları", "Son 30 günde TEFAS’a açılan yatırım fonları", "Alt Kategori", len(yeni), rows)]
     for tur, dugme, baslik, yol in (
-            ("byf", "Borsa Yatırım Fonları (BYF)", "Son 6 ayda açılan borsa yatırım fonları", "byf"),
+            ("byf", "Borsa Yatırım Fonları", "Son 6 ayda açılan borsa yatırım fonları", "byf"),
             ("emk", "Emeklilik Fonları (EYF)", "Son 6 ayda açılan emeklilik fonları", "emk")):
         try:
             sayi, satirlar = yeni_diger_fonlar(yol)
@@ -1722,7 +1722,7 @@ FON_LISTELEME_HTML = """
 <div class="card fl-filtreler">
   <div class="fl-tur" id="fl-tur">
     <button data-tur="yat" class="aktif">Yatırım Fonları</button>
-    <button data-tur="byf">Borsa Yatırım Fonları (BYF)</button>
+    <button data-tur="byf">Borsa Yatırım Fonları</button>
     <button data-tur="emk">Emeklilik Fonları</button>
   </div>
   <div class="fl-satir">

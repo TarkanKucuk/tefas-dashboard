@@ -35,7 +35,7 @@ SAYFA_GOVDE = """
     <div class="alt">2 ile 5 arasında fon seçin, portföyünüzü hangi oranlarda dağıtabileceğinizi görün.</div>
     <div class="op-tur" id="op-tur">
         <button class="ks-btn" data-tur="yat">Yatırım Fonları</button>
-        <button class="ks-btn" data-tur="byf">Borsa Yatırım Fonları (BYF)</button>
+        <button class="ks-btn" data-tur="byf">Borsa Yatırım Fonları</button>
         <button class="ks-btn" data-tur="emk">Emeklilik Fonları</button>
     </div>
     <div class="ks-secim" id="op-secim"></div>
