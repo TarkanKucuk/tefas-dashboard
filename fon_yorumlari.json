@@ -2836,5 +2836,492 @@
     ],
     "kime": "Aralık 2021’de TL hızla değer kazanınca bir haftada değerinin yaklaşık yedide birini kaybetti. Parasını tek fonla birçok varlığa yayıp yönetimi başkasına bırakmak isteyenlerin beklentisine yakın. Belirli bir sektöre ya da varlığa odaklanmak isteyenlerin beklentisine uzak.",
     "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "APT": {
+    "tarih": "2026-12-30",
+    "ozet": "Vadesi üç ay ile iki yıl arasında kalan devlet tahvillerine ağırlık veren bir tahvil fonu.",
+    "strateji": [
+      "Fonun en az %80’i devlet ve özel sektör tahvillerinde duruyor. Portföyün ortalama vadesi 91 ile 730 gün arasında tutuluyor. Bu aralık, para piyasası fonlarından uzun, uzun vadeli tahvil fonlarından kısa.",
+      "Karşılaştırma ölçütünün %50’si orta vadeli, %25’i kısa vadeli devlet tahvili endeksi. Kalanı %15 özel sektör tahvili ve %10 mevduat. Vade uzadıkça tahvil fiyatı faiz değişikliğine daha çok tepki veriyor; bu fon o tepkinin ortasında yer alıyor."
+    ],
+    "iyi": [
+      "TL faizleri gerilediğinde: eldeki yüksek faizli tahvillerin fiyatı artıyor",
+      "Enflasyonun düşeceği beklentisi güçlendiğinde"
+    ],
+    "zor": [
+      "Faizler beklenmedik biçimde yükseldiğinde: fon değer kaybedebiliyor",
+      "Kısa vadeli faizler uzun vadelilerin üzerinde kaldığında: para piyasası fonlarının gerisinde kalabiliyor"
+    ],
+    "kime": "Mart 2025’te bir haftadan kısa sürede değerinin on dörtte birine yakınını kaybetti. Faizlerin gerileyeceğini düşünen ve bir iki yıl bekleyebilecek olanların beklentisine yakın. Fiyatın hiç düşmediği bir birikim yeri arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "HPT": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli devlet tahvili ve şirket bonolarını bir araya getiren sakin bir tahvil fonu.",
+    "strateji": [
+      "Fonun en az %80’i devlet ve özel sektör borçlanma araçlarında duruyor. Portföyün ortalama vadesi 25 ile 90 gün arasında tutuluyor. Bu kısalık, faiz değiştiğinde fiyatın az oynamasını sağlıyor.",
+      "Karşılaştırma ölçütünde kısa vadeli devlet kâğıdı ve özel sektör tahvili endekslerinin payı %40’ar, repo endeksinin payı %20. Şirket borçlarının payı para piyasası fonlarının çoğundan yüksek. Fon biraz daha fazla gelir ararken şirketlerin ödeme gücüne de bağlanmış oluyor. Döviz ve altın almıyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek seyrettiğinde",
+      "Şirket bonoları repodan daha yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Bonosu alınan bir şirket ödeme güçlüğüne düştüğünde",
+      "Faizler indiğinde: vadesi dolan para daha düşük faizle değerlendiriliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1. Parasını birkaç aylığına, az dalgalanmayla değerlendirmek isteyenlerin beklentisine yakın. Faiz düşüşünden yüksek kazanç bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FI3": {
+    "tarih": "2026-12-30",
+    "ozet": "1989’dan beri satışta olan, her vadeden devlet tahvilini bir araya getiren bir tahvil fonu.",
+    "strateji": [
+      "Fonun en az %80’i devlet ve özel sektör borçlanma araçlarında duruyor. Belirli bir vade aralığına bağlı değil; yönetici faiz beklentisine göre vadeyi uzatıp kısaltabiliyor. Yabancı araçlara da en fazla %20 yer açabiliyor.",
+      "Karşılaştırma ölçütünün %75’i bütün devlet tahvillerini kapsayan endeks, %15’i özel sektör tahvili, %10’u repo. Vade kararı doğru çıktığında fon ölçütünün önüne geçebiliyor, yanlış çıktığında geride kalıyor."
+    ],
+    "iyi": [
+      "TL faizleri gerilediğinde",
+      "Yönetici, faiz düşüşünden önce vadeyi uzattığında"
+    ],
+    "zor": [
+      "Merkez Bankası faizleri artırdığında ya da indirimler geciktiğinde",
+      "Türkiye’ye güven sarsıldığında: yatırımcılar tahvillerini satabiliyor"
+    ],
+    "kime": "Mart 2025’te bir hafta içinde değerinin on üçte birine yakınını kaybetti. Faiz ve vade kararını yöneticiye bırakmak isteyen, birkaç yıllık birikimi olanların beklentisine yakın. Birkaç ay içinde kullanacağı parayı değerlendirmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YOT": {
+    "tarih": "2026-12-30",
+    "ozet": "1996’dan beri satışta olan, devlet tahvili ağırlıklı ve istikrarlı getiriyi amaçlayan bir tahvil fonu.",
+    "strateji": [
+      "Fonun en az %80’i devlet ve özel sektör borçlanma araçlarında duruyor. Kalan bölümde ters repo ve başka fonlar yer alabiliyor. Vade için belirlenmiş bir sınır yok.",
+      "Karşılaştırma ölçütünün %65’i bütün devlet tahvillerini kapsayan endeks, %20’si özel sektör tahvili, %15’i repo. Fon vadeli işlem ve takas sözleşmeleriyle kaldıraç da kullanabiliyor. Bu, faiz öngörüsü tuttuğunda sonucu, tutmadığında ise zararı büyütebiliyor."
+    ],
+    "iyi": [
+      "TL faizleri gerilediğinde: tahvillerin değeri artıyor",
+      "Faizler yüksek ama durağan olduğunda: tahviller düzenli gelir getiriyor"
+    ],
+    "zor": [
+      "Faizler hızla yükseldiğinde",
+      "Enflasyon beklentisi yükseldiğinde: tahvillere ilgi azalıyor"
+    ],
+    "kime": "Mart 2025’te iki hafta içinde değerinin on dörtte birini kaybetti. Hisse riski almadan, faizlerin gerilemesinden yararlanmayı amaçlayanların beklentisine yakın. Mevduat gibi her gün artan bir ürün bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "AK2": {
+    "tarih": "2026-12-30",
+    "ozet": "Uzun vadeli devlet tahvillerine yatırım yapan, faiz değişikliklerine en duyarlı tahvil fonlarından biri.",
+    "strateji": [
+      "Fonun en az %80’i devlet ve özel sektör tahvillerinde duruyor ve portföyün ortalama vadesi 730 günden uzun. Vade uzun olduğu için faizdeki küçük bir değişiklik bile fiyata belirgin biçimde yansıyor. Bu, iki yönde de geçerli.",
+      "Karşılaştırma ölçütünün %70’i bütün devlet tahvilleri, %20’si uzun vadeli devlet tahvilleri, %10’u mevduat endeksi. Adında “borçlanma araçları” geçse de hareketi, bazı dönemlerde hisse fonlarını andırabiliyor."
+    ],
+    "iyi": [
+      "Faizler belirgin biçimde ve uzun süre gerilediğinde: uzun vadeli tahvillerin fiyatı daha çok artıyor",
+      "Enflasyon kalıcı olarak düşmeye başladığında"
+    ],
+    "zor": [
+      "Faizler yükseldiğinde: vade uzun olduğu için düşüş de sert oluyor",
+      "Enflasyon beklentisi bozulduğunda"
+    ],
+    "kime": "Faizlerin hızla arttığı 2023’te, mayıs sonu ile kasım arasında değerinin dörtte birinden fazlasını kaybetti. Faizlerin kalıcı biçimde düşeceğine inanan ve birkaç yıl bekleyebilecek olanların beklentisine yakın. Tahvil fonlarını risksiz sananların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TZT": {
+    "tarih": "2026-12-30",
+    "ozet": "Devlet tahvili ve şirket bonolarına küçük bir girişim sermayesi payı ekleyebilen, yalnızca TL ile çalışan bir tahvil fonu.",
+    "strateji": [
+      "Fonun en az %80’i TL cinsi devlet ve özel sektör borçlanma araçlarında duruyor. Döviz ve altın almıyor. Kalan bölümde girişim sermayesi ve gayrimenkul fonları da bulunabiliyor; bunların değeri borsa gibi her gün belirlenmiyor.",
+      "Karşılaştırma ölçütü beş parçalı: %50 devlet tahvili, %25 sabit faizli ve %10 değişken faizli özel sektör tahvili, %10 mevduat, %5 repo. Fon, benzer araçlar arasındaki fiyat farklarından da yararlanmaya çalışıyor; buna arbitraj deniyor."
+    ],
+    "iyi": [
+      "TL faizleri gerilediğinde",
+      "Şirket tahvilleri devlet tahvillerinden daha yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Faizler aniden yükseldiğinde",
+      "Şirketlerin borç ödemesi zorlaştığında"
+    ],
+    "kime": "Mart 2025’te yaklaşık bir haftada değerinin onda birine yakınını kaybetti. Bir yıl ve üzeri birikimini TL faiz araçlarında tutmak isteyenlerin beklentisine yakın. Dövize karşı korunmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "RBV": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli kira sertifikaları ve katılma hesaplarıyla çalışan, faizsiz ve sakin bir fon.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve şirketlerin kira sertifikalarında duruyor. Ortalama vade 25 ile 90 gün arasında. Kira sertifikası, bir varlığın kira gelirinden pay veren faizsiz bir araç.",
+      "Karşılaştırma ölçütünde kamu ve özel sektör kira sertifikası endekslerinin payı %40’ar, bir aylık kâr payı endeksinin payı %20. Şirketlerin payı arttığında gelir yükselebiliyor, ama o şirketlerin ödeme gücü de önem kazanıyor."
+    ],
+    "iyi": [
+      "Kira sertifikalarının ve katılma hesaplarının kâr payı yüksek olduğunda",
+      "Borsa ve döviz dalgalanırken: portföyde ikisi de bulunmuyor"
+    ],
+    "zor": [
+      "Kâr payı oranları gerilediğinde: vade kısa olduğu için getiri çabuk azalıyor",
+      "Kira sertifikasını aldığı bir şirket ödemesini aksattığında"
+    ],
+    "kime": "Kısa vadeli birikimini faizsiz finans ilkelerine uygun ve az dalgalanan bir araçta tutmak isteyenlerin beklentisine yakın. Uzun vadede yüksek büyüme arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IAT": {
+    "tarih": "2026-12-30",
+    "ozet": "2006’dan beri satışta olan, devletin ve şirketlerin kira sertifikalarını dengeli biçimde tutan bir katılım fonu.",
+    "strateji": [
+      "Fonun en az %80’i kira sertifikalarında duruyor. Ortalama vade için belirlenmiş dar bir aralık yok; bu yüzden kısa vadeli kira sertifikası fonlarına göre fiyatı biraz daha oynayabiliyor.",
+      "Karşılaştırma ölçütünün %50’si kamu, %45’i özel sektör kira sertifikası, %5’i kâr payı endeksi. Kurallar katılım endeksindeki hisselere küçük bir pay ayrılmasına izin veriyor, ama ölçütte hisse yer almıyor. Döviz ve altın almıyor."
+    ],
+    "iyi": [
+      "Kâr payı oranları gerilediğinde: eldeki yüksek getirili kira sertifikalarının fiyatı artıyor",
+      "Şirketler borçlarını düzenli ödediğinde"
+    ],
+    "zor": [
+      "Piyasa faizleri yükseldiğinde: kira sertifikalarının fiyatı da tahviller gibi gerileyebiliyor",
+      "Kısa vadeli araçlar daha yüksek kazanç sunduğunda"
+    ],
+    "kime": "Birkaç aydan uzun vadeli birikimi için faizsiz bir seçenek arayanların beklentisine yakın. Hisse ağırlıklı bir katılım fonu arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZPG": {
+    "tarih": "2026-12-30",
+    "ozet": "Kira sertifikası ağırlıklı, yanına küçük oranda başka faizsiz araçlar ekleyebilen bir katılım fonu.",
+    "strateji": [
+      "Fonun en az %80’i yerli ve yabancı kira sertifikalarında duruyor; adındaki “sukuk” bunun uluslararası adı. Kalan bölümde katılma hesabı, katılım endeksindeki hisseler, altın ve girişim sermayesi fonları yer alabiliyor.",
+      "Karşılaştırma ölçütünün %90’ı devletin kira sertifikaları. Portföyde ise şirketlerin kira sertifikaları daha büyük yer tutabiliyor. Bu fark, fonun ölçütünden ayrışmasına yol açabiliyor: gelir artabiliyor, ama şirket riski de ekleniyor."
+    ],
+    "iyi": [
+      "Kâr payı oranları yüksek ve durağan olduğunda",
+      "Şirketlerin kira sertifikaları devletinkinden daha yüksek gelir sunduğunda"
+    ],
+    "zor": [
+      "Piyasa faizleri hızla yükseldiğinde",
+      "Şirketlerin ödeme gücü zayıfladığında"
+    ],
+    "kime": "Aralık 2021’deki sert dalgalanmada birkaç günde değerinin yaklaşık otuzda birini kaybetti. Katılım ilkelerine uygun, düzenli gelir getiren araçları tercih edenlerin beklentisine yakın. Dolar ya da avro birikimi yapmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YFV": {
+    "tarih": "2026-12-30",
+    "ozet": "Ağırlığı devletin kira sertifikalarında olan, birikimi enflasyondan korumayı amaçlayan bir katılım fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve şirketlerin kira sertifikalarında duruyor. Yabancı kira sertifikalarına da en fazla %20 yer açabiliyor. İlkelere uygunluğu bir danışma komitesi denetliyor ve kararları bağlayıcı oluyor.",
+      "Karşılaştırma ölçütü yarı yarıya kamu ve özel sektör kira sertifikası endekslerinden oluşuyor. İçinde kısa vadeli kâr payı bulunmuyor. Bu yüzden fon, piyasa faizlerindeki değişikliklere kısa vadeli katılım fonlarından daha duyarlı."
+    ],
+    "iyi": [
+      "Piyasa faizleri gerilediğinde: uzun vadeli kira sertifikalarının fiyatı artıyor",
+      "Enflasyon beklentisi düştüğünde"
+    ],
+    "zor": [
+      "Piyasa faizleri yükseldiğinde: fon kısa süreli değer kayıpları yaşayabiliyor",
+      "Kısa vadeli katılma hesapları daha yüksek kâr payı verdiğinde"
+    ],
+    "kime": "Eylül 2026’da bir günde değerinin yaklaşık kırkta birini kaybetti; kira sertifikası fonlarında da böyle günler olabiliyor. Faizsiz finans ilkelerine uyarken faiz düşüşünden de yararlanmak isteyenlerin beklentisine yakın. Birikimini her an, hiç kayıpsız çekebilmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "VFK": {
+    "tarih": "2026-12-30",
+    "ozet": "Vadeyi kısa tutarak fiyat dalgalanmasını azaltmayı amaçlayan bir kira sertifikası fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve şirketlerin kira sertifikalarında duruyor. Portföyün ortalama vadesi 25 ile 90 gün arasında tutuluyor. Kalan bölüm çoğunlukla katılma hesaplarında değerlendiriliyor.",
+      "Karşılaştırma ölçütünün %45’i özel sektör, %35’i kamu kira sertifikası, %20’si kâr payı endeksi. Şirketlerin payının daha yüksek olması, fonun biraz daha fazla gelir aradığını gösteriyor. Yalnızca TL ile çalışıyor."
+    ],
+    "iyi": [
+      "Kâr payı oranları yüksek seyrettiğinde",
+      "Uzun vadeli tahvil ve kira sertifikaları değer kaybederken: vadesi kısa olduğu için az etkileniyor"
+    ],
+    "zor": [
+      "Kâr payı oranları gerilediğinde",
+      "Portföydeki bir şirket ödeme güçlüğüne düştüğünde"
+    ],
+    "kime": "Katılım ilkelerine uygun, birkaç aylık bir birikim yeri arayanların beklentisine yakın. Altın, hisse ya da döviz yükselişlerinden yararlanmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DAS": {
+    "tarih": "2026-12-30",
+    "ozet": "Dolar cinsi mevduat ve tahvilleri bir araya getiren, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve Türk şirketlerinin döviz cinsi borçlanma araçlarında, kira sertifikalarında ve döviz mevduatında duruyor. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, dolar mevduatının 1 puan üzeri. Fonun TL fiyatı en çok dolar kurunu izliyor, araçların faizi de üzerine ekleniyor. TL’nin yanında dolarla alınıp satılan bir pay grubu da bulunuyor."
+    ],
+    "iyi": [
+      "Dolar, TL karşısında değer kazandığında",
+      "Bankalar dolar mevduatına yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "TL güçlendiğinde ya da kur uzun süre yatay kaldığında: TL mevduatın gerisinde kalabiliyor",
+      "Türkiye’nin dış borçlanma maliyeti arttığında: eldeki tahvillerin fiyatı geriliyor"
+    ],
+    "kime": "Ağustos 2023’te TL bir günde değer kazanınca fon da birkaç günde değerinin yaklaşık otuz beşte birini kaybetti. Dolar birikimini mevduatla tahvil arasında paylaştırmak isteyen nitelikli yatırımcıların beklentisine yakın. Harcamaları TL olan ve kısa sürede paraya ihtiyaç duyacak olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FPZ": {
+    "tarih": "2026-12-30",
+    "ozet": "Türk banka ve şirketlerinin dolar cinsi tahvillerine ağırlık veren, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların döviz cinsi araçlarında duruyor. En büyük yeri, şirketlerin ve bankaların yurt dışında çıkardığı tahviller alıyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Dolar paylarının eşik değeri, dolar mevduatının 1,5 puan üzeri. Bu hedefe ulaşmak için mevduattan daha yüksek faiz veren şirket tahvillerine yöneliyor. Karşılığında şirketlerin ödeme riskini üstleniyor."
+    ],
+    "iyi": [
+      "Dolar, TL karşısında değer kazandığında",
+      "Türk şirketlerine güven arttığında: dolar tahvillerinin fiyatı yükseliyor"
+    ],
+    "zor": [
+      "TL hızla değer kazandığında",
+      "ABD’de faizler yükseldiğinde: dolar tahvillerinin fiyatı geriliyor"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 6. Aralık 2021’de dolar kuru hızla gerileyince iki haftada TL değerinin altıda birinden fazlasını kaybetti. Dolar mevduatından biraz daha fazlası için şirket riski alabilecek nitelikli yatırımcıların beklentisine yakın. Yalnızca devlet güvencesindeki araçları isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YJY": {
+    "tarih": "2026-12-30",
+    "ozet": "Dolar cinsi şirket tahvilleri ile dolar mevduatı arasında geçiş yapabilen, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların döviz cinsi tahvil, kira sertifikası ve mevduatında duruyor. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değerinin tamamı, bir aylık dolar mevduatı endeksi; üzerine ek bir puan konmamış. Fonun TL ile alınan bir pay grubu, dolarla alınan başka bir pay grubu var. Dolar üzerinden bakıldığında adımlar küçük, TL üzerinden bakıldığında ise kur belirleyici."
+    ],
+    "iyi": [
+      "Dolar, TL karşısında değer kazandığında",
+      "Şirket tahvillerinin faizi dolar mevduatının üzerinde olduğunda"
+    ],
+    "zor": [
+      "Dolar kuru gerilediğinde",
+      "Türk şirketlerinin dış borçlanması zorlaştığında: eldeki tahvillerin fiyatı düşebiliyor"
+    ],
+    "kime": "Aralık 2021’de dolar kuru hızla gerileyince bir haftada TL değerinin üçte birini kaybetti. Doları olan ve onu tek bir bankaya bağlı kalmadan değerlendirmek isteyen nitelikli yatırımcıların beklentisine yakın. Kur düşüşlerinde TL kaybını göze alamayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KDL": {
+    "tarih": "2026-12-30",
+    "ozet": "Parasının neredeyse tamamını dolar cinsi katılma hesaplarında tutan, faizsiz bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i dolar cinsi kira sertifikalarında, katılma hesaplarında ve diğer faizsiz araçlarda duruyor. Uygunluğu bir danışma komitesi denetliyor. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık dolar kâr payı endeksi. Tahvil ağırlıklı döviz fonlarından farklı olarak portföyün büyük bölümü hesaplarda durduğu için, dolar cinsinden fiyatı çok az oynuyor. TL fiyatını ise dolar kuru belirliyor."
+    ],
+    "iyi": [
+      "Dolar, TL karşısında değer kazandığında",
+      "Katılım bankaları dolar hesaplarına yüksek kâr payı verdiğinde"
+    ],
+    "zor": [
+      "TL değer kazandığında",
+      "Dolar hesaplarının kâr payı düştüğünde: kur dışındaki getirisi azalıyor"
+    ],
+    "kime": "Haziran 2022’de satışa sunuldu. Dolar birikimini faizsiz finans ilkelerine uygun ve sade bir yapıda tutmak isteyen nitelikli yatırımcıların beklentisine yakın. Dolar cinsinden yüksek kazanç arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "OJB": {
+    "tarih": "2026-12-30",
+    "ozet": "Dolar cinsi şirket tahvillerini katılma hesabı ve mevduatla dengeleyen, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların döviz cinsi araçlarında duruyor. Döviz mevduatı ve katılma hesapları da bu orana dahil. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık dolar mevduatı endeksi. Kurallar emtia, hisse endeksi ve kıymetli madenlere dayalı türev araçlara da izin veriyor. Yani yönetici, tahvil ve mevduatın dışında da getiri arayabiliyor."
+    ],
+    "iyi": [
+      "Dolar, TL karşısında değer kazandığında",
+      "Türkiye’nin kredi notu iyileştiğinde: dolar tahvillerinin değeri artıyor"
+    ],
+    "zor": [
+      "TL güçlendiğinde: fonun TL fiyatı geriliyor",
+      "Tahvilini aldığı bir şirket ödeme sorunu yaşadığında"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 5. Dolar birikimini birkaç araca birden yaymak isteyen nitelikli yatırımcıların beklentisine yakın. Türev araç kullanmayan, yalın bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IUV": {
+    "tarih": "2026-12-30",
+    "ozet": "Türk banka ve şirketlerinin dolar cinsi eurobondlarına yatırım yapan, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların döviz cinsi araçlarında duruyor. Vade açısından bir kısıt bulunmuyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Birçok dolar fonu kendini dolar mevduatıyla kıyaslıyor. Bu fonun eşik değeri ise tahvillerden oluşuyor: %90 özel sektör, %10 devlet eurobondu. Bu yüzden dolar cinsinden fiyatı da oynuyor. Yönetici borçlanarak tahvil payını fon büyüklüğünün üzerine çıkarabiliyor."
+    ],
+    "iyi": [
+      "Türk şirketlerinin dış borçlanma maliyeti düştüğünde: eldeki tahvillerin fiyatı artıyor",
+      "Dolar, TL karşısında değer kazandığında",
+      "ABD faizleri gerilediğinde"
+    ],
+    "zor": [
+      "Türkiye’nin risk algısı bozulduğunda: borçla alınan tahviller zararı büyütebiliyor",
+      "ABD’de faizler yükseldiğinde"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 6. Mart 2022’de satışa sunuldu. Dolar tahvillerindeki fiyat oynaklığını kabul eden nitelikli yatırımcıların beklentisine yakın. Dolar mevduatı kadar sakin bir ürün arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DOV": {
+    "tarih": "2026-12-30",
+    "ozet": "Avro cinsi tahvil ve mevduata yatırım yapan, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların avro cinsi tahvil, kira sertifikası ve para piyasası araçlarında duruyor. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, avro mevduatının 1 puan üzeri. Avro mevduatının faizi genellikle dolardan düşük olduğu için bu ek puan görece önemli. Fon bunu, mevduatla şirket tahvillerini birlikte tutarak yakalamaya çalışıyor."
+    ],
+    "iyi": [
+      "Avro, TL karşısında değer kazandığında",
+      "Türk kurumlarının avro tahvilleri mevduattan yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Avro, TL karşısında gerilediğinde",
+      "Avro uzun süre yatay kalıp TL faizleri yüksek olduğunda: TL araçların gerisinde kalıyor"
+    ],
+    "kime": "Mayıs 2023’te satışa sunuldu. Avro geliri ya da avro gideri olan nitelikli yatırımcıların beklentisine yakın. Kur riski almak istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IDO": {
+    "tarih": "2026-12-30",
+    "ozet": "Avro cinsi eurobondlara yatırım yapan, Nisan 2024’te satışa sunulan bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i devletin ve yerli kurumların avro cinsi araçlarında duruyor. Kalan bölüm TL ya da başka yabancı para araçlarında değerlendirilebiliyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık avro mevduatı endeksi. Tahvillerin yanında ters repo da kullanıyor; bu bölüm kısa vadeli olduğu için fiyat oynaklığını azaltıyor. TL ve avro ile alınan iki ayrı pay grubu bulunuyor."
+    ],
+    "iyi": [
+      "Avro, TL karşısında değer kazandığında",
+      "Avrupa’da faizler gerilediğinde: avro tahvillerinin fiyatı artıyor"
+    ],
+    "zor": [
+      "Avro, dolar karşısında zayıfladığında: dolar fonlarının gerisinde kalıyor",
+      "Türkiye’nin dış borçlanma maliyeti yükseldiğinde"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 5. 2024’te ekim başı ile kasım sonu arasında avro kuru gerileyince TL değerinin yaklaşık yirmide birini kaybetti. Döviz birikimini dolar yerine avroda tutmak isteyen nitelikli yatırımcıların beklentisine yakın. Uzun bir geçmişe bakarak karar vermek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FKE": {
+    "tarih": "2026-12-30",
+    "ozet": "Ağırlığı Türk banka ve şirketlerinin avro cinsi tahvillerinde olan, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i avro cinsi tahvil, kira sertifikası, mevduat ve benzeri araçlarda duruyor. Avro mevduatının düşük faizini aşmak için şirket tahvillerine geniş yer veriyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık avro mevduatı endeksi. TL fiyatını en çok avro kuru belirliyor; tahvillerin faizi ve fiyat değişimi bunun üzerine ekleniyor. Yönetici türev araçlarla kur ve faiz riskini ayarlayabiliyor."
+    ],
+    "iyi": [
+      "Avro, TL karşısında değer kazandığında",
+      "Türk şirketlerinin mali gücü arttığında"
+    ],
+    "zor": [
+      "Avro, TL karşısında gerilediğinde",
+      "Şirket tahvillerine güven azaldığında: bu tahvilleri hızla satmak zorlaşabiliyor"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 6. Mart 2023’te satışa sunuldu. Avro birikimine şirket tahvili getirisi eklemek isteyen nitelikli yatırımcıların beklentisine yakın. Parasını yalnızca bankada, avro hesabında tutmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IUF": {
+    "tarih": "2026-12-30",
+    "ozet": "Türkiye’nin avro cinsi devlet tahvillerine ağırlık veren, nitelikli yatırımcılara yönelik bir döviz fonu.",
+    "strateji": [
+      "Birçok avro fonu şirket tahvili ve mevduata dayanırken bu fonda en büyük yeri Hazine’nin yurt dışında çıkardığı avro tahvilleri alıyor. En az %80’i avro cinsi yerli araçlarda duruyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, avro mevduatı. Ama tahvil ağırlığı yüzünden sonucu mevduattan belirgin biçimde ayrışabiliyor. Vade kısıtı bulunmuyor; yönetici borçlanarak tahvil payını fon büyüklüğünün üzerine de çıkarabiliyor."
+    ],
+    "iyi": [
+      "Türkiye’nin kredi notu ve dış borçlanma koşulları iyileştiğinde: eldeki devlet tahvillerinin fiyatı artıyor",
+      "Avro, TL karşısında değer kazandığında"
+    ],
+    "zor": [
+      "Türkiye’nin risk algısı bozulduğunda: tahviller avro cinsinden de değer kaybediyor",
+      "Avrupa’da faizler yükseldiğinde"
+    ],
+    "kime": "TL paylarının risk değeri 7 üzerinden 5. 2026’da eylül ile aralık arasında TL değerinin yaklaşık on yedide birini kaybetti. Avro kurunun yanında Türkiye’nin borçlanma koşullarının iyileşeceğini de düşünen nitelikli yatırımcıların beklentisine yakın. Avro mevduatına yakın, durağan bir sonuç bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KAV": {
+    "tarih": "2026-12-30",
+    "ozet": "Birikimi avro cinsi katılma hesaplarında değerlendiren, faizsiz ve sade bir döviz fonu.",
+    "strateji": [
+      "Fonun en az %80’i avro cinsi kira sertifikalarında, katılma hesaplarında ve diğer faizsiz araçlarda duruyor. Uygulamada ağırlık katılma hesaplarında. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık avro kâr payı endeksi. Kuveyt Türk Portföy’ün dolar cinsi kardeşi KDL ile aynı mantıkla çalışıyor; aradaki temel fark para birimi. TL fiyatı avro kurunu çok yakından izliyor."
+    ],
+    "iyi": [
+      "Avro, TL karşısında değer kazandığında",
+      "Avro, dolara karşı güçlendiğinde: dolar fonlarının önüne geçiyor"
+    ],
+    "zor": [
+      "Avro kuru gerilediğinde ya da yatay kaldığında",
+      "Avro hesaplarının kâr payı düşük olduğunda: kur dışındaki getirisi sınırlı kalıyor"
+    ],
+    "kime": "2024’te ekim başı ile kasım sonu arasında avro kuru gerileyince TL değerinin yaklaşık on sekizde birini kaybetti. Avro birikimini faizsiz finans ilkelerine uygun biçimde tutmak isteyen nitelikli yatırımcıların beklentisine yakın. Tahvil fiyatlarındaki artıştan da yararlanmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GSP": {
+    "tarih": "2026-12-30",
+    "ozet": "Kâr payı dağıtan Türk şirketlerine yatırım yapan ve topladığı kâr payını yılda iki kez yatırımcısına ödeyen bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i hisselerde duruyor; ağırlık BIST Temettü Endeksi’ndeki şirketlerde. Fon, şirketlerden altı ay boyunca aldığı nakit kâr paylarını toplayıp ocak ve temmuz aylarının ilk iş gününde ödüyor.",
+      "Bu ödeme ek bir kazanç değil. Ödenen tutar fonun içinden çıktığı için fiyat o gün aynı ölçüde düşüyor. Fonu değerlendirirken fiyat grafiğine alınan ödemeleri de eklemek gerekiyor. Ölçütünün tamamı BIST Temettü Endeksi."
+    ],
+    "iyi": [
+      "Şirketler güçlü kâr açıklayıp daha çok kâr payı dağıttığında",
+      "Borsa İstanbul yükseldiğinde"
+    ],
+    "zor": [
+      "Borsa gerilediğinde: kâr payı ödemesi düşüşü karşılamaya yetmeyebiliyor",
+      "Şirketler kârını dağıtmak yerine içeride tuttuğunda: ödeme azalıyor"
+    ],
+    "kime": "Ödemenin tutarı baştan belli değil; bazı dönemlerde çok küçük kalabiliyor. Hisse riskini kabul edip arada nakit de almak isteyenlerin beklentisine yakın. Sabit ve kesin bir düzenli gelir arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GTM": {
+    "tarih": "2026-12-30",
+    "ozet": "Son üç yılda kâr payı dağıtmış Türk şirketlerine yatırım yapan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i BIST Temettü Endeksi’ndeki hisselerde ve bu hisseleri izleyen fonlarda duruyor. Endekse girmek için şirketin son üç yılda nakit kâr payı dağıtmış olması gerekiyor. Bu şirketler çoğunlukla kârlı ve oturmuş işlere sahip oluyor.",
+      "Adındaki “temettü ödeyen” sözü fonu değil, şirketleri anlatıyor. Bilgi formunda yatırımcıya düzenli bir ödeme yer almıyor; alınan kâr payları fonun içinde kalıp yeniden yatırıma dönüyor. Ölçütünün %90’ı temettü endeksi, %10’u repo endeksi."
+    ],
+    "iyi": [
+      "Kârlı ve oturmuş şirketlere ilgi arttığında",
+      "Borsa İstanbul yükseldiğinde"
+    ],
+    "zor": [
+      "Borsa genelinde satış yaşandığında",
+      "Hızlı büyüyen, kâr payı dağıtmayan şirketler öne çıktığında"
+    ],
+    "kime": "2024’te temmuz ile kasım arasında değerinin beşte birinden fazlasını kaybetti. Kâr payı dağıtan şirketlere yatırım yapıp gelirin fonda birikmesini isteyenlerin beklentisine yakın. Hesabına düzenli para yatmasını bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KPA": {
+    "tarih": "2026-12-30",
+    "ozet": "Katılım ilkelerine uygun, kâr payı dağıtan şirketlere yatırım yapan ve yılda dört kez ödeme yapmayı amaçlayan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i hisselerde duruyor; ağırlık BIST Katılım Temettü Endeksi’ndeki şirketlerde. Faizle çalışan bankalar bu listede bulunmuyor. Fon faiz getiren hiçbir işlem de yapmıyor.",
+      "Üç ayda bir, o dönemde şirketlerden toplanan nakit kâr payları yatırımcılara dağıtılıyor. Ödeme fonun içinden çıktığı için fiyat da o ölçüde geriliyor. Şirketler kâr payını çoğunlukla ilkbahar ve yaz aylarında dağıttığından, dönemler arasında büyük fark olabiliyor."
+    ],
+    "iyi": [
+      "Katılım endeksindeki şirketler kârlarını artırdığında",
+      "Şirketler daha yüksek kâr payı dağıttığında"
+    ],
+    "zor": [
+      "Borsa düştüğünde: ödemeler düşüşü karşılamaya yetmeyebiliyor",
+      "Bankalar borsayı yukarı taşıdığında: fon bu yükselişe katılamıyor"
+    ],
+    "kime": "Eylül 2024’te satışa sunuldu. Katılım ilkelerine uygun hisselere yatırım yaparken arada nakit almak isteyenlerin beklentisine yakın. Anaparasının dalgalanmasını istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KPH": {
+    "tarih": "2026-12-30",
+    "ozet": "Kâr payı verimi öne çıkan Türk şirketlerine yatırım yapan ve ocak ile temmuzda ödeme yapan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Borsa İstanbul hisselerinde duruyor; ağırlık BIST Temettü Endeksi’ndeki şirketlerde. Karşılaştırma ölçütünün %95’i, 25 şirketten oluşan BIST Temettü 25 Endeksi. Şirket sayısı az olduğu için tek tek hisselerin etkisi büyüyebiliyor.",
+      "Altı ayda bir, şirketlerden toplanan nakit kâr payları yatırımcılara aktarılıyor. Bilgi formu bunun fonun kârının dağıtımı olmadığını, ödeme tutarı kadar fiyatın düştüğünü açıkça söylüyor. Yani ödeme almak, fonun değer kazandığını göstermiyor."
+    ],
+    "iyi": [
+      "Kâr payı veren büyük şirketler yükseldiğinde",
+      "TL faizleri gerilediğinde: düzenli kâr payı veren hisselere ilgi artıyor"
+    ],
+    "zor": [
+      "Borsa genelinde düşüş yaşandığında",
+      "Şirketlerin kârı azaldığında: hem hisse fiyatı hem kâr payı düşebiliyor"
+    ],
+    "kime": "Temmuz 2024’te satışa sunuldu. Türk hisselerini uzun süre taşırken yılda iki kez nakit almak isteyenlerin beklentisine yakın. Ödemeyi mevduat faizi gibi görenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "AYA": {
+    "tarih": "2026-12-30",
+    "ozet": "2000’den beri satışta olan, son beş yılda yüksek kâr payı vermiş Türk şirketlerini arayan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Borsa İstanbul hisselerinde duruyor. Yönetici bir endeks listesine bağlı kalmıyor; geçmişteki kâr payı verimine ve ileride yüksek kâr payı dağıtabilecek şirketlere bakarak seçim yapıyor. Yalnızca TL varlıklar alıyor.",
+      "Topladığı gelirin bir bölümünü yılda dört kez yatırımcılarına ödemeyi hedefliyor. Her ödemeden sonra fiyat, ödenen tutar kadar düşürülüyor. Ölçütünün tamamı BIST Temettü 25 Endeksi."
+    ],
+    "iyi": [
+      "Kâr payı verimi yüksek şirketlere ilgi arttığında",
+      "Yönetici, kâr payını artıracak şirketleri önceden seçebildiğinde"
+    ],
+    "zor": [
+      "Borsa sert gerilediğinde",
+      "Geçmişte yüksek kâr payı veren bir şirketin kârı düştüğünde: ödeme de kesilebiliyor"
+    ],
+    "kime": "2020’nin başında, salgın döneminde altı haftada değerinin üçte birinden fazlasını kaybetti. Kâr payı yaklaşımına inanan ve birkaç yıl bekleyebilecek olanların beklentisine yakın. Her ödeme döneminde aynı tutarı bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
   }
 }

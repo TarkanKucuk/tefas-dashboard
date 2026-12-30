@@ -3136,5 +3136,546 @@
     "yakin": "Close to the expectations of those who want to spread their money over many assets with one fund and leave the management to someone else.",
     "uzak": "Far from the expectations of those who want to focus on a particular sector or asset.",
     "kaynak": "the investor information form on KAP"
+  },
+  "APT": {
+    "tarih": "2026-12-30",
+    "ozet": "A bond fund weighted towards government bonds with an average maturity between three months and two years.",
+    "strateji": [
+      "At least 80% of the fund is in government and corporate bonds. The average maturity of the portfolio is kept between 91 and 730 days. This range is longer than money market funds and shorter than long-term bond funds.",
+      "A medium-term government bond index makes up 50% of its benchmark and a short-term one 25%. The rest is 15% corporate bonds and 10% deposits. The longer the maturity, the more bond prices react to rate changes; this fund sits in the middle of that range."
+    ],
+    "iyi": [
+      "When TL interest rates fall: the price of the higher-rate bonds in hand increases",
+      "When expectations of falling inflation grow stronger"
+    ],
+    "zor": [
+      "When interest rates rise unexpectedly: the fund can lose value",
+      "When short-term rates stay above long-term rates: it can lag behind money market funds"
+    ],
+    "not": "In March 2025 it lost close to one fourteenth of its value in less than a week.",
+    "yakin": "Close to the expectations of those who think interest rates will fall and can wait a year or two.",
+    "uzak": "Far from the expectations of those looking for a place for savings where the price never falls.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "HPT": {
+    "tarih": "2026-12-30",
+    "ozet": "A calm bond fund that brings together short-term government bonds and corporate bills.",
+    "strateji": [
+      "At least 80% of the fund is in government and corporate debt instruments. The average maturity of the portfolio is kept between 25 and 90 days. This short maturity keeps price moves small when rates change.",
+      "In its benchmark, short-term government paper and corporate bond indices have a 40% share each and a repo index 20%. The share of corporate debt is higher than in most money market funds. While seeking a little more income, the fund also ties itself to companies’ ability to pay. It does not buy foreign currency or gold."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When corporate bills pay more interest than repo"
+    ],
+    "zor": [
+      "When a company whose bill it holds runs into payment trouble",
+      "When rates fall: maturing money is reinvested at a lower rate"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to put their money to work for a few months with little fluctuation.",
+    "uzak": "Far from the expectations of those who expect high gains from falling interest rates.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FI3": {
+    "tarih": "2026-12-30",
+    "ozet": "A bond fund on sale since 1989 that brings together government bonds of all maturities.",
+    "strateji": [
+      "At least 80% of the fund is in government and corporate debt instruments. It is not tied to a particular maturity range; the manager can lengthen or shorten maturities according to its view on rates. It can also set aside up to 20% for foreign instruments.",
+      "An index covering all government bonds makes up 75% of its benchmark, corporate bonds 15% and repo 10%. When the maturity decision proves right, the fund can move ahead of its benchmark; when it proves wrong, it lags behind."
+    ],
+    "iyi": [
+      "When TL interest rates fall",
+      "When the manager lengthens maturities ahead of a fall in rates"
+    ],
+    "zor": [
+      "When the Central Bank raises rates or delays cuts",
+      "When confidence in Türkiye is shaken: investors can sell their bonds"
+    ],
+    "not": "In March 2025 it lost close to one thirteenth of its value within a week.",
+    "yakin": "Close to the expectations of those with savings for a few years who want to leave rate and maturity decisions to the manager.",
+    "uzak": "Far from the expectations of those investing money they will use within a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YOT": {
+    "tarih": "2026-12-30",
+    "ozet": "A bond fund on sale since 1996, weighted towards government bonds and aiming for steady returns.",
+    "strateji": [
+      "At least 80% of the fund is in government and corporate debt instruments. The rest can hold reverse repo and other funds. There is no set limit on maturity.",
+      "An index covering all government bonds makes up 65% of its benchmark, corporate bonds 20% and repo 15%. The fund can also use leverage through futures and swaps. This can magnify the result when the rate forecast holds and the loss when it does not."
+    ],
+    "iyi": [
+      "When TL interest rates fall: the value of bonds increases",
+      "When rates are high but steady: bonds bring regular income"
+    ],
+    "zor": [
+      "When interest rates rise quickly",
+      "When inflation expectations rise: interest in bonds fades"
+    ],
+    "not": "In March 2025 it lost one fourteenth of its value within two weeks.",
+    "yakin": "Close to the expectations of those who aim to benefit from falling interest rates without taking stock risk.",
+    "uzak": "Far from the expectations of those who expect a product that grows every day like a deposit.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "AK2": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that invests in long-term government bonds, one of the bond funds most sensitive to rate changes.",
+    "strateji": [
+      "At least 80% of the fund is in government and corporate bonds and the average maturity of the portfolio is longer than 730 days. Because maturities are long, even a small change in rates shows up clearly in the price. This works in both directions.",
+      "An index of all government bonds makes up 70% of its benchmark, long-term government bonds 20% and a deposit index 10%. Although its name says “debt instruments”, its moves can resemble stock funds in some periods."
+    ],
+    "iyi": [
+      "When rates fall clearly and for a long time: the price of long-term bonds rises more",
+      "When inflation starts to fall for good"
+    ],
+    "zor": [
+      "When rates rise: as maturities are long, the fall is sharp too",
+      "When inflation expectations worsen"
+    ],
+    "not": "In 2023, when rates were raised quickly, it lost more than a quarter of its value between late May and November.",
+    "yakin": "Close to the expectations of those who believe interest rates will fall for good and can wait for a few years.",
+    "uzak": "Far from the expectations of those who assume bond funds carry no risk.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TZT": {
+    "tarih": "2026-12-30",
+    "ozet": "A bond fund working only with TL that can add a small venture capital share to government bonds and corporate bills.",
+    "strateji": [
+      "At least 80% of the fund is in TL government and corporate debt instruments. It does not buy foreign currency or gold. The rest can also hold venture capital and real estate funds; their value is not set every day like stocks.",
+      "Its benchmark has five parts: 50% government bonds, 25% fixed-rate and 10% floating-rate corporate bonds, 10% deposits and 5% repo. The fund also tries to benefit from price differences between similar instruments; this is called arbitrage."
+    ],
+    "iyi": [
+      "When TL interest rates fall",
+      "When corporate bonds pay more interest than government bonds"
+    ],
+    "zor": [
+      "When interest rates jump suddenly",
+      "When it becomes harder for companies to pay their debts"
+    ],
+    "not": "In March 2025 it lost close to a tenth of its value in about a week.",
+    "yakin": "Close to the expectations of those who want to keep savings of a year or more in TL interest instruments.",
+    "uzak": "Far from the expectations of those who want protection against foreign currency.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "RBV": {
+    "tarih": "2026-12-30",
+    "ozet": "A calm, interest-free fund that works with short-term lease certificates and participation accounts.",
+    "strateji": [
+      "At least 80% of the fund is in lease certificates issued by the state and by companies. The average maturity is between 25 and 90 days. A lease certificate is an interest-free instrument that gives a share of the rental income of an asset.",
+      "In its benchmark, public and corporate lease certificate indices have a 40% share each and a one-month profit-share index 20%. When the share of companies grows, income can rise, but those companies’ ability to pay also matters more."
+    ],
+    "iyi": [
+      "When the profit share of lease certificates and participation accounts is high",
+      "When the stock market and foreign currency fluctuate: the portfolio holds neither"
+    ],
+    "zor": [
+      "When profit-share rates fall: as maturities are short, the return decreases quickly",
+      "When a company whose lease certificate it holds misses a payment"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to keep short-term savings in a low-fluctuation instrument in line with interest-free finance principles.",
+    "uzak": "Far from the expectations of those looking for high growth in the long term.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IAT": {
+    "tarih": "2026-12-30",
+    "ozet": "A participation fund on sale since 2006 that holds state and corporate lease certificates in balance.",
+    "strateji": [
+      "At least 80% of the fund is in lease certificates. There is no narrow range set for the average maturity; so its price can move a little more than that of short-term lease certificate funds.",
+      "Public lease certificates make up 50% of its benchmark, corporate ones 45% and a profit-share index 5%. The rules allow a small share for stocks in the participation index, but there are no stocks in the benchmark. It does not buy foreign currency or gold."
+    ],
+    "iyi": [
+      "When profit-share rates fall: the price of the higher-yielding lease certificates in hand increases",
+      "When companies pay their debts regularly"
+    ],
+    "zor": [
+      "When market interest rates rise: the price of lease certificates can fall just like bonds",
+      "When short-term instruments offer higher income"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those looking for an interest-free option for savings longer than a few months.",
+    "uzak": "Far from the expectations of those looking for a participation fund weighted towards stocks.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZPG": {
+    "tarih": "2026-12-30",
+    "ozet": "A participation fund weighted towards lease certificates that can add small amounts of other interest-free instruments.",
+    "strateji": [
+      "At least 80% of the fund is in domestic and foreign lease certificates; “sukuk” in its name is the international term for them. The rest can hold participation accounts, stocks in the participation index, gold and venture capital funds.",
+      "State lease certificates make up 90% of its benchmark. In the portfolio, however, companies’ lease certificates can take up a larger part. This difference can make the fund diverge from its benchmark: income can rise, but corporate risk is added too."
+    ],
+    "iyi": [
+      "When profit-share rates are high and steady",
+      "When companies’ lease certificates offer more income than the state’s"
+    ],
+    "zor": [
+      "When market interest rates rise quickly",
+      "When companies’ ability to pay weakens"
+    ],
+    "not": "In the sharp turmoil of December 2021 it lost about one thirtieth of its value in a few days.",
+    "yakin": "Close to the expectations of those who prefer regular-income instruments in line with participation principles.",
+    "uzak": "Far from the expectations of those who want to save in dollars or euros.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YFV": {
+    "tarih": "2026-12-30",
+    "ozet": "A participation fund weighted towards state lease certificates that aims to protect savings from inflation.",
+    "strateji": [
+      "At least 80% of the fund is in state and corporate lease certificates. It can also set aside up to 20% for foreign lease certificates. An advisory committee checks compliance with the principles, and its decisions are binding.",
+      "Its benchmark is split evenly between public and corporate lease certificate indices. It contains no short-term profit share. So the fund is more sensitive to changes in market rates than short-term participation funds."
+    ],
+    "iyi": [
+      "When market interest rates fall: the price of long-term lease certificates increases",
+      "When inflation expectations fall"
+    ],
+    "zor": [
+      "When market interest rates rise: the fund can go through short periods of loss",
+      "When short-term participation accounts pay a higher profit share"
+    ],
+    "not": "In September 2026 it lost about one fortieth of its value in a day; such days can happen in lease certificate funds too.",
+    "yakin": "Close to the expectations of those who follow interest-free finance principles and also want to benefit from falling rates.",
+    "uzak": "Far from the expectations of those who want to withdraw their savings at any moment without any loss.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "VFK": {
+    "tarih": "2026-12-30",
+    "ozet": "A lease certificate fund that aims to reduce price swings by keeping maturities short.",
+    "strateji": [
+      "At least 80% of the fund is in state and corporate lease certificates. The average maturity of the portfolio is kept between 25 and 90 days. The rest is mostly placed in participation accounts.",
+      "Corporate lease certificates make up 45% of its benchmark, public ones 35% and a profit-share index 20%. The higher share of companies shows that the fund looks for a little more income. It works only with TL."
+    ],
+    "iyi": [
+      "When profit-share rates stay high",
+      "When long-term bonds and lease certificates lose value: it is little affected because its maturities are short"
+    ],
+    "zor": [
+      "When profit-share rates fall",
+      "When a company in the portfolio runs into payment trouble"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those looking for a place for a few months’ savings in line with participation principles.",
+    "uzak": "Far from the expectations of those who want to benefit from rises in gold, stocks or foreign currency.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DAS": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors that brings together dollar deposits and bonds.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency debt instruments of the state and Turkish companies, in lease certificates and in foreign currency deposits. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is 1 point above dollar deposits. The fund’s TL price mostly follows the dollar rate, with the interest of the instruments added on top. Alongside TL there is also a share class traded in dollars."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When banks pay high interest on dollar deposits"
+    ],
+    "zor": [
+      "When the TL strengthens or the rate stays flat for a long time: it can lag behind TL deposits",
+      "When Türkiye’s foreign borrowing costs rise: the price of the bonds in hand falls"
+    ],
+    "not": "In August 2023, when the TL gained in a single day, the fund also lost about one thirty-fifth of its value in a few days.",
+    "yakin": "Close to the expectations of qualified investors who want to split their dollar savings between deposits and bonds.",
+    "uzak": "Far from the expectations of those whose spending is in TL and who will need the money soon.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FPZ": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors weighted towards dollar bonds of Turkish banks and companies.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency instruments of the state and domestic institutions. Bonds issued abroad by companies and banks take the largest part. Only investors who meet the qualified investor condition can buy it.",
+      "The threshold of its dollar share class is 1.5 points above dollar deposits. To reach this goal it turns to corporate bonds that pay more than deposits. In return it takes on the companies’ payment risk."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When confidence in Turkish companies grows: the price of their dollar bonds rises"
+    ],
+    "zor": [
+      "When the TL gains value quickly",
+      "When interest rates rise in the US: the price of dollar bonds falls"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost more than a sixth of its TL value in two weeks.",
+    "yakin": "Close to the expectations of qualified investors who can take corporate risk for a little more than dollar deposits.",
+    "uzak": "Far from the expectations of those who want only state-backed instruments.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YJY": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors that can move between dollar corporate bonds and dollar deposits.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency bonds, lease certificates and deposits of the state and domestic institutions. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is entirely the one-month dollar deposit index, with no extra points added. The fund has one share class bought in TL and another bought in dollars. Seen in dollars the steps are small; seen in TL the exchange rate is decisive."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When corporate bonds pay more than dollar deposits"
+    ],
+    "zor": [
+      "When the dollar rate falls",
+      "When it becomes harder for Turkish companies to borrow abroad: the price of the bonds in hand can fall"
+    ],
+    "not": "In December 2021, when the dollar rate dropped quickly, it lost a third of its TL value in a week.",
+    "yakin": "Close to the expectations of qualified investors who have dollars and want to put them to work without depending on a single bank.",
+    "uzak": "Far from the expectations of those who cannot accept a TL loss when the exchange rate falls.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KDL": {
+    "tarih": "2026-12-30",
+    "ozet": "An interest-free foreign currency fund that keeps almost all of its money in dollar participation accounts.",
+    "strateji": [
+      "At least 80% of the fund is in dollar lease certificates, participation accounts and other interest-free instruments. An advisory committee checks compliance. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is a one-month dollar profit-share index. Unlike bond-heavy foreign currency funds, most of the portfolio sits in accounts, so its price in dollars moves very little. Its TL price is set by the dollar rate."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When participation banks pay a high profit share on dollar accounts"
+    ],
+    "zor": [
+      "When the TL gains value",
+      "When the profit share on dollar accounts falls: the return apart from the exchange rate decreases"
+    ],
+    "not": "It went on sale in June 2022.",
+    "yakin": "Close to the expectations of qualified investors who want to keep dollar savings in a simple structure in line with interest-free finance principles.",
+    "uzak": "Far from the expectations of those looking for high gains in dollar terms.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "OJB": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors that balances dollar corporate bonds with participation accounts and deposits.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency instruments of the state and domestic institutions. Foreign currency deposits and participation accounts count towards this share too. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is the one-month dollar deposit index. The rules also allow derivatives based on commodities, stock indices and precious metals. So the manager can look for returns beyond bonds and deposits too."
+    ],
+    "iyi": [
+      "When the dollar gains against the TL",
+      "When Türkiye’s credit rating improves: the value of dollar bonds increases"
+    ],
+    "zor": [
+      "When the TL strengthens: the fund’s TL price falls",
+      "When a company whose bonds it holds has payment problems"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of qualified investors who want to spread their dollar savings over several instruments.",
+    "uzak": "Far from the expectations of those looking for a plain fund that does not use derivatives.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IUV": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors that invests in dollar eurobonds of Turkish banks and companies.",
+    "strateji": [
+      "At least 80% of the fund is in foreign currency instruments of the state and domestic institutions. There is no restriction on maturity. Only investors who meet the qualified investor condition can buy it.",
+      "Many dollar funds compare themselves with dollar deposits. This fund’s threshold consists of bonds instead: 90% corporate and 10% government eurobonds. So its price moves in dollar terms too. By borrowing, the manager can raise the bond share above the size of the fund."
+    ],
+    "iyi": [
+      "When Turkish companies’ foreign borrowing costs fall: the price of the bonds in hand increases",
+      "When the dollar gains against the TL",
+      "When US interest rates fall"
+    ],
+    "zor": [
+      "When the perception of Türkiye’s risk worsens: bonds bought with borrowed money can magnify the loss",
+      "When interest rates rise in the US"
+    ],
+    "not": "It went on sale in March 2022.",
+    "yakin": "Close to the expectations of qualified investors who accept price swings in dollar bonds.",
+    "uzak": "Far from the expectations of those looking for a product as calm as a dollar deposit.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DOV": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors that invests in euro bonds and deposits.",
+    "strateji": [
+      "At least 80% of the fund is in euro bonds, lease certificates and money market instruments of the state and domestic institutions. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is 1 point above euro deposits. As euro deposits usually pay less than dollar deposits, this extra point matters relatively more. The fund tries to reach it by holding deposits and corporate bonds together."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When euro bonds of Turkish institutions pay more than deposits"
+    ],
+    "zor": [
+      "When the euro falls against the TL",
+      "When the euro stays flat for a long time and TL rates are high: it lags behind TL instruments"
+    ],
+    "not": "It went on sale in May 2023.",
+    "yakin": "Close to the expectations of qualified investors with income or expenses in euros.",
+    "uzak": "Far from the expectations of those who do not want to take currency risk.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IDO": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund, on sale since April 2024, that invests in euro eurobonds.",
+    "strateji": [
+      "At least 80% of the fund is in euro instruments of the state and domestic institutions. The rest can be placed in TL or other foreign currency instruments. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is the one-month euro deposit index. Alongside bonds it also uses reverse repo; as this part is short-term, it reduces price swings. There are two separate share classes, bought in TL and in euros."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When interest rates fall in Europe: the price of euro bonds increases"
+    ],
+    "zor": [
+      "When the euro weakens against the dollar: it lags behind dollar funds",
+      "When Türkiye’s foreign borrowing costs rise"
+    ],
+    "not": "In 2024, as the euro rate fell between early October and late November, it lost about a twentieth of its TL value.",
+    "yakin": "Close to the expectations of qualified investors who want to keep foreign currency savings in euros rather than dollars.",
+    "uzak": "Far from the expectations of those who want to decide by looking at a long track record.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FKE": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors weighted towards euro bonds of Turkish banks and companies.",
+    "strateji": [
+      "At least 80% of the fund is in euro bonds, lease certificates, deposits and similar instruments. To beat the low interest on euro deposits it gives wide room to corporate bonds. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is the one-month euro deposit index. The euro rate does most to set its TL price; the bonds’ interest and price changes come on top. The manager can adjust currency and interest rate risk with derivatives."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When the financial strength of Turkish companies grows"
+    ],
+    "zor": [
+      "When the euro falls against the TL",
+      "When confidence in corporate bonds falls: it can become hard to sell these bonds quickly"
+    ],
+    "not": "It went on sale in March 2023.",
+    "yakin": "Close to the expectations of qualified investors who want to add corporate bond income to euro savings.",
+    "uzak": "Far from the expectations of those who want to keep their money only in a euro account at a bank.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IUF": {
+    "tarih": "2026-12-30",
+    "ozet": "A foreign currency fund for qualified investors weighted towards Türkiye’s euro government bonds.",
+    "strateji": [
+      "While many euro funds rest on corporate bonds and deposits, here euro bonds issued abroad by the Treasury take the largest part. At least 80% is in domestic euro instruments. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is euro deposits. But because of the weight of bonds, its result can differ clearly from deposits. There is no restriction on maturity; by borrowing, the manager can also raise the bond share above the size of the fund."
+    ],
+    "iyi": [
+      "When Türkiye’s credit rating and foreign borrowing conditions improve: the price of the government bonds in hand increases",
+      "When the euro gains against the TL"
+    ],
+    "zor": [
+      "When the perception of Türkiye’s risk worsens: bonds lose value in euro terms too",
+      "When interest rates rise in Europe"
+    ],
+    "not": "In 2026 it lost about one seventeenth of its TL value between September and December.",
+    "yakin": "Close to the expectations of qualified investors who expect Türkiye’s borrowing conditions to improve, alongside the euro rate.",
+    "uzak": "Far from the expectations of those who expect a steady result close to euro deposits.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KAV": {
+    "tarih": "2026-12-30",
+    "ozet": "A simple, interest-free foreign currency fund that puts savings into euro participation accounts.",
+    "strateji": [
+      "At least 80% of the fund is in euro lease certificates, participation accounts and other interest-free instruments. In practice the weight is in participation accounts. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is a one-month euro profit-share index. It works on the same logic as KDL, Kuveyt Türk Portföy’s dollar sibling; the main difference is the currency. Its TL price follows the euro rate very closely."
+    ],
+    "iyi": [
+      "When the euro gains against the TL",
+      "When the euro strengthens against the dollar: it moves ahead of dollar funds"
+    ],
+    "zor": [
+      "When the euro rate falls or stays flat",
+      "When the profit share on euro accounts is low: the return apart from the exchange rate stays limited"
+    ],
+    "not": "In 2024, as the euro rate fell between early October and late November, it lost about one eighteenth of its TL value.",
+    "yakin": "Close to the expectations of qualified investors who want to keep euro savings in line with interest-free finance principles.",
+    "uzak": "Far from the expectations of those who also want to benefit from rising bond prices.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GSP": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in dividend-paying Turkish companies and pays the dividends it collects to its investors twice a year.",
+    "strateji": [
+      "At least 80% of the fund is in stocks, weighted towards companies in the BIST Dividend Index. The fund collects the cash dividends it receives over six months and pays them out on the first business day of January and July.",
+      "This payment is not an extra gain. As the amount comes out of the fund, the price falls by the same measure that day. When judging the fund, the payments received should be added to the price chart. Its benchmark is entirely the BIST Dividend Index."
+    ],
+    "iyi": [
+      "When companies report strong profits and pay more dividends",
+      "When Borsa Istanbul rises"
+    ],
+    "zor": [
+      "When the stock market falls: dividend payments may not be enough to cover the drop",
+      "When companies keep profits instead of paying them out: payments decrease"
+    ],
+    "not": "The size of the payment is not known in advance; in some periods it can be very small.",
+    "yakin": "Close to the expectations of those who accept stock risk and also want to receive cash from time to time.",
+    "uzak": "Far from the expectations of those looking for a fixed and certain regular income.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GTM": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in Turkish companies that have paid dividends in the last three years.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of the BIST Dividend Index and in funds tracking them. To enter the index, a company must have paid cash dividends in the last three years. These companies mostly have profitable, established businesses.",
+      "“Dividend-paying” in its name describes the companies, not the fund. The information form does not mention a regular payment to investors; dividends received stay in the fund and are reinvested. A dividend index makes up 90% of its benchmark and a repo index 10%."
+    ],
+    "iyi": [
+      "When interest in profitable, established companies grows",
+      "When Borsa Istanbul rises"
+    ],
+    "zor": [
+      "When there is a sell-off across the stock market",
+      "When fast-growing companies that pay no dividends lead"
+    ],
+    "not": "In 2024 it lost more than a fifth of its value between July and November.",
+    "yakin": "Close to the expectations of those who invest in dividend-paying companies and want the income to build up in the fund.",
+    "uzak": "Far from the expectations of those who expect money to be paid regularly into their account.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KPA": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in dividend-paying companies complying with participation principles and aims to make payments four times a year.",
+    "strateji": [
+      "At least 80% of the fund is in stocks, weighted towards companies in the BIST Participation Dividend Index. Banks that work with interest are not on this list. Nor does the fund carry out any interest-bearing transaction.",
+      "Every three months, the cash dividends collected from companies in that period are paid out to investors. As the payment comes out of the fund, the price falls by that much. As companies mostly pay dividends in spring and summer, amounts can differ greatly between periods."
+    ],
+    "iyi": [
+      "When companies in the participation index increase their profits",
+      "When companies pay higher dividends"
+    ],
+    "zor": [
+      "When the stock market falls: payments may not be enough to cover the drop",
+      "When banks lift the stock market: the fund cannot join that rise"
+    ],
+    "not": "It went on sale in September 2024.",
+    "yakin": "Close to the expectations of those who want to receive cash from time to time while investing in stocks complying with participation principles.",
+    "uzak": "Far from the expectations of those who do not want their principal to fluctuate.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KPH": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that invests in Turkish companies with notable dividend yields and makes payments in January and July.",
+    "strateji": [
+      "At least 80% of the fund is in Borsa Istanbul stocks, weighted towards companies in the BIST Dividend Index. The BIST Dividend 25 Index, made up of 25 companies, is 95% of its benchmark. As the number of companies is small, single stocks can have a larger effect.",
+      "Every six months, the cash dividends collected from companies are passed on to investors. The information form says clearly that this is not a distribution of the fund’s profit and that the price falls by the amount paid. So receiving a payment does not mean the fund has made a gain."
+    ],
+    "iyi": [
+      "When large dividend-paying companies rise",
+      "When TL interest rates fall: interest in stocks with regular dividends grows"
+    ],
+    "zor": [
+      "When the stock market falls as a whole",
+      "When companies’ profits shrink: both the stock price and the dividend can fall"
+    ],
+    "not": "It went on sale in July 2024.",
+    "yakin": "Close to the expectations of those who want to receive cash twice a year while holding Turkish stocks for a long time.",
+    "uzak": "Far from the expectations of those who see the payment as deposit interest.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "AYA": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund on sale since 2000 that looks for Turkish companies that have paid high dividends over the last five years.",
+    "strateji": [
+      "At least 80% of the fund is in Borsa Istanbul stocks. The manager does not stick to an index list; it chooses by looking at past dividend yields and at companies that may pay high dividends in the future. It buys only TL assets.",
+      "It aims to pay part of the income it collects to its investors four times a year. After each payment the price is lowered by the amount paid. Its benchmark is entirely the BIST Dividend 25 Index."
+    ],
+    "iyi": [
+      "When interest in high-dividend companies grows",
+      "When the manager manages to pick in advance companies that will raise their dividends"
+    ],
+    "zor": [
+      "When the stock market falls sharply",
+      "When the profit of a company that used to pay high dividends falls: the payment can stop too"
+    ],
+    "not": "In early 2020, during the pandemic, it lost more than a third of its value in six weeks.",
+    "yakin": "Close to the expectations of those who believe in the dividend approach and can wait for a few years.",
+    "uzak": "Far from the expectations of those who expect the same amount in every payment period.",
+    "kaynak": "the investor information form on KAP"
   }
 }
