@@ -2052,5 +2052,420 @@
     ],
     "kime": "Ağustos 2026’da satışa sunulduğu için sonuçlarını değerlendirmek için henüz erken. Havacılık ve savunmaya uzun vadeli bakan ve fonun yeni olmasını sorun etmeyenlerin beklentisine yakın. Geçmişte farklı dönemlerden geçmiş, sınanmış bir fon arayanların beklentisine uzak.",
     "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "HSL": {
+    "tarih": "2026-12-30",
+    "ozet": "1991’den beri satışta olan, parasını en çok ters repoda değerlendiren bir para piyasası fonu.",
+    "strateji": [
+      "Fon yalnızca TL ile çalışıyor; döviz ve altın almıyor. Portföydeki araçların vadesi en fazla 184 gün, ortalama vade ise en fazla 45 gün olabiliyor. Bu kadar kısa vade, fiyatın sert hareket etmesini zorlaştırıyor.",
+      "Karşılaştırma ölçütünün %80’i repo endeksi, %10’u kısa vadeli devlet kâğıdı, %10’u özel sektör tahvili endeksi. Repo ağırlığı, getirinin piyasadaki günlük faizi yakından izlemesine yol açıyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek kaldığında",
+      "Merkez Bankası faizleri artırdığında: ters repo çok kısa vadeli olduğu için yeni faiz fona hızla yansıyor"
+    ],
+    "zor": [
+      "Merkez Bankası faizleri indirdiğinde: getiri de aynı hızla geriliyor",
+      "Enflasyon faizin üzerinde kaldığında: birikim artsa bile alım gücü azalabiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 1. Yakında kullanacağı parayı sakin bir yerde tutmak isteyenlerin beklentisine yakın. Yıllar sonrası için yüksek büyüme arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FIL": {
+    "tarih": "2026-12-30",
+    "ozet": "Birikimi mevduat, ters repo, devlet tahvili ve şirket bonoları arasında paylaştıran bir para piyasası fonu.",
+    "strateji": [
+      "Portföydeki araçların vadesi en fazla 184 gün, ortalama vade ise en fazla 45 gün. Döviz ve altın alınmıyor. Fon, repo ve devlet kâğıtlarının yanına banka ve şirketlerin kısa vadeli borç senetlerini de ekleyebiliyor.",
+      "Karşılaştırma ölçütü beş parçadan oluşuyor: %60 repo, %15 mevduat, %10 kısa vadeli devlet kâğıdı, %10 özel sektör tahvili ve %5 değişken faizli devlet tahvili. Birçok benzerinin ölçütü iki ya da üç parçalı; buradaki çeşitlilik, fonun tek bir faiz türüne bağlı kalmadığını gösteriyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek seyrettiğinde",
+      "Şirket bonoları mevduattan daha yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Faizler gerilediğinde: vadesi dolan araçların yerine daha düşük faizlileri geliyor",
+      "Bir şirket borcunu ödemekte zorlandığında: bonosu portföydeyse fon bundan etkileniyor"
+    ],
+    "kime": "Günlük nakit ihtiyacı için parasını farklı kısa vadeli araçlara dağıtmak isteyenlerin beklentisine yakın. Hisse senedi ya da altın gibi uzun vadeli araçlar arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "DCB": {
+    "tarih": "2026-12-30",
+    "ozet": "Para piyasası kurallarıyla çalışan, ama yalnızca nitelikli yatırımcıların alabildiği bir TL fonu.",
+    "strateji": [
+      "Paranın tamamı, vadesine en fazla 184 gün kalmış TL araçlarında duruyor; ortalama vade 45 günü geçemiyor. Ağırlık mevduat ile ters repo arasında yer değiştiriyor. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksi. Yani fon başarısını doğrudan banka mevduatıyla kıyaslıyor. Kurallar kaldıraç kullanmasına da izin veriyor; bu imkân sıradan para piyasası fonlarına göre daha geniş bir hareket alanı bırakıyor."
+    ],
+    "iyi": [
+      "Bankalar mevduata yüksek faiz verdiğinde",
+      "Ters repo ile mevduat faizi arasında fark oluştuğunda: yönetici yüksek olana yönelebiliyor"
+    ],
+    "zor": [
+      "Mevduat faizleri gerilediğinde",
+      "Döviz ya da altın hızla yükseldiğinde: portföyde ikisi de bulunmuyor"
+    ],
+    "kime": "Kısa vadeli TL birikimini mevduata benzer araçlarda tutmak isteyen nitelikli yatırımcıların beklentisine yakın. Nitelikli yatırımcı koşulunu sağlamayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "GPN": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli birikimi faizsiz araçlarda değerlendiren, Ekim 2025’te satışa sunulan bir katılım fonu.",
+    "strateji": [
+      "Fonun tamamı, vadesine en fazla 184 gün kalmış ve faize dayanmayan TL araçlarında duruyor; ortalama vade en fazla 45 gün. Kira sertifikası, katılma hesabı ve borsadaki taahhütlü işlemler bu araçların başında geliyor.",
+      "Karşılaştırma ölçütünün tamamı, katılım bankalarının bir aylık kâr payını yansıtan endeks. Fon türev işlem de yapabiliyor, ancak yalnızca faiz içermeyen sözleşmelerle ve döviz ya da altına bağlanmadan."
+    ],
+    "iyi": [
+      "Katılım bankalarının kâr payı oranları yüksek olduğunda",
+      "Borsa ve döviz dalgalanırken: portföyde ikisi de yok"
+    ],
+    "zor": [
+      "Kâr payı oranları gerilediğinde: getiri kısa sürede azalıyor",
+      "Enflasyon kâr payının üzerinde seyrettiğinde"
+    ],
+    "kime": "Yakında kullanacağı parayı faizsiz finans ilkelerine uygun biçimde değerlendirmek isteyenlerin beklentisine yakın. Uzun vadede hisse senedi gibi büyüme odaklı bir yatırım arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IOO": {
+    "tarih": "2026-12-30",
+    "ozet": "Ters repo ve mevduatın yanında tahvile de belirgin yer açan bir para piyasası fonu.",
+    "strateji": [
+      "Fon düşük riskli bir yönetimi esas alıyor ve parayı her iş günü nakde çevirebilmeyi amaçlıyor. Araçların vadesi en fazla 184 gün, ortalama vade en fazla 45 gün. Döviz, altın ve bunlara dayalı araçlar portföye girmiyor.",
+      "Karşılaştırma ölçütünün %75’i repo, %15’i kısa vadeli devlet kâğıdı, %10’u özel sektör tahvili endeksi. Devlet kâğıtları ve şirket tahvilleri, repo faizi düşmeye başladığında önceki yüksek faizi kısa bir süre daha koruyabiliyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek ve durağan olduğunda",
+      "Faizler yavaş yavaş gerilerken: eldeki tahviller eski faizini vadesine kadar koruyor"
+    ],
+    "zor": [
+      "Faizler aniden yükseldiğinde: tahvil bölümünün fiyatı kısa süreliğine baskı altında kalabiliyor",
+      "Faizler uzun süre düşük kaldığında"
+    ],
+    "kime": "Parasını birkaç haftadan birkaç aya kadar değerlendirmek isteyenlerin beklentisine yakın. Birikimini enflasyonun çok üzerinde büyütmeyi hedefleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KPI": {
+    "tarih": "2026-12-30",
+    "ozet": "Faizsiz finans ilkelerine uygun, parayı her iş günü nakde çevirebilmeyi amaçlayan bir para piyasası fonu.",
+    "strateji": [
+      "Portföyde yalnızca TL cinsi ve katılım esaslarına uygun araçlar bulunuyor. Vade en fazla 184 gün, ortalama vade en fazla 45 gün. Tek bir bankadaki katılma hesabının payı %20’yi aşamıyor; böylece para birkaç bankaya yayılıyor.",
+      "Para; katılma hesapları, kira sertifikaları ve taahhütlü işlemler arasında dağılıyor. Taahhütlü işlemde fon bir varlığı, belirli bir tarihte belirli bir fiyattan geri satma sözüyle alıyor. Ölçütü, bir aylık kâr payı endeksi."
+    ],
+    "iyi": [
+      "Kâr payı oranları yüksek seyrettiğinde",
+      "Özel sektör kira sertifikaları katılma hesabından daha yüksek gelir sunduğunda"
+    ],
+    "zor": [
+      "Kâr payı oranları gerilediğinde",
+      "Kira sertifikasını aldığı bir şirket ödemesini aksattığında"
+    ],
+    "kime": "Ağustos 2025’te satışa sunulduğu için geçmişi kısa. Kısa vadeli birikimi için faiz içermeyen bir seçenek arayanların beklentisine yakın. Yüksek getiri için fiyat dalgalanmasını göze alanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "PPN": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli TL araçlarında devlet ve şirket tahvillerine benzerlerinden daha fazla yer ayırabilen bir para piyasası fonu.",
+    "strateji": [
+      "Vade kuralları bütün para piyasası fonlarıyla aynı: tek tek araçlarda en fazla 184 gün, ortalamada en fazla 45 gün. Fark, ölçütünde. Repo endeksinin payı yalnızca %50; kalanı kısa vadeli devlet kâğıdı ile özel sektör tahvili endeksleri %25’er paylaşıyor.",
+      "Yönetici mevduat, Takasbank para piyasası, tahvil ve finansman bonosu arasında geçiş yapabiliyor. Şirket borçlarının payı arttıkça gelir yükselebiliyor, ama o şirketlerin ödeme gücüne bağlılık da artıyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek seyrettiğinde",
+      "Şirket tahvilleri repodan daha yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Şirketlerin ödeme gücü zayıfladığında: şirket tahvili ve bonosu taşıyan fonlar daha çok etkilenebiliyor",
+      "Merkez Bankası faizleri indirdiğinde"
+    ],
+    "kime": "Kısa vadeli birikiminde şirket tahvili riskinin bir bölümünü kabul edenlerin beklentisine yakın. Parasının yalnızca devlet güvencesindeki araçlarda durmasını isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZPO": {
+    "tarih": "2026-12-30",
+    "ozet": "Temmuz 2026’da satışa sunulan, kısa vadeli birikimi faizsiz araçlarda değerlendiren yeni bir katılım fonu.",
+    "strateji": [
+      "Fonun tamamı, vadesine en fazla 184 gün kalmış faizsiz araçlarda duruyor; ortalama vade 45 günü geçemiyor. Kira sertifikaları, katılma hesapları, taahhütlü işlemler ve murabaha işlemleri kullanılabiliyor. Murabaha, bir malın kâr eklenerek vadeli satılması demek.",
+      "Fonun eşik değeri, bir aylık kâr payı endeksi. Yönetici kira sertifikası seçerken kolay nakde dönen ve riski düşük olanlara öncelik veriyor. Bazı dönemlerde ağırlık şirketlerin kira sertifikalarına kayabiliyor."
+    ],
+    "iyi": [
+      "Kâr payı oranları yükseldiğinde: vadeler kısa olduğu için artış fona hızla yansıyor",
+      "Borsada ve dövizde belirsizlik arttığında"
+    ],
+    "zor": [
+      "Kâr payı oranları düştüğünde",
+      "Portföydeki kira sertifikalarının fiyatı gerilediğinde: kısa süreli de olsa fon fiyatına yansıyabiliyor"
+    ],
+    "kime": "Kasım 2026’da bir günlüğüne küçük bir düşüş yaşadı ve birkaç günde toparlandı. Para piyasası fonlarında bile fiyat her gün artmak zorunda değil. Katılım esaslarına uygun, kısa vadeli bir birikim yeri arayanların beklentisine yakın. Karar vermeden önce uzun bir geçmiş görmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "PPZ": {
+    "tarih": "2026-12-30",
+    "ozet": "Repo ve mevduat faizini izlemeyi amaçlayan, yalnızca TL ile çalışan bir para piyasası fonu.",
+    "strateji": [
+      "Para; ters repo, mevduat, Takasbank para piyasası, devlet tahvili ve şirket bonoları arasında dağılıyor. Takasbank para piyasası, kurumların birbirine çok kısa süreliğine borç verdiği güvenceli bir pazar.",
+      "Karşılaştırma ölçütünün %90’ı repo, %10’u mevduat endeksi. Ölçütte tahvil bulunmuyor; portföye eklenen tahvil ve bonolar, yöneticinin ölçütün üzerine çıkma çabasının bir parçası oluyor."
+    ],
+    "iyi": [
+      "Günlük TL faizleri yüksek seyrettiğinde",
+      "Borsa düşerken: portföyde hisse bulunmuyor"
+    ],
+    "zor": [
+      "Merkez Bankası faizleri indirdiğinde: repo ağırlığı yüzünden getiri çabuk geriliyor",
+      "Hisse, altın ya da döviz güçlü yükseldiğinde geride kalıyor"
+    ],
+    "kime": "Parasını bir sonraki kararına kadar sakin bir araçta bekletmek isteyenlerin beklentisine yakın. Uzun vadeli birikimini tek bir fonda büyütmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "PPJ": {
+    "tarih": "2026-12-30",
+    "ozet": "Parasının büyük bölümünü TL mevduatta tutan, yalnızca nitelikli yatırımcılara açık bir fon.",
+    "strateji": [
+      "Vade kuralları para piyasası fonlarıyla aynı: tek tek araçlarda en fazla 184 gün, ortalamada en fazla 45 gün. “Serbest fon” olduğu için yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık TL mevduat endeksi. Fon büyük tutarları bir araya getirdiği için bankalardan tek bir kişinin alabileceğinden daha iyi bir faiz isteyebiliyor. Döviz ve altına dayalı hiçbir araç kullanmıyor."
+    ],
+    "iyi": [
+      "Mevduat faizleri yüksek olduğunda",
+      "Bankalar mevduat için birbiriyle yarıştığında"
+    ],
+    "zor": [
+      "Mevduat faizleri gerilediğinde: kısa vade yüzünden düşüş hemen hissediliyor",
+      "Enflasyon mevduat faizinin üzerinde kaldığında"
+    ],
+    "kime": "Şubat 2025’te satışa sunuldu. Yüklü TL birikimini kısa süreliğine değerlendirmek isteyen nitelikli yatırımcıların beklentisine yakın. Küçük tutarlarla yatırıma yeni başlayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "FSF": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli TL araçlarında mevduatın biraz üzerine çıkmayı hedefleyen, nitelikli yatırımcılara özel bir fon.",
+    "strateji": [
+      "Paranın tamamı, vadesine en fazla 184 gün kalmış TL araçlarında duruyor; ortalama vade 45 günü geçemiyor. Yalnızca nitelikli yatırımcı koşulunu sağlayan yatırımcılar alabiliyor.",
+      "Eşik değeri, bir aylık mevduat endeksinin 1,5 puan üzeri. Birçok benzeri kendini mevduatla eşit tutarken bu fon çıtayı biraz yukarı koyuyor. Bu bir hedef, güvence değil. Çıtayı aşmak için mevduat ve repoya şirket bonolarını da ekleyebiliyor."
+    ],
+    "iyi": [
+      "TL faizleri yüksek seyrettiğinde",
+      "Şirket bonoları mevduattan belirgin biçimde yüksek faiz verdiğinde"
+    ],
+    "zor": [
+      "Bonosu alınan bir şirket ödeme güçlüğüne düştüğünde",
+      "Merkez Bankası faizleri indirdiğinde"
+    ],
+    "kime": "Mevduata yakın duran, ama biraz daha fazlasını arayan nitelikli yatırımcıların beklentisine yakın. Şirket borcu taşıyan araçlardan bütünüyle uzak durmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "RPP": {
+    "tarih": "2026-12-30",
+    "ozet": "Kısa vadeli TL araçlarında değişken faizli şirket tahvillerine de yer veren bir para piyasası fonu.",
+    "strateji": [
+      "Fon düzenli getiri ve her iş günü nakde dönebilme imkânını hedefliyor. Portföydeki araçların vadesi en fazla 184 gün, ortalama vade en fazla 45 gün. Döviz ve altın alınmıyor.",
+      "Karşılaştırma ölçütünün %60’ı repo, %25’i değişken faizli özel sektör tahvili, %15’i kısa vadeli devlet kâğıdı endeksi. Değişken faizli tahvilin ödediği faiz, piyasadaki faizle birlikte yenileniyor. Bu özellik, faizler artarken işe yarıyor."
+    ],
+    "iyi": [
+      "TL faizleri yükseldiğinde ya da yüksek kaldığında",
+      "Şirketlerin ödeme gücü sağlam olduğunda: tahviller ek faiz geliri getiriyor"
+    ],
+    "zor": [
+      "Faizler gerilediğinde: değişken faizli tahvillerin geliri de azalıyor",
+      "Portföydeki bir şirket tahvilinin değeri düştüğünde"
+    ],
+    "kime": "Kasım 2026’da bir günde değerinin yüzde birinden azını kaybetti; eski düzeyine dönmesi yaklaşık bir hafta sürdü. Bu tür fonlarda seyrek görülen bir durum. Kısa vadeli birikiminde küçük ve geçici fiyat hareketlerini kabul edenlerin beklentisine yakın. Fiyatın hiçbir gün düşmemesini bekleyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KPC": {
+    "tarih": "2026-12-30",
+    "ozet": "Borsa İstanbul’da faizsiz finans ilkelerine uygun şirketlerin hisselerine yatırım yapan bir fon.",
+    "strateji": [
+      "Fonun en az %80’i bu ilkelere uygun Türk şirketlerinin hisselerinde duruyor. Bankalar ve faiz geliri yüksek şirketler dışarıda kalıyor. Ağırlık sanayi, teknoloji ve perakende gibi alanlara kayabiliyor. Faizli tahvil ve repo da portföye giremiyor.",
+      "Karşılaştırma ölçütünün %90’ı BIST Katılım 50 Endeksi, %10’u bir aylık kâr payı endeksi. Katılım 50, katılım ilkelerine uyan şirketlerin büyüklerinden oluşuyor. Yönetici hisseleri kendisi seçiyor, endeksi birebir izlemiyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul’daki sanayi ve teknoloji şirketleri yükseldiğinde",
+      "Bankalar gerilerken diğer şirketler ayakta kaldığında: portföyde banka hissesi bulunmuyor"
+    ],
+    "zor": [
+      "Borsayı bankalar yukarı taşıdığında: fon bu yükselişin dışında kalıyor",
+      "Türkiye’de ekonomi ya da siyasetle ilgili belirsizlik arttığında"
+    ],
+    "kime": "2023’te ocak ile mayıs arasında değerinin beşte birinden fazlasını kaybetti. Türk hisselerine katılım ilkelerine uygun biçimde, en az birkaç yıl için yatırım yapmak isteyenlerin beklentisine yakın. Bankacılık sektörünün de portföyde olmasını isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TI2": {
+    "tarih": "2026-12-30",
+    "ozet": "1989’dan beri satışta olan, Borsa İstanbul’daki şirketlere yatırım yapan köklü bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Türk şirketlerinin hisselerinde duruyor, uygulamada bu pay daha da yüksek olabiliyor. Döviz ve altın almıyor. Bu yüzden borsa düştüğünde sığınabileceği alan dar kalıyor.",
+      "Karşılaştırma ölçütünün %95’i BIST 100, %5’i repo endeksi. Ölçütteki hisse payı benzer fonların çoğundan yüksek. Yönetici şirketleri kendisi seçerek bu ölçütü geçmeye çalışıyor; bazı yıllar başarıyor, bazı yıllar geride kalıyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul geneli yükseldiğinde",
+      "TL faizleri gerilediğinde: birikimin bir bölümü mevduattan hisselere kayabiliyor",
+      "Yabancı yatırımcı Türk hisselerine ilgi gösterdiğinde"
+    ],
+    "zor": [
+      "Borsa gerilediğinde: neredeyse tamamı hissede olduğu için düşüş belirgin biçimde yansıyor",
+      "Yöneticinin seçtiği şirketler endeksin gerisinde kaldığında"
+    ],
+    "kime": "2020’nin başında salgın döneminde iki ayda değerinin yaklaşık üçte birini kaybetti. Türk şirketlerine uzun vadeli yatırım yapmak ve seçimi yöneticiye bırakmak isteyenlerin beklentisine yakın. Borsanın sert düşüşlerinde fondan hemen çıkmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "IIH": {
+    "tarih": "2026-12-30",
+    "ozet": "Kolay nakde dönen Türk hisselerini öne alan, seçimi yöneticinin yaptığı bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Borsa İstanbul’daki şirketlerin hisselerinde duruyor. Yönetici risk ve getiriyi birlikte tartarak seçim yapıyor, alıp satması kolay olan hisseleri tercih ediyor. Portföyde başka yatırım fonları da bulunabiliyor.",
+      "Karşılaştırma ölçütünün tamamı BIST 100. İçinde küçük bir repo payı bile yok; fon bütünüyle borsayla yarışıyor. Endeksteki ağırlıklara bağlı kalmadığı için sonucu BIST 100’den iki yönde de ayrışabiliyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükseldiğinde",
+      "Yöneticinin seçtiği şirketler piyasadan daha iyi sonuç açıkladığında"
+    ],
+    "zor": [
+      "Borsa genelinde satış yaşandığında",
+      "Endeksi birkaç dev şirket yukarı taşıdığında: bu şirketlere az yer veren fonlar geride kalabiliyor"
+    ],
+    "kime": "2024’te temmuz ile kasım arasında değerinin beşte birinden fazlasını kaybetti. Endeksi izlemek yerine yöneticinin seçimine güvenen ve yıllarca bekleyebilecek olanların beklentisine yakın. Birikimini birkaç ay içinde kullanacak olanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "HVS": {
+    "tarih": "2026-12-30",
+    "ozet": "Kendini Borsa İstanbul’un en büyük 30 şirketiyle kıyaslayan bir Türk hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Borsa İstanbul’daki hisselerde duruyor; kalanı ters repo ve para piyasası gibi kısa vadeli araçlarda tutulabiliyor. Yalnızca TL varlıklar alıyor, döviz ve altın portföye girmiyor.",
+      "Ölçütünün tamamı BIST 30. Türk hisse fonlarının çoğu daha geniş olan BIST 100’ü ölçüt alıyor. BIST 30’da bankalar, holdingler ve büyük sanayi şirketleri öne çıkıyor. Bu yüzden büyük şirketlerin gidişi bu fonda daha belirleyici olabiliyor."
+    ],
+    "iyi": [
+      "Büyük şirketlere ilgi arttığında: yabancı yatırımcı Türkiye’ye geldiğinde çoğunlukla önce bu hisseleri alıyor",
+      "Bankalar ve holdingler yükseldiğinde"
+    ],
+    "zor": [
+      "Borsa düştüğünde",
+      "Küçük ve orta ölçekli şirketler öne çıktığında: fon bu yükselişten daha az yararlanabiliyor"
+    ],
+    "kime": "Risk değeri 7 üzerinden 6. 2020’nin başında salgın döneminde iki ayda değerinin yaklaşık üçte birini kaybetti. Türkiye’nin büyük şirketlerine uzun vadeli ortak olmak isteyenlerin beklentisine yakın. Küçük şirketlerin büyüme hikâyelerini arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YHS": {
+    "tarih": "2026-12-30",
+    "ozet": "1996’dan beri satışta olan, orta ve büyük ölçekli Türk şirketlerindeki büyümeyi arayan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i Türk şirketlerinin hisselerinde duruyor. Yönetici, büyüme potansiyeli gördüğü orta ve büyük ölçekli şirketleri seçip portföyü bunlar arasında dağıtıyor. Bir ayağı en büyüklerde, diğeri daha hızlı büyüyebilecek şirketlerde duruyor.",
+      "Karşılaştırma ölçütünün %90’ı BIST 100, %10’u repo endeksi. Vadeli işlemlerle kaldıraç da kullanabiliyor. Kaldıraç, fonun hareketini hem yukarı hem aşağı yönde büyütebiliyor."
+    ],
+    "iyi": [
+      "Şirketlerin kârları arttığında",
+      "Borsa yükselişi birkaç dev şirketle sınırlı kalmayıp geniş bir tabana yayıldığında"
+    ],
+    "zor": [
+      "Borsa genelinde düşüş yaşandığında",
+      "TL faizleri yükseldiğinde: birikim hisselerden mevduata yönelebiliyor"
+    ],
+    "kime": "2020’nin başında salgın döneminde yaklaşık bir ayda değerinin dörtte birinden fazlasını kaybetti. Tek tek hisse seçmek yerine büyüyen Türk şirketlerinden oluşan bir sepeti tercih edenlerin beklentisine yakın. Yönetim ücretini en düşükte tutmak isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TZD": {
+    "tarih": "2026-12-30",
+    "ozet": "Türk hisselerinin yanında borsa yatırım fonlarına ve sınırlı ölçüde yabancı varlıklara da yer verebilen bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i, yöneticilerin risk ve getiriyi tartarak seçtiği Borsa İstanbul hisselerinde duruyor. Kalan bölümde esnek davranabiliyor; yabancı varlıkların payı ise en fazla %20 olabiliyor.",
+      "Karşılaştırma ölçütünün %90’ı BIST 100, %10’u gecelik repo endeksi. Fon, vadeli işlemlerle hisse ağırlığını hızla artırıp azaltabiliyor. Bu araçlar hem korunmak hem getiriyi artırmak için kullanılıyor ve riski de büyütebiliyor."
+    ],
+    "iyi": [
+      "Borsa İstanbul yükseldiğinde",
+      "Yöneticinin hisse ağırlığını değiştirme zamanlaması isabetli olduğunda"
+    ],
+    "zor": [
+      "Borsa gerilediğinde: kurallar gereği hisse payı %80’in altına inemiyor",
+      "Türev işlemler beklenenin tersine sonuç verdiğinde"
+    ],
+    "kime": "2020’nin başında salgın döneminde iki ayda değerinin yaklaşık üçte birini kaybetti. Türk hisse piyasasına uzun vadeli yatırım yapıp yöneticiye biraz esneklik tanımak isteyenlerin beklentisine yakın. Yalnızca endeksi izleyen, sade bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "ZPE": {
+    "tarih": "2026-12-30",
+    "ozet": "Katılım ilkelerine uygun 100 şirket arasından seçim yapan bir Türk hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i, BIST Katılım 100 Endeksi’ndeki hisselerde ve katılım endekslerini izleyen borsa yatırım fonlarında duruyor. Yani yönetici seçim yaparken hazır bir listenin içinde kalıyor. Bu listede faizle çalışan bankalar bulunmuyor.",
+      "Seçim iki yöntemle yapılıyor: şirketin mali durumuna bakan temel analiz ve hisseleri ortak özelliklerine göre sıralayan faktör analizi. Ölçütünün %90’ı BIST Katılım 100, %10’u bir aylık kâr payı endeksi."
+    ],
+    "iyi": [
+      "Sanayi, teknoloji ve ticaret şirketleri borsada öne çıktığında",
+      "TL faizleri gerilediğinde: hisselere ilgi genellikle artıyor"
+    ],
+    "zor": [
+      "Bankalar borsayı yukarı taşıdığında: fon bu bölümü taşımıyor",
+      "Borsa genelinde satış olduğunda"
+    ],
+    "kime": "2020’nin başında salgın döneminde yaklaşık bir ayda değerinin dörtte birinden fazlasını kaybetti. Katılım ilkelerine uygun Türk hisselerine uzun vadeli yatırım yapmak isteyenlerin beklentisine yakın. Kısa vadede inişi az, sakin bir fon arayanların beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YDI": {
+    "tarih": "2026-12-30",
+    "ozet": "Yapı Kredi’nin analistlerinin hazırladığı örnek hisse listesini temel alan bir Türk hisse fonu.",
+    "strateji": [
+      "“Model portföy”, analistlerin beğendiği hisselerden oluşan bir örnek liste. Fon bu listeyi temel alıyor; ekonomi, siyaset ve şirket haberlerine göre de şekil değiştiriyor. En az %80’i hisselerde duruyor.",
+      "Karşılaştırma ölçütünün %60’ı BIST 100, %30’u borsadaki neredeyse bütün şirketleri kapsayan BIST Tüm, %10’u repo endeksi. BIST Tüm’ün varlığı, küçük şirketlerin de hesaba katıldığını gösteriyor."
+    ],
+    "iyi": [
+      "Analistlerin seçtiği hisseler piyasanın önüne geçtiğinde",
+      "Yükseliş küçük ve orta ölçekli şirketlere de yayıldığında"
+    ],
+    "zor": [
+      "Analistlerin öngörüleri tutmadığında",
+      "Borsa düştüğünde: küçük şirketlerin hisseleri daha sert gerileyebiliyor"
+    ],
+    "kime": "2020’nin başında salgın döneminde altı hafta kadar kısa bir sürede değerinin üçte birine yakınını kaybetti. Hisse seçiminde analist görüşüne güvenen ve uzun vadeli düşünenlerin beklentisine yakın. Hisseleri kendisi seçmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "TYH": {
+    "tarih": "2026-12-30",
+    "ozet": "2000 yılından beri satışta olan, Borsa İstanbul’a yatırım yapan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i her zaman hisse senetlerinde duruyor. Kalan bölümde borsa yatırım fonu, yatırım fonu, ters repo ya da mevduat bulunabiliyor. Yönetici, borsaya bakışına göre bu küçük payı artırıp azaltıyor.",
+      "Karşılaştırma ölçütünün %95’i BIST 100, %5’i repo endeksi. Yani fonun gidişini en çok Borsa İstanbul’un genel yönü belirliyor; yöneticinin seçimleri bunun üzerine ekleniyor."
+    ],
+    "iyi": [
+      "Türkiye ekonomisine güven arttığında",
+      "Borsa İstanbul’a yeni yatırımcı geldiğinde"
+    ],
+    "zor": [
+      "Borsa uzun süre yatay kaldığında: mevduat gibi araçların gerisinde kalabiliyor",
+      "Ekonomik ya da siyasi gerilim hisselerden çıkışa yol açtığında"
+    ],
+    "kime": "2020’nin başında salgın döneminde iki ayda değerinin üçte birine yakınını kaybetti. Borsa İstanbul’a düzenli birikimle uzun yıllar yatırım yapmak isteyenlerin beklentisine yakın. Her yıl artış görmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "KPU": {
+    "tarih": "2026-12-30",
+    "ozet": "Değerinin altında işlem gördüğü düşünülen, katılım ilkelerine uygun Türk şirketlerini arayan bir hisse fonu.",
+    "strateji": [
+      "Yönetici, mali tablolara bakarak ucuz kaldığını ve ilerleyen yıllarda büyüyebileceğini düşündüğü şirketleri seçiyor. Bu yaklaşım sabır istiyor, çünkü piyasanın aynı kanıya varması yıllar alabiliyor. Fonun en az %80’i bu tür hisselerde duruyor.",
+      "Ölçütünün %90’ı BIST Katılım Tüm, %10’u bir aylık kâr payı endeksi. Katılım Tüm, yalnızca büyükleri değil, katılım ilkelerine uyan bütün şirketleri kapsıyor. Fon girişim sermayesi fonlarına da yer verebiliyor; bunlar borsada işlem görmeyen şirketlere yatırım yapıyor."
+    ],
+    "iyi": [
+      "Piyasa, ucuz kalmış şirketleri fark etmeye başladığında",
+      "Küçük ve orta ölçekli katılım hisseleri yükseldiğinde"
+    ],
+    "zor": [
+      "Ucuz görünen şirketler uzun süre ucuz kaldığında",
+      "Borsa düştüğünde: küçük şirketlerin hisselerini satmak zorlaşabiliyor"
+    ],
+    "kime": "2026’da ağustos sonu ile aralık başı arasında değerinin beşte birinden fazlasını kaybetti. Katılım ilkelerine uygun, sabır isteyen bir hisse yaklaşımını benimseyenlerin beklentisine yakın. Sonucu birkaç ay içinde görmek isteyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
+  },
+  "YHK": {
+    "tarih": "2026-12-30",
+    "ozet": "Borsa İstanbul’un katılım endekslerindeki şirketlere yatırım yapan, Nisan 2024’te satışa sunulan bir hisse fonu.",
+    "strateji": [
+      "Fonun en az %80’i katılım endekslerindeki şirketlerin hisselerinde duruyor. İlkelere uygunluğu bağımsız bir danışma komitesi denetliyor ve kararları bağlayıcı oluyor. Repo, faizli tahvil ve faize dayalı vadeli işlemler portföye giremiyor.",
+      "Karşılaştırma ölçütünün %90’ı BIST Katılım 100, %10’u bir aylık kâr payı endeksi. Yurt dışındaki katılım ilkelerine uygun varlıklara da en fazla %20 yer açabiliyor; benzeri bazı katılım fonlarında bu imkân bulunmuyor."
+    ],
+    "iyi": [
+      "Katılım endeksindeki sanayi ve teknoloji şirketleri yükseldiğinde",
+      "Şirketler güçlü kâr açıkladığında"
+    ],
+    "zor": [
+      "Endekste ağırlığı yüksek birkaç hisse birden gerilediğinde",
+      "Banka hisseleri öne çıktığında: fon bu yükselişe katılamıyor"
+    ],
+    "kime": "2026’da ağustos sonu ile aralık ortası arasında değerinin yaklaşık dörtte birini kaybetti. Türk hisselerine katılım ilkelerini gözeterek yatırım yapan ve sert düşüşlerde bekleyebilenlerin beklentisine yakın. Birikiminde dalgalanma görmek istemeyenlerin beklentisine uzak.",
+    "kaynak": "KAP’taki yatırımcı bilgi formu"
   }
 }

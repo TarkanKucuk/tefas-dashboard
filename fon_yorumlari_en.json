@@ -2266,5 +2266,466 @@
     "yakin": "Close to the expectations of those who take a long-term view of aviation and defence and do not mind that the fund is new.",
     "uzak": "Far from the expectations of those looking for a tested fund that has been through different periods.",
     "kaynak": "the investor information form on KAP"
+  },
+  "HSL": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund on sale since 1991 that puts most of its money in reverse repo.",
+    "strateji": [
+      "The fund works only with TL; it does not buy foreign currency or gold. The instruments in the portfolio can have a maturity of at most 184 days and the average maturity can be at most 45 days. Such short maturities make sharp price moves unlikely.",
+      "A repo index makes up 80% of its benchmark, a short-term government paper index 10% and a corporate bond index 10%. The weight of repo makes the return follow the daily market rate closely."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When the Central Bank raises rates: as reverse repo is very short-term, the new rate reaches the fund quickly"
+    ],
+    "zor": [
+      "When the Central Bank cuts rates: the return falls just as quickly",
+      "When inflation stays above interest rates: purchasing power can shrink even if savings grow"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to keep money they will use soon in a calm place.",
+    "uzak": "Far from the expectations of those looking for high growth over many years.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FIL": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund that splits savings among deposits, reverse repo, government bonds and corporate bills.",
+    "strateji": [
+      "The instruments in the portfolio have a maturity of at most 184 days and the average maturity is at most 45 days. It does not buy foreign currency or gold. Alongside repo and government paper, the fund can also add short-term debt of banks and companies.",
+      "Its benchmark has five parts: 60% repo, 15% deposits, 10% short-term government paper, 10% corporate bonds and 5% floating-rate government bonds. Many peers have a benchmark of two or three parts; the variety here shows that the fund does not depend on a single type of interest rate."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When corporate bills pay more interest than deposits"
+    ],
+    "zor": [
+      "When interest rates fall: maturing instruments are replaced by ones with lower rates",
+      "When a company struggles to pay its debt: if its bill is in the portfolio, the fund is affected"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to spread their day-to-day cash across different short-term instruments.",
+    "uzak": "Far from the expectations of those looking for long-term investments such as stocks or gold.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "DCB": {
+    "tarih": "2026-12-30",
+    "ozet": "A TL fund that works by money market rules but that only qualified investors can buy.",
+    "strateji": [
+      "All of the money is in TL instruments with at most 184 days to maturity; the average maturity cannot exceed 45 days. The weight shifts between deposits and reverse repo. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is the one-month TL deposit index. So the fund compares its success directly with bank deposits. The rules also allow it to use leverage; this leaves more room to move than in ordinary money market funds."
+    ],
+    "iyi": [
+      "When banks pay high interest on deposits",
+      "When reverse repo and deposit rates differ: the manager can turn to the higher one"
+    ],
+    "zor": [
+      "When deposit rates fall",
+      "When foreign currency or gold rises quickly: the portfolio holds neither"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of qualified investors who want to keep short-term TL savings in deposit-like instruments.",
+    "uzak": "Far from the expectations of those who do not meet the qualified investor condition.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "GPN": {
+    "tarih": "2026-12-30",
+    "ozet": "A participation fund, on sale since October 2025, that puts short-term savings into interest-free instruments.",
+    "strateji": [
+      "The whole fund is in TL instruments that have at most 184 days to maturity and are not based on interest; the average maturity is at most 45 days. Lease certificates, participation accounts and committed transactions on the exchange lead these instruments.",
+      "Its benchmark consists entirely of an index reflecting the one-month profit share of participation banks. The fund can also make forward-type transactions, but only through contracts without interest and without linking to foreign currency or gold."
+    ],
+    "iyi": [
+      "When the profit-share rates of participation banks are high",
+      "When the stock market and foreign currency fluctuate: the portfolio holds neither"
+    ],
+    "zor": [
+      "When profit-share rates fall: the return decreases in a short time",
+      "When inflation runs above the profit share"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to put money they will use soon to work in line with interest-free finance principles.",
+    "uzak": "Far from the expectations of those looking for a growth-oriented long-term investment such as stocks.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IOO": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund that gives noticeable room to bonds alongside reverse repo and deposits.",
+    "strateji": [
+      "The fund is based on low-risk management and aims to let money be turned into cash every business day. Instruments have a maturity of at most 184 days and the average is at most 45 days. Foreign currency, gold and instruments based on them do not enter the portfolio.",
+      "A repo index makes up 75% of its benchmark, a short-term government paper index 15% and a corporate bond index 10%. When repo rates start to fall, government paper and corporate bonds can keep the earlier, higher rate for a little longer."
+    ],
+    "iyi": [
+      "When TL interest rates are high and steady",
+      "While interest rates fall gradually: the bonds in hand keep their old rate until maturity"
+    ],
+    "zor": [
+      "When interest rates jump suddenly: the price of the bond part can come under pressure for a short time",
+      "When interest rates stay low for a long time"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to put their money to work for a few weeks to a few months.",
+    "uzak": "Far from the expectations of those who aim to grow their savings far above inflation.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KPI": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund in line with interest-free finance principles that aims to let money be turned into cash every business day.",
+    "strateji": [
+      "The portfolio holds only TL instruments that comply with participation principles. Maturity is at most 184 days and the average at most 45 days. Participation accounts at a single bank cannot exceed 20%; so the money is spread over several banks.",
+      "The money is spread among participation accounts, lease certificates and committed transactions. In a committed transaction the fund buys an asset with a promise to sell it back on a set date at a set price. Its benchmark is a one-month profit-share index."
+    ],
+    "iyi": [
+      "When profit-share rates stay high",
+      "When corporate lease certificates offer more income than participation accounts"
+    ],
+    "zor": [
+      "When profit-share rates fall",
+      "When a company whose lease certificate it holds misses a payment"
+    ],
+    "not": "Its track record is short because it went on sale in August 2025.",
+    "yakin": "Close to the expectations of those looking for an option without interest for short-term savings.",
+    "uzak": "Far from the expectations of those who accept price swings in return for high returns.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "PPN": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund that can set aside more room for government and corporate bonds than its peers within short-term TL instruments.",
+    "strateji": [
+      "The maturity rules are the same as in all money market funds: at most 184 days for each instrument and at most 45 days on average. The difference lies in its benchmark. The repo index has a share of only 50%; short-term government paper and corporate bond indices take the rest with 25% each.",
+      "The manager can move between deposits, the Takasbank money market, bonds and commercial paper. As the share of corporate debt grows, income can rise, but so does dependence on those companies’ ability to pay."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When corporate bonds pay more interest than repo"
+    ],
+    "zor": [
+      "When companies’ ability to pay weakens: funds holding corporate bonds and bills can be affected more",
+      "When the Central Bank cuts rates"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who accept some corporate bond risk in their short-term savings.",
+    "uzak": "Far from the expectations of those who want their money only in state-backed instruments.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZPO": {
+    "tarih": "2026-12-30",
+    "ozet": "A new participation fund, on sale since July 2026, that puts short-term savings into interest-free instruments.",
+    "strateji": [
+      "The whole fund is in interest-free instruments with at most 184 days to maturity; the average maturity cannot exceed 45 days. Lease certificates, participation accounts, committed transactions and murabaha can be used. Murabaha means selling a good on deferred payment with an added profit.",
+      "The fund’s threshold is a one-month profit-share index. When choosing lease certificates, the manager gives priority to those that turn into cash easily and carry low risk. In some periods the weight can shift to companies’ lease certificates."
+    ],
+    "iyi": [
+      "When profit-share rates rise: as maturities are short, the increase reaches the fund quickly",
+      "When uncertainty grows in the stock market and foreign currency"
+    ],
+    "zor": [
+      "When profit-share rates fall",
+      "When the price of lease certificates in the portfolio falls: this can show up in the fund’s price, even if only briefly"
+    ],
+    "not": "In November 2026 it had a small one-day fall and recovered within days. Even in money market funds, the price does not have to rise every day.",
+    "yakin": "Close to the expectations of those looking for a short-term place for savings that complies with participation principles.",
+    "uzak": "Far from the expectations of those who want to see a long track record before deciding.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "PPZ": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund that aims to follow repo and deposit rates and works only with TL.",
+    "strateji": [
+      "The money is spread among reverse repo, deposits, the Takasbank money market, government bonds and corporate bills. The Takasbank money market is a collateralised market where institutions lend to each other for a very short time.",
+      "A repo index makes up 90% of its benchmark and a deposit index 10%. There are no bonds in the benchmark; the bonds and bills added to the portfolio are part of the manager’s effort to beat it."
+    ],
+    "iyi": [
+      "When daily TL interest rates stay high",
+      "When the stock market falls: there are no stocks in the portfolio"
+    ],
+    "zor": [
+      "When the Central Bank cuts rates: because of the repo weight the return falls quickly",
+      "It lags behind when stocks, gold or foreign currency rise strongly"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of those who want to park their money in a calm instrument until their next decision.",
+    "uzak": "Far from the expectations of those who want to grow long-term savings in a single fund.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "PPJ": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that keeps most of its money in TL deposits and is open only to qualified investors.",
+    "strateji": [
+      "The maturity rules are the same as in money market funds: at most 184 days for each instrument and at most 45 days on average. As it is a “hedge fund”, only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is the one-month TL deposit index. As the fund pools large sums, it can ask banks for a better rate than a single person could get. It uses no instruments based on foreign currency or gold."
+    ],
+    "iyi": [
+      "When deposit rates are high",
+      "When banks compete with each other for deposits"
+    ],
+    "zor": [
+      "When deposit rates fall: because of short maturities the drop is felt at once",
+      "When inflation stays above deposit rates"
+    ],
+    "not": "It went on sale in February 2025.",
+    "yakin": "Close to the expectations of qualified investors who want to put large TL savings to work for a short time.",
+    "uzak": "Far from the expectations of those just starting to invest with small amounts.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "FSF": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund for qualified investors that aims to do slightly better than deposits with short-term TL instruments.",
+    "strateji": [
+      "All of the money is in TL instruments with at most 184 days to maturity; the average maturity cannot exceed 45 days. Only investors who meet the qualified investor condition can buy it.",
+      "Its threshold is 1.5 points above the one-month deposit index. While many peers set themselves level with deposits, this fund puts the bar a little higher. This is a goal, not a guarantee. To clear the bar it can add corporate bills to deposits and repo."
+    ],
+    "iyi": [
+      "When TL interest rates stay high",
+      "When corporate bills pay clearly more interest than deposits"
+    ],
+    "zor": [
+      "When a company whose bill it holds runs into payment trouble",
+      "When the Central Bank cuts rates"
+    ],
+    "not": "",
+    "yakin": "Close to the expectations of qualified investors who stay close to deposits but look for a little more.",
+    "uzak": "Far from the expectations of those who want to stay entirely away from instruments carrying corporate debt.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "RPP": {
+    "tarih": "2026-12-30",
+    "ozet": "A money market fund that also makes room for floating-rate corporate bonds within short-term TL instruments.",
+    "strateji": [
+      "The fund aims for regular returns and the ability to turn into cash every business day. The instruments have a maturity of at most 184 days and the average is at most 45 days. It does not buy foreign currency or gold.",
+      "A repo index makes up 60% of its benchmark, a floating-rate corporate bond index 25% and a short-term government paper index 15%. The interest paid by a floating-rate bond is renewed along with the market rate. This feature helps when rates are rising."
+    ],
+    "iyi": [
+      "When TL interest rates rise or stay high",
+      "When companies’ ability to pay is sound: bonds bring extra interest income"
+    ],
+    "zor": [
+      "When interest rates fall: the income of floating-rate bonds decreases too",
+      "When a corporate bond in the portfolio loses value"
+    ],
+    "not": "In November 2026 it lost less than one percent of its value in a day; it took about a week to return to its earlier level. This is rare in funds of this type.",
+    "yakin": "Close to the expectations of those who accept small and temporary price moves in their short-term savings.",
+    "uzak": "Far from the expectations of those who expect the price never to fall on any day.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KPC": {
+    "tarih": "2026-12-30",
+    "ozet": "A fund that invests in the stocks of Borsa Istanbul companies that comply with interest-free finance principles.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of Turkish companies that comply with these principles. Banks and companies with high interest income are left out. The weight can shift to areas such as industry, technology and retail. Interest-bearing bonds and repo cannot enter the portfolio either.",
+      "The BIST Participation 50 Index makes up 90% of its benchmark and a one-month profit-share index 10%. Participation 50 consists of the larger companies that comply with participation principles. The manager picks the stocks itself and does not track the index one to one."
+    ],
+    "iyi": [
+      "When industrial and technology companies on Borsa Istanbul rise",
+      "When banks fall while other companies hold up: there are no bank stocks in the portfolio"
+    ],
+    "zor": [
+      "When banks lift the stock market: the fund stays out of that rise",
+      "When uncertainty about the economy or politics grows in Türkiye"
+    ],
+    "not": "In 2023 it lost more than a fifth of its value between January and May.",
+    "yakin": "Close to the expectations of those who want to invest in Turkish stocks in line with participation principles for at least a few years.",
+    "uzak": "Far from the expectations of those who also want the banking sector in the portfolio.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TI2": {
+    "tarih": "2026-12-30",
+    "ozet": "A long-established stock fund on sale since 1989 that invests in companies on Borsa Istanbul.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of Turkish companies, and in practice this share can be even higher. It does not buy foreign currency or gold. So it has little room to take shelter when the stock market falls.",
+      "The BIST 100 makes up 95% of its benchmark and a repo index 5%. The stock share in the benchmark is higher than in most similar funds. The manager tries to beat this benchmark by picking companies itself; it succeeds in some years and lags in others."
+    ],
+    "iyi": [
+      "When Borsa Istanbul rises as a whole",
+      "When TL interest rates fall: part of savings can move from deposits to stocks",
+      "When foreign investors show interest in Turkish stocks"
+    ],
+    "zor": [
+      "When the stock market falls: as it is almost entirely in stocks, the drop shows up clearly",
+      "When the companies picked by the manager lag behind the index"
+    ],
+    "not": "In early 2020, during the pandemic, it lost about a third of its value in two months.",
+    "yakin": "Close to the expectations of those who want to invest in Turkish companies for the long term and leave the selection to the manager.",
+    "uzak": "Far from the expectations of those who want to leave the fund at once in sharp market falls.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "IIH": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that favours easily traded Turkish stocks, with the manager making the selection.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies on Borsa Istanbul. The manager weighs risk and return together when choosing and prefers stocks that are easy to trade. The portfolio can also hold other mutual funds.",
+      "Its benchmark is entirely the BIST 100. There is not even a small repo share in it; the fund competes fully with the stock market. As it does not stick to index weights, its result can differ from the BIST 100 in both directions."
+    ],
+    "iyi": [
+      "When Borsa Istanbul rises",
+      "When the companies picked by the manager report better results than the market"
+    ],
+    "zor": [
+      "When there is a sell-off across the stock market",
+      "When a few giant companies lift the index: funds that hold little of them can lag behind"
+    ],
+    "not": "In 2024 it lost more than a fifth of its value between July and November.",
+    "yakin": "Close to the expectations of those who trust the manager’s selection rather than tracking an index and can wait for years.",
+    "uzak": "Far from the expectations of those who will use their savings within a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "HVS": {
+    "tarih": "2026-12-30",
+    "ozet": "A Turkish stock fund that compares itself with the 30 largest companies on Borsa Istanbul.",
+    "strateji": [
+      "At least 80% of the fund is in stocks on Borsa Istanbul; the rest can be kept in short-term instruments such as reverse repo and the money market. It buys only TL assets; foreign currency and gold do not enter the portfolio.",
+      "Its benchmark is entirely the BIST 30. Most Turkish stock funds use the broader BIST 100 as their yardstick. Banks, holding companies and large industrial firms stand out in the BIST 30. So the course of large companies can matter more in this fund."
+    ],
+    "iyi": [
+      "When interest in large companies grows: foreign investors coming to Türkiye mostly buy these stocks first",
+      "When banks and holding companies rise"
+    ],
+    "zor": [
+      "When the stock market falls",
+      "When small and mid-sized companies lead: the fund can benefit less from that rise"
+    ],
+    "not": "In early 2020, during the pandemic, it lost about a third of its value in two months.",
+    "yakin": "Close to the expectations of those who want to be long-term shareholders in Türkiye’s large companies.",
+    "uzak": "Far from the expectations of those looking for the growth stories of small companies.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YHS": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund on sale since 1996 that looks for growth in mid-sized and large Turkish companies.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of Turkish companies. The manager picks mid-sized and large companies in which it sees growth potential and spreads the portfolio among them. One foot stands in the largest companies, the other in those that may grow faster.",
+      "The BIST 100 makes up 90% of its benchmark and a repo index 10%. It can also use leverage through futures. Leverage can magnify the fund’s moves both up and down."
+    ],
+    "iyi": [
+      "When companies’ profits increase",
+      "When a stock market rise is not limited to a few giants but spreads widely"
+    ],
+    "zor": [
+      "When the stock market falls as a whole",
+      "When TL interest rates rise: savings can move from stocks to deposits"
+    ],
+    "not": "In early 2020, during the pandemic, it lost more than a quarter of its value in about a month.",
+    "yakin": "Close to the expectations of those who prefer a basket of growing Turkish companies to picking single stocks.",
+    "uzak": "Far from the expectations of those who want to keep the management fee at its lowest.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TZD": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that can hold ETFs and, to a limited extent, foreign assets alongside Turkish stocks.",
+    "strateji": [
+      "At least 80% of the fund is in Borsa Istanbul stocks chosen by the managers after weighing risk and return. It can be flexible with the rest; the share of foreign assets can be at most 20%.",
+      "The BIST 100 makes up 90% of its benchmark and an overnight repo index 10%. Through futures, the fund can raise or lower its stock weight quickly. These instruments are used both for protection and to increase returns, and they can also magnify risk."
+    ],
+    "iyi": [
+      "When Borsa Istanbul rises",
+      "When the manager’s timing in changing the stock weight turns out well"
+    ],
+    "zor": [
+      "When the stock market falls: under the rules the stock share cannot go below 80%",
+      "When derivative transactions turn out contrary to expectations"
+    ],
+    "not": "In early 2020, during the pandemic, it lost about a third of its value in two months.",
+    "yakin": "Close to the expectations of those who want to invest in the Turkish stock market for the long term and give the manager some flexibility.",
+    "uzak": "Far from the expectations of those looking for a simple fund that only tracks an index.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "ZPE": {
+    "tarih": "2026-12-30",
+    "ozet": "A Turkish stock fund that picks from among 100 companies complying with participation principles.",
+    "strateji": [
+      "At least 80% of the fund is in stocks in the BIST Participation 100 Index and in ETFs that track participation indices. So the manager stays within a ready-made list when choosing. Banks that work with interest are not on this list.",
+      "Two methods are used for selection: fundamental analysis, which looks at a company’s finances, and factor analysis, which ranks stocks by shared characteristics. The BIST Participation 100 makes up 90% of its benchmark and a one-month profit-share index 10%."
+    ],
+    "iyi": [
+      "When industrial, technology and trading companies lead the stock market",
+      "When TL interest rates fall: interest in stocks usually grows"
+    ],
+    "zor": [
+      "When banks lift the stock market: the fund does not hold this part",
+      "When there is a sell-off across the stock market"
+    ],
+    "not": "In early 2020, during the pandemic, it lost more than a quarter of its value in about a month.",
+    "yakin": "Close to the expectations of those who want to invest for the long term in Turkish stocks that comply with participation principles.",
+    "uzak": "Far from the expectations of those looking for a calm fund with few falls in the short term.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YDI": {
+    "tarih": "2026-12-30",
+    "ozet": "A Turkish stock fund based on the model stock list prepared by Yapı Kredi’s analysts.",
+    "strateji": [
+      "A “model portfolio” is a sample list of stocks favoured by analysts. The fund takes this list as its base and also changes shape according to economic, political and company news. At least 80% is in stocks.",
+      "The BIST 100 makes up 60% of its benchmark, the BIST All Shares, which covers nearly all listed companies, 30% and a repo index 10%. The presence of BIST All Shares shows that smaller companies are taken into account too."
+    ],
+    "iyi": [
+      "When the stocks picked by the analysts outpace the market",
+      "When a rise also spreads to small and mid-sized companies"
+    ],
+    "zor": [
+      "When the analysts’ forecasts do not hold",
+      "When the stock market falls: the stocks of small companies can drop more sharply"
+    ],
+    "not": "In early 2020, during the pandemic, it lost close to a third of its value in as little as six weeks.",
+    "yakin": "Close to the expectations of those who trust analysts’ views in stock selection and think long term.",
+    "uzak": "Far from the expectations of those who want to pick stocks themselves.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "TYH": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund on sale since 2000 that invests in Borsa Istanbul.",
+    "strateji": [
+      "At least 80% of the fund is always in stocks. The rest can hold ETFs, mutual funds, reverse repo or deposits. The manager raises or lowers this small share according to its view of the stock market.",
+      "The BIST 100 makes up 95% of its benchmark and a repo index 5%. So the general direction of Borsa Istanbul does most to set the fund’s course; the manager’s choices come on top of that."
+    ],
+    "iyi": [
+      "When confidence in Türkiye’s economy grows",
+      "When new investors come to Borsa Istanbul"
+    ],
+    "zor": [
+      "When the stock market stays flat for a long time: it can lag behind instruments such as deposits",
+      "When economic or political tension drives money out of stocks"
+    ],
+    "not": "In early 2020, during the pandemic, it lost close to a third of its value in two months.",
+    "yakin": "Close to the expectations of those who want to invest in Borsa Istanbul with regular savings over many years.",
+    "uzak": "Far from the expectations of those who want to see an increase every year.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "KPU": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund that looks for Turkish companies which comply with participation principles and are thought to trade below their value.",
+    "strateji": [
+      "By studying financial statements, the manager picks companies it believes are cheap and may grow in the years ahead. This approach calls for patience, because it can take years for the market to reach the same view. At least 80% of the fund is in such stocks.",
+      "The BIST Participation All Shares makes up 90% of its benchmark and a one-month profit-share index 10%. It covers not only large companies but all those complying with participation principles. The fund can also hold venture capital funds; these invest in companies that are not listed."
+    ],
+    "iyi": [
+      "When the market starts to notice companies that have stayed cheap",
+      "When small and mid-sized participation stocks rise"
+    ],
+    "zor": [
+      "When companies that look cheap stay cheap for a long time",
+      "When the stock market falls: it can become harder to sell the stocks of small companies"
+    ],
+    "not": "In 2026 it lost more than a fifth of its value between late August and early December.",
+    "yakin": "Close to the expectations of those who embrace a patient approach to stocks in line with participation principles.",
+    "uzak": "Far from the expectations of those who want to see results within a few months.",
+    "kaynak": "the investor information form on KAP"
+  },
+  "YHK": {
+    "tarih": "2026-12-30",
+    "ozet": "A stock fund, on sale since April 2024, that invests in companies in Borsa Istanbul’s participation indices.",
+    "strateji": [
+      "At least 80% of the fund is in the stocks of companies in participation indices. An outside advisory committee checks compliance with the principles, and its decisions are binding. Repo, interest-bearing bonds and interest-based futures cannot enter the portfolio.",
+      "The BIST Participation 100 makes up 90% of its benchmark and a one-month profit-share index 10%. It can also set aside up to 20% for foreign assets that comply with participation principles; some similar participation funds do not have this option."
+    ],
+    "iyi": [
+      "When industrial and technology companies in the participation index rise",
+      "When companies report strong profits"
+    ],
+    "zor": [
+      "When a few stocks with a high weight in the index fall together",
+      "When bank stocks lead: the fund cannot join that rise"
+    ],
+    "not": "In 2026 it lost about a quarter of its value between late August and mid-December.",
+    "yakin": "Close to the expectations of those who invest in Turkish stocks with participation principles in mind and can wait through sharp falls.",
+    "uzak": "Far from the expectations of those who do not want to see swings in their savings.",
+    "kaynak": "the investor information form on KAP"
   }
 }
