@@ -1,6 +1,6 @@
-"""Ana sayfa (docs/index.html): fon türlerinin toplamları, günün hareketleri, yükselen/düşen fon sayısı, yüksek skorlu fonlar, araçlar.
+"""Ana sayfa (docs/index.html): fon türlerinin toplamları, günün hareketleri, yükselen/düşen fon sayısı, araçlar.
 
-Veriyi kendisi hesaplamaz; Hareketler ve Kiyasso Skoru sayfalarının sonuçlarını özetler.
+Veriyi kendisi hesaplamaz; Hareketler sayfasının sonuçlarını özetler. Skor ve fon adı içeren liste yalnızca Kiyasso Skoru sayfasındadır.
 Bir bölümün verisi yoksa yalnızca o bölüm görünmez, sayfa yine üretilir.
 """
 
@@ -16,7 +16,6 @@ from bicim import AY_KISA, okunur_ad, sayi as _sayi, yuzde as _yuzde
 BULTEN_ACIK = False
 
 EN_AZ_BUYUKLUK = 10_000_000          # hareketler: içi boşalmış fonların anlamsız değişimleri listeye girmesin
-SKOR_EN_AZ_BUYUKLUK = 500_000_000
 TURLER = (("yat", "Yatırım"), ("byf", "BYF"), ("emk", "Emeklilik"))
 PIYASA = (("BIST100", "BIST 100"), ("USD_Alis", "Dolar/TL"), ("EUR_Alis", "Euro/TL"), ("Altin_Gram", "Gram altın"))
 
@@ -166,24 +165,10 @@ def _genislik(donem):
             f'<div id="gen-panel">{"".join(panel)}</div></section>')
 
 
-def _skor(puanli, buyukluk):
-    tablo = dict(puanli or []).get("yat")
-    if tablo is None:
-        return ""
-    t = tablo[tablo["TEFAS_Skoru"].notna()]
-    b = buyukluk.get("yat", {})
-    t = t[[b.get(k, 0) >= SKOR_EN_AZ_BUYUKLUK for k in t.index]].sort_values("TEFAS_Skoru", ascending=False).head(5)
-    if t.empty:
-        return ""
-    satirlar = "".join(_satir(k, k, r["Grup"], r["Fon Adı"], f'<span class="sk">{_sayi(r["TEFAS_Skoru"], 1)}</span>') for k, r in t.iterrows())
-    return ('<section class="card"><div class="kb"><h2>Kiyasso Skoru en yüksek fonlar</h2><a class="baglan" href="kategori-ozeti.html">Tüm kategoriler</a></div>'
-            '<p class="alt">Her fon kendi kategorisiyle kıyaslanır. Büyüklüğü 500 milyon TL’nin üzerindeki yatırım fonları.</p>'
-            f'{satirlar}</section>')
-
-
 ARACLAR = """<nav class="araclar" aria-label="Araçlar">
+<a class="card arac" href="kiyasso-skoru.html" data-ikon="skor"><span><b>Kiyasso Skoru</b><small>Fonların kendi kategorisindeki yerini görün.</small></span></a>
 <a class="card arac" href="karsilastirma.html" data-ikon="kars"><span><b>Fonları karşılaştırın</b><small>Üç fona kadar getiri, risk ve ücret yan yana</small></span></a>
-<a class="card arac" href="optimizasyon.html" data-ikon="opt"><span><b>Dağılımınızı planlayın</b><small>Seçtiğiniz fonlar için dengeli oranlar</small></span></a>
+<a class="card arac" href="optimizasyon.html" data-ikon="opt"><span><b>Portföy Optimizasyonu</b><small>Fon ağırlıklarını oynaklığa göre hesaplayın.</small></span></a>
 <a class="card arac" href="portfoyum.html" data-ikon="canta"><span><b>Portföyünüzü izleyin</b><small>Veriler yalnızca sizin cihazınızda kalır</small></span></a>
 </nav>"""
 
@@ -248,23 +233,23 @@ STIL = SERIT_STIL + """
 .sat { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--satir); color:var(--ink); text-decoration:none; }
 .sat .m { flex:1; min-width:0; } .sat b { color:var(--blue); font-weight:600; } .sat:hover b { text-decoration:underline; }
 .sat i { font-style:normal; color:var(--ink-dim); font-size:13px; margin-left:6px; } .sat small { display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.sk { min-width:48px; text-align:center; border-radius:6px; background:var(--ana-z); color:var(--blue); font-weight:600; padding:2px 8px; }
 .gen-sec { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
 .yd { display:block; width:100%; max-width:340px; margin:4px auto 0; } .yd-b { font-size:24px; font-weight:600; fill:var(--ink); } .yd-k { font-size:12px; fill:var(--ink-dim); }
 .yd-lej { display:flex; justify-content:center; gap:6px 18px; flex-wrap:wrap; margin:10px 0 0; font-size:14px; color:var(--ink-dim); } .yd-lej b { color:var(--ink); font-weight:600; }
 .yd-lej i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; } .yd-lej .g { background:var(--green); } .yd-lej .c { background:var(--red); } .yd-lej .s { background:var(--ink-dim); opacity:.35; }
 #gen .dip { text-align:center; }
-.araclar { display:grid; gap:14px; align-content:stretch; }
+.araclar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
 .sayfa .arac { display:flex; gap:14px; align-items:center; color:var(--ink); text-decoration:none; } .arac:hover { border-color:var(--blue); } .arac svg.ik { width:24px; height:24px; color:var(--blue); }
 .arac b { font-weight:600; font-size:16px; } .arac small { display:block; color:var(--ink-dim); font-size:14px; margin-top:2px; }
 .yasal { color:var(--ink-dim); font-size:13px; margin:0; }
 @media (max-width:1000px) { .izgara { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:820px) { .sayfa .card { padding:16px 14px; } .izgara, #bulten { margin-bottom:14px; } .izgara { gap:14px; } .araclar { gap:10px; } }
+@media (max-width:820px) { .sayfa .card { padding:16px 14px; } .izgara, #bulten { margin-bottom:14px; } .izgara { gap:14px; } .araclar { grid-template-columns:minmax(0,1fr); gap:10px; } }
+@media (max-width:350px) { .piyasa.uc { grid-template-columns:repeat(3,minmax(0,1fr)); } .piyasa.uc span, .piyasa.uc b { white-space:normal; } }
 @media (max-width:640px) { .ic2 { grid-template-columns:minmax(0,1fr); gap:18px; } .kb .seg { width:100%; } }
 """
 
 
-def yaz(anchor, page_shell, aylar, toplam=None, hareketler=None, buyukluk=None, puanli=None,
+def yaz(anchor, page_shell, aylar, toplam=None, hareketler=None, buyukluk=None,
         yol="docs/index.html"):
     buyukluk = buyukluk or {}
 
@@ -279,7 +264,7 @@ def yaz(anchor, page_shell, aylar, toplam=None, hareketler=None, buyukluk=None, 
 {bolum(_toplamlar, toplam or {})}
 {BULTEN if BULTEN_ACIK else ''}
 <div class="izgara">{bolum(_hareketler, hareketler or {}, buyukluk)}{bolum(_genislik, (hareketler or {}).get('donem') or {})}</div>
-<div class="izgara">{bolum(_skor, puanli, buyukluk)}{ARACLAR}</div>
+{ARACLAR}
 <p class="yasal">Toplam tutar, bazı fonlar başka fonlara yatırım yaptığı için bir miktar çift sayım içerir.</p>
 <p class="yasal">Bu sayfadaki bilgiler geçmiş verilerin özetidir, yatırım tavsiyesi değildir.</p>
 {JS}"""

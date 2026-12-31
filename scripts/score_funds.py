@@ -3,7 +3,7 @@ import os
 import pandas as pd
 import traceback
 
-# "Hareketler" ve "Puanlama - Kategori Özeti" sayfalarında gösterilen uyarı:
+# "Hareketler" ve "Kiyasso Skoru" sayfalarında gösterilen uyarı:
 # bu iki sayfanın hesaplamaları yalnızca TEFAS'a açık fonları baz alır.
 ACIK_FON_UYARISI = (
     '<div id="acik-fon-uyarisi" class="bilgi">'
@@ -23,6 +23,7 @@ from optimizasyon_sayfasi import yaz as optimizasyon_sayfasi_yaz
 from ana_sayfa import yaz as ana_sayfa_yaz
 from bilgi_sayfalari import yaz as bilgi_sayfalari_yaz
 from rehber import aciklamalar as rehber_aciklamalari, yaz as rehber_yaz
+import uyari
 from bicim import SITE, okunur_ad, sayi, tarih as tarih_kisa
 
 DATA_PATH = "tefas_gecmis_veri.parquet"
@@ -81,13 +82,14 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 21
+TEMA_SURUM = 22
 
 
-def page_header(active, subtitle, anchor, extra_meta=""):
-    """Sayfa başlığı ve veri tarihi. Üst menüyü page_shell ekler."""
+def page_header(active, subtitle, anchor, extra_meta="", alt=""):
+    """Sayfa başlığı ve veri tarihi. Üst menüyü page_shell ekler. alt: başlığın hemen altındaki açıklama satırı."""
+    alt_satir = f'\n    <p class="bas-alt">{alt}</p>' if alt else ""
     return f"""<div class="sayfa-bas">
-    <h1>{subtitle}</h1>
+    <h1>{subtitle}</h1>{alt_satir}
     <p>Son güncelleme: {anchor.day} {AYLAR[anchor.month - 1]} {anchor.year}{extra_meta}</p>
 </div>"""
 
@@ -98,34 +100,38 @@ ACIKLAMA = {
     'hareketler.html': 'Fonlarda günlük, haftalık ve aylık hareketler: en çok artan, azalan ve yatırımcı çeken fonlar.',
     'piyasa-gorunumu.html': 'Fon türlerine göre getiri ve para akışı: hangi fon türü kazandırdı, para hangi türe girdi?',
     'fon-listeleme.html': 'Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin.',
-    'kategori-ozeti.html': 'Kiyasso Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları.',
+    'kiyasso-skoru.html': 'Kiyasso Skoru: fonların geçmiş verilerle kendi kategorisindeki yeri.',
     'yeni-fonlar.html': 'Yeni açılan yatırım fonları, borsa yatırım fonları ve emeklilik fonları.',
     'karsilastirma.html': 'En fazla 3 fonu getiri, risk, ücret ve varlık dağılımına göre yan yana karşılaştırın.',
     'hakkimizda.html': 'Kiyasso hakkında: site ne sunuyor, fon yazıları nasıl hazırlanıyor, neler yapılmıyor.',
     'yontem.html': 'Kiyasso’daki verilerin kaynağı, getirilerin ve Kiyasso Skoru’nun nasıl hesaplandığı.',
     'gizlilik.html': 'Kiyasso’nun hangi bilgileri sakladığı, hangilerini saklamadığı ve kullandığı dış hizmetler.',
-    'optimizasyon.html': 'Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın.',
+    'optimizasyon.html': 'Seçtiğiniz fonların ağırlığını son 1 yılın oynaklığına göre hesaplar. Getiriyi hesaba katmaz.',
     **rehber_aciklamalari(),
 }
 
 
-def arama_bilgisi(active):
+def arama_bilgisi(active, title):
     if active not in ACIKLAMA:
         return '<meta name="robots" content="noindex">'
     yol = '' if active == 'index.html' else active.removesuffix('.html')
     return (f'<meta name="description" content="{ACIKLAMA[active]}">\n'
-            f'<link rel="canonical" href="{SITE}/{yol}">')
+            f'<link rel="canonical" href="{SITE}/{yol}">\n'
+            f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{ACIKLAMA[active]}">\n'
+            f'<meta property="og:url" content="{SITE}/{yol}">\n<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="Kiyasso">\n<meta property="og:image" content="{SITE}/icon-512.png">')
 
 
-def page_shell(title, active, body, extra_style="", extra_head=""):
-    """Ortak sayfa iskeleti. Renkler docs/tema.css'te, üst menü ve fon araması docs/tema.js'de."""
+def page_shell(title, active, body, extra_style="", extra_head="", pencere=""):
+    """Ortak sayfa iskeleti. Renkler docs/tema.css'te, üst menü ve fon araması docs/tema.js'de.
+    pencere: sayfa görünmeden önce açılan uyarı (uyari.pencere); sayfanın geri kalanından önce yazılır ki arkası hiç görünmesin."""
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-{arama_bilgisi(active)}
+{arama_bilgisi(active, title)}
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -137,6 +143,7 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 <style>{extra_style}</style>
 </head>
 <body>
+{pencere}
 <script>ustMenu('{active}')</script>
 <main class="sayfa">
 {body}
@@ -146,11 +153,11 @@ def page_shell(title, active, body, extra_style="", extra_head=""):
 
 
 # ------------------------------------------------------------------
-# Sayfa 2: Kategori Özeti
+# Sayfa 2: Kiyasso Skoru
 # ------------------------------------------------------------------
 
 def puanli_fonlar():
-    """Kategori Özeti için iki liste: [(tür, tablo)]; tablo = puanla() çıktısı + Fon Adı.
+    """Kiyasso Skoru sayfası için iki liste: [(tür, tablo)]; tablo = puanla() çıktısı + Fon Adı.
     Emeklilik verisi okunamazsa yalnızca yatırım fonları döner."""
     import puanlama
     from export_emk_kartlari import kisa_ad as emk_kisa_ad
@@ -176,6 +183,16 @@ def puanli_fonlar():
     return sonuc
 
 
+SKOR_NASIL = """<details class="card" style="color:var(--ink-dim); font-size:14px; line-height:1.6;">
+    <summary style="cursor:pointer; color:var(--ink);">Kiyasso Skoru nasıl hesaplanıyor?</summary>
+    <p>Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; 100'e yakın skor, grubunun üst sıralarında olduğunu gösterir.
+    Ağırlıklar: riske göre düzeltilmiş getiri %45 (1 yıl %35, 3 yıl %10), istikrar %20, son 6 ay getirisi %20, en büyük düşüş %10, ücret %5.</p>
+    <p>12 aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur.</p>
+    <p>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.</p>
+</details>
+"""
+
+
 def write_category_summary(listeler, anchor):
     sections, secenekler = [], {}
     for tur, res in listeler:
@@ -188,9 +205,9 @@ def write_category_summary(listeler, anchor):
             top5 = g_sorted.head(5)
             bottom5 = g_sorted.tail(5).sort_values('TEFAS_Skoru')
 
-            def rows(sub, cls):
+            def rows(sub):
                 return "".join(f"<tr><td>{fonlarca_link(kod)}</td><td>{r['Fon Adı']}</td>"
-                               f"<td><span class='score-badge {cls}'>{sayi(r['TEFAS_Skoru'], 1)}</span></td></tr>"
+                               f"<td><span class='score-badge'>{sayi(r['TEFAS_Skoru'], 1)}</span></td></tr>"
                                for kod, r in sub.iterrows())
 
             sections.append(f"""
@@ -198,12 +215,12 @@ def write_category_summary(listeler, anchor):
     <h2>{kat} <span class="kat-count">({len(g)} fon)</span></h2>
     <div class="kat-cols">
         <div>
-            <h3 class="up">▲ En İyi 5</h3>
-            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr>{rows(top5, 'good')}</table>
+            <h3>Skoru en yüksek 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr>{rows(top5)}</table>
         </div>
         <div>
-            <h3 class="down">▼ En Kötü 5</h3>
-            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr>{rows(bottom5, 'bad')}</table>
+            <h3>Skoru en düşük 5</h3>
+            <table class="mini"><tr><th>Kod</th><th>Fon Adı</th><th>Skor</th></tr>{rows(bottom5)}</table>
         </div>
     </div>
 </div>""")
@@ -214,17 +231,10 @@ def write_category_summary(listeler, anchor):
     <button data-tur="emk">Emeklilik Fonları</button>
 </div>"""
     filtre_kutusu = tur_secim + """
-<div class="card">
-    <label for="kategori-filter" style="color:var(--ink-dim); font-size:13px; margin-right:8px;">Kategori:</label>
+<div style="margin-bottom:16px;">
+    <label for="kategori-filter" style="color:var(--ink-dim); font-size:14px; margin-right:8px;">Kategori:</label>
     <select id="kategori-filter" style="background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; min-width:220px; max-width:100%;"></select>
 </div>
-<details class="card" style="color:var(--ink-dim); font-size:13px; line-height:1.6;">
-    <summary style="cursor:pointer; color:var(--ink);">Kiyasso Skoru nasıl hesaplanıyor?</summary>
-    <p>Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; 100'e yakın skor, grubunun en iyileri arasında olduğunu gösterir.
-    Ağırlıklar: riske göre düzeltilmiş getiri %45 (1 yıl %35, 3 yıl %10), istikrar %20, son 6 ay getirisi %20, en büyük düşüş %10, ücret %5.</p>
-    <p>12 aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur.</p>
-    <p>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.</p>
-</details>
 <script>
 const KATEGORILER = __KATEGORILER__;
 let ozetTur = 'yat';
@@ -251,88 +261,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>""".replace("__KATEGORILER__", json.dumps(secenekler, ensure_ascii=False))
 
-    body = f"""{page_header('kategori-ozeti.html', 'Kiyasso Skoru', anchor)}
-{ACIK_FON_UYARISI}
+    body = f"""{page_header('kiyasso-skoru.html', 'Kiyasso Skoru', anchor)}
 {filtre_kutusu}
-{''.join(sections)}"""
+{''.join(sections)}
+{uyari.SKOR_NOTU_P}
+{ACIK_FON_UYARISI}
+{SKOR_NASIL}
+{uyari.SPK_KUTU}"""
 
-    with open("docs/kategori-ozeti.html", "w", encoding="utf-8") as f:
-        f.write(page_shell("Kiyasso Skoru — Fon kategorilerine göre", "kategori-ozeti.html", body))
-    print("Kategori özeti oluşturuldu: docs/kategori-ozeti.html")
+    with open("docs/kiyasso-skoru.html", "w", encoding="utf-8") as f:
+        f.write(page_shell("Kiyasso Skoru — Fon kategorilerine göre", "kiyasso-skoru.html", body, pencere=uyari.pencere('skor')))
+    print("Kiyasso Skoru sayfası oluşturuldu: docs/kiyasso-skoru.html")
 
 
 # ------------------------------------------------------------------
 # Sayfa 3: Hareketler (Günlük / Haftalık / Aylık sekmeler)
 # ------------------------------------------------------------------
-
-def skor_hareketleri_hesapla(skor_df, mapping, pencereler=(3, 5, 10)):
-    """skor_gecmisi.parquet'ten, her pencere (iş günü) için fonların Kategori
-    Skoru değişimini (delta) ve son `pencere` günün kaçında AYNI YÖNDE hareket
-    ettiğini (trend tutarlılığı) hesaplar. Dönüş: {'3': [...], '5': [...], '10': [...]}."""
-    if skor_df is None or skor_df.empty:
-        return {str(p): [] for p in pencereler}
-
-    skor_df = skor_df.copy()
-    skor_df["Tarih"] = pd.to_datetime(skor_df["Tarih"]).dt.normalize()
-    skor_df = skor_df.sort_values(["Fon Kodu", "Tarih"])
-
-    ad_by_kod = mapping.set_index("Fon Kodu")["Fon Adı"].to_dict() if mapping is not None else {}
-
-    sonuc = {}
-    for pencere in pencereler:
-        kayitlar = []
-        for kod, g in skor_df.groupby("Fon Kodu"):
-            if len(g) < pencere + 1:
-                continue  # bu pencere için yeterli geçmiş yok
-            son = g.iloc[-1]
-            onceki = g.iloc[-(pencere + 1)]
-            onceki_skor, simdiki_skor = onceki["Kategori Skoru"], son["Kategori Skoru"]
-            if pd.isna(onceki_skor) or pd.isna(simdiki_skor):
-                continue
-            degisim = float(simdiki_skor) - float(onceki_skor)
-
-            # Trend tutarlılığı: son `pencere` günün ardışık farklarının kaçı
-            # genel değişimle AYNI yönde (gürültü mü, tutarlı bir trend mi ayırt eder)
-            son_seri = g.tail(pencere + 1)["Kategori Skoru"].values
-            ardisik_farklar = son_seri[1:] - son_seri[:-1]
-            genel_yon = 1 if degisim > 0 else (-1 if degisim < 0 else 0)
-            ayni_yonde = sum(1 for f in ardisik_farklar if genel_yon != 0 and (f > 0) == (genel_yon > 0))
-
-            kayitlar.append({
-                "kod": kod,
-                "ad": kisalt_unvan(ad_by_kod.get(kod, "")),
-                "kat": son["Alt Kategori"],
-                "onceki": round(float(onceki_skor), 1),
-                "simdiki": round(float(simdiki_skor), 1),
-                "degisim": round(degisim, 1),
-                "tutarliPay": int(ayni_yonde),
-                "tutarliPayda": int(pencere),
-            })
-        sonuc[str(pencere)] = kayitlar
-    return sonuc
-
-
-def emk_skor_hareketleri(skor_yolu="emk_skor_gecmisi.parquet", bilgi_yolu="emk_bilgileri.parquet"):
-    """Emeklilik fonlarının skor hareketleri. "kat" = TEFAS fon türü (sayfadaki filtre için),
-    "grup" = puanın hesaplandığı karşılaştırma grubu. Dosya yoksa/okunamazsa boş döner."""
-    if not (os.path.exists(skor_yolu) and os.path.exists(bilgi_yolu)):
-        return {}
-    try:
-        from export_emk_kartlari import kisa_ad as emk_kisa_ad
-
-        bilgi = pd.read_parquet(bilgi_yolu).drop_duplicates("Fon Kodu").set_index("Fon Kodu")
-        sonuc = skor_hareketleri_hesapla(pd.read_parquet(skor_yolu), None)
-        for pencere, kayitlar in sonuc.items():
-            sonuc[pencere] = [
-                {**r, "ad": okunur_ad(emk_kisa_ad(bilgi.at[r["kod"], "Fon Adı"])), "grup": r["kat"],
-                 "kat": bilgi.at[r["kod"], "Fon Türü"], "cesit": bilgi.at[r["kod"], "Fon Çeşidi"]}
-                for r in kayitlar if r["kod"] in bilgi.index]
-        return sonuc
-    except Exception as e:
-        traceback.print_exc()
-        print(f"::warning title=Emeklilik skor hareketleri hesaplanamadı::{str(e)[:300]}")
-        return {}
-
 
 def build_movers(df, mapping, days, acik_fon_kodlari=None):
     anchor = df['Tarih'].max()
@@ -470,7 +414,7 @@ def emk_hareketleri_hesapla(gecmis_path="emk_gecmis.parquet", bilgi_path="emk_bi
         return {key: [] for key, _ in periods}
 
 
-def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=None):
+def write_hareketler_page(df, mapping, acik_fon_kodlari=None):
 
     emk_movers = emk_hareketleri_hesapla()
     emk_json = json.dumps(emk_movers, ensure_ascii=False)
@@ -478,9 +422,6 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     byf_movers, byf_turleri = byf_hareketleri_hesapla()
     byf_json = json.dumps(byf_movers, ensure_ascii=False)
     byf_turleri_json = json.dumps(byf_turleri, ensure_ascii=False)
-
-    skor_hareketleri = skor_hareketleri_hesapla(skor_gecmisi_df, mapping)
-    skor_hareketleri_json = json.dumps({"yat": skor_hareketleri, "emk": emk_skor_hareketleri()}, ensure_ascii=False)
 
     periods = [('gunluk', 1, 'Günlük'), ('haftalik', 7, 'Haftalık'), ('aylik', 30, 'Aylık')]
     movers_by_key = {key: build_movers(df, mapping, days, acik_fon_kodlari) for key, days, _ in periods}
@@ -512,21 +453,6 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
         tab_buttons.append(f'<button class="period-tab {active_cls}" onclick="showPeriod(\'{key}\')" id="tab-{key}">{label}</button>')
         panels.append(f'<div class="period-panel {active_cls}" id="panel-{key}"></div>')
 
-    # Skor Hareketleri — ayrı bir ana sekme, içinde kendi 3/5/10 gün alt-sekmeleri var
-    tab_buttons.append('<button class="period-tab" onclick="showPeriod(\'skor\')" id="tab-skor">Skor Hareketleri</button>')
-    panels.append("""
-<div class="period-panel" id="panel-skor">
-    <div class="period-tabs" style="margin-bottom:14px;">
-        <button class="period-tab skor-sub-tab" onclick="showSkorPencere('3')" id="skor-tab-3">3 Gün</button>
-        <button class="period-tab skor-sub-tab active" onclick="showSkorPencere('5')" id="skor-tab-5">5 Gün</button>
-        <button class="period-tab skor-sub-tab" onclick="showSkorPencere('10')" id="skor-tab-10">10 Gün</button>
-    </div>
-    <p style="color:var(--ink-dim); font-size:13px; margin-top:-4px;">
-        Fonun kategori skorunun seçili gün sayısı içindeki değişimi. "Tutarlılık" sütunu, o günlerin kaçında skorun aynı yönde hareket ettiğini gösterir — örn. 4/5, son 5 günün 4'ünde aynı yönde ilerlediğini, gürültüden çok gerçek bir eğilim olabileceğini gösterir.
-    </p>
-    <div id="skor-panel-content"></div>
-</div>""")
-
     category_options = '<option value="">Tüm Kategoriler</option>' + ''.join(
         f'<option value="{k}">{k}</option>' for k in all_categories)
 
@@ -540,10 +466,10 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
     Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır.
 </div>
 <div id="byf-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
-    BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez.
+    BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından bu bölüm gösterilmez.
 </div>
 <div id="emk-not" style="display:none; color:var(--ink-dim); font-size:13px; margin:-6px 0 14px;">
-    BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. Skor hareketlerindeki grup, fonun puanlanırken kıyaslandığı benzer fonlardır.
+    BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür.
 </div>
 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
     <div class="period-tabs" id="ana-period-tabs" style="margin-bottom:0;">{''.join(tab_buttons)}</div>
@@ -555,7 +481,8 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None, skor_gecmisi_df=No
         <label for="categorySelect" id="categoryLabel" style="font-size:13px; color:var(--ink-dim); margin-right:8px;">Kategori:</label>
         <select id="categorySelect" onchange="onCategoryChange()">{category_options}</select>
     </div>
-</div>"""
+</div>
+<p id="skor-bag" style="font-size:14px; margin:-6px 0 14px;"><a href="kiyasso-skoru.html" style="color:var(--blue);">Kiyasso Skoru sayfasına gidin</a></p>"""
 
     # JS'i düz string olarak kuruyoruz (f-string parantez kaçışından kaçınmak için),
     # sadece veri yer tutucularını yerleştiriyoruz.
@@ -565,15 +492,12 @@ const YAT_DATA = __DATA__;
 const BYF_DATA = __BYF_DATA__;
 const BYF_TURLERI = __BYF_TURLERI__;
 const EMK_DATA = __EMK_DATA__;
-const SKOR_HAREKETLERI = __SKOR_DATA__;
 let MOVERS_DATA = YAT_DATA;
 let tur = 'yat';
 let yatKategoriHtml = null;
-let aktifSkorPencere = '5';
 
 function fmtPct(v) { return fYuzde(v); }
 function fmtNum(v) { return (v >= 0 ? '+' : '') + Math.round(v).toLocaleString('tr-TR'); }
-function fmtSkor(v) { return (v > 0 ? '+' : v < 0 ? '-' : '') + fSayi(Math.abs(v), 1); }
 // BYF'ler BIST koduyla gösterilir; kart bağlantısı TEFAS koduyla
 function fonLink(kod, bist) { return '<a href="fon/' + kod + '/" target="_blank">' + (bist || kod) + '</a>'; }
 
@@ -583,8 +507,6 @@ const TUM_METRICS = [
     {title: 'Para Akışı Hareketleri (TL)', key: 'akis', fmt: fmtNum, unit: 'TL'},
 ];
 let METRICS = TUM_METRICS;
-
-const skorVar = t => Object.values(SKOR_HAREKETLERI[t] || {}).some(l => l.length) || t === 'yat';
 
 function turSec(yeni) {
     if (yeni === tur) return;
@@ -599,7 +521,9 @@ function turSec(yeni) {
     document.getElementById('cesitSelect').value = '';
     // TEFAS'a açıklık uyarısı yalnızca yatırım fonları için geçerli
     document.getElementById('acik-fon-uyarisi').style.display = (tur === 'yat') ? '' : 'none';
-    document.getElementById('tab-skor').style.display = skorVar(tur) ? '' : 'none';
+    // BYF'ler puanlanmaz
+    document.getElementById('skor-bag').style.display = byf ? 'none' : '';
+    document.querySelector('#skor-bag a').href = 'kiyasso-skoru.html' + (emk ? '?tur=emk' : '');
     const sel = document.getElementById('categorySelect');
     if (yatKategoriHtml === null) yatKategoriHtml = sel.innerHTML;
     sel.innerHTML = byf ? turSecenekleri(BYF_TURLERI) : (emk ? turSecenekleri(emkTurleri('')) : yatKategoriHtml);
@@ -608,7 +532,7 @@ function turSec(yeni) {
     try { history.replaceState(null, '', tur === 'yat' ? location.pathname : '?tur=' + tur); } catch (e) {}
     const aktif = document.querySelector('.period-panel.active');
     const key = aktif ? aktif.id.replace('panel-', '') : 'gunluk';
-    showPeriod(!skorVar(tur) && key === 'skor' ? 'gunluk' : key);
+    showPeriod(key);
 }
 
 function turSecenekleri(turler) {
@@ -657,63 +581,17 @@ function renderPanel(periodKey) {
     document.getElementById('panel-' + periodKey).innerHTML = METRICS.map(m => metricCardHtml(m, data)).join('');
 }
 
-function skorTopBottom(data, n) {
-    const desc = [...data].sort((a, b) => b.degisim - a.degisim);
-    const asc = [...data].sort((a, b) => a.degisim - b.degisim);
-    return {top: desc.slice(0, n), bottom: asc.slice(0, n)};
-}
-
-function skorRowsHtml(list, cls) {
-    return list.map(r => '<tr><td>' + fonLink(r.kod) + '</td><td>' + r.ad + '</td><td>' + (r.grup || r.kat) + '</td>' +
-        '<td>' + fSayi(r.onceki, 1) + '</td><td>' + fSayi(r.simdiki, 1) + '</td>' +
-        '<td><span class="score-badge ' + cls + '">' + fmtSkor(r.degisim) + '</span></td>' +
-        '<td>' + r.tutarliPay + '/' + r.tutarliPayda + '</td></tr>').join('');
-}
-
-function renderSkorPanel(pencere) {
-    aktifSkorPencere = pencere;
-    document.querySelectorAll('.skor-sub-tab').forEach(t => t.classList.remove('active'));
-    document.getElementById('skor-tab-' + pencere).classList.add('active');
-
-    const cat = document.getElementById('categorySelect').value;
-    let data = (SKOR_HAREKETLERI[tur] || {})[pencere] || [];
-    if (cat) { data = data.filter(r => r.kat === cat); }
-    const cesit = document.getElementById('cesitSelect').value;
-    if (tur === 'emk' && cesit) { data = data.filter(r => r.cesit === cesit); }
-
-    if (!data.length) {
-        document.getElementById('skor-panel-content').innerHTML =
-            '<p style="color:var(--ink-dim);">Bu pencere için henüz yeterli skor geçmişi yok.</p>';
-        return;
-    }
-
-    const bt = skorTopBottom(data, 25);
-    const baslik = '<tr><th>Kod</th><th>Fon Adı</th><th>' + (tur === 'emk' ? 'Grup' : 'Kategori') + '</th><th>Önceki Skor</th><th>Şimdiki Skor</th><th>Değişim</th><th>Tutarlılık</th></tr>';
-    document.getElementById('skor-panel-content').innerHTML =
-        '<div class="kat-cols">' +
-        '<div><h3 class="up">▲ En Çok Yükselen 25</h3><div style="overflow-x:auto;"><table class="mini">' + baslik +
-        skorRowsHtml(bt.top, 'good') + '</table></div></div>' +
-        '<div><h3 class="down">▼ En Çok Düşen 25</h3><div style="overflow-x:auto;"><table class="mini">' + baslik +
-        skorRowsHtml(bt.bottom, 'bad') + '</table></div></div>' +
-        '</div>';
-}
-
-function showSkorPencere(pencere) {
-    renderSkorPanel(pencere);
-}
-
 function showPeriod(key) {
     document.querySelectorAll('.period-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('#ana-period-tabs .period-tab').forEach(t => t.classList.remove('active'));
     document.getElementById('panel-' + key).classList.add('active');
     document.getElementById('tab-' + key).classList.add('active');
-    if (key === 'skor') { renderSkorPanel(aktifSkorPencere); } else { renderPanel(key); }
+    renderPanel(key);
 }
 
 function onCategoryChange() {
     document.querySelectorAll('.period-panel.active').forEach(p => {
-        const key = p.id.replace('panel-', '');
-        if (key === 'skor') { renderSkorPanel(aktifSkorPencere); } else { renderPanel(key); }
+        renderPanel(p.id.replace('panel-', ''));
     });
 }
 
@@ -727,7 +605,7 @@ if (!VAR_OLAN.byf && !VAR_OLAN.emk) document.getElementById('tur-secim').style.d
 const ilkTur = new URLSearchParams(location.search).get('tur');
 if (VAR_OLAN[ilkTur]) turSec(ilkTur);
 </script>"""
-    script_js = (script_js.replace("__DATA__", data_json).replace("__SKOR_DATA__", skor_hareketleri_json)
+    script_js = (script_js.replace("__DATA__", data_json)
                  .replace("__BYF_DATA__", byf_json).replace("__BYF_TURLERI__", byf_turleri_json)
                  .replace("__EMK_DATA__", emk_json))
 
@@ -1710,6 +1588,7 @@ FON_LISTELEME_STYLE = """
 .fl-hazir { scrollbar-width:none; } .fl-hazir > span { font-size:13px; color:var(--ink-dim); white-space:nowrap; margin-right:2px; }
 .fl-hazir button { flex:none; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:14px; cursor:pointer; white-space:nowrap; }
 .fl-hazir button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:var(--ana-yazi); }
+.fl-hazir a { flex:none; color:var(--blue); font-size:14px; white-space:nowrap; margin-left:4px; }
 .fl-ipucu { position:fixed; z-index:60; max-width:min(340px, calc(100vw - 16px)); background:var(--ink); color:var(--card); border-radius:8px; padding:9px 12px; font-size:13px; line-height:1.5; pointer-events:none; } .fl-ipucu[hidden] { display:none; }
 .fl-hazir-acik { margin:2px 2px 8px; font-size:13.5px; line-height:1.55; color:var(--ink); }
 .fl-hazir-acik p { margin:0; } .fl-hazir-acik p:last-child { color:var(--ink-dim); }
@@ -1783,9 +1662,10 @@ FON_LISTELEME_HTML = """
   <div class="fl-tablo-sar">
     <table id="fl-tablo"><thead id="fl-thead"></thead><tbody id="fl-tbody"></tbody></table>
   </div>
+  <div id="fl-skor-not">""" + uyari.SKOR_NOTU_P + """</div>
   <div class="fl-sayfalama" id="fl-sayfalama"></div>
 </div>
-"""
+""" + uyari.SPK_KUTU
 
 FON_LISTELEME_JS = """
 <script>
@@ -1881,9 +1761,9 @@ FON_LISTELEME_JS = """
   var enflasyon = null;     // yayımlanan son yıllık enflasyon (%), data/tufe.json
   function sayi(v){ return typeof v === 'number' && !isNaN(v); }
   var HAZIR_SIRA = {
-    yat: ['enf', 'usd', 'skor', 'faizsiz', 'banka', 'serbest', 'vergi'],
+    yat: ['enf', 'usd', 'faizsiz', 'banka', 'serbest', 'vergi'],
     byf: ['enf', 'usd', 'risk', 'stopaj'],
-    emk: ['enf', 'usd', 'faizsiz', 'skor']
+    emk: ['enf', 'usd', 'faizsiz']
   };
   var HAZIR = [
     {id:'enf', ad:'Enflasyonu geçen', uygun:function(f){ return enflasyon !== null && sayi(f.getiriler['1 Yıl']) && f.getiriler['1 Yıl'] > enflasyon; },
@@ -1894,8 +1774,6 @@ FON_LISTELEME_JS = """
      acik:function(){ return 'Risk değeri 1 veya 2 olan fonlar.'; }},
     {id:'faizsiz', ad:'Katılım', uygun:function(f){ return String(f.ad).toLocaleUpperCase('tr').indexOf('KATILIM') !== -1; },
      acik:function(){ return 'Faizsiz finans ilkelerine göre yönetilen katılım fonları.'; }},
-    {id:'skor', ad:'Skoru yüksek', uygun:function(f){ return sayi(f.skor) && f.skor >= 80; },
-     acik:function(){ return tur === 'emk' ? 'Benzer fonlardan oluşan grubunda Kiyasso skoru 80 ve üzeri olan fonlar.' : 'Kendi kategorisinde Kiyasso skoru 80 ve üzeri olan fonlar.'; }},
     {id:'banka', ad:'Banka fonları', uygun:function(f){ return f.banka === true; },
      acik:function(){ return 'Kurucusu bir mevduat veya katılım bankasının grubunda olan fonlar.'; }},
     {id:'serbest', ad:'Serbestler hariç', uygun:function(f){ return f.semsiye !== 'Serbest'; },
@@ -1923,7 +1801,10 @@ FON_LISTELEME_JS = """
     if(kutu.getAttribute('data-tur') !== tur){
       kutu.setAttribute('data-tur', tur);
       kutu.innerHTML = '<span>Hazır filtreler</span>' + hazirlar().map(function(h){
-        return '<button type="button" data-hazir="' + h.id + '">' + h.ad + '</button>'; }).join('');
+        return '<button type="button" data-hazir="' + h.id + '">' + h.ad + '</button>'; }).join('')
+        // Fonları skora göre dizen listeler yalnızca Kiyasso Skoru sayfasındadır; BYF'ler puanlanmaz
+        + (tur === 'byf' ? '' : '<a href="kiyasso-skoru.html' + (tur === 'emk' ? '?tur=emk' : '') + '">Kiyasso Skoru sayfası</a>');
+      $('fl-skor-not').hidden = tur === 'byf';
       kutu.querySelectorAll('button').forEach(function(b){
         var h = HAZIR.find(function(x){ return x.id === b.getAttribute('data-hazir'); });
         b.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') ipucu(b, h); });
@@ -1975,11 +1856,6 @@ FON_LISTELEME_JS = """
   function yuzde(v){
     if(v === null || v === undefined || isNaN(v)) return '—';
     return (v < 0 ? '-' : '') + '%' + trNum(Math.abs(v), 2);
-  }
-  function skorRenk(v){
-    if(v >= 75) return ['var(--green-z)', 'var(--green)'];
-    if(v >= 50) return ['var(--amber-z)', 'var(--amber)'];
-    return ['var(--red-z)', 'var(--red)'];
   }
   function riskRenk(v){
     if(v <= 2) return ['var(--green-z)', 'var(--green)'];
@@ -2061,8 +1937,7 @@ FON_LISTELEME_JS = """
     if(k.tip === 'skor'){
       var sv = f.skor;
       if(sv === null || sv === undefined) return '<td class="' + cls + '">' + (f.yeni ? '<span title="12 aylık geçmişi dolmadığı için henüz puanlanmıyor" style="color:var(--ink-dim);">Yeni fon</span>' : '—') + '</td>';
-      var sr = skorRenk(sv);
-      return '<td class="' + cls + '"><span class="fl-badge" style="background:' + sr[0] + ';color:' + sr[1] + '">' + trNum(sv, 1) + '</span></td>';
+      return '<td class="' + cls + '"><span class="fl-badge" style="background:var(--panel)">' + trNum(sv, 1) + '</span></td>';
     }
     if(k.key === 'sira') return '<td class="' + cls + '"' + (f.grup ? ' title="' + f.grup + '"' : '') + '>' + (f.sira === null || f.sira === undefined ? '—' : f.sira) + '</td>';
     if(k.tip === 'pct'){
@@ -2430,18 +2305,8 @@ def main():
 
     anchor = df['Tarih'].max()
 
-    # Skor Hareketleri (erken uyarı) için geçmiş skor arşivi — dosya henüz
-    # yoksa (ilk çalıştırma öncesi) None kalır, ilgili panel boş gösterilir.
-    skor_gecmisi_df = None
-    SKOR_GECMISI_PATH = "skor_gecmisi.parquet"
-    if os.path.exists(SKOR_GECMISI_PATH):
-        try:
-            skor_gecmisi_df = pd.read_parquet(SKOR_GECMISI_PATH)
-        except Exception as e:
-            print(f"[skor] {SKOR_GECMISI_PATH} okunamadı ({e}), Skor Hareketleri boş gösterilecek.")
-
     os.makedirs("docs", exist_ok=True)
-    hareketler = write_hareketler_page(df, mapping, acik_fon_kodlari, skor_gecmisi_df)
+    hareketler = write_hareketler_page(df, mapping, acik_fon_kodlari)
     write_fon_listeleme_page(anchor, bench_df)
     karsilastirma_sayfasi_yaz(anchor, page_shell, page_header)
     optimizasyon_sayfasi_yaz(anchor, page_shell, page_header)
@@ -2454,7 +2319,7 @@ def main():
     bilgi_sayfalari_yaz(page_shell)
     rehber_yaz(page_shell, dict(puanli)['yat'])
     buyukluk = son_buyuklukler()
-    ana_sayfa_yaz(anchor, page_shell, AYLAR, toplam=tur_toplamlari(acik_fon_kodlari), hareketler=hareketler, buyukluk=buyukluk, puanli=puanli)
+    ana_sayfa_yaz(anchor, page_shell, AYLAR, toplam=tur_toplamlari(acik_fon_kodlari), hareketler=hareketler, buyukluk=buyukluk)
 
 
 if __name__ == "__main__":

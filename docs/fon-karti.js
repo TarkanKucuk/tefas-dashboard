@@ -48,7 +48,6 @@ function trDate(iso){
   const [y,m,d] = iso.split("-");
   return `${+d} ${AY_KISA[m-1]} ${y}`;
 }
-function tierColor(v){ return v===null||v===undefined ? renk('--ink-dim') : v>=80 ? renk('--green') : v>=50 ? renk('--amber') : renk('--red'); }
 
 /* Bar grafiklerin üzerine/yanına değer yazan hafif, tekrar kullanılabilir Chart.js eklentisi
    (harici kütüphane gerektirmiyor) — her chart'a ayrı, izole bir kopya olarak verilir. */
@@ -168,6 +167,7 @@ function renderKiyas(d){
     [bu, ...k.benzer].map(f => `<tr${f.bu ? ' class="bu"' : ''}><td>${f.bu ? `<b>${f.bist || f.kod}</b><span>Bu fon</span>` : `<a href="fon/${f.kod}/">${f.bist || f.kod}</a><span>${kacis(f.ad)}</span>`}</td>` +
       yuzde(f['1 Yıl']) + yuzde(f['3 Yıl']).replace('class="r', 'class="u r') + `<td class="r">${f.risk == null ? '—' : trInt(f.risk)}</td>` +
       (skorVar ? `<td class="r">${f.skor == null ? '—' : trNum(f.skor, 1)}</td>` : '') + '</tr>').join('');
+  document.getElementById('benzer-skor-not').hidden = !skorVar;
   document.getElementById('benzer-kars').href = 'karsilastirma.html?kodlar=' + [bu, ...k.benzer].slice(0, 3).map(f => f.kod).join(',');   // o sayfa en fazla üç fon alır
   document.getElementById('benzer-kars').hidden = k.benzer.length < 2;
   document.getElementById('benzer').hidden = false;
@@ -324,6 +324,7 @@ function renderYorum(y, d, olcutler){
 /* ---------- BYF kartı: yatırım fonu kartından farkları ---------- */
 function byfDuzeni(d){
   document.getElementById('tab-skor').style.display = 'none';
+  document.getElementById('spk-alt').hidden = true;     // BYF'ler puanlanmaz
   document.getElementById('tab-yatirimci').textContent = 'Fon değeri';
   document.getElementById('investors-card').style.display = 'none';
   document.getElementById('flows-row').classList.add('tek');
@@ -408,7 +409,7 @@ function bilgiYaz(satirlar){
 function skorSatiri(d, ad){
   const s = d.fonlarca_skoru || {};
   const yazi = s.kategori_skoru != null ? trNum(s.kategori_skoru, 1) : s.durum === 'yeni' ? 'Yeni fon' : null;
-  return [ad, yazi && `<button type="button" id="skor-git" title="Skorun ayrıntısını göster" style="color:${tierColor(s.kategori_skoru)}">${yazi}</button>`];
+  return [ad, yazi && `<button type="button" id="skor-git" title="Skorun ayrıntısını göster">${yazi}</button>`];
 }
 const durumSatiri = (ad, acik, evet, hayir) =>
   [ad, acik == null ? null : `<span class="nokta ${acik ? 'var' : 'yok'}"></span>${acik ? evet : hayir}`];
@@ -449,7 +450,6 @@ function renderHeader(d){
   }
   const emk = d.tur === 'EMK', yer = emk ? 'BEFAS' : 'TEFAS';
   bilgiYaz([
-    skorSatiri(d, emk ? 'Kiyasso Skoru (grubunda)' : 'Kiyasso Skoru'),
     ['Risk değeri', risk, 'stat-risk'],
     ['Fon büyüklüğü', paraYaz(d.toplam_fon_degeri)],
     ['Yatırımcı sayısı', d.yatirimci_sayisi != null ? trInt(d.yatirimci_sayisi) : null],
@@ -469,6 +469,7 @@ function renderHeader(d){
     ['Satış valörü', null, 'stat-valor-satis'],
     [`${yer} işlem saatleri`, null, 'stat-islem-saati'],
     ['Veri tarihi', trDate(d.veri_tarihi)],
+    skorSatiri(d, emk ? 'Kiyasso Skoru (grubunda)' : 'Kiyasso Skoru'),     // son satırda: hemen altında skorun notu durur
   ]);
   if (emk) renderValor(d.fon_kodu, d.befas_acik, 'BEFAS’ta');
   else { renderValor(d.fon_kodu || FUND_CODE, d.tefas_acik); renderKapRapor(d.fon_kodu || FUND_CODE); }
@@ -1284,6 +1285,7 @@ function renderScore(skor, skorGecmisi, isEmk){
       : 'Bu fon için Kiyasso Skoru hesaplanmıyor. Yalnızca TEFAS\'ta alım satıma açık fonlar puanlanır.';
     return;
   }
+  document.querySelectorAll('.skor-not').forEach(n => { n.hidden = false; });
   el('gauge-num').textContent = trNum(score, 1);
   el('rank-txt').innerHTML = `${isEmk ? 'Grubunda' : 'Kategorisinde'} ${skor.kategori_fon_sayisi} fon içinde<br><b>${skor.kategori_sirasi}. sırada</b>`;
 
@@ -1291,17 +1293,17 @@ function renderScore(skor, skorGecmisi, isEmk){
   el('skor-detay').innerHTML = '<tr><th>Ölçüt</th><th>Fonun değeri</th><th>Puan</th><th>Ağırlık</th></tr>' + olcutler.map(k => {
     const p = skor.alt_skorlar[k];
     return `<tr><td>${SKOR_OLCUT[k][1]}<span class="acik">${SKOR_OLCUT[k][2]}</span></td><td>${yuzde(skor.degerler[k])}</td>` +
-      `<td style="color:${tierColor(p)};font-weight:700;">${p == null ? '—' : trNum(p, 1)}</td><td>%${skor.agirliklar[k]}</td></tr>`;
+      `<td style="font-weight:700;">${p == null ? '—' : trNum(p, 1)}</td><td>%${skor.agirliklar[k]}</td></tr>`;
   }).join('');
   const eksik = olcutler.some(k => skor.alt_skorlar[k] == null);
-  el('skor-bilgi').innerHTML = `Puan, fonun ${isEmk ? `<b>${skor.grup}</b> grubundaki` : 'kendi kategorisindeki'} fonlar arasındaki yerini gösterir (100 = en iyi).` +
+  el('skor-bilgi').innerHTML = `Puan, fonun ${isEmk ? `<b>${skor.grup}</b> grubundaki` : 'kendi kategorisindeki'} fonlar arasındaki yerini gösterir (100 en üst sıradır).` +
     (eksik ? ' “—” olan ölçütün verisi henüz yok; ağırlığı diğerlerine dağıtılır.' : '') +
     `<br>Puana girmeyen bilgiler (son 1 yıl): oynaklık ${yuzde(skor.bilgi.Oynaklik)}, Sharpe oranı ${trNum(skor.bilgi.Sharpe)}.` +
     '<br>Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir.';
 
   new Chart(document.getElementById('score-gauge'), {
     type:'doughnut',
-    data:{ datasets:[{ data:[score||0, 100-(score||0)], backgroundColor:[tierColor(score), renk('--line')], borderWidth:0 }] },
+    data:{ datasets:[{ data:[score||0, 100-(score||0)], backgroundColor:[renk('--blue'), renk('--line')], borderWidth:0 }] },
     options:{ cutout:'78%', circumference:360, rotation:-90, plugins:{legend:{display:false}, tooltip:{enabled:false}} }
   });
 
@@ -1314,7 +1316,7 @@ function renderScore(skor, skorGecmisi, isEmk){
       datasets:[{
         data: keys.map(k=>alt[k]),
         backgroundColor:renk('--blue')+'33', borderColor:renk('--blue'), borderWidth:2,
-        pointBackgroundColor: keys.map(k=>tierColor(alt[k])), pointBorderColor:renk('--card'),
+        pointBackgroundColor:renk('--blue'), pointBorderColor:renk('--card'),
         pointRadius:5, pointHoverRadius:7,
       }]
     },

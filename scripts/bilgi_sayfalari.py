@@ -37,8 +37,9 @@ def _li(*metin):
     return "<ul>" + "".join(f"<li>{escape(t, quote=False)}</li>" for t in metin) + "</ul>"
 
 
-def _bolum(baslik, govde):
-    return f"<section><h2>{escape(baslik, quote=False)}</h2>{govde}</section>"
+def _bolum(baslik, govde, kimlik=""):
+    bas = f"<section id={kimlik}>" if kimlik else "<section>"
+    return f"{bas}<h2>{escape(baslik, quote=False)}</h2>{govde}</section>"
 
 
 def _iletisim():
@@ -56,7 +57,7 @@ def hakkimizda():
             "Her fonun fiyatı, getirisi, riski, ücreti ve varlık dağılımı",
             "Fonları kendi kategorisinde karşılaştıran Kiyasso Skoru",
             "Seçili fonlar için, stratejisini ve hangi koşullarda zorlanabileceğini anlatan yazılar",
-            "Fon karşılaştırma, portföy takibi ve portföy optimizasyonu araçları"))
+            "Fon karşılaştırma, portföy takibi ve Portföy Optimizasyonu araçları"))
         + _bolum("Neler yapmıyoruz?", _li(
             "Fon alıp satmıyoruz, emir almıyoruz ve para kabul etmiyoruz.",
             "Kişiye özel yatırım tavsiyesi vermiyoruz. Skorlar, sıralamalar ve yazılar genel bilgi içindir.",
@@ -89,12 +90,12 @@ def yontem():
         + _bolum("Kiyasso Skoru nasıl hesaplanıyor?", _p(
             "Her fon yalnızca kendi kategorisindeki fonlarla kıyaslanıyor. Aşağıdaki her ölçütte fonun kategorisindeki yeri 0 ile 100 arasında puanlanıyor, sonra bu puanların ağırlıklı ortalaması alınıyor.")
                + f'<table><tr><th>Ölçüt</th><th>Neye bakılıyor?</th><th class="say">Ağırlık</th></tr>{satir}</table>'
-               + _li("80 puan, fonun kategorisindeki fonların çoğundan iyi durumda olduğu anlamına gelir; gelecekte kazandıracağı anlamına gelmez.",
+               + _li("Yüksek skor, fonun bu ölçütlerde kategorisinin üst sıralarında olduğu anlamına gelir; gelecekte kazandıracağı anlamına gelmez.",
                      "Farklı kategorilerdeki iki fonun skoru birbiriyle karşılaştırılmamalı.",
                      f"{puanlama.EN_AZ_AY} aydan yeni fonlar puanlanmıyor.",
                      "Verisi eksik ölçütün ağırlığı diğer ölçütlere dağıtılıyor.",
                      "TEFAS’ta alım satıma kapalı fonlar puanlanmıyor.")
-               + '<p><a href="kiyasso-skoru-nasil-okunur.html">Kiyasso Skoru nasıl okunuyor?</a></p>')
+               + '<p><a href="kiyasso-skoru-nasil-okunur.html">Kiyasso Skoru nasıl okunuyor?</a></p>', "kiyasso-skoru")
         + _bolum("Benzer fonlar nasıl seçiliyor?", _p(
             "Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden, dalgalanması ve varlık dağılımı en yakın fonlar seçiliyor. Getirinin yüksekliği bu seçimi etkilemiyor."))
         + _bolum("Hata görürseniz", _p("Verileri kaynaktan geldiği gibi alıyor, belirgin kayıt hatalarını ayıklıyoruz. Yine de hata olabilir. İşlem yapmadan önce TEFAS’tan ya da aracı kurumunuzdan kontrol edin."))

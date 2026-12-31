@@ -3,26 +3,26 @@
 Model: Risk Eşitliği (equal risk contribution). Fonların son 1 yıllık günlük getirilerinden
 Ledoit-Wolf ile düzeltilmiş kovaryans bulunur; her fonun toplam riske katkısını eşitleyen paylar
 hesaplanır. Üst sınırı aşan pay sınıra çekilir, kalanı diğer fonlara orantılı dağıtılır.
-Geçmiş getiri paylara girmez. Ekranda yalnızca seçilen fonların payları gösterilir. Yatırım fonu, BYF ve emeklilik fonu sepetleri birbirine karışmaz.
+Geçmiş getiri paylara girmez. Sonuç, eşit dağılımla yan yana ve seçim sırasıyla gösterilir; hiçbir sütun öne çıkarılmaz. Yatırım fonu, BYF ve emeklilik fonu sepetleri birbirine karışmaz.
 
 Sayfa kendi verisini tarayıcıda fon kartı JSON'larından okur; burada hesap yapılmaz.
 Adres: optimizasyon.html?tur=yat|byf|emk&kodlar=TTE,TTA,BGP"""
 
 from __future__ import annotations
 
+import uyari
 from karsilastirma_sayfasi import SAYFA_STIL as ORTAK_STIL
 
 SAYFA_STIL = ORTAK_STIL + """
 .ks-secim { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
-.op-bar { display:flex; height:34px; border-radius:8px; overflow:hidden; background:var(--panel); margin:14px 0 8px; }
-.op-satir { display:flex; align-items:center; gap:12px; padding:13px 4px; border-bottom:1px solid var(--satir); }
-.op-satir:last-child { border-bottom:0; }
-.op-satir i { flex:none; width:12px; height:12px; border-radius:4px; }
-.op-satir div { flex:1; min-width:0; }
-.op-satir a { color:var(--ink); font-size:16px; font-weight:700; text-decoration:none; }
-.op-satir a:hover { text-decoration:underline; }
-.op-satir small { display:block; color:var(--ink-dim); font-size:12px; line-height:1.4; margin-top:2px; }
-.op-satir b { font-size:25px; font-weight:800; }
+.op-tablo { width:100%; border-collapse:collapse; table-layout:fixed; margin-top:12px; }
+.op-tablo th { color:var(--ink); font-size:15px; font-weight:600; text-align:center; vertical-align:bottom; padding:8px 6px; border-bottom:1px solid var(--line); }
+.op-tablo th:first-child { width:46%; text-align:left; }
+.op-tablo td { padding:13px 6px; border-bottom:1px solid var(--satir); text-align:center; color:var(--ink); font-size:22px; font-weight:600; }
+.op-tablo td:first-child { text-align:left; font-size:16px; font-weight:400; }
+.op-tablo a { color:var(--ink); font-weight:700; text-decoration:none; } .op-tablo a:hover { text-decoration:underline; }
+.op-tablo small { display:block; color:var(--ink-dim); font-size:12.5px; line-height:1.4; margin-top:2px; }
+.op-not { margin:14px 0 0; font-size:16px; line-height:1.55; }
 @media (max-width:760px) {
     .ks-secim { grid-template-columns:minmax(0,1fr); }
 }
@@ -32,7 +32,7 @@ SAYFA_GOVDE = """
 <div class="ks">
 <div class="card">
     <h2>Fonları seçin</h2>
-    <div class="alt">2 ile 5 arasında fon seçin, portföyünüzü hangi oranlarda dağıtabileceğinizi görün.</div>
+    <div class="alt">2 ile 5 arasında fon seçin. Fiyat oynaklığına göre hesaplanan ağırlıklar, eşit dağılımla yan yana gösterilir.</div>
     <div class="op-tur" id="op-tur">
         <button class="ks-btn" data-tur="yat">Yatırım Fonları</button>
         <button class="ks-btn" data-tur="byf">Borsa Yatırım Fonları</button>
@@ -43,15 +43,14 @@ SAYFA_GOVDE = """
 </div>
 
 <div class="card" id="op-sonuc" hidden>
-    <h2>Portföy dağılımı</h2>
-    <div class="op-bar" id="op-bar"></div>
-    <div id="op-liste"></div>
+    <h2>Hesaplama sonucu</h2>
+    <table class="op-tablo"><thead><tr><th>Fon</th><th>Oynaklığa göre</th><th>Eşit dağılım</th></tr></thead><tbody id="op-liste"></tbody></table>
+    <p class="op-not">Bu hesap yalnızca son 1 yılın fiyat oynaklığını kullanır. Getiriyi, ücreti ve kişisel durumunuzu dikkate almaz.</p>
 </div>
 
 <div class="card ks-dip">
-    Oranlar, risk fonlar arasında dengeli dağılsın diye hesaplanır: son 1 yılda fiyatı çok dalgalanan fona daha az, sakin fona daha çok pay verilir.
-    Bir fona en fazla %80 pay verilir.
-    Fonların ne kadar kazandırdığı dikkate alınmaz. Geçmiş veriler geleceğin göstergesi değildir. <b>Yatırım tavsiyesi değildir.</b>
+    <b>Hesap nasıl yapılıyor?</b> Son 1 yılda fiyatı çok dalgalanan fonun ağırlığı daha düşük, az dalgalananın daha yüksek çıkar. İkiden fazla fonda, fonların birlikte ne kadar dalgalandığı da hesaba girer.
+    Bir fonun ağırlığı %80’i geçmez. Geçmiş veriler geleceğin göstergesi değildir.
 </div>
 </div>
 """
@@ -237,10 +236,10 @@ function sonucCiz() {
     const k = kovaryans(p.R), sabit = F.filter((f, i) => !(k.S[i][i] > 0));
     if (sabit.length) { mesaj(`${sabit.map(etiket).join(', ')}: fiyatı son 1 yılda hiç değişmediği için hesap yapılamıyor.`); return false; }
     const w = yuvarla(sinirla(riskEsitligi(ledoitWolf(k)), EN_FAZLA_PAY), EN_FAZLA_PAY);
-    const sira = F.map((f, i) => ({ ...f, pay: Math.round(w[i] * 100) })).sort((a, b) => b.pay - a.pay);
-    $('op-bar').innerHTML = sira.map(f => `<span style="width:${f.pay}%;background:${f.renk}"></span>`).join('');
-    $('op-liste').innerHTML = sira.map(f => `<div class="op-satir"><i style="background:${f.renk}"></i>
-        <div><a href="fon/${f.kod}/">${kacir(etiket(f))}</a><small>${kacir(fonAdi(f.ad))}</small></div><b>%${f.pay}</b></div>`).join('');
+    // Seçim sırası korunur; iki sütun aynı yazı ve renkle yazılır, biri öne çıkmaz
+    const esit = 100 / F.length;
+    $('op-liste').innerHTML = F.map((f, i) => `<tr><td><a href="fon/${f.kod}/">${kacir(etiket(f))}</a><small>${kacir(fonAdi(f.ad))}</small></td>
+        <td>%${Math.round(w[i] * 100)}</td><td>%${fSayi(esit, Number.isInteger(esit) ? 0 : 1)}</td></tr>`).join('');
     return true;
 }
 function yenile(uyari) {
@@ -273,7 +272,7 @@ Promise.all(Object.keys(TURLER).map(t => fetch(VERI + TURLER[t][0]).then(r => r.
 
 
 def yaz(anchor, page_shell, page_header, yol="docs/optimizasyon.html"):
-    govde = page_header("optimizasyon.html", "Portföy Optimizasyonu", anchor) + SAYFA_GOVDE + f"<script>{SAYFA_JS.replace('__SON_VERI__', anchor.strftime('%Y-%m-%d'))}</script>"
+    govde = page_header("optimizasyon.html", "Portföy Optimizasyonu", anchor, alt="Seçtiğiniz fonların ağırlığını son 1 yılın oynaklığına göre hesaplar. Getiriyi hesaba katmaz.") + SAYFA_GOVDE + uyari.SPK_KUTU + f"<script>{SAYFA_JS.replace('__SON_VERI__', anchor.strftime('%Y-%m-%d'))}</script>"
     with open(yol, "w", encoding="utf-8") as f:
-        f.write(page_shell("Kiyasso — Portföy Optimizasyonu", "optimizasyon.html", govde, extra_style=SAYFA_STIL))
+        f.write(page_shell("Portföy Optimizasyonu: Fon Ağırlığı Hesaplama | Kiyasso", "optimizasyon.html", govde, extra_style=SAYFA_STIL, pencere=uyari.pencere("agirlik")))
     print(f"Portföy Optimizasyonu sayfası oluşturuldu: {yol}")

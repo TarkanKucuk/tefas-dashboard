@@ -14,7 +14,7 @@ const REHBER = JSON.parse(fs.readFileSync('rehber.json', 'utf8')), CIFT = new Ma
 for (const s of [REHBER.rehber, REHBER.sozluk_sayfasi, ...REHBER.yazilar]) CIFT.set(s.ad[0] + ' | Kiyasso', s.ad[1] + ' | Kiyasso');
 const REHBER_SAYFA = new Set(['rehber', 'sozluk', ...REHBER.yazilar.map(y => y.dosya)]);
 let rehberde = false;
-const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kategori-ozeti', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
+const SAYFALAR = ['index', 'hareketler', 'piyasa-gorunumu', 'fon-listeleme', 'kiyasso-skoru', 'yeni-fonlar', 'karsilastirma', 'optimizasyon',
     'hakkimizda', 'yontem', 'gizlilik', 'rehber', 'sozluk', ...REHBER.yazilar.map(y => y.dosya), 'favoriler', 'portfoyum', 'fon-karti', 'kap', '404'];
 const oku = f => fs.readFileSync(D + f, 'utf8');
 const coz = s => s.replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
@@ -33,10 +33,16 @@ const ortak = h => h.replace(/((?:href|src)=")((?:tema|fon-karti)\.(?:css|js)|ma
     .replace(/(<script src="\.\.\/)tema\.js(\?v=\d+)?"/, (m, b, v) => `${b}en.js${v || ''}"></script>\n${m}`);
 const diller = yol => `<link rel="alternate" hreflang="tr" href="${SITE}/${yol}">\n<link rel="alternate" hreflang="en" href="${SITE}/en/${yol}">\n<link rel="alternate" hreflang="x-default" href="${SITE}/${yol}">`;
 
+const SPK = /<p class="spk">([\s\S]*?)<\/p>/, SPK_HEPSI = new RegExp(SPK.source, 'g');
 function ingilizce(h, yol) {
+    const tr = h;
     if (!h.includes('<html lang="tr">') || !/src="tema\.js/.test(h)) throw new Error(yol + ': beklenen sayfa iskeleti bulunamadı');
     h = metinler(ortak(h.replace('<html lang="tr">', '<html lang="en">')));
     h = h.replace(/(<meta name="description" content=")([^"]+)"/, (m, b, t) => b + cv(t) + '"');
+    // Resmî SPK uyarısının çevirisi altına Türkçe aslı eklenir (en.js lang="tr" olan bölümü çevirmez)
+    const asil = SPK.exec(tr); if (asil) h = h.replace(SPK_HEPSI, m => `${m}<p class="spk-asil">Official Turkish text</p><p class="spk" lang="tr">${asil[1]}</p>`);
+    // Fon sayfalarının paylaşım bilgisi aşağıda ayrıca yazılır
+    if (!yol.startsWith('fon/')) h = h.replace(/(<meta property="og:(?:title|description)" content=")([^"]+)"/g, (m, b, t) => b + cv(t) + '"').replace(`<meta property="og:url" content="${SITE}/`, `<meta property="og:url" content="${SITE}/en/`);
     return h.replace(`<link rel="canonical" href="${SITE}/`, `<link rel="canonical" href="${SITE}/en/`);
 }
 function yaz(yol, h) { fs.mkdirSync(D + yol.replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(D + yol, h); }
@@ -61,6 +67,9 @@ for (const ad of SAYFALAR) {
     const b = bagla(tr, yol); if (b !== tr) fs.writeFileSync(D + ad + '.html', b);
     n++;
 }
+
+// Eski adres (yalnızca GitHub Pages kopyası için; asıl sitede docs/_redirects yönlendirir)
+for (const ad of ['kategori-ozeti']) yaz(`en/${ad}.html`, oku(ad + '.html').replace(`canonical" href="${SITE}/`, `canonical" href="${SITE}/en/`));
 
 rehberde = false;
 

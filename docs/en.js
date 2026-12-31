@@ -26,13 +26,13 @@ Borsada işlem gören fonlar (BYF) => Funds traded on Borsa Istanbul (ETFs)
 Emeklilik fonları => Pension funds
 BES ve OKS fonları => Private pension and auto-enrolment funds
 Kiyasso Skoru => Kiyasso Score
-Her kategorinin en iyi ve en kötü fonları => Best and worst funds in every category
+Fonların kendi kategorisindeki yeri => Where funds stand in their own category
 Yeni fonlar => New funds
 Yeni açılan yatırım, borsa ve emeklilik fonları => Newly launched mutual, exchange-traded and pension funds
 Fon karşılaştırma => Compare funds
 # fona kadar yan yana inceleyin => View up to # funds side by side
-Portföy optimizasyonu => Portfolio optimiser
-Fonlarınızın dağılım oranlarını görün => See suggested weights for your funds
+Portföy Optimizasyonu => Portfolio Optimization
+Fon ağırlıklarını oynaklığa göre hesaplayın => Calculate fund weights by volatility
 Piyasa => Market
 Fonlar => Funds
 Araçlar => Tools
@@ -58,10 +58,10 @@ Yatırım, borsa yatırım ve emeklilik fonlarında günün özeti: en çok yük
 Fonlarda günlük, haftalık ve aylık hareketler: en çok artan, azalan ve yatırımcı çeken fonlar. => Daily, weekly and monthly fund moves in Türkiye: top gainers, losers and funds attracting the most investors.
 Fon türlerine göre getiri ve para akışı: hangi fon türü kazandırdı, para hangi türe girdi? => Returns and money flows by fund type: which types gained, and where did the money go?
 Bütün yatırım fonları, borsa yatırım fonları ve emeklilik fonları: getiriye, riske ve ücrete göre filtreleyin. => All Turkish mutual funds, ETFs and pension funds: filter by return, risk and fee.
-Kiyasso Skoru: her fon kategorisinin en yüksek ve en düşük puanlı fonları. => Kiyasso Score: the highest and lowest rated funds in every category.
+Kiyasso Skoru: fonların geçmiş verilerle kendi kategorisindeki yeri. => Kiyasso Score: where funds stand in their own category, based on past data.
 Yeni açılan yatırım fonları, borsa yatırım fonları ve emeklilik fonları. => Newly launched Turkish mutual funds, ETFs and pension funds.
 En fazla 3 fonu getiri, risk, ücret ve varlık dağılımına göre yan yana karşılaştırın. => Compare up to 3 funds side by side by return, risk, fee and asset allocation.
-Seçtiğiniz fonların geçmiş verisine göre portföy dağılım oranlarını hesaplayın. => Calculate portfolio weights from the past data of the funds you choose.
+Seçtiğiniz fonların ağırlığını son # yılın oynaklığına göre hesaplar. Getiriyi hesaba katmaz. => Calculates weights for your selected funds based on #-year volatility. Returns are not considered.
 
 Kiyasso — Favorilerim => Kiyasso — My favourites
 Favorilerim => My favourites
@@ -300,7 +300,6 @@ Bilgi amaçlıdır, yatırım tavsiyesi değildir. => For information only; not 
 Hazır filtreler => Quick filters
 Düşük riskli => Low risk
 Düşük ücretli => Low fee
-Skoru yüksek => High score
 Enflasyonu geçen => Beat inflation
 Stopajı %0 => 0% withholding tax
 Doları geçen => Beat the dollar
@@ -314,8 +313,6 @@ Belgesinde en az %# BIST hissesi tutma şartı olan fonlar. # yıldan fazla tutu
 Yıllık Ücret => Annual Fee
 Risk değeri 1 veya 2 olan fonlar. => Funds with a risk rating of 1 or 2.
 Yıllık ücreti %1 veya daha az olan fonlar. => Funds with an annual fee of 1% or less.
-Kendi kategorisinde Kiyasso skoru 80 ve üzeri olan fonlar. => Funds with a Kiyasso score of 80 or more within their category.
-Benzer fonlardan oluşan grubunda Kiyasso skoru 80 ve üzeri olan fonlar. => Funds with a Kiyasso score of 80 or more within their group of similar funds.
 Faizsiz finans ilkelerine göre yönetilen katılım fonları. => Islamic (participation) funds managed according to interest-free finance principles.
 Son # yıldaki getirisi, açıklanan son yıllık enflasyondan (%#) yüksek olan fonlar. => Funds whose #-year return is higher than the latest published annual inflation (#%).
 Kazancından stopaj kesilmeyen fonlar. => Funds whose gains are not subject to withholding tax.
@@ -327,7 +324,7 @@ Neler bulabilirsiniz? => What can you find here?
 Her fonun fiyatı, getirisi, riski, ücreti ve varlık dağılımı => The price, return, risk, fee and asset allocation of every fund
 Fonları kendi kategorisinde karşılaştıran Kiyasso Skoru => The Kiyasso Score, which compares funds within their own category
 Seçili fonlar için, stratejisini ve hangi koşullarda zorlanabileceğini anlatan yazılar => For selected funds, articles on their strategy and the conditions in which they may struggle
-Fon karşılaştırma, portföy takibi ve portföy optimizasyonu araçları => Tools for comparing funds, tracking a portfolio and optimising it
+Fon karşılaştırma, portföy takibi ve Portföy Optimizasyonu araçları => Fund comparison, portfolio tracking and Portfolio Optimization tools
 Neler yapmıyoruz? => What do we not do?
 Fon alıp satmıyoruz, emir almıyoruz ve para kabul etmiyoruz. => We do not buy or sell funds, take orders or accept money.
 Kişiye özel yatırım tavsiyesi vermiyoruz. Skorlar, sıralamalar ve yazılar genel bilgi içindir. => We do not give personal investment advice. Scores, rankings and articles are general information.
@@ -364,7 +361,7 @@ Son 36 ayın kaçında grubunun ortasındaki fondan iyi olduğu. => In how many 
 Fonun son dönemdeki performansı. => The fund’s recent performance.
 Son bir yılda zirveden dibe en büyük kayıp. Az düşen fon yüksek puan alıyor. => The largest peak-to-trough loss of the last year. Funds that fell less score higher.
 Düşük ücretli fon yüksek puan alıyor. => Funds with lower fees score higher.
-80 puan, fonun kategorisindeki fonların çoğundan iyi durumda olduğu anlamına gelir; gelecekte kazandıracağı anlamına gelmez. => A score of 80 means the fund stands better than most funds in its category; it does not mean it will make money in the future.
+Yüksek skor, fonun bu ölçütlerde kategorisinin üst sıralarında olduğu anlamına gelir; gelecekte kazandıracağı anlamına gelmez. => A high score means the fund ranks near the top of its category on these criteria; it does not mean it will make money in the future.
 Farklı kategorilerdeki iki fonun skoru birbiriyle karşılaştırılmamalı. => Scores of two funds in different categories should not be compared.
 12 aydan yeni fonlar puanlanmıyor. => Funds with less than 12 months of history are not scored.
 Verisi eksik ölçütün ağırlığı diğer ölçütlere dağıtılıyor. => If a measure has no data, its weight is shared among the others.
@@ -422,9 +419,9 @@ Fonun değeri => Fund's value
 Puan => Score
 Ağırlık => Weight
 Puan, fonun => The score shows where the fund stands in the
-grubundaki fonlar arasındaki yerini gösterir (# = en iyi). => group (# = best).
-Puan, fonun kendi kategorisindeki fonlar arasındaki yerini gösterir (# = en iyi). => The score shows where the fund stands among similar funds (# = best).
-Puan, fonun kendi kategorisindeki fonlar arasındaki yerini gösterir (# = en iyi). “—” olan ölçütün verisi henüz yok; ağırlığı diğerlerine dağıtılır. => The score shows where the fund stands among similar funds (# = best). Criteria marked “—” have no data yet; their weight is shared among the others.
+grubundaki fonlar arasındaki yerini gösterir (# en üst sıradır). => group (# is the top rank).
+Puan, fonun kendi kategorisindeki fonlar arasındaki yerini gösterir (# en üst sıradır). => The score shows where the fund stands among similar funds (# is the top rank).
+Puan, fonun kendi kategorisindeki fonlar arasındaki yerini gösterir (# en üst sıradır). “—” olan ölçütün verisi henüz yok; ağırlığı diğerlerine dağıtılır. => The score shows where the fund stands among similar funds (# is the top rank). Criteria marked “—” have no data yet; their weight is shared among the others.
 “—” olan ölçütün verisi henüz yok; ağırlığı diğerlerine dağıtılır. => Criteria marked “—” have no data yet; their weight is shared among the others.
 Puana girmeyen bilgiler (son # yıl): oynaklık ¤, Sharpe oranı ¤. => Not part of the score (last year): volatility ¤, Sharpe ratio ¤.
 Skor: # => Score: #
@@ -534,13 +531,11 @@ Fon listesi yüklenemedi. => The fund list could not be loaded.
 
 Kiyasso — Hareketler => Kiyasso — Movers
 Bu sayfadaki hesaplamalar yalnızca TEFAS'a açık (alım-satıma açık) fonları baz alır. => Figures on this page cover only funds open for trading on TEFAS.
-BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından ve BYF'ler puanlanmadığından bu bölümler gösterilmez. => ETF price moves are based on the market price, as TEFAS does. Investor numbers and scores are not shown because TEFAS does not publish investor numbers for ETFs and ETFs are not scored.
-BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. Skor hareketlerindeki grup, fonun puanlanırken kıyaslandığı benzer fonlardır. => Pension funds not traded on BEFAS are included. Money flow is an estimate: contributions, the state contribution, withdrawals and switches between funds appear together. The group in score moves is the set of similar funds the fund is scored against.
-Skor Hareketleri => Score moves
+BYF fiyat hareketleri, TEFAS'ın da kullandığı gibi borsa fiyatından hesaplanır. TEFAS, BYF'ler için yatırımcı sayısı yayınlamadığından bu bölüm gösterilmez. => ETF price moves are based on the market price, as TEFAS does. Investor numbers are not shown because TEFAS does not publish them for ETFs.
+BEFAS'ta işlem görmeyen emeklilik fonları da dahildir. Para akışı tahminidir: katkı payları, devlet katkısı, çıkışlar ve fonlar arası geçişler birlikte görünür. => Pension funds not traded on BEFAS are included. Money flow is an estimate: contributions, the state contribution, withdrawals and switches between funds appear together.
 Kategori: => Category:
 Tüm Kategoriler => All categories
 Tüm kategoriler => All categories
-Fonun kategori skorunun seçili gün sayısı içindeki değişimi. "Tutarlılık" sütunu, o günlerin kaçında skorun aynı yönde hareket ettiğini gösterir — örn. #/#, son # günün #'ünde aynı yönde ilerlediğini, gürültüden çok gerçek bir eğilim olabileceğini gösterir. => Change in the fund's category score over the selected number of days. The "Consistency" column shows on how many of those days the score moved in the same direction. For example, #/# means it moved the same way on #4 of the last # days, which may point to a real trend rather than noise.
 Fiyat Hareketleri => Price moves
 Fiyat Hareketleri (%) => Price moves (%)
 Değişim => Change
@@ -553,10 +548,7 @@ Tüm Fon Türleri => All fund types
 ▼ En Çok Azalan # => ▼ Top # losers
 ▲ En Çok Yükselen # => ▲ Top # risers
 ▼ En Çok Düşen # => ▼ Top # fallers
-Bu pencere için henüz yeterli skor geçmişi yok. => Not enough score history for this window yet.
 Grup => Group
-Önceki Skor => Previous score
-Şimdiki Skor => Current score
 Tutarlılık => Consistency
 
 BIST Endeks => BIST index
@@ -664,12 +656,10 @@ Değişmeyen => Unchanged
 # emeklilik fonunun günlük fiyat değişimine göre. => Based on the daily price change of # pension funds.
 # emeklilik fonunun haftalık fiyat değişimine göre. => Based on the weekly price change of # pension funds.
 # emeklilik fonunun aylık fiyat değişimine göre. => Based on the monthly price change of # pension funds.
-Kiyasso Skoru en yüksek fonlar => Highest Kiyasso Scores
 Her fon kendi kategorisiyle kıyaslanır. Büyüklüğü # milyon TL’nin üzerindeki yatırım fonları. => Each fund is compared with its own category. Mutual funds larger than TL # million.
 Fonları karşılaştırın => Compare funds
 Üç fona kadar getiri, risk ve ücret yan yana => Return, risk and fee side by side for up to three funds
-Dağılımınızı planlayın => Plan your allocation
-Seçtiğiniz fonlar için dengeli oranlar => Balanced weights for the funds you choose
+Fon ağırlıklarını oynaklığa göre hesaplayın. => Calculate fund weights by volatility.
 Portföyünüzü izleyin => Track your portfolio
 Veriler yalnızca sizin cihazınızda kalır => Your data stays on your device
 
@@ -788,20 +778,32 @@ Altın: yatırım fonu / BYF / emeklilik => Gold: mutual fund / ETF / pension
 
 Kiyasso Skoru — Fon kategorilerine göre => Kiyasso Score — By fund category
 Kiyasso Skoru nasıl hesaplanıyor? => How is the Kiyasso Score calculated?
-Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; #'e yakın skor, grubunun en iyileri arasında olduğunu gösterir. Ağırlıklar: riske göre düzeltilmiş getiri #% (# yıl #% # yıl #%), istikrar #% son # ay getirisi #% en büyük düşüş #% ücret #% => Each fund is compared only with funds in its own group; a score close to # means it is among the best in its group. Weights: risk-adjusted return #% (# year #%, # years #%), consistency #%, last #-month return #%, largest fall #%, fee #%.
-Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; #'e yakın skor, grubunun en iyileri arasında olduğunu gösterir. Ağırlıklar: riske göre düzeltilmiş getiri #% (# yıl #%, # yıl #%), istikrar #%, son # ay getirisi #%, en büyük düşüş #%, ücret #%. => Each fund is compared only with funds in its own group; a score close to # means it is among the best in its group. Weights: risk-adjusted return #% (# year #%, # years #%), consistency #%, last #-month return #%, largest fall #%, fee #%.
+Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; #'e yakın skor, grubunun üst sıralarında olduğunu gösterir. Ağırlıklar: riske göre düzeltilmiş getiri #% (# yıl #% # yıl #%), istikrar #% son # ay getirisi #% en büyük düşüş #% ücret #% => Each fund is compared only with funds in its own group; a score close to # means it is near the top of its group. Weights: risk-adjusted return #% (# year #%, # years #%), consistency #%, last #-month return #%, largest fall #%, fee #%.
+Her fon yalnızca kendi grubundaki fonlarla kıyaslanır; #'e yakın skor, grubunun üst sıralarında olduğunu gösterir. Ağırlıklar: riske göre düzeltilmiş getiri #% (# yıl #%, # yıl #%), istikrar #%, son # ay getirisi #%, en büyük düşüş #%, ücret #%. => Each fund is compared only with funds in its own group; a score close to # means it is near the top of its group. Weights: risk-adjusted return #% (# year #%, # years #%), consistency #%, last #-month return #%, largest fall #%, fee #%.
 # aylık geçmişi dolmamış fonlar puanlanmaz. Emeklilik fonları benzer fon türlerine ve değişken fonlarda risk düzeyine göre gruplanır; OKS değişken fonları ayrı tutulur. => Funds with less than # months of history are not scored. Pension funds are grouped by similar fund types and, for flexible funds, by risk level; OKS flexible funds are kept separate.
 Skor geçmiş performansı özetler; gelecekteki getiriyi garanti etmez ve yatırım tavsiyesi değildir. => The score summarises past performance; it does not guarantee future returns and is not investment advice.
 (# fon) => (# funds)
 # fon => # funds
-▲ En İyi # => ▲ Best #
-▼ En Kötü # => ▼ Worst #
+Skoru en yüksek # => # highest scores
+Skoru en düşük # => # lowest scores
 
-Kiyasso — Portföy Optimizasyonu => Kiyasso — Portfolio optimiser
-Portföy Optimizasyonu => Portfolio optimiser
-# ile # arasında fon seçin, portföyünüzü hangi oranlarda dağıtabileceğinizi görün. => Choose between # and # funds to see how you could divide your portfolio.
-Portföy dağılımı => Portfolio weights
-Oranlar, risk fonlar arasında dengeli dağılsın diye hesaplanır: son # yılda fiyatı çok dalgalanan fona daha az, sakin fona daha çok pay verilir. Bir fona en fazla #% pay verilir. Fonların ne kadar kazandırdığı dikkate alınmaz. Geçmiş veriler geleceğin göstergesi değildir. => Weights are calculated so that risk is spread evenly across the funds: over the last year, a fund whose price moved a lot gets less and a calm fund gets more. No fund gets more than #2%. How much the funds earned is not taken into account. Past data is not an indicator of the future.
+Portföy Optimizasyonu: Fon Ağırlığı Hesaplama | Kiyasso => Portfolio Optimization: Fund Weight Calculation | Kiyasso
+# ile # arasında fon seçin. Fiyat oynaklığına göre hesaplanan ağırlıklar, eşit dağılımla yan yana gösterilir. => Choose between # and # funds. The weights calculated from price volatility are shown next to an equal split.
+Hesap nasıl yapılıyor? => How is this calculated?
+Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında değildir. Yatırım danışmanlığı hizmeti, yetkili kuruluşlar tarafından kişilerin risk ve getiri tercihleri dikkate alınarak kişiye özel sunulmaktadır. Burada yer alan yorum ve tavsiyeler ise genel niteliktedir. Bu tavsiyeler mali durumunuz ile risk ve getiri tercihlerinize uygun olmayabilir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı verilmesi beklentilerinize uygun sonuçlar doğurmayabilir. => The investment information, comments and recommendations here are not part of investment advisory services. Investment advisory services are provided by authorised institutions and tailored to the individual, taking into account their risk and return preferences. The comments and recommendations here are general in nature. These recommendations may not suit your financial situation or your risk and return preferences. For this reason, making an investment decision based solely on the information here may not produce results that match your expectations.
+Son # yılda fiyatı çok dalgalanan fonun ağırlığı daha düşük, az dalgalananın daha yüksek çıkar. İkiden fazla fonda, fonların birlikte ne kadar dalgalandığı da hesaba girer. Bir fonun ağırlığı #%’i geçmez. Geçmiş veriler geleceğin göstergesi değildir. => Funds whose price moved a lot over the past year get a lower weight; those that moved less get a higher one. With more than two funds, how much they move together also counts. No fund's weight goes above #2%. Past data does not predict the future.
+Hesaplama sonucu => Calculation result
+Oynaklığa göre => By volatility
+Eşit dağılım => Equal split
+Bu hesap yalnızca son # yılın fiyat oynaklığını kullanır. Getiriyi, ücreti ve kişisel durumunuzu dikkate almaz. => This calculation uses only price volatility over the past year. It does not consider returns, fees or your personal circumstances.
+Fonların kendi kategorisindeki yerini görün. => See where funds stand in their own category.
+Kiyasso Skoru sayfası => Kiyasso Score page
+Kiyasso Skoru sayfasına gidin => Go to the Kiyasso Score page
+Geçmiş verilere dayanır, alım satım önerisi değildir. => Based on past data; not buy or sell advice.
+Devam etmeden önce okuyun => Please read before you continue
+Okudum, devam et => I have read this, continue
+Ana sayfaya dön => Back to the home page
+Uyarı => Notice
 yatırım fonu => mutual fund
 emeklilik fonu => pension fund
 ¤: bu türde böyle bir fon bulunamadı. => ¤: no such fund of this type.
@@ -1257,7 +1259,7 @@ for (const ad of ['fillText', 'strokeText', 'measureText']) { const f = tuval[ad
 
 const OZNITELIK = ['placeholder', 'title', 'aria-label', 'alt'], ATLA = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
 function metin(n) {
-    const p = n.parentNode; if (!p || ATLA[p.nodeName]) return;
+    const p = n.parentNode; if (!p || ATLA[p.nodeName] || p.lang === 'tr') return;      // resmî SPK metninin Türkçe aslı olduğu gibi kalır
     const y = cevir(n.data);
     if (y === n.data) return;
     // <option>Gönüllü</option>: değeri yazısından geliyorsa çeviriden önce sabitlenir, filtreler bozulmasın

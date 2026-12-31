@@ -12,6 +12,7 @@ import re
 import shutil
 from html import escape
 
+import uyari
 from bicim import SITE, byf_kisalt, okunur_ad, sayi, tarih, yuzde
 from rehber import sayfa_listesi as rehber_sayfalari
 
@@ -20,7 +21,7 @@ SABLON = "docs/fon-karti.html"
 CIKTI = "docs/fon"
 DONEMLER = ("Günlük", "Haftalık", "Aylık", "3 Ay", "6 Ay", "Yılbaşı", "1 Yıl", "3 Yıl")
 # Site haritasına girecek diğer sayfalar (Favoriler ve Portföyüm kişiseldir, girmez)
-SAYFALAR = ("", "hareketler", "piyasa-gorunumu", "fon-listeleme", "kategori-ozeti", "yeni-fonlar",
+SAYFALAR = ("", "hareketler", "piyasa-gorunumu", "fon-listeleme", "kiyasso-skoru", "yeni-fonlar",
             "karsilastirma", "optimizasyon", "hakkimizda", "yontem", "gizlilik", *(d for d, _ in rehber_sayfalari()))
 
 
@@ -80,6 +81,8 @@ def _doldur(html, kimlik, icerik):
 def sablon_hazirla():
     """Bütün fonlarda aynı olan değişiklikler: iki klasör yukarı bakan adresler, arama motoruna açık sayfa."""
     s = open(SABLON, encoding="utf-8").read()
+    if uyari.SPK_METNI not in s or uyari.SKOR_NOTU not in s:
+        raise ValueError(f"{SABLON}: SPK uyarısı ya da skor notu scripts/uyari.py ile aynı değil")
     for eski, yeni in (('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="../../">'),
                        ('<meta name="robots" content="noindex">\n', ""),
                        ("<title>Fon Kartı</title>", "<!--BAS-->")):

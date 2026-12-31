@@ -119,8 +119,21 @@ table.mini tr:last-child td { border-bottom:0; }
 table.mini td a { color:var(--blue); font-weight:600; text-decoration:none; }
 table.mini td a:hover { text-decoration:underline; }
 .score-badge { display:inline-block; white-space:nowrap; min-width:50px; padding:2px 7px; border-radius:6px; font-weight:600; text-align:center; }
-.score-badge.good { background:var(--green-z); color:var(--green); }
-.score-badge.bad { background:var(--red-z); color:var(--red); }
+/* Kiyasso Skoru her yerde tek ve nötr renktir; yeşil/kırmızı yalnızca fiyat ve para hareketlerinde (.good/.bad) kullanılır */
+.score-badge { background:var(--panel); color:var(--ink); } .score-badge.good { background:var(--green-z); color:var(--green); } .score-badge.bad { background:var(--red-z); color:var(--red); }
+.skor-acik { font-size:14px; line-height:1.5; margin:12px 0; } .skor-acik a { color:var(--ink); text-underline-offset:3px; }
+@media (max-width:420px) { .skor-acik { font-size:clamp(12px,3.4vw,14px); letter-spacing:-.01em; } }
+/* --- SPK uyarı metni ve sayfadan önce açılan pencere (scripts/uyari.py) --- */
+.spk { margin:0; font-size:16px; line-height:1.6; color:var(--ink); } .spk-asil { margin:14px 0 4px; font-size:14px; color:var(--ink-dim); }
+.card.spk-kutu { padding:16px 20px; margin-top:18px; }
+.uyari-ort { position:fixed; inset:0; z-index:1000; display:flex; padding:16px; background:var(--bg); outline:0; }
+.card.uyari-ic { width:100%; max-width:640px; max-height:100%; margin:auto; padding:24px; box-shadow:var(--golge); display:flex; flex-direction:column; }
+/* Ekrana sığmayan metin pencerenin içinde kayar; düğmeler hep görünür */
+#uyari-metin { flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; } .uyari-ic h2 { font-size:20px; margin-bottom:12px; }
+.uyari-dug { flex:none; display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; } .uyari-dug > * { flex:1 1 200px; text-align:center; border-radius:8px; padding:12px 16px; font-size:16px; font-weight:600; text-decoration:none; cursor:pointer; }
+.uyari-dug button { background:var(--blue); color:var(--ana-yazi); border:1px solid var(--blue); } .uyari-dug a { color:var(--ink); border:1px solid var(--line); }
+html.uyari-acik { overflow:hidden; }
+@media (max-width:480px), (max-height:480px) { .uyari-ort { padding:10px; } .card.uyari-ic { padding:18px 16px; } .uyari-dug { gap:8px; margin-top:14px; } .uyari-dug > * { flex-basis:130px; padding:12px 8px; font-size:15px; } }
 .pos { color:var(--green); font-weight:600; } .neg { color:var(--red); font-weight:600; }
 .bilgi { background:var(--ana-z); border-radius:8px; padding:10px 14px; margin-bottom:16px; color:var(--ink); font-size:14px; }
 
@@ -147,3 +160,6 @@ select, input[type=date], .fl-satir input { background:var(--card); color:var(--
     .tur-secim button, .fl-tur button, .op-tur button.ks-btn, .seg button { flex:1 1 auto; white-space:normal; line-height:1.25; padding:8px 7px; font-size:13.5px; }
     .period-tabs, .donem-tabs { scrollbar-width:none; } .period-tab { padding:8px 12px; }
 }
+
+/* Başlığın hemen altındaki açıklama satırı; sayfa metniyle aynı boyutta */
+.sayfa-bas .bas-alt { font-size:16px; line-height:1.5; color:var(--ink); margin:6px 0 8px; }

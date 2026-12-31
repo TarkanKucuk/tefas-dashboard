@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 
+import uyari
+
 SAYFA_STIL = """
 .ks-secim { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .ks-yuva { position:relative; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--renk);
@@ -127,7 +129,8 @@ SAYFA_GOVDE = """
 
     <div class="card"><h2>Büyüklük ve yatırımcı ilgisi</h2>
         <div class="alt">Para girişi, tedavüldeki pay sayısındaki değişimden bulunan bir tahmindir.</div>
-        <table class="ks-tablo" id="ks-buyukluk"></table></div>
+        <table class="ks-tablo" id="ks-buyukluk"></table>
+        <div id="ks-skor-not">""" + uyari.SKOR_NOTU_P + """</div></div>
 
     <div class="card"><h2>Varlık dağılımı</h2>
         <div class="alt">Fonların son açıklanan dağılımı (%).</div>
@@ -407,10 +410,7 @@ function tablolarCiz() {
         { ad: 'Prim / iskonto', not: 'borsa fiyatının pay değerinden farkı', deger: al(v => v.tur === 'BYF' ? v.prim_iskonto : null), yaz: yuzde },
     ]);
 
-    // Skorlar yalnızca aynı grupta puanlanan fonlar arasında kıyaslanabilir
-    const skorGrubu = v => v.fonlarca_skoru ? (v.tur || 'YAT') + v.fonlarca_skoru.grup : null;
-    const ayniKategori = V.every(v => skorGrubu(v) && skorGrubu(v) === skorGrubu(V[0]));
-    const ak = v => v.akislar || {};
+    const ak = v => v.akislar || {}, skor = al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null);
     tablo('ks-buyukluk', [
         { ad: 'Tür / kategori', deger: al(v => v.kategori || v.fon_turu) },
         { ad: 'Emeklilik fonu çeşidi', deger: al(v => v.fon_cesidi) },
@@ -418,9 +418,11 @@ function tablolarCiz() {
         { ad: 'Yatırımcı sayısı', deger: al(v => v.yatirimci_sayisi), yaz: v => sayi(v, 0) },
         { ad: 'Net para girişi', not: 'son 3 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 3)), yaz: buyukPara, isaret: true },
         { ad: 'Net para girişi', not: 'son 12 ay, bu ay dahil', deger: al(v => topla(ak(v).net_nakit_akisi, 12)), yaz: buyukPara, isaret: true },
-        { ad: 'Kiyasso Skoru', not: 'kendi grubundaki fonlar arasında, 100 üzerinden', deger: al(v => v.fonlarca_skoru ? v.fonlarca_skoru.kategori_skoru : null), yaz: v => sayi(v, 1), iyi: ayniKategori ? 'yuksek' : null },
         { ad: 'Veri tarihi', deger: al(v => tarih(v.veri_tarihi)) },
+        // Skorda en yüksek değer çerçevelenmez; hemen altında notu durduğu için son satırdadır
+        { ad: 'Kiyasso Skoru', not: 'kendi grubundaki fonlar arasında, 100 üzerinden', deger: skor, yaz: v => sayi(v, 1) },
     ]);
+    $('ks-skor-not').hidden = skor.every(yokMu);
 }
 
 function dagilimCiz() {
@@ -546,7 +548,7 @@ ORNEK_KODLAR = ["TTA", "ZGD", "BGL"]
 
 def yaz(anchor, page_shell, page_header, yol="docs/karsilastirma.html"):
     js = SAYFA_JS.replace("__ORNEK__", json.dumps(ORNEK_KODLAR))
-    govde = (page_header("karsilastirma.html", "Fon Karşılaştırma", anchor) + SAYFA_GOVDE + f"<script>{js}</script>")
+    govde = (page_header("karsilastirma.html", "Fon Karşılaştırma", anchor) + SAYFA_GOVDE + uyari.SPK_KUTU + f"<script>{js}</script>")
     html = page_shell("Kiyasso — Fon Karşılaştırma", "karsilastirma.html", govde, extra_style=SAYFA_STIL,
                       extra_head='<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/'
                                  'lightweight-charts.standalone.production.js"></script>')

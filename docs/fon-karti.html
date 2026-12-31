@@ -10,11 +10,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="tema.css?v=21">
-<script src="tema.js?v=21"></script>
+<link rel="stylesheet" href="tema.css?v=22">
+<script src="tema.js?v=22"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="fon-karti.css?v=21">
+<link rel="stylesheet" href="fon-karti.css?v=22">
 </head>
 <body>
 <script>ustMenu('fon-karti.html')</script>
@@ -89,7 +89,7 @@
       </div>
     </div>
 
-    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl><div class="yer" id="yer" hidden></div></div>
+    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl><div class="skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div><div class="yer" id="yer" hidden></div></div>
     </div>
 
     <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
@@ -129,6 +129,7 @@
     <div class="card" id="benzer" hidden>
       <div class="kb"><h3>Benzer fonlar</h3><a class="btn" id="benzer-kars" href="karsilastirma.html" data-ikon="kars">İlk ikisiyle karşılaştır</a></div>
       <div class="benzer-kutu"><table class="mini" id="benzer-tablo"></table></div>
+      <div id="benzer-skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
       <p class="benzer-not">Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden ve varlık dağılımı en yakın fonlar. Getirisi yüksek olanlar öne alınmıyor; yatırım tavsiyesi değildir.</p>
     </div>
   </div>
@@ -204,21 +205,16 @@
             </div>
           </div>
           <div class="rank-ribbon">
-            <div class="medal" data-ikon="skor"></div>
             <div class="txt" id="rank-txt">—</div>
           </div>
         </div>
 
         <div class="radar-col">
           <canvas id="score-radar"></canvas>
-          <div class="radar-legend">
-            <span><span class="dot" style="background:var(--green);"></span>Güçlü (≥80)</span>
-            <span><span class="dot" style="background:var(--amber);"></span>Orta (50–79)</span>
-            <span><span class="dot" style="background:var(--red);"></span>Zayıf (&lt;50)</span>
-          </div>
         </div>
       </div>
 
+      <div class="skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
       <div class="card" id="skor-detay-card" style="margin-top:20px;">
         <h3 style="margin-top:0;">Skor nasıl oluştu?</h3>
         <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
@@ -233,9 +229,10 @@
   </div>
 
   <div class="note" id="page-note">Veriler TEFAS'tan alınmaktadır. Geçmiş getiriler gelecekteki getiriyi garanti etmez; bu sayfadaki bilgiler yatırım tavsiyesi değildir.</div>
+  <div id="spk-alt"><section class="card spk-kutu" aria-label="Uyarı"><p class="spk">Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında değildir. Yatırım danışmanlığı hizmeti, yetkili kuruluşlar tarafından kişilerin risk ve getiri tercihleri dikkate alınarak kişiye özel sunulmaktadır. Burada yer alan yorum ve tavsiyeler ise genel niteliktedir. Bu tavsiyeler mali durumunuz ile risk ve getiri tercihlerinize uygun olmayabilir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı verilmesi beklentilerinize uygun sonuçlar doğurmayabilir.</p></section></div>
 
 </div>
 
-<script src="fon-karti.js?v=21"></script>
+<script src="fon-karti.js?v=22"></script>
 </body>
 </html>

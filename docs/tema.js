@@ -36,7 +36,7 @@ const IK = {
     ev: '<path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/>', belge: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
     hareket: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>', piyasa: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     fon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/>', byf: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l3-4 3 2 4-5"/>',
-    emk: '<path d="M3 13a9 9 0 0 1 18 0zM12 13v6a2 2 0 0 0 4 0M12 4V3"/>', skor: '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/>',
+    emk: '<path d="M3 13a9 9 0 0 1 18 0zM12 13v6a2 2 0 0 0 4 0M12 4V3"/>', skor: '<path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/>',
     yeni: '<path d="M12 5v14M5 12h14"/>', kars: '<path d="M12 4v16M5 8h14M5 8l-3 7h6zM19 8l-3 7h6zM8 20h8"/>',
     opt: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/>',
     abd: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 6 5 12 0 18M12 3c-5 6-5 12 0 18"/>',
@@ -86,10 +86,10 @@ const MENU = {
              ['emk', 'Emeklilik fonları', 'BES ve OKS fonları', 'fon-listeleme.html?tur=emk'],
              // Sayfası hazır olunca açılacak:
              // ['abd', 'ABD ETF’leri', 'Amerikan borsalarındaki fonlar', ''],
-             ['skor', 'Kiyasso Skoru', 'Her kategorinin en iyi ve en kötü fonları', 'kategori-ozeti.html'],
+             ['skor', 'Kiyasso Skoru', 'Fonların kendi kategorisindeki yeri', 'kiyasso-skoru.html'],
              ['yeni', 'Yeni fonlar', 'Yeni açılan yatırım, borsa ve emeklilik fonları', 'yeni-fonlar.html']],
     Araçlar: [['kars', 'Fon karşılaştırma', '3 fona kadar yan yana inceleyin', 'karsilastirma.html'],
-              ['opt', 'Portföy optimizasyonu', 'Fonlarınızın dağılım oranlarını görün', 'optimizasyon.html']],
+              ['opt', 'Portföy Optimizasyonu', 'Fon ağırlıklarını oynaklığa göre hesaplayın', 'optimizasyon.html']],
 };
 const FAV = 'favoriler.html', PORT = 'portfoyum.html';
 
@@ -139,6 +139,23 @@ window.fonArama = function (giris, sonuc, sec, ekli) {
     if (sec) sonuc.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); sec(a.dataset.kod); } });
     document.addEventListener('click', e => { if (!giris.parentElement.contains(e.target)) sonuc.hidden = true; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') sonuc.hidden = true; });
+};
+
+/* SPK uyarı penceresi (scripts/uyari.py). "Okudum" denene kadar sayfanın önünü tamamen kapatır; Esc ya da dışarı tıklamak geçmez.
+   Onay sessionStorage'da durur: yalnızca bu ziyaret boyunca geçerlidir ve her sayfanın kendi anahtarı vardır.
+   Sayfanın içeriği HTML'de olduğu gibi kalır, arama motorları okuyabilir. */
+window.uyariPenceresi = function (anahtar) {
+    const ad = 'kiyasso_uyari_' + anahtar, kutu = document.getElementById('uyari'), kok = document.documentElement;
+    try { if (sessionStorage.getItem(ad)) return; } catch (e) {}
+    const arka = kapali => { for (const e of document.body.children) if (e !== kutu && e.tagName !== 'SCRIPT') e.inert = kapali; };
+    const izle = new MutationObserver(() => arka(true));     // sayfa yüklenirken eklenen bölümler de kapansın
+    kutu.hidden = false; kok.classList.add('uyari-acik'); arka(true);
+    izle.observe(document.body, { childList: true });
+    kutu.focus();
+    document.getElementById('uyari-tamam').addEventListener('click', () => {
+        try { sessionStorage.setItem(ad, '1'); } catch (e) {}
+        izle.disconnect(); kutu.hidden = true; kok.classList.remove('uyari-acik'); arka(false); scrollTo(0, 0);
+    });
 };
 
 window.ustMenu = function (etkin) {
