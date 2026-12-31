@@ -95,7 +95,7 @@ def yontem():
                      f"{puanlama.EN_AZ_AY} aydan yeni fonlar puanlanmıyor.",
                      "Verisi eksik ölçütün ağırlığı diğer ölçütlere dağıtılıyor.",
                      "TEFAS’ta alım satıma kapalı fonlar puanlanmıyor.")
-               + '<p><a href="kiyasso-skoru-nasil-okunur.html">Kiyasso Skoru nasıl okunuyor?</a></p>', "kiyasso-skoru")
+               + '<p><a href="kiyasso-skoru-nasil-okunur">Kiyasso Skoru nasıl okunuyor?</a></p>', "kiyasso-skoru")
         + _bolum("Benzer fonlar nasıl seçiliyor?", _p(
             "Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden, dalgalanması ve varlık dağılımı en yakın fonlar seçiliyor. Getirinin yüksekliği bu seçimi etkilemiyor."))
         + _bolum("Hata görürseniz", _p("Verileri kaynaktan geldiği gibi alıyor, belirgin kayıt hatalarını ayıklıyoruz. Yine de hata olabilir. İşlem yapmadan önce TEFAS’tan ya da aracı kurumunuzdan kontrol edin."))

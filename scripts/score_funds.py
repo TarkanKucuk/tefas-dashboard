@@ -82,7 +82,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 22
+TEMA_SURUM = 23
 
 
 def page_header(active, subtitle, anchor, extra_meta="", alt=""):
@@ -482,7 +482,7 @@ def write_hareketler_page(df, mapping, acik_fon_kodlari=None):
         <select id="categorySelect" onchange="onCategoryChange()">{category_options}</select>
     </div>
 </div>
-<p id="skor-bag" style="font-size:14px; margin:-6px 0 14px;"><a href="kiyasso-skoru.html" style="color:var(--blue);">Kiyasso Skoru sayfasına gidin</a></p>"""
+<p id="skor-bag" style="font-size:14px; margin:-6px 0 14px;"><a href="kiyasso-skoru" style="color:var(--blue);">Kiyasso Skoru sayfasına gidin</a></p>"""
 
     # JS'i düz string olarak kuruyoruz (f-string parantez kaçışından kaçınmak için),
     # sadece veri yer tutucularını yerleştiriyoruz.
@@ -523,7 +523,7 @@ function turSec(yeni) {
     document.getElementById('acik-fon-uyarisi').style.display = (tur === 'yat') ? '' : 'none';
     // BYF'ler puanlanmaz
     document.getElementById('skor-bag').style.display = byf ? 'none' : '';
-    document.querySelector('#skor-bag a').href = 'kiyasso-skoru.html' + (emk ? '?tur=emk' : '');
+    document.querySelector('#skor-bag a').href = 'kiyasso-skoru' + (emk ? '?tur=emk' : '');
     const sel = document.getElementById('categorySelect');
     if (yatKategoriHtml === null) yatKategoriHtml = sel.innerHTML;
     sel.innerHTML = byf ? turSecenekleri(BYF_TURLERI) : (emk ? turSecenekleri(emkTurleri('')) : yatKategoriHtml);
@@ -1803,7 +1803,7 @@ FON_LISTELEME_JS = """
       kutu.innerHTML = '<span>Hazır filtreler</span>' + hazirlar().map(function(h){
         return '<button type="button" data-hazir="' + h.id + '">' + h.ad + '</button>'; }).join('')
         // Fonları skora göre dizen listeler yalnızca Kiyasso Skoru sayfasındadır; BYF'ler puanlanmaz
-        + (tur === 'byf' ? '' : '<a href="kiyasso-skoru.html' + (tur === 'emk' ? '?tur=emk' : '') + '">Kiyasso Skoru sayfası</a>');
+        + (tur === 'byf' ? '' : '<a href="kiyasso-skoru' + (tur === 'emk' ? '?tur=emk' : '') + '">Kiyasso Skoru sayfası</a>');
       $('fl-skor-not').hidden = tur === 'byf';
       kutu.querySelectorAll('button').forEach(function(b){
         var h = HAZIR.find(function(x){ return x.id === b.getAttribute('data-hazir'); });

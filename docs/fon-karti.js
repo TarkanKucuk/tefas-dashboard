@@ -124,7 +124,7 @@ function renderCard(data, benchmarks, index){
     .concat(EMK_INDEX.map(f => ({kod:f.kod, ad:f.ad, emk:true})));
   const gorunenKod = isByf ? (data.bist_kodu || data.fon_kodu) : (data.fon_kodu || FUND_CODE);
   renderFavToggle();
-  document.getElementById('karsilastir-link').href = `karsilastirma.html?kodlar=${FUND_CODE}`;
+  document.getElementById('karsilastir-link').href = `karsilastirma?kodlar=${FUND_CODE}`;
   renderHeader(data);
   KART_TL = { getiriler: data.getiriler || {}, seri: data.fiyat_grafigi || [], baslik: isByf ? 'Borsa fiyatı grafiği' : 'Fiyat grafiği' };
   USD_KUR = ((benchmarks || {}).USD || []).filter(p => p.value > 0);
@@ -168,7 +168,7 @@ function renderKiyas(d){
       yuzde(f['1 Yıl']) + yuzde(f['3 Yıl']).replace('class="r', 'class="u r') + `<td class="r">${f.risk == null ? '—' : trInt(f.risk)}</td>` +
       (skorVar ? `<td class="r">${f.skor == null ? '—' : trNum(f.skor, 1)}</td>` : '') + '</tr>').join('');
   document.getElementById('benzer-skor-not').hidden = !skorVar;
-  document.getElementById('benzer-kars').href = 'karsilastirma.html?kodlar=' + [bu, ...k.benzer].slice(0, 3).map(f => f.kod).join(',');   // o sayfa en fazla üç fon alır
+  document.getElementById('benzer-kars').href = 'karsilastirma?kodlar=' + [bu, ...k.benzer].slice(0, 3).map(f => f.kod).join(',');   // o sayfa en fazla üç fon alır
   document.getElementById('benzer-kars').hidden = k.benzer.length < 2;
   document.getElementById('benzer').hidden = false;
 }
@@ -512,7 +512,7 @@ function renderKapRapor(kod){
     const url = 'https://www.kap.org.tr/tr/bildirim-sorgu-sonuc?srcbar=Y&cmp=N&cat=3' +
       `&m=${no}&t=${kod}&s=${KAP_RAPOR_KONUSU}&st=${encodeURIComponent('Portföy Dağılım Raporu')}${kapRaporYili()}&kw=${kod}&slf=ALL`;
     // Ara sayfa (kap.html): telefonda KAP uygulaması bağlantıyı yakalayıp ana sayfasını açmasın diye
-    const ara = 'kap.html?u=' + encodeURIComponent(url);
+    const ara = 'kap?u=' + encodeURIComponent(url);
     document.querySelectorAll('.kap-rapor').forEach(a => { a.href = ara; a.hidden = false; });
   }).catch(() => {});
 }

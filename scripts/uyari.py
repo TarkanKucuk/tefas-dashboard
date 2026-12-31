@@ -16,7 +16,7 @@ SPK_P = f'<p class="spk">{SPK_METNI}</p>'
 SPK_KUTU = f'<section class="card spk-kutu" aria-label="Uyarı">{SPK_P}</section>'
 
 # Tek satırlık not; skorun nasıl hesaplandığını anlatan bölüme gider. Tabloda her satıra değil, tablonun altına bir kez yazılır
-SKOR_NOTU = '<a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a>'
+SKOR_NOTU = '<a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a>'
 SKOR_NOTU_P = f'<p class="skor-acik">{SKOR_NOTU}</p>'
 
 
@@ -24,5 +24,5 @@ def pencere(anahtar):
     """Sayfanın önüne açılan pencere. `anahtar` sayfaya özeldir: iki sayfanın onayı ayrı hatırlanır (docs/tema.js: uyariPenceresi)."""
     return f"""<div class="uyari-ort" id="uyari" role="dialog" aria-modal="true" aria-labelledby="uyari-bas" aria-describedby="uyari-metin" tabindex="-1" data-nosnippet hidden>
 <div class="card uyari-ic"><h2 id="uyari-bas">Devam etmeden önce okuyun</h2><div id="uyari-metin" tabindex="0">{SPK_P}</div>
-<div class="uyari-dug"><button type="button" id="uyari-tamam">Okudum, devam et</button><a href="index.html">Ana sayfaya dön</a></div></div></div>
+<div class="uyari-dug"><button type="button" id="uyari-tamam">Okudum, devam et</button><a href="./">Ana sayfaya dön</a></div></div></div>
 <script>uyariPenceresi('{anahtar}')</script>"""

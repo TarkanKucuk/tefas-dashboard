@@ -90,11 +90,11 @@ def yaz(page_shell, yat):
     except Exception as e:
         print(f"::warning title=Rehberdeki risk tablosu hesaplanamadı::{str(e)[:200]}")
         risk = {}
-    yol = '<p class="rh-yol"><a href="rehber.html">Rehber</a></p>'
+    yol = '<p class="rh-yol"><a href="rehber">Rehber</a></p>'
     yazilar = VERI["yazilar"]
     govde = {
         "rehber": _bas(VERI["rehber"]) + '<div class="rh-liste">'
-        + "".join(f'<a class="card" href="{d}.html"><b>{_k(s["ad"])}</b><span>{_k(s["alt"])}</span></a>'
+        + "".join(f'<a class="card" href="{d}"><b>{_k(s["ad"])}</b><span>{_k(s["alt"])}</span></a>'
                   for d, s in [(y["dosya"], y) for y in yazilar] + [("sozluk", VERI["sozluk_sayfasi"])]) + "</div>",
         "sozluk": _bas(VERI["sozluk_sayfasi"], yol) + '<article class="card yazi-sayfa"><dl>'
         + "".join(f"<dt>{_k(ad)}</dt><dd>{_k(tanim)}</dd>\n" for ad, tanim in VERI["sozluk"]) + "</dl></article>",
@@ -103,8 +103,8 @@ def yaz(page_shell, yat):
         diger = [yazilar[(i + n) % len(yazilar)] for n in (1, 2, 3)]
         govde[y["dosya"]] = (_bas(y, yol) + f'<article class="card yazi-sayfa">{_bloklar(y["govde"], risk)}</article>\n'
                              + '<nav class="rh-diger"><h2>Diğer yazılar</h2><ul>'
-                             + "".join(f'<li><a href="{d["dosya"]}.html">{_k(d["ad"])}</a></li>' for d in diger)
-                             + '<li><a href="sozluk.html">Terimler için sözlüğe bakın</a></li></ul></nav>')
+                             + "".join(f'<li><a href="{d["dosya"]}">{_k(d["ad"])}</a></li>' for d in diger)
+                             + '<li><a href="sozluk">Terimler için sözlüğe bakın</a></li></ul></nav>')
     for d, s in sayfa_listesi():
         with open(f"docs/{d}.html", "w", encoding="utf-8") as f:
             f.write(page_shell(f"{escape(s['ad'][0])} | Kiyasso", f"{d}.html", govde[d], extra_style=YAZI_STIL + STIL))

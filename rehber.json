@@ -24,7 +24,7 @@
          ["Her fon, yönetim karşılığında ücret alıyor.", "Every fund charges a fee for being managed."]],
   ["h", ["Nereden alınıyor?", "Where can you buy one?"]],
   ["p", ["Fonların büyük bölümü TEFAS adlı ortak platformda işlem görüyor. Bir bankada ya da aracı kurumda yatırım hesabınız varsa, TEFAS’taki farklı şirketlerin fonlarını da aynı hesaptan alabiliyorsunuz. Kiyasso’da fon satılmıyor.", "Most funds trade on a shared platform called TEFAS. With an investment account at a bank or brokerage, you can buy funds from different companies on TEFAS through that same account. Kiyasso does not sell funds."]],
-  ["a", "fon-listeleme.html", ["Fonları inceleyin", "Explore the funds"]]
+  ["a", "fon-listeleme", ["Fonları inceleyin", "Explore the funds"]]
  ]},
 {"dosya": "risk-degeri-nedir", "ad": ["Risk değeri ne anlatıyor?", "What does the risk rating tell you?"],
  "alt": ["1’den 7’ye giden sayının anlamı ve gerçek rakamlar", "The meaning of the 1 to 7 scale, with real figures"],
@@ -148,7 +148,7 @@
   ["p", ["Satış valörlerini karşılaştırın. Kısa sürede ihtiyaç duyabileceğiniz para için bu bilgi getiriden daha önemli olabiliyor.", "Compare how long sales take to settle. For money you may need at short notice, this can matter more than the return."]],
   ["h", ["6. İkisini birden almak bir şey katıyor mu?", "6. Does holding both add anything?"]],
   ["p", ["Aynı varlıklara yatırım yapan iki fon birlikte düşüyor. Farklı fon almak her zaman riski dağıtmak anlamına gelmiyor.", "Two funds that invest in the same assets fall together. Owning different funds does not always mean spreading your risk."]],
-  ["a", "karsilastirma.html", ["Fonları yan yana karşılaştırın", "Compare funds side by side"]]
+  ["a", "karsilastirma", ["Fonları yan yana karşılaştırın", "Compare funds side by side"]]
  ]},
 {"dosya": "kiyasso-skoru-nasil-okunur", "ad": ["Kiyasso Skoru nasıl okunuyor?", "How do you read the Kiyasso Score?"],
  "alt": ["Skorun anlattıkları ve anlatmadıkları", "What the score tells you and what it does not"],
@@ -165,7 +165,7 @@
   ["p", ["Geçmişi henüz kısa olan ve TEFAS’ta alım satıma kapalı fonları puanlamıyoruz. Kategorisinde yeterince benzer fon bulunmadığında da skor hesaplanmıyor.", "We do not score funds with a short history or those closed for trading on TEFAS. There is also no score when a category does not have enough similar funds."]],
   ["h", ["Nasıl kullanılabilir?", "How can you use it?"]],
   ["p", ["Skor, bir kategoride incelemeye nereden başlayacağınız konusunda fikir veriyor. Karar vermeden önce fonun risk değerine, düşüşlerine, valörüne ve belgelerine de bakın.", "The score gives you an idea of where to start looking within a category. Before deciding, also check the fund's risk rating, past falls, settlement times and documents."]],
-  ["a", "yontem.html", ["Hesabın ayrıntıları ve ağırlıklar", "Calculation details and weights"]]
+  ["a", "yontem", ["Hesabın ayrıntıları ve ağırlıklar", "Calculation details and weights"]]
  ]}
 ],
 "sozluk": [

@@ -62,7 +62,7 @@ def _toplamlar(toplam):
         if not o or not o["adet"]:
             continue
         acik = f' <small>{_sayi(o["acik"], 0)} fon alım satıma açık</small>' if o.get("acik") else ""
-        adres = "piyasa-gorunumu.html" + ("" if tur == "yat" else f"?tur={tur}")
+        adres = "piyasa-gorunumu" + ("" if tur == "yat" else f"?tur={tur}")
         kutular.append(f'<a href="{adres}"><span>{ad}<strong><b>{_tutar(o["tutar"])}</b><em>{_sayi(o["adet"], 0)} fon</em>{acik}</strong></span></a>')
     return f'<div class="piyasa uc">{"".join(kutular)}</div>' if kutular else ""
 
@@ -91,7 +91,7 @@ def _hareketler(hareketler, buyukluk):
         return ""
     return (f'<section class="card"><div class="kb"><h2>Günün hareketleri</h2><div class="seg" id="har-tur">{"".join(dugme)}</div></div>'
             f'<div id="har-panel">{"".join(panel)}</div>'
-            '<p class="dip">Büyüklüğü 10 milyon TL’nin üzerindeki fonlar. <a class="baglan" id="har-tum" href="hareketler.html">Tüm hareketler</a></p></section>')
+            '<p class="dip">Büyüklüğü 10 milyon TL’nin üzerindeki fonlar. <a class="baglan" id="har-tum" href="hareketler">Tüm hareketler</a></p></section>')
 
 
 DONEMLER = (("gunluk", "Gün"), ("haftalik", "Hafta"), ("aylik", "Ay"))
@@ -166,13 +166,13 @@ def _genislik(donem):
 
 
 ARACLAR = """<nav class="araclar" aria-label="Araçlar">
-<a class="card arac" href="kiyasso-skoru.html" data-ikon="skor"><span><b>Kiyasso Skoru</b><small>Fonların kendi kategorisindeki yerini görün.</small></span></a>
-<a class="card arac" href="karsilastirma.html" data-ikon="kars"><span><b>Fonları karşılaştırın</b><small>Üç fona kadar getiri, risk ve ücret yan yana</small></span></a>
-<a class="card arac" href="optimizasyon.html" data-ikon="opt"><span><b>Portföy Optimizasyonu</b><small>Fon ağırlıklarını oynaklığa göre hesaplayın.</small></span></a>
-<a class="card arac" href="portfoyum.html" data-ikon="canta"><span><b>Portföyünüzü izleyin</b><small>Veriler yalnızca sizin cihazınızda kalır</small></span></a>
+<a class="card arac" href="kiyasso-skoru" data-ikon="skor"><span><b>Kiyasso Skoru</b><small>Fonların kendi kategorisindeki yerini görün.</small></span></a>
+<a class="card arac" href="karsilastirma" data-ikon="kars"><span><b>Fonları karşılaştırın</b><small>Üç fona kadar getiri, risk ve ücret yan yana</small></span></a>
+<a class="card arac" href="optimizasyon" data-ikon="opt"><span><b>Portföy Optimizasyonu</b><small>Fon ağırlıklarını oynaklığa göre hesaplayın.</small></span></a>
+<a class="card arac" href="portfoyum" data-ikon="canta"><span><b>Portföyünüzü izleyin</b><small>Veriler yalnızca sizin cihazınızda kalır</small></span></a>
 </nav>"""
 
-BULTEN = """<section class="card" id="bulten" hidden><div class="kb"><h2>Piyasa bülteni</h2><a class="baglan" href="bulten.html">Bültenin tamamı</a></div>
+BULTEN = """<section class="card" id="bulten" hidden><div class="kb"><h2>Piyasa bülteni</h2><a class="baglan" href="bulten">Bültenin tamamı</a></div>
 <p class="alt" id="bulten-zaman"></p><p class="cumle" id="bulten-cumle"></p><ul id="bulten-haber"></ul></section>
 <script>
 fetch('bulten/latest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(b => {
@@ -193,12 +193,12 @@ fetch('bulten/latest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : n
 
 JS = """<script>
 // Hareketler eskiden bu adresteydi; kaydedilmiş ?tur= bağlantıları yeni sayfasına gitsin
-if (/[?&]tur=/.test(location.search)) location.replace('hareketler.html' + location.search);
+if (/[?&]tur=/.test(location.search)) location.replace('hareketler' + location.search);
 document.querySelectorAll('[data-ikon]').forEach(a => a.insertAdjacentHTML('afterbegin', ikon(a.dataset.ikon)));
 document.querySelectorAll('#har-tur button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#har-tur button').forEach(x => x.classList.toggle('active', x === b));
     document.querySelectorAll('#har-panel > div').forEach(p => p.hidden = p.dataset.tur !== b.dataset.tur);
-    document.getElementById('har-tum').href = 'hareketler.html' + (b.dataset.tur === 'yat' ? '' : '?tur=' + b.dataset.tur);
+    document.getElementById('har-tum').href = 'hareketler' + (b.dataset.tur === 'yat' ? '' : '?tur=' + b.dataset.tur);
 }));
 // Yükselen / düşen: tür ve dönem birlikte seçilir; o tür için o dönem yoksa ilk var olan gösterilir
 document.querySelectorAll('#gen-tur button, #gen-don button').forEach(b => b.addEventListener('click', () => {

@@ -10,11 +10,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="tema.css?v=22">
-<script src="tema.js?v=22"></script>
+<link rel="stylesheet" href="tema.css?v=23">
+<script src="tema.js?v=23"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="fon-karti.css?v=22">
+<link rel="stylesheet" href="fon-karti.css?v=23">
 </head>
 <body>
 <script>ustMenu('fon-karti.html')</script>
@@ -27,7 +27,7 @@
       <h1 id="hdr-name">Yükleniyor…</h1>
       <div class="dug">
         <button type="button" id="fav-toggle-btn" class="btn bir"></button>
-        <a class="btn" id="karsilastir-link" href="karsilastirma.html" data-ikon="kars">Karşılaştır</a>
+        <a class="btn" id="karsilastir-link" href="karsilastirma" data-ikon="kars">Karşılaştır</a>
         <a class="btn kap-rapor" target="_blank" rel="noopener" title="Fonun KAP’taki portföy dağılım raporları" data-ikon="belge" hidden>KAP raporları</a>
       </div>
     </div>
@@ -89,7 +89,7 @@
       </div>
     </div>
 
-    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl><div class="skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div><div class="yer" id="yer" hidden></div></div>
+    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"></dl><div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div><div class="yer" id="yer" hidden></div></div>
     </div>
 
     <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
@@ -127,9 +127,9 @@
 
     <!-- BENZER FONLAR (scripts/benzer_fonlar.py) -->
     <div class="card" id="benzer" hidden>
-      <div class="kb"><h3>Benzer fonlar</h3><a class="btn" id="benzer-kars" href="karsilastirma.html" data-ikon="kars">İlk ikisiyle karşılaştır</a></div>
+      <div class="kb"><h3>Benzer fonlar</h3><a class="btn" id="benzer-kars" href="karsilastirma" data-ikon="kars">İlk ikisiyle karşılaştır</a></div>
       <div class="benzer-kutu"><table class="mini" id="benzer-tablo"></table></div>
-      <div id="benzer-skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
+      <div id="benzer-skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
       <p class="benzer-not">Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden ve varlık dağılımı en yakın fonlar. Getirisi yüksek olanlar öne alınmıyor; yatırım tavsiyesi değildir.</p>
     </div>
   </div>
@@ -214,7 +214,7 @@
         </div>
       </div>
 
-      <div class="skor-not" hidden><p class="skor-acik"><a href="yontem.html#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
+      <div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
       <div class="card" id="skor-detay-card" style="margin-top:20px;">
         <h3 style="margin-top:0;">Skor nasıl oluştu?</h3>
         <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
@@ -233,6 +233,6 @@
 
 </div>
 
-<script src="fon-karti.js?v=22"></script>
+<script src="fon-karti.js?v=23"></script>
 </body>
 </html>
