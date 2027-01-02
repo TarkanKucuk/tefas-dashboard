@@ -103,7 +103,7 @@ const yukle = () => fonlar || (fonlar = Promise.all([al('_index.json'), al('_byf
     if (!l[0].length) fonlar = null;      // bağlantı koptuysa sonraki yazışta yeniden denenir
     return l.flatMap((liste, i) => liste.map(f => ({
         kod: f.kod, goster: f.bist || f.kod, ad: fonAdi(f.ad),
-        not: i === 1 ? 'BYF' : i === 2 ? 'Emeklilik' : f.acik === false ? 'TEFAS’a kapalı' : '',
+        not: i === 1 ? 'BYF' : i === 2 ? 'Emeklilik' : f.tasfiye ? f.tasfiye : f.acik === false ? 'TEFAS’a kapalı' : '',
         k: [sade(f.bist || f.kod), sade(f.kod)], a: ' ' + sade(f.ad).replace(/[^a-z0-9&]+/g, ' ') })));
 }));
 window.fonArama = function (giris, sonuc, sec, ekli) {
@@ -114,7 +114,7 @@ window.fonArama = function (giris, sonuc, sec, ekli) {
         const liste = await yukle();
         if (no !== sira) return;
         const kelime = q.split(/\s+/);
-        const puan = f => f.k.includes(q) ? 0 : f.k.some(k => k.startsWith(q)) ? 1 : kelime.every(w => f.a.includes(' ' + w)) ? (f.not.startsWith('TEFAS') ? 3 : 2) : 9;
+        const puan = f => f.k.includes(q) ? 0 : f.k.some(k => k.startsWith(q)) ? 1 : kelime.every(w => f.a.includes(' ' + w)) ? (/^TEFAS|^Tasfiye/.test(f.not) ? 3 : 2) : 9;
         const bulunan = liste.map(f => [puan(f), f]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12);
         sonuc.innerHTML = bulunan.map(([, f], i) => `<a href="fon/${encodeURIComponent(f.kod)}/" data-kod="${kacis(f.kod)}" aria-selected="${i === 0}"><b>${kacis(f.goster)}</b>${f.not ? `<i>${f.not}</i>` : ''}${ekli && ekli(f.kod) ? '<i>Favorilerde</i>' : ''}<small>${kacis(f.ad)}</small></a>`).join('')
             || `<p>${liste.length ? 'Bu kod veya adda fon bulunamadı.' : 'Fon listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.'}</p>`;

@@ -82,7 +82,7 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 
 # docs/tema.css veya docs/tema.js değişince artırılır (fon-karti, kap ve 404.html içindeki ?v= ile birlikte);
 # yoksa tarayıcılar bir süre eski görünümü kullanabilir.
-TEMA_SURUM = 23
+TEMA_SURUM = 24
 
 
 def page_header(active, subtitle, anchor, extra_meta="", alt=""):
@@ -1924,7 +1924,7 @@ FON_LISTELEME_JS = """
     }
     if(k.key === 'tefas') return '<td class="' + cls + ' fl-tefas-kod">' + f.kod + '</td>';
     if(k.key === 'kod'){
-      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + f.kod + '</a>' + (f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
+      return '<td class="' + cls + '"><a class="fl-kod-link" href="fon/' + f.kod + '/">' + f.kod + '</a>' + (f.tasfiye ? '<span class="tasfiye">' + f.tasfiye + '</span>' : f.acik === false ? '<span class="fl-kapali" title="' + (tur === 'emk' ? 'BEFAS' : 'TEFAS') + '’ta işlem görmüyor">Kapalı</span>' : '') + '</td>';
     }
     if(k.key === 'ad') return '<td class="' + cls + ' fl-ad" title="' + (f.ad || '') + '">' + fonAdi(f.ad) + '</td>';
     if(k.key === 'kategori') return '<td class="' + cls + (tur === 'emk' ? ' fl-emk-tur' : '') + '">' + (f.kategori || '—') + '</td>';

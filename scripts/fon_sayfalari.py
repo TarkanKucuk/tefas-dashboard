@@ -57,7 +57,7 @@ def aciklama(d):
 
 def _bilgiler(d):
     """'Temel bilgiler' listesinin sabit satırları; fon-karti.js aynı listeyi tamamlayarak yeniden yazar."""
-    tur = d.get("tur")
+    tur, t = d.get("tur"), d.get("tasfiye") or {}
     satir = [("Risk değeri", d.get("risk_degeri") is not None and f"{int(d['risk_degeri'])} / 7"),
              ("Fon büyüklüğü", d.get("toplam_fon_degeri") and _tam(d["toplam_fon_degeri"]) + " ₺"),
              ("Yatırımcı sayısı", d.get("yatirimci_sayisi") and _tam(d["yatirimci_sayisi"])),
@@ -66,6 +66,7 @@ def _bilgiler(d):
              ("Stopaj", d.get("stopaj_orani") is not None and _oran(d["stopaj_orani"] * 100)
               + (" · 1 yıldan fazla tutulursa %0" if d.get("stopaj_1yil_sifir") and d["stopaj_orani"] else "")),
              ("Fon türü" if tur else "Şemsiye türü", d.get("fon_turu") if tur else d.get("semsiye")),
+             ("Tasfiye kararı" if t.get("kaynak") == "SPK" else "Tasfiye duyurusu", t and f"{tarih(t['tarih'])} ({t['kaynak']})"),
              ("Veri tarihi", tarih(d.get("veri_tarihi")))]
     return "".join(f"<div><dt>{ad}</dt><dd>{escape(str(v))}</dd></div>" for ad, v in satir if v)
 
@@ -119,6 +120,7 @@ def sayfa(sablon, d):
     fiyat = d.get("borsa_fiyati") if tur == "BYF" and d.get("borsa_fiyati") is not None else seri[-1]["value"] if seri else None
     h = _doldur(h, "hdr-code", escape(gorunen))
     h = _doldur(h, "hdr-tur", escape(" ".join("· " + x for x in grup if x)))
+    h = _doldur(h, "hdr-durum", (d.get("tasfiye") or {}).get("etiket", ""))
     h = _doldur(h, "hdr-name", escape(ad))
     if fiyat is not None:
         h = _doldur(h, "hdr-fiyat", sayi(fiyat, 2 if tur == "BYF" else 6 if fiyat < 0.1 else 4) + " ₺")

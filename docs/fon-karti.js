@@ -422,6 +422,7 @@ function renderHeader(d){
   const grup = d.tur === 'BYF' ? ['Borsa yatırım fonu', d.fon_turu] : d.tur === 'EMK' ? ['Emeklilik fonu', d.fon_cesidi] : ['Yatırım fonu', d.kategori];
   yaz('hdr-code', kod);
   yaz('hdr-tur', grup.filter(Boolean).map(x => '· ' + x).join(' '));
+  yaz('hdr-durum', d.tasfiye ? d.tasfiye.etiket : '');
   yaz('hdr-name', byfKisalt(d.fon_adi) || '—');
   if (!window.FON_KODU) document.title = `${kod} — ${byfKisalt(d.fon_adi)} | Fon Kartı`;
   const seri = d.fiyat_grafigi || [], son = seri[seri.length - 1];
@@ -464,6 +465,7 @@ function renderHeader(d){
         + (d.stopaj_1yil_sifir && d.stopaj_orani ? '<small>1 yıldan fazla tutulursa %0</small>' : '')],
       ['Şemsiye türü', d.semsiye && kacis(d.semsiye)],
       durumSatiri('TEFAS durumu', d.tefas_acik, 'Alım satıma açık', 'Kapalı'),
+      ...(d.tasfiye ? [[d.tasfiye.kaynak === 'SPK' ? 'Tasfiye kararı' : 'Tasfiye duyurusu', `${trDate(d.tasfiye.tarih)} (${d.tasfiye.kaynak})`]] : []),
     ]),
     ['Alış valörü', null, 'stat-valor-alis'],
     ['Satış valörü', null, 'stat-valor-satis'],

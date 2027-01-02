@@ -29,6 +29,7 @@ import sys
 import pandas as pd
 
 from banka import banka_bul, banka_kuruculari
+from tasfiye import tasfiye_listesi
 import numpy as np
 from datetime import date
 
@@ -410,6 +411,7 @@ def main():
     index_list = []
     listeleme_list = []
     banka_liste = banka_kuruculari()
+    tasfiye = tasfiye_listesi()     # SPK kararı ya da KAP duyurusu olanlar
 
     for kod, fund_prices in price_df.groupby("Fon Kodu"):
         map_row = mapping[mapping[MAPPING_COLS["kod"]] == kod]
@@ -464,12 +466,15 @@ def main():
         }
         if kod in yorumlar:
             card["yorum"] = yorumlar[kod]
+        if kod in tasfiye:
+            card["tasfiye"] = tasfiye[kod]
+        ek = {"tasfiye": tasfiye[kod]["etiket"]} if kod in tasfiye else {}
 
         with open(os.path.join(OUT_DIR, f"{kod}.json"), "w", encoding="utf-8") as f:
             json.dump(card, f, ensure_ascii=False, indent=None, default=str, allow_nan=False)
 
         index_list.append({"kod": kod, "ad": card["fon_adi"], "kategori": card["kategori"],
-                            "acik": card["tefas_acik"]})
+                            "acik": card["tefas_acik"], **ek})
 
         skor_obj = card["fonlarca_skoru"]
         pys = pys_bul(map_row.get(MAPPING_COLS["pys"]) if map_row is not None else None, card["fon_adi"])
@@ -486,7 +491,7 @@ def main():
             "getiriler": card["getiriler"],
             "skor": None if skor_obj is None else skor_obj["kategori_skoru"],
             "sira": None if skor_obj is None else skor_obj["kategori_sirasi"],
-            "yeni": skor_obj is not None and skor_obj["durum"] == "yeni",
+            "yeni": skor_obj is not None and skor_obj["durum"] == "yeni", **ek,
         })
 
     with open(os.path.join(OUT_DIR, "_index.json"), "w", encoding="utf-8") as f:

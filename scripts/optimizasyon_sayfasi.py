@@ -212,7 +212,7 @@ function aramaKur(girdi, kutu) {
     function ciz() {
         sonuc = ara(girdi.value); sec = 0;
         kutu.hidden = !girdi.value.trim();
-        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(etiket(f))}</b>${f.cesit ? ' · ' + kacir(f.cesit) : ''}${f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(fonAdi(f.ad))}</small></button>`).join('')
+        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(etiket(f))}</b>${f.cesit ? ' · ' + kacir(f.cesit) : ''}${f.tasfiye ? ' · ' + f.tasfiye.toLocaleLowerCase('tr') : f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(fonAdi(f.ad))}</small></button>`).join('')
             : `<div class="yok">Eşleşen ${TURLER[tur][1]} yok.</div>`;
         isaretle();
     }
@@ -260,7 +260,7 @@ if (TURLER[adres.get('tur')]) tur = adres.get('tur');
 Promise.all(Object.keys(TURLER).map(t => fetch(VERI + TURLER[t][0]).then(r => r.ok ? r.json() : []).catch(() => []).then(d => {
     listeler[t] = d.map(f => {
         const bist = (f.bist || '').toUpperCase();
-        return { kod: f.kod, ad: f.ad, bist, cesit: f.cesit, acik: f.acik, k: [sade(f.kod), sade(bist)].filter(Boolean), metin: sade([f.kod, bist, f.ad].join(' ')) };
+        return { kod: f.kod, ad: f.ad, bist, cesit: f.cesit, acik: f.acik, tasfiye: f.tasfiye, k: [sade(f.kod), sade(bist)].filter(Boolean), metin: sade([f.kod, bist, f.ad].join(' ')) };
     });
 }))).then(() => {
     if (!listeler[tur].length) { yenile('Fon listesi yüklenemedi. Sayfayı yenileyin.'); return; }

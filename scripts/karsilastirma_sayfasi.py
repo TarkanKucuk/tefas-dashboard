@@ -329,7 +329,7 @@ function aramaKur(girdi, kutu) {
     function ciz() {
         sonuc = ara(girdi.value); sec = 0;
         kutu.hidden = !girdi.value.trim();
-        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(f.bist || f.kod)}</b> · ${f.tur}${f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(fonAdi(f.ad))}</small></button>`).join('')
+        kutu.innerHTML = sonuc.length ? sonuc.map(f => `<button type="button" data-kod="${f.kod}"><b>${kacir(f.bist || f.kod)}</b> · ${f.tur}${f.tasfiye ? ' · ' + f.tasfiye.toLocaleLowerCase('tr') : f.acik === false ? ' · işleme kapalı' : ''}<small>${kacir(fonAdi(f.ad))}</small></button>`).join('')
             : '<div class="yok">Eşleşen fon yok.</div>';
         isaretle();
     }
@@ -403,7 +403,7 @@ function tablolarCiz() {
         { ad: 'Yıllık ücret', not: V.some(v => v.tur === 'EMK') ? 'emeklilik fonunda fon işletim gideri, diğerlerinde yönetim ücreti' : 'yönetim ücreti',
           deger: al(v => v.tur === 'EMK' ? v.isletim_gideri : v.yonetim_ucreti), yaz: oran, iyi: ayniTur ? 'dusuk' : null },
         { ad: 'Kazançtan stopaj', deger: al(v => v.tur === 'EMK' ? 'BES kuralları' : v.stopaj_orani == null ? null : oran(v.stopaj_orani * 100) + (v.stopaj_1yil_sifir && v.stopaj_orani ? ' (1 yıldan fazla tutulursa %0)' : '')) },
-        { ad: 'Nereden alınır?', deger: al(v => v.tur === 'BYF' ? 'Borsa (hisse gibi)' : v.tur === 'EMK' ? durum(v.befas_acik, 'BEFAS’a') : durum(v.tefas_acik, 'TEFAS’a')) },
+        { ad: 'Nereden alınır?', deger: al(v => v.tur === 'BYF' ? 'Borsa (hisse gibi)' : v.tur === 'EMK' ? durum(v.befas_acik, 'BEFAS’a') : v.tasfiye ? v.tasfiye.etiket : durum(v.tefas_acik, 'TEFAS’a')) },
         { ad: 'Alış valörü', not: 'emirden fon payına', deger: vl.map(v => v.alis), yaz: gun },
         { ad: 'Satış valörü', not: 'emirden paraya', deger: vl.map(v => v.satis), yaz: gun },
         { ad: 'İşlem saatleri', deger: vl.map(v => v.bas && v.son ? `${v.bas}–${v.son}` : null) },
@@ -525,7 +525,7 @@ Promise.all([al(VERI + '_index.json', []), al(VERI + '_byf_index.json', []), al(
              al(VERI + '_benchmarks.json', {}), al('data/valor.json', {})]).then(([yat, byf, emk, olc, val]) => {
     const yap = (f, tur) => {
         const bist = (f.bist || '').toUpperCase();
-        return { kod: f.kod, ad: f.ad, bist, tur, acik: f.acik, k: [sade(f.kod), sade(bist)].filter(Boolean), metin: sade([f.kod, bist, f.ad, tur].join(' ')) };
+        return { kod: f.kod, ad: f.ad, bist, tur, acik: f.acik, tasfiye: f.tasfiye, k: [sade(f.kod), sade(bist)].filter(Boolean), metin: sade([f.kod, bist, f.ad, tur].join(' ')) };
     };
     liste = yat.map(f => yap(f, 'Yatırım Fonu')).concat(byf.map(f => yap(f, 'BYF')), emk.map(f => yap(f, 'Emeklilik')));
     olcutler = olc || {}; valor = (val && val.fonlar) || {};
