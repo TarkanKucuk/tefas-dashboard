@@ -1,6 +1,13 @@
 name: TEFAS Gunluk Guncelleme
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      # Site degisikligi yayinlarken TEFAS'a baglanilamiyorsa: veri toplama adimlari atlanir,
+      # sayfalar yayin dalindaki son verilerle uretilir. Gunluk calismalarda kapalidir.
+      sadece_sayfa:
+        description: "Yeni veri alma, sayfalari son verilerle uret"
+        type: boolean
+        default: false
 permissions:
   contents: write
 # Ayni anda iki guncelleme calismasin (ikincisi birincinin bitmesini bekler).
@@ -43,6 +50,7 @@ jobs:
       - name: Bagimliliklari kur
         run: pip install -r requirements.txt
       - name: Veriyi guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         run: |
           for deneme in 1 2 3 4 5 6; do
             echo "Deneme $deneme/6..."
@@ -58,37 +66,46 @@ jobs:
             sleep 300
           done
       - name: Karsilastirma verilerini guncelle (USD/EUR/BIST100/Altin)
+        if: ${{ !inputs.sadece_sayfa }}
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python scripts/update_benchmarks.py
       - name: Aylik enflasyonu guncelle (ayda bir kez, yeni ay aciklaninca)
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         run: python scripts/update_tufe.py
       - name: Hisse fiyatlarini guncelle (Portfoyum - yerli ve yabanci hisse)
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
         run: python scripts/update_piyasa_fiyatlari.py
       - name: Fon bilgilerini guncelle (stopaj/yonetim ucreti)
+        if: ${{ !inputs.sadece_sayfa }}
         run: python scripts/update_fon_bilgileri.py
       - name: TEFAS'a acik fon listesini guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         run: python scripts/update_tefas_durum.py
       # Hata verirse yatirim fonu guncellemesi durmasin; onceki BYF verisi kullanilir.
       - name: Borsa yatirim fonu (BYF) verilerini guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         timeout-minutes: 60
         run: python scripts/update_byf.py
       - name: Portfoy dagilim verisini guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         run: python scripts/update_portfoy.py
       # Yatirim fonlarinin TUM TEFAS islerinden sonra: TEFAS cok istekte baglantiyi kesiyor,
       # kesilirse yalnizca emeklilik verisi (ve valor) sonraki calismaya kalsin.
       # Sayfalar (Hareketler, Piyasa Gorunumu) bu veriyi de kullandigi icin puanlamadan once.
       - name: Emeklilik fonu verilerini guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         timeout-minutes: 60
         run: python scripts/update_emk.py
       # Sayfalardan once: Skor Hareketleri bugunun skorunu da gostersin.
       - name: Skor gecmisi arsivini guncelle
+        if: ${{ !inputs.sadece_sayfa }}
         run: python scripts/update_skor_gecmisi.py
       - name: Puanlama ve sayfalari olustur
         run: python scripts/score_funds.py
@@ -102,14 +119,17 @@ jobs:
         run: python scripts/export_emk_kartlari.py
       # En sonda ve az sayida fonla: TEFAS yanit vermezse gunluk guncelleme etkilenmez.
       - name: Alis/satis valoru bilgisini topla (en fazla 35 fon; liste tamamsa bekler)
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/update_valor.py
       - name: Yatirim fonlarinin KAP numaralarini guncelle (haftada bir, tek sayfa)
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/update_kap_fonlar.py
       - name: Yeni ya da unvani degisen fonlarin KAP bilgi formunda %51 hisse sartini ara
+        if: ${{ !inputs.sadece_sayfa }}
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/update_vergi_sarti.py
