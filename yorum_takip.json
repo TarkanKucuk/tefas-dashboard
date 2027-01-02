@@ -1,0 +1,3588 @@
+{
+ "tarih": "2027-01-02",
+ "yenilenecek": [],
+ "fonlar": {
+  "DLY": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 1.45,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "MAC": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "MARMARA CAPITAL PORTFÖY HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 2.68,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 97.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TTA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.0,
+    "Döviz faiz ve kira sertifikası": 0.8,
+    "Altın ve kıymetli maden": 82.6
+   },
+   "gorulme": {}
+  },
+  "TI4": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY TEMKİNLİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 2.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 11.5,
+    "Yabancı hisseler": 2.4,
+    "TL faiz ve kira sertifikası": 70.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YHT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 2.42,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AFT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY YENİ TEKNOLOJİLER YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 99.3,
+    "TL faiz ve kira sertifikası": 0.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KLU": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 1.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 53.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YAK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY KARMA FON",
+    "kategori": "Çoklu Varlık",
+    "risk": 5.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 24.2,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 63.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DBK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 2.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 95.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YKT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 2.0075,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.9,
+    "Döviz faiz ve kira sertifikası": 0.1,
+    "Altın ve kıymetli maden": 97.9
+   },
+   "gorulme": {}
+  },
+  "AFO": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 2.04,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 96.0
+   },
+   "gorulme": {}
+  },
+  "GTA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.3,
+    "Döviz faiz ve kira sertifikası": 0.1,
+    "Altın ve kıymetli maden": 99.7
+   },
+   "gorulme": {}
+  },
+  "KZL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY ALTIN KATILIM FONU",
+    "kategori": "Altın",
+    "risk": null,
+    "ucret": 0.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 100.0
+   },
+   "gorulme": {}
+  },
+  "YAS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY KOÇ HOLDİNG İŞTİRAK VE HİSSE SENEDİ FONU(HSYF)",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 3.54999,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 9.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GTZ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 5.4,
+    "TL faiz ve kira sertifikası": 0.8,
+    "Döviz faiz ve kira sertifikası": 0.2,
+    "Altın ve kıymetli maden": 65.9
+   },
+   "gorulme": {}
+  },
+  "YZG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.3,
+    "TL faiz ve kira sertifikası": 0.5,
+    "Döviz faiz ve kira sertifikası": 0.2,
+    "Altın ve kıymetli maden": 27.7
+   },
+   "gorulme": {}
+  },
+  "KTV": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 1.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 80.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GUM": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY GÜMÜŞ FON SEPETI FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 13.5
+   },
+   "gorulme": {}
+  },
+  "AFA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY AMERİKA YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Yabancı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 97.0,
+    "TL faiz ve kira sertifikası": 2.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TCA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY ALTIN KATILIM FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 5.4,
+    "Döviz faiz ve kira sertifikası": 1.3,
+    "Altın ve kıymetli maden": 81.6
+   },
+   "gorulme": {}
+  },
+  "ZBJ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY BAŞAK PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.49,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YAY": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY YABANCI TEKNOLOJİ SEKTÖRÜ HİSSE SENEDİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 7.0,
+    "ucret": 3.2485,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 96.4,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 1.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TTE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BIST TEKNOLOJİ AĞIRLIK SINIRLAMALI ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Teknoloji Temalı",
+    "risk": 7.0,
+    "ucret": 1.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 94.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "SAS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY SABANCI TOPLULUĞU ŞİRKETLERİ ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 5.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 90.3,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "EUZ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.6,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.0,
+    "Döviz faiz ve kira sertifikası": 97.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AIS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY PARA PİYASASI KATILIM FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.39,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 35.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AES": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY PETROL YABANCI BYF FON SEPETİ FONU",
+    "kategori": "Emtia",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.5
+   },
+   "gorulme": {}
+  },
+  "IJC": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY YARI İLETKEN TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 7.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 26.9,
+    "Yabancı hisseler": 69.2,
+    "TL faiz ve kira sertifikası": 2.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "BGP": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY ÜÇÜNCÜ PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.49,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TMG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Yabancı",
+    "risk": null,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 88.6,
+    "TL faiz ve kira sertifikası": 4.9,
+    "Döviz faiz ve kira sertifikası": 0.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TGE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY EMTİA YABANCI BYF FON SEPETİ FONU",
+    "kategori": "Emtia",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 2.7,
+    "TL faiz ve kira sertifikası": 1.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.9
+   },
+   "gorulme": {}
+  },
+  "AOY": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY ALTERNATİF ENERJİ YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Yabancı",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 98.3,
+    "TL faiz ve kira sertifikası": 1.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TAU": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BIST BANKA ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Bankacılık",
+    "risk": 7.0,
+    "ucret": 1.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 93.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AFS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY SAĞLIK SEKTÖRÜ YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Yabancı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 89.6,
+    "TL faiz ve kira sertifikası": 4.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "PAL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY ALTINCI SERBEST(DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 0.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 28.7,
+    "Döviz faiz ve kira sertifikası": 54.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ADE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY MUTLAK GETİRİ HEDEFLİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 4.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 58.8,
+    "Yabancı hisseler": 0.7,
+    "TL faiz ve kira sertifikası": 20.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IHK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY İŞ'TE KADIN HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 96.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ONS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ONİKİNCİ SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 0.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 27.1,
+    "Döviz faiz ve kira sertifikası": 71.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ALC": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY KAR PAYI ÖDEYEN ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 2.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 89.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ICZ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Teknoloji Temalı",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 87.4,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 6.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ONK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY ONİKİNCİ SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 46.4,
+    "Döviz faiz ve kira sertifikası": 53.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TI3": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY İŞ BANKASI İŞTİRAKLERİ ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 7.0,
+    "ucret": 1.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 95.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ADP": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY BIST BANKA ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Bankacılık",
+    "risk": 7.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 87.8,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TIE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BIST 30 ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "BIST Endeks",
+    "risk": 6.0,
+    "ucret": 1.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 95.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AK3": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AK PORTFÖY HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 10.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GTL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BİRİNCİ PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.46,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GAL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY İKİNCİ PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.46,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TGT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": null,
+    "ucret": 2.4,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GUH": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY YABANCI TEKNOLOJİ HİSSE SENEDİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 92.7,
+    "TL faiz ve kira sertifikası": 4.0,
+    "Döviz faiz ve kira sertifikası": 0.7,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GPL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BİRİNCİ SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 10.5,
+    "Döviz faiz ve kira sertifikası": 79.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GRO": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY OTUZUNCU SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 0.96,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 12.4,
+    "Döviz faiz ve kira sertifikası": 87.6,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GJH": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY PARA PİYASASI SERBEST (TL) FON",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.5,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 99.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GBV": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 21.6,
+    "Yabancı hisseler": 60.8,
+    "TL faiz ve kira sertifikası": 2.0,
+    "Döviz faiz ve kira sertifikası": 9.5,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GAE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BİST30 ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "BIST Endeks",
+    "risk": 6.0,
+    "ucret": 2.051,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 71.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GHS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 93.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YLB": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY PARA PİYASASI FONU",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.48,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YVD": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY İKİNCİ PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.48,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YBS": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Özel Sektör Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 1.825,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 96.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YP4": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY FERİKÖY SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.5,
+    "Döviz faiz ve kira sertifikası": 98.2,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YTY": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY TARABYA SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.6,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 98.7,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YPT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY PARA PİYASASI SERBEST (TL) FON",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.3,
+    "acik": false
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YHZ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY BIST TEKNOLOJİ AĞIRLIK SINIRLAMALI ENDEKSİ HİSSE SENEDİ FONU ( HİSSE SENEDİ YOĞUN FON)",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 82.6,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YEF": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY BIST 30 ENDEKSİ HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "BIST Endeks",
+    "risk": 6.0,
+    "ucret": 2.0075,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 93.7,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YTD": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY YABANCI FON SEPETİ FONU",
+    "kategori": "Yabancı",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 10.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YBE": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY EUROBOND (DOLAR) BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Eurobond ve Yabancı Tahvil",
+    "risk": 5.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 1.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.7,
+    "Döviz faiz ve kira sertifikası": 91.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TUA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "TEB PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 89.7
+   },
+   "gorulme": {}
+  },
+  "OJK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "QNB PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.85,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.2,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 97.2
+   },
+   "gorulme": {}
+  },
+  "DBA": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.8,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 94.7
+   },
+   "gorulme": {}
+  },
+  "FIB": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "FİBA PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 2.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 96.8
+   },
+   "gorulme": {}
+  },
+  "GOL": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY ALTIN KATILIM FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 98.5
+   },
+   "gorulme": {}
+  },
+  "HBF": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "HSBC PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": null,
+    "ucret": 1.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 83.6
+   },
+   "gorulme": {}
+  },
+  "GGK": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "INVEO PORTFÖY ALTIN FON",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.4,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 89.9
+   },
+   "gorulme": {}
+  },
+  "MKG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AKTİF PORTFÖY ALTIN KATILIM FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.7,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 94.8
+   },
+   "gorulme": {}
+  },
+  "NAU": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "NEO PORTFÖY ALTIN FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 80.4
+   },
+   "gorulme": {}
+  },
+  "VFO": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "V PORTFÖY ALTIN KATILIM FONU",
+    "kategori": "Altın",
+    "risk": 6.0,
+    "ucret": 1.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 92.5
+   },
+   "gorulme": {}
+  },
+  "KGM": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY GÜMÜŞ KATILIM FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 1.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 12.1
+   },
+   "gorulme": {}
+  },
+  "GMC": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "TEB PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IOG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY GÜMÜŞ SERBEST FON",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 2.7,
+    "Yabancı hisseler": 0.2,
+    "TL faiz ve kira sertifikası": 1.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 15.4
+   },
+   "gorulme": {}
+  },
+  "DMG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 13.0,
+    "TL faiz ve kira sertifikası": 3.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 23.8
+   },
+   "gorulme": {}
+  },
+  "FMG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "QNB PORTFÖY GÜMÜŞ SERBEST FON",
+    "kategori": "Gümüş",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 33.9,
+    "Yabancı hisseler": 2.2,
+    "TL faiz ve kira sertifikası": 1.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 61.3
+   },
+   "gorulme": {}
+  },
+  "MJG": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "AKTİF PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "kategori": "Gümüş",
+    "risk": 7.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KUT": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
+    "kategori": "Kıymetli Madenler",
+    "risk": 6.0,
+    "ucret": 1.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 86.2
+   },
+   "gorulme": {}
+  },
+  "OTJ": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "OYAK PORTFÖY KIYMETLİ MADENLER KATILIM FON SEPETİ FONU",
+    "kategori": "Kıymetli Madenler",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 76.2,
+    "TL faiz ve kira sertifikası": 1.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.3
+   },
+   "gorulme": {}
+  },
+  "TPC": {
+   "surum": "2026-12-28",
+   "ilk": {
+    "unvan": "TEB PORTFÖY KIYMETLİ MADENLER FON SEPETİ FONU",
+    "kategori": "Kıymetli Madenler",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 3.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KTJ": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY TEKNOLOJİ KATILIM FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 15.9,
+    "Yabancı hisseler": 71.3,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IJZ": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY SİBER GÜVENLİK TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 21.9,
+    "Yabancı hisseler": 71.5,
+    "TL faiz ve kira sertifikası": 4.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "CPU": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AKTİF PORTFÖY TEKNOLOJİ KATILIM FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 5.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 28.6,
+    "Yabancı hisseler": 61.3,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "JET": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "ATA PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 21.5,
+    "Yabancı hisseler": 69.9,
+    "TL faiz ve kira sertifikası": -0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZFB": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY FİNTEK VE BLOKZİNCİRİ TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 20.3,
+    "Yabancı hisseler": 65.6,
+    "TL faiz ve kira sertifikası": 0.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YIT": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY YARI İLETKEN TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 24.0,
+    "Yabancı hisseler": 66.7,
+    "TL faiz ve kira sertifikası": 2.7,
+    "Döviz faiz ve kira sertifikası": 5.7,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "MTV": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY METAVERSE VE DİJİTAL YAŞAM TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 18.7,
+    "Yabancı hisseler": 64.9,
+    "TL faiz ve kira sertifikası": 3.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YJK": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY ROBOTİK VE YARI İLETKEN TEKNOLOJİLERİ FON SEPETİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 5.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.2,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "VCY": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY ELEKTRİKLİ VE OTONOM ARAÇ TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 25.9,
+    "Yabancı hisseler": 63.3,
+    "TL faiz ve kira sertifikası": 2.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IJP": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BLOCKCHAİN TEKNOLOJİLERİ KARMA FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 6.0,
+    "Yabancı hisseler": 69.5,
+    "TL faiz ve kira sertifikası": 20.9,
+    "Döviz faiz ve kira sertifikası": 2.6,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YZC": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 18.3,
+    "Yabancı hisseler": 66.8,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IVY": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "İSTANBUL PORTFÖY BLOCKCHAIN TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.3,
+    "Yabancı hisseler": 61.5,
+    "TL faiz ve kira sertifikası": 18.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ITP": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY TEKNOLOJİ KARMA FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 6.2,
+    "Yabancı hisseler": 69.5,
+    "TL faiz ve kira sertifikası": 22.0,
+    "Döviz faiz ve kira sertifikası": 1.7,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "OJT": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "QNB PORTFÖY TEKNOLOJİ FON SEPETİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 14.1,
+    "Yabancı hisseler": 77.5,
+    "TL faiz ve kira sertifikası": 4.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "CPT": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "ROTA PORTFÖY ÇİP TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 23.6,
+    "Yabancı hisseler": 66.0,
+    "TL faiz ve kira sertifikası": 0.2,
+    "Döviz faiz ve kira sertifikası": 1.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DVT": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY METAVERSE VE DİJİTAL YAŞAM TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 14.2,
+    "Yabancı hisseler": 62.0,
+    "TL faiz ve kira sertifikası": 7.6,
+    "Döviz faiz ve kira sertifikası": 2.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TFF": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "TEB PORTFÖY AMERİKA TEKNOLOJİ YABANCI BYF FON SEPETİ FONU",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.1,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YZT": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 4.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 27.9,
+    "Yabancı hisseler": 63.5,
+    "TL faiz ve kira sertifikası": 6.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DTZ": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 23.7,
+    "Yabancı hisseler": 64.3,
+    "TL faiz ve kira sertifikası": 3.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IJB": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY DİJİTAL OYUN SEKTÖRÜ KARMA FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 5.7,
+    "Yabancı hisseler": 69.2,
+    "TL faiz ve kira sertifikası": 23.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TAR": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "AK PORTFÖY TARIM VE GIDA TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 5.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 33.0,
+    "Yabancı hisseler": 66.0,
+    "TL faiz ve kira sertifikası": 1.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "MET": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY METAVERSE VE YENİ TEKNOLOJİLER DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 19.0,
+    "Yabancı hisseler": 65.5,
+    "TL faiz ve kira sertifikası": 6.0,
+    "Döviz faiz ve kira sertifikası": 0.2,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZIH": {
+   "surum": "2026-12-29",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
+    "kategori": "Teknoloji Temalı",
+    "risk": 6.0,
+    "ucret": 2.25,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 16.9,
+    "Yabancı hisseler": 66.6,
+    "TL faiz ve kira sertifikası": 6.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "HSL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "HSBC PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": null,
+    "ucret": 1.25,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FIL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "FİBA PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 1.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 99.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DCB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY PARA PİYASASI SERBEST (TL) FON",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 1.05,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GPN": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY PARA PİYASASI KATILIM (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 43.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IOO": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY İKİNCİ PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 1.05,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KPI": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY PARA PİYASASI KATILIM (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 1.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 71.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "PPN": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "NUROL PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZPO": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 52.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "PPZ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AZİMUT PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 1.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "PPJ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY İKİNCİ PARA PİYASASI SERBEST (TL) FON",
+    "kategori": "Para Piyasası",
+    "risk": 1.0,
+    "ucret": 0.39,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FSF": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "FİBA PORTFÖY PARA PİYASASI SERBEST (TL) FON",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 1.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 99.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "RPP": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ROTA PORTFÖY PARA PİYASASI (TL) FONU",
+    "kategori": "Para Piyasası",
+    "risk": 2.0,
+    "ucret": 0.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KPC": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY KATILIM HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 2.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 85.1,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TI2": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 7.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 91.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IIH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İSTANBUL PORTFÖY ÜÇÜNCÜ HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 7.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 89.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "HVS": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "HSBC PORTFÖY HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": null,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 93.6,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YHS": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY BİRİNCİ HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.44998,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 88.8,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TZD": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 85.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZPE": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY KATILIM HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 77.2,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 10.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YDI": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY MODEL PORTFÖY HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.44998,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 88.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TYH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "TEB PORTFÖY HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 94.7,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 5.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KPU": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY İKİNCİ KATILIM HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 2.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.3,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YHK": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY KATILIM HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Hisse Senedi",
+    "risk": 6.0,
+    "ucret": 3.15,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 92.3,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IPJ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ELEKTRİKLİ ARAÇLAR KARMA FON",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 3.6,
+    "Yabancı hisseler": 66.7,
+    "TL faiz ve kira sertifikası": 23.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "BUY": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY BÜYÜYEN ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 5.0,
+    "ucret": 3.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 7.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KNJ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY ENERJİ KATILIM FONU",
+    "kategori": "Tematik",
+    "risk": 5.0,
+    "ucret": 2.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 19.7,
+    "Yabancı hisseler": 70.1,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IKP": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY YENİLENEBİLİR ENERJİ KARMA FON",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 9.5,
+    "Yabancı hisseler": 64.6,
+    "TL faiz ve kira sertifikası": 25.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "BIO": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY SÜRDÜRÜLEBİLİRLİK HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 93.7,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "URA": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ATA PORTFÖY ENERJİ DEĞİŞKEN FON",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 19.8,
+    "Yabancı hisseler": 63.9,
+    "TL faiz ve kira sertifikası": 1.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "NLE": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "NUROL PORTFÖY EMLAK SEKTÖRÜ HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 88.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GZL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY TARIM VE GIDA SEKTÖRÜ DEĞİŞKEN FON",
+    "kategori": "Tematik",
+    "risk": 5.0,
+    "ucret": 2.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 19.7,
+    "Yabancı hisseler": 57.1,
+    "TL faiz ve kira sertifikası": 11.9,
+    "Döviz faiz ve kira sertifikası": 0.5,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IKL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY SAĞLIK ŞİRKETLERİ KARMA FON",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 5.2,
+    "Yabancı hisseler": 66.0,
+    "TL faiz ve kira sertifikası": 25.4,
+    "Döviz faiz ve kira sertifikası": 1.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TGR": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY TURİZM VE SEYAHAT SEKTÖRÜ DEĞİŞKEN FON",
+    "kategori": "Tematik",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 34.1,
+    "Yabancı hisseler": 62.7,
+    "TL faiz ve kira sertifikası": 3.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IPB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İSTANBUL PORTFÖY BİRİNCİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 6.0,
+    "ucret": 2.10021,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 36.7,
+    "Yabancı hisseler": 1.5,
+    "TL faiz ve kira sertifikası": 25.6,
+    "Döviz faiz ve kira sertifikası": 6.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TMC": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY TEMA DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 4.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 64.7,
+    "Yabancı hisseler": 2.3,
+    "TL faiz ve kira sertifikası": 19.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TCD": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "TACİRLER PORTFÖY DEĞIŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 6.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 73.8,
+    "Yabancı hisseler": 4.1,
+    "TL faiz ve kira sertifikası": 9.1,
+    "Döviz faiz ve kira sertifikası": 1.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GPB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BİRİNCİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 2.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 10.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 78.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TI7": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY DENGELİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 4.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 29.9,
+    "Yabancı hisseler": 2.2,
+    "TL faiz ve kira sertifikası": 49.8,
+    "Döviz faiz ve kira sertifikası": 0.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IBB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ATAK DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 5.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 50.6,
+    "Yabancı hisseler": 3.1,
+    "TL faiz ve kira sertifikası": 14.8,
+    "Döviz faiz ve kira sertifikası": 6.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZDZ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY AGRESİF DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 80.3,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 1.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YSU": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY ÜÇÜNCÜ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 4.0,
+    "ucret": 1.4965,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 21.9,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 73.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TGA": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY AGRESİF DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 5.0,
+    "ucret": 2.7,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 81.7,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FNO": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "QNB PORTFÖY BİRİNCİ DEĞİŞKEN FON",
+    "kategori": "Değişken",
+    "risk": 4.0,
+    "ucret": 2.0075,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 18.0,
+    "Yabancı hisseler": 5.9,
+    "TL faiz ve kira sertifikası": 34.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 10.2
+   },
+   "gorulme": {}
+  },
+  "APT": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY ORTA VADELI BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 3.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "HPT": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "HSBC PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": null,
+    "ucret": 2.37,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 98.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FI3": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "QNB PORTFÖY BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 4.0,
+    "ucret": 1.7885,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 99.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YOT": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 4.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 91.7,
+    "Döviz faiz ve kira sertifikası": 0.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AK2": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY UZUN VADELİ BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 5.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TZT": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Borçlanma Araçları",
+    "risk": 3.0,
+    "ucret": 2.0002,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 90.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "RBV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ALBARAKA PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 1.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IAT": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY KİRA SERTİFİKALARI KATILIM (TL) FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 1.0,
+    "ucret": 1.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZPG": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY KİRA SERTİFİKALARI (SUKUK) KATILIM FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 2.0,
+    "ucret": 1.50015,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 96.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YFV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY KİRA SERTİFİKALARI KATILIM FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 2.0,
+    "ucret": 2.0075,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 89.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "VFK": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY İKİNCİ KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
+    "kategori": "Kira Sertifikası",
+    "risk": 1.0,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 98.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DAS": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY ONİKİNCİ SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": 5.0,
+    "ucret": 0.8,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 7.4,
+    "Döviz faiz ve kira sertifikası": 83.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FPZ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "QNB PORTFÖY BİRİNCİ SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 96.9,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YJY": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY YENİKÖY SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.2,
+    "Döviz faiz ve kira sertifikası": 98.8,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KDL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY BEŞİNCİ KATILIM SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 0.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 99.7,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "OJB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "QNB PORTFÖY BEŞİNCİ SERBEST (DÖVİZ) FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 94.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IUV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BEŞİNCİ SERBEST (DÖVİZ)  FON",
+    "kategori": "Döviz USD",
+    "risk": null,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.2,
+    "TL faiz ve kira sertifikası": 0.1,
+    "Döviz faiz ve kira sertifikası": 93.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DOV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY ONÜÇÜNCÜ SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": 6.0,
+    "ucret": 0.6,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.6,
+    "Döviz faiz ve kira sertifikası": 94.2,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IDO": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ONDOKUZUNCU SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.6,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 36.5,
+    "Döviz faiz ve kira sertifikası": 63.5,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "FKE": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "QNB PORTFÖY KRİSTAL SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.65,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 95.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IUF": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY YEDİNCİ SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.2,
+    "TL faiz ve kira sertifikası": 0.3,
+    "Döviz faiz ve kira sertifikası": 86.9,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KAV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY ALTINCI KATILIM SERBEST (DÖVİZ-AVRO) FON",
+    "kategori": "Döviz EUR ve Diğer",
+    "risk": null,
+    "ucret": 0.3,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 99.8,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GSP": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 3.2025,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.4,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GTM": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY TEMETTÜ ÖDEYEN ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 90.7,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 6.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KPA": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 2.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 83.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.2,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KPH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY KAR PAYI ÖDEYEN HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 92.2,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.6,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AYA": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ATA PORTFÖY KAR PAYI ÖDEYEN HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Temettü",
+    "risk": 6.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 90.3,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.4,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AKE": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY EUROBOND (AMERİKAN DOLARI) BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Eurobond ve Yabancı Tahvil",
+    "risk": 5.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 9.0,
+    "Döviz faiz ve kira sertifikası": 89.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IPV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY EUROBOND BORÇLANMA ARAÇLARI (DÖVİZ) FONU",
+    "kategori": "Eurobond ve Yabancı Tahvil",
+    "risk": null,
+    "ucret": 1.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 2.1,
+    "Döviz faiz ve kira sertifikası": 85.4,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "DBH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "DENİZ PORTFÖY EUROBOND (DÖVİZ) BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Eurobond ve Yabancı Tahvil",
+    "risk": 6.0,
+    "ucret": 1.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.1,
+    "Döviz faiz ve kira sertifikası": 95.6,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GPA": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY EUROBOND BORÇLANMA ARAÇLARI (DÖVİZ) FONU",
+    "kategori": "Eurobond ve Yabancı Tahvil",
+    "risk": 5.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 9.3,
+    "Döviz faiz ve kira sertifikası": 85.1,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GUB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI FONU",
+    "kategori": "Özel Sektör Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AYR": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Özel Sektör Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 98.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "TBV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI (TL) FONU",
+    "kategori": "Özel Sektör Borçlanma Araçları",
+    "risk": 1.0,
+    "ucret": 1.75,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KSV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY KISA VADELİ KATILIM SERBEST (TL) FON",
+    "kategori": "Kısa Vade",
+    "risk": 1.0,
+    "ucret": 1.4,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 64.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "PVK": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ALBARAKA PORTFÖY KISA VADELİ KATILIM SERBEST (TL) FON",
+    "kategori": "Kısa Vade",
+    "risk": 1.0,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 100.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YAC": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY İKİNCİ FON SEPETİ FONU",
+    "kategori": "Fon Sepeti",
+    "risk": 5.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GZP": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BİRİNCİ FON SEPETİ FONU",
+    "kategori": "Fon Sepeti",
+    "risk": 3.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.3,
+    "Yabancı hisseler": 0.7,
+    "TL faiz ve kira sertifikası": 7.3,
+    "Döviz faiz ve kira sertifikası": 0.3,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ARL": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY BİRİNCİ FON SEPETİ FONU",
+    "kategori": "Fon Sepeti",
+    "risk": 3.0,
+    "ucret": 1.95,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.3,
+    "Yabancı hisseler": 1.7,
+    "TL faiz ve kira sertifikası": 8.8,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ILZ": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY TEMKİNLİ FON SEPETİ FONU",
+    "kategori": "Fon Sepeti",
+    "risk": 2.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 8.4,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "IDH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "İŞ PORTFÖY BIST 100 DIŞI ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Orta-Küçük Şirketler",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 95.4,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "GOH": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "GARANTİ PORTFÖY BIST 100 DIŞI ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Orta-Küçük Şirketler",
+    "risk": 6.0,
+    "ucret": 3.2,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 91.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 7.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "YHB": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "YAPI KREDİ PORTFÖY BIST 100 DIŞI ŞİRKETLER HİSSE SENEDİ FONU (HSYF)",
+    "kategori": "Orta-Küçük Şirketler",
+    "risk": 6.0,
+    "ucret": 3.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 89.6,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.0,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "BDS": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "PARDUS PORTFÖY BIST 30 DIŞI ŞİRKETLER HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "Orta-Küçük Şirketler",
+    "risk": 6.0,
+    "ucret": 1.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 83.6,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 0.3,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AFV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY AVRUPA YABANCI HİSSE SENEDİ FONU",
+    "kategori": "Yabancı",
+    "risk": 6.0,
+    "ucret": 2.9,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 98.1,
+    "TL faiz ve kira sertifikası": 1.7,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "AKU": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "AK PORTFÖY BIST 30 ENDEKSİ HİSSE SENEDİ (TL) FONU (HSYF)",
+    "kategori": "BIST Endeks",
+    "risk": 6.0,
+    "ucret": 2.0,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 85.2,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 4.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "HMG": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "HSBC PYŞ MUTLAK GETİRİ HEDEFLİ HİSSE SENEDİ SERBEST (TL) FON(HSYF)",
+    "kategori": "Mutlak Get. & İst. Arb.",
+    "risk": null,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 84.5,
+    "Yabancı hisseler": 0.0,
+    "TL faiz ve kira sertifikası": 3.5,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "KCV": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "KUVEYT TÜRK PORTFÖY ÇOKLU VARLIK KATILIM FONU",
+    "kategori": "Çoklu Varlık",
+    "risk": 3.0,
+    "ucret": 2.5,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 16.7,
+    "Yabancı hisseler": 3.6,
+    "TL faiz ve kira sertifikası": 20.1,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 0.0
+   },
+   "gorulme": {}
+  },
+  "ZCN": {
+   "surum": "2026-12-30",
+   "ilk": {
+    "unvan": "ZİRAAT PORTFÖY EMTİA FON SEPETİ FONU",
+    "kategori": "Emtia",
+    "risk": 6.0,
+    "ucret": 2.6,
+    "acik": true
+   },
+   "dagilim": {
+    "Türk hisseleri": 0.0,
+    "Yabancı hisseler": 64.8,
+    "TL faiz ve kira sertifikası": 7.9,
+    "Döviz faiz ve kira sertifikası": 0.0,
+    "Altın ve kıymetli maden": 1.5
+   },
+   "gorulme": {}
+  }
+ }
+}

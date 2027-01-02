@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUM - Ak Portföy Alesta Serbest (Döviz) Özel Fon | Kiyasso</title>
+<meta name="description" content="FUM - Ak Portföy Alesta Serbest (Döviz) Özel Fon: 1-year return +20.85%, annual management fee 0.35%. Latest price, return chart and asset allocation of this Turkish fund.">
+<link rel="canonical" href="https://kiyasso.com/en/fon/FUM/">
+<link rel="alternate" hreflang="tr" href="https://kiyasso.com/fon/FUM/">
+<link rel="alternate" hreflang="en" href="https://kiyasso.com/en/fon/FUM/">
+<link rel="alternate" hreflang="x-default" href="https://kiyasso.com/fon/FUM/">
+<meta property="og:title" content="FUM - Ak Portföy Alesta Serbest (Döviz) Özel Fon | Kiyasso">
+<meta property="og:description" content="FUM - Ak Portföy Alesta Serbest (Döviz) Özel Fon: 1-year return +20.85%, annual management fee 0.35%. Latest price, return chart and asset allocation of this Turkish fund.">
+<meta property="og:url" content="https://kiyasso.com/en/fon/FUM/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kiyasso">
+<meta property="og:image" content="https://kiyasso.com/icon-512.png">
+<script>window.FON_KODU = "FUM";</script>
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../tema.css?v=24">
+<script src="../en.js?v=24"></script>
+<script src="../tema.js?v=24"></script>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="../fon-karti.css?v=24">
+</head>
+<body>
+<script>ustMenu('fon-karti.html')</script>
+<div class="sayfa wrap">
+
+  <!-- BAŞLIK -->
+  <div class="fb">
+    <div>
+      <div class="et"><b id="hdr-code">FUM</b> <span id="hdr-tur">· Mutual fund · Private</span> <span id="hdr-durum" class="tasfiye"></span></div>
+      <h1 id="hdr-name">AK PORTFÖY ALESTA SERBEST (DÖVİZ) ÖZEL FON</h1>
+      <div class="dug">
+        <button type="button" id="fav-toggle-btn" class="btn bir"></button>
+        <a class="btn" id="karsilastir-link" href="karsilastirma" data-ikon="kars">Compare</a>
+        <a class="btn kap-rapor" target="_blank" rel="noopener" title="The fund's portfolio reports on KAP (Public Disclosure Platform)" data-ikon="belge" hidden>KAP reports</a>
+      </div>
+    </div>
+    <div class="fiyat"><b id="hdr-fiyat">67.1980 ₺</b><span id="hdr-gun"></span><small id="hdr-tarih">31 Dec 2026</small></div>
+  </div>
+
+  <!-- ANA SEKMELER -->
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab active" data-panel="panel-genel">Overview</button>
+    <button class="page-tab" data-panel="panel-dagilim">Asset allocation</button>
+    <button class="page-tab" data-panel="panel-yatirimci" id="tab-yatirimci">Investors and size</button>
+    <button class="page-tab" data-panel="panel-skor" id="tab-skor">Kiyasso Score</button>
+  </div>
+
+  <!-- PANEL: GENEL BİLGİ -->
+  <div class="page-panel active" id="panel-genel">
+    <div class="iki">
+    <div class="card grafik-kart">
+      <div class="kb"><h2 id="price-chart-title">Price chart</h2>
+        <div class="seg" id="para-secici" title="The chart and returns are shown in this currency">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button>
+        </div>
+      </div>
+      <p id="para-not"></p>
+      <div class="mode-tabs" id="chart-range-tabs">
+        <button class="tab" data-range="1h">1 week</button>
+        <button class="tab" data-range="1a">1 month</button>
+        <button class="tab" data-range="3a">3 months</button>
+        <button class="tab" data-range="6a">6 months</button>
+        <button class="tab" data-range="ybb">YTD</button>
+        <button class="tab active" data-range="1y">1 year</button>
+        <button class="tab" data-range="3y">3 years</button>
+        <button class="tab" data-range="5y">5 years</button>
+      </div>
+      <div id="chart-legend" class="chart-legend" style="display:none;"></div>
+      <div class="grafik-kutu">
+        <div id="price-chart"></div>
+        <div id="chart-tooltip" class="chart-tooltip"></div>
+      </div>
+      <div class="fund-compare-row" id="chart-mode-tabs">
+        <span class="lbl">Compare with:</span>
+        <button class="tab" data-bench="USD">USD</button>
+        <button class="tab" data-bench="EUR">EUR</button>
+        <button class="tab" data-bench="BIST100">BIST 100</button>
+        <button class="tab" data-bench="TLREF">TLREF</button>
+        <button class="tab" data-bench="Altin">Gold (gram)</button>
+        <input type="text" id="fund-compare-input" list="fund-compare-list" placeholder="Fund code" aria-label="Fund to compare on the chart" autocomplete="off">
+        <datalist id="fund-compare-list"></datalist>
+        <button class="tab" id="fund-compare-btn">Add</button>
+        <button class="tab tab-clear" id="clear-compare-btn" hidden>Clear</button>
+        <span id="fund-compare-error" class="fund-compare-error"></span>
+      </div>
+      <div class="returns" id="returns-table"><div class="cell"><div class="h">Daily</div><div class="v pos">+0.08%</div></div><div class="cell"><div class="h">Weekly</div><div class="v pos">+0.55%</div></div><div class="cell"><div class="h">Monthly</div><div class="v pos">+1.88%</div></div><div class="cell"><div class="h">3 months</div><div class="v pos">+5.50%</div></div><div class="cell"><div class="h">6 months</div><div class="v pos">+10.56%</div></div><div class="cell"><div class="h">YTD</div><div class="v pos">+20.94%</div></div><div class="cell"><div class="h">1 year</div><div class="v pos">+20.85%</div></div><div class="cell"><div class="h">3 years</div><div class="v pos">+104.57%</div></div></div>
+      <div class="yat" id="yatirsaydim" hidden>
+        <div class="yat-s"><select id="yat-donem" aria-label="How long ago"><option value="3">3 months ago,</option><option value="6">6 months ago,</option><option value="12" selected>1 year ago,</option><option value="36">3 years ago,</option><option value="60">5 years ago,</option></select>
+        <span class="yat-t"><input id="yat-tutar" type="text" inputmode="numeric" autocomplete="off" value="100.000" aria-label="Amount invested (TL)"><span>TL</span></span>
+        <span>invested would be worth</span> <b id="yat-sonuc" aria-live="polite"></b> <span>today.</span></div>
+        <p><span id="yat-enf"></span> <span>For days whose inflation has not been published yet, the last month’s pace is assumed.</span> <span>Before withholding tax. Past returns do not indicate future results.</span></p>
+      </div>
+    </div>
+
+    <div class="card"><h2>Key facts</h2><dl id="bilgiler"><div><dt>Fund size</dt><dd>864,717,998 ₺</dd></div><div><dt>Investors</dt><dd>2</dd></div><div><dt>Management fee (annual)</dt><dd>0.35%</dd></div><div><dt>Withholding tax</dt><dd>17.5%</dd></div><div><dt>Umbrella type</dt><dd>Hedge funds</dd></div><div><dt>Data date</dt><dd>31 Dec 2026</dd></div></dl><div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Based on past data; not buy or sell advice.</a></p></div><div class="yer" id="yer" hidden></div></div>
+    </div>
+
+    <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
+    
+
+    <!-- AYLIK GETİRİLER -->
+    <div class="card">
+      <div class="kb yakin"><h3 id="aylik-baslik">Monthly returns</h3>
+        <div class="seg" id="aylik-secici" title="The monthly table follows this choice">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button><button type="button" data-para="REEL" title="Adjusted for inflation">Real</button>
+        </div>
+      </div>
+      <div class="monthly-table-wrap">
+        <table class="monthly-table" id="monthly-returns-table"></table>
+      </div>
+      <div class="aylik-not" id="aylik-not" aria-live="polite"></div>
+    </div>
+
+    <!-- BENZER FONLAR (scripts/benzer_fonlar.py) -->
+    <div class="card" id="benzer" hidden>
+      <div class="kb"><h3>Similar funds</h3><a class="btn" id="benzer-kars" href="karsilastirma" data-ikon="kars">Compare with the first two</a></div>
+      <div class="benzer-kutu"><table class="mini" id="benzer-tablo"></table></div>
+      <div id="benzer-skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Based on past data; not buy or sell advice.</a></p></div>
+      <p class="benzer-not">Funds in the same category whose price moved most alike over the last year and whose asset mix is closest. Higher returns are not put first; this is not investment advice.</p>
+    </div>
+  </div>
+
+  <!-- PANEL: VARLIK DAĞILIMI -->
+  <div class="page-panel" id="panel-dagilim">
+    <a class="kap-rapor" target="_blank" rel="noopener" data-ikon="belge" hidden>
+      <span><b>Portfolio reports (KAP)</b><small>The fund's reports published on KAP open in a new tab (in Turkish)</small></span>
+    </a>
+    <div class="card bos-not" id="alloc-empty" style="display:none;">TEFAS does not publish an asset allocation for this fund.</div>
+    <div class="card" id="alloc-latest-card">
+      <h3>Latest asset allocation</h3>
+      <canvas id="alloc-latest-chart"></canvas>
+    </div>
+    <div class="card" id="alloc-change-card">
+      <h3>Asset allocation over time</h3>
+      <div class="tabs" data-group="alloc-change">
+        <button class="tab" data-period="1H">Weekly</button>
+        <button class="tab" data-period="1A">Monthly</button>
+        <button class="tab" data-period="3A">3-month</button>
+        <button class="tab" data-period="6A">6-month</button>
+        <button class="tab" data-period="YB">Year to date</button>
+        <button class="tab active" data-period="1Y">1-year</button>
+        <button class="tab" data-period="3Y">3-year</button>
+        <button class="tab" data-period="5Y">5-year</button>
+      </div>
+      <canvas id="alloc-change-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- PANEL: YATIRIMCI & DEĞER -->
+  <div class="page-panel" id="panel-yatirimci">
+    <div class="tabs" data-group="flows">
+      <button class="tab" data-period="1H">Weekly</button>
+      <button class="tab" data-period="1A">Monthly</button>
+      <button class="tab" data-period="3A">3-month</button>
+      <button class="tab" data-period="6A">6-month</button>
+      <button class="tab" data-period="YB">Year to date</button>
+      <button class="tab active" data-period="1Y">1-year</button>
+      <button class="tab" data-period="3Y">3-year</button>
+      <button class="tab" data-period="5Y">5-year</button>
+    </div>
+    <div class="row-2" id="flows-row">
+      <div class="card" id="investors-card">
+        <h3><span id="tt-investors">Fund</span> number of investors</h3>
+        <canvas id="investors-chart"></canvas>
+      </div>
+      <div class="card">
+        <h3><span id="tt-totalvalue">Fund</span> total value (TL billion)</h3>
+        <canvas id="totalvalue-chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span id="tt-cashflow">Fund</span> net money flow</h3>
+      <div id="cashflow-list" class="flow-list"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: KIYASSO SKORU -->
+  <div class="page-panel" id="panel-skor">
+    <div class="score-panel">
+      <h2>Kiyasso Score</h2>
+      <div class="sub" id="score-sub">—</div>
+
+      <div id="skor-yeni" hidden style="font-size:14px;line-height:1.6;"></div>
+      <div class="score-grid" id="score-grid">
+        <div class="gauge-col">
+          <div class="gauge-wrap">
+            <canvas id="score-gauge"></canvas>
+            <div class="gauge-center">
+              <div class="num" id="gauge-num">—</div>
+              <div class="lbl" id="gauge-lbl">Category score</div>
+            </div>
+          </div>
+          <div class="rank-ribbon">
+            <div class="txt" id="rank-txt">—</div>
+          </div>
+        </div>
+
+        <div class="radar-col">
+          <canvas id="score-radar"></canvas>
+        </div>
+      </div>
+
+      <div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Based on past data; not buy or sell advice.</a></p></div>
+      <div class="card" id="skor-detay-card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">What makes up the score?</h3>
+        <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
+        <p class="skor-notu" id="skor-bilgi"></p>
+      </div>
+
+      <div class="card" id="score-history-card" style="display:none; margin-top:20px;">
+        <h3 style="margin-top:0;">Score history</h3>
+        <div style="height:280px;"><canvas id="score-history-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="page-note">Data comes from TEFAS, the Turkish fund trading platform. Past returns do not guarantee future returns; the information on this page is not investment advice.</div>
+  <div id="spk-alt"><section class="card spk-kutu" aria-label="Notice"><p class="spk">The investment information, comments and recommendations here are not part of investment advisory services. Investment advisory services are provided by authorised institutions and tailored to the individual, taking into account their risk and return preferences. The comments and recommendations here are general in nature. These recommendations may not suit your financial situation or your risk and return preferences. For this reason, making an investment decision based solely on the information here may not produce results that match your expectations.</p><p class="spk-asil">Official Turkish text</p><p class="spk" lang="tr">Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında değildir. Yatırım danışmanlığı hizmeti, yetkili kuruluşlar tarafından kişilerin risk ve getiri tercihleri dikkate alınarak kişiye özel sunulmaktadır. Burada yer alan yorum ve tavsiyeler ise genel niteliktedir. Bu tavsiyeler mali durumunuz ile risk ve getiri tercihlerinize uygun olmayabilir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı verilmesi beklentilerinize uygun sonuçlar doğurmayabilir.</p></section></div>
+
+</div>
+
+<script src="../fon-karti.js?v=24"></script>
+</body>
+</html>

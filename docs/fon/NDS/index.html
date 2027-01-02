@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDS - NEO Portföy Dördüncü Serbest Fon | Kiyasso</title>
+<meta name="description" content="NDS (NEO Portföy Dördüncü Serbest Fon): son 1 yıl getirisi -%11,79, yıllık yönetim ücreti %1. Güncel fiyat, getiri grafiği ve varlık dağılımı.">
+<link rel="canonical" href="https://kiyasso.com/fon/NDS/">
+<link rel="alternate" hreflang="tr" href="https://kiyasso.com/fon/NDS/">
+<link rel="alternate" hreflang="en" href="https://kiyasso.com/en/fon/NDS/">
+<link rel="alternate" hreflang="x-default" href="https://kiyasso.com/fon/NDS/">
+<meta property="og:title" content="NDS - NEO Portföy Dördüncü Serbest Fon | Kiyasso">
+<meta property="og:description" content="NDS (NEO Portföy Dördüncü Serbest Fon): son 1 yıl getirisi -%11,79, yıllık yönetim ücreti %1. Güncel fiyat, getiri grafiği ve varlık dağılımı.">
+<meta property="og:url" content="https://kiyasso.com/fon/NDS/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kiyasso">
+<meta property="og:image" content="https://kiyasso.com/icon-512.png">
+<script>window.FON_KODU = "NDS";</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tema.css?v=24">
+<script src="tema.js?v=24"></script>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="fon-karti.css?v=24">
+</head>
+<body>
+<script>ustMenu('fon-karti.html')</script>
+<div class="sayfa wrap">
+
+  <!-- BAŞLIK -->
+  <div class="fb">
+    <div>
+      <div class="et"><b id="hdr-code">NDS</b> <span id="hdr-tur">· Yatırım fonu · Diğer Serbest</span> <span id="hdr-durum" class="tasfiye"></span></div>
+      <h1 id="hdr-name">NEO PORTFÖY DÖRDÜNCÜ SERBEST FON</h1>
+      <div class="dug">
+        <button type="button" id="fav-toggle-btn" class="btn bir"></button>
+        <a class="btn" id="karsilastir-link" href="karsilastirma" data-ikon="kars">Karşılaştır</a>
+        <a class="btn kap-rapor" target="_blank" rel="noopener" title="Fonun KAP’taki portföy dağılım raporları" data-ikon="belge" hidden>KAP raporları</a>
+      </div>
+    </div>
+    <div class="fiyat"><b id="hdr-fiyat">0,6761 ₺</b><span id="hdr-gun"></span><small id="hdr-tarih">31 Ara 2026</small></div>
+  </div>
+
+  <!-- ANA SEKMELER -->
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab active" data-panel="panel-genel">Genel bilgi</button>
+    <button class="page-tab" data-panel="panel-dagilim">Varlık dağılımı</button>
+    <button class="page-tab" data-panel="panel-yatirimci" id="tab-yatirimci">Yatırımcı ve değer</button>
+    <button class="page-tab" data-panel="panel-skor" id="tab-skor">Kiyasso Skoru</button>
+  </div>
+
+  <!-- PANEL: GENEL BİLGİ -->
+  <div class="page-panel active" id="panel-genel">
+    <div class="iki">
+    <div class="card grafik-kart">
+      <div class="kb"><h2 id="price-chart-title">Fiyat grafiği</h2>
+        <div class="seg" id="para-secici" title="Grafik ve getiriler bu para birimiyle gösterilir">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button>
+        </div>
+      </div>
+      <p id="para-not"></p>
+      <div class="mode-tabs" id="chart-range-tabs">
+        <button class="tab" data-range="1h">1 Hafta</button>
+        <button class="tab" data-range="1a">1 Ay</button>
+        <button class="tab" data-range="3a">3 Ay</button>
+        <button class="tab" data-range="6a">6 Ay</button>
+        <button class="tab" data-range="ybb">Yılbaşı</button>
+        <button class="tab active" data-range="1y">1 Yıl</button>
+        <button class="tab" data-range="3y">3 Yıl</button>
+        <button class="tab" data-range="5y">5 Yıl</button>
+      </div>
+      <div id="chart-legend" class="chart-legend" style="display:none;"></div>
+      <div class="grafik-kutu">
+        <div id="price-chart"></div>
+        <div id="chart-tooltip" class="chart-tooltip"></div>
+      </div>
+      <div class="fund-compare-row" id="chart-mode-tabs">
+        <span class="lbl">Karşılaştır:</span>
+        <button class="tab" data-bench="USD">USD</button>
+        <button class="tab" data-bench="EUR">EUR</button>
+        <button class="tab" data-bench="BIST100">BIST 100</button>
+        <button class="tab" data-bench="TLREF">TLREF</button>
+        <button class="tab" data-bench="Altin">Gram altın</button>
+        <input type="text" id="fund-compare-input" list="fund-compare-list" placeholder="Fon kodu" aria-label="Grafikte karşılaştırılacak fon" autocomplete="off">
+        <datalist id="fund-compare-list"></datalist>
+        <button class="tab" id="fund-compare-btn">Ekle</button>
+        <button class="tab tab-clear" id="clear-compare-btn" hidden>Temizle</button>
+        <span id="fund-compare-error" class="fund-compare-error"></span>
+      </div>
+      <div class="returns" id="returns-table"><div class="cell"><div class="h">Günlük</div><div class="v neg">-%15,23</div></div><div class="cell"><div class="h">Haftalık</div><div class="v neg">-%15,33</div></div><div class="cell"><div class="h">Aylık</div><div class="v neg">-%11,91</div></div><div class="cell"><div class="h">3 Ay</div><div class="v neg">-%20,53</div></div><div class="cell"><div class="h">6 Ay</div><div class="v neg">-%21,09</div></div><div class="cell"><div class="h">Yılbaşı</div><div class="v neg">-%14,49</div></div><div class="cell"><div class="h">1 Yıl</div><div class="v neg">-%11,79</div></div><div class="cell"><div class="h">3 Yıl</div><div class="v">—</div></div></div>
+      <div class="yat" id="yatirsaydim" hidden>
+        <div class="yat-s"><select id="yat-donem" aria-label="Ne kadar önce"><option value="3">3 ay önce</option><option value="6">6 ay önce</option><option value="12" selected>1 yıl önce</option><option value="36">3 yıl önce</option><option value="60">5 yıl önce</option></select>
+        <span class="yat-t"><input id="yat-tutar" type="text" inputmode="numeric" autocomplete="off" value="100.000" aria-label="Yatırılan tutar (TL)"><span>TL</span></span>
+        <span>yatırsaydım bugün</span> <b id="yat-sonuc" aria-live="polite"></b> <span>olurdu.</span></div>
+        <p><span id="yat-enf"></span> <span>Enflasyonu henüz açıklanmayan günler için son ayın hızı varsayılıyor.</span> <span>Stopaj düşülmemiştir. Geçmiş getiri geleceği göstermez.</span></p>
+      </div>
+    </div>
+
+    <div class="card"><h2>Temel bilgiler</h2><dl id="bilgiler"><div><dt>Fon büyüklüğü</dt><dd>144.202.469 ₺</dd></div><div><dt>Yatırımcı sayısı</dt><dd>12</dd></div><div><dt>Yönetim ücreti (yıllık)</dt><dd>%1</dd></div><div><dt>Stopaj</dt><dd>%17,5</dd></div><div><dt>Şemsiye türü</dt><dd>Serbest</dd></div><div><dt>Veri tarihi</dt><dd>31 Ara 2026</dd></div></dl><div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div><div class="yer" id="yer" hidden></div></div>
+    </div>
+
+    <!-- FONU TANIYALIM (elle yazılan yorum: fon_yorumlari.json) -->
+    <section class="card tani" id="tani" hidden>
+      <div class="tani-bas">
+        <h2>Fonu tanıyalım</h2>
+        <p class="tani-ozet" id="tani-ozet"></p>
+      </div>
+      <div class="tani-gor" id="tani-gor" hidden></div>
+      <div class="tani-str"><h3>Strateji</h3><div id="tani-strateji"></div></div>
+      <div class="tani-iki">
+        <div class="tani-k iyi"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9"/></svg>Hangi koşullarda avantajlı olabilir?</h3><ul id="tani-iyi"></ul></div>
+        <div class="tani-k zor"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l12 12M17 10v9H8"/></svg>Hangi koşullarda zorlanabilir?</h3><ul id="tani-zor"></ul></div>
+      </div>
+      <div class="tani-rak" id="tani-rak" hidden></div>
+      <div class="tani-kim">
+        <h3>Kimlerin beklentisine yakın?</h3>
+        <div id="tani-kime"></div>
+      </div>
+      <p class="tani-not" id="tani-not"></p>
+    </section>
+
+    <!-- AYLIK GETİRİLER -->
+    <div class="card">
+      <div class="kb yakin"><h3 id="aylik-baslik">Aylık getiriler</h3>
+        <div class="seg" id="aylik-secici" title="Aylık tablo bu seçime göre gösterilir">
+          <button type="button" class="active" data-para="TL">TL</button><button type="button" data-para="USD">USD</button><button type="button" data-para="REEL" title="Enflasyondan arındırılmış">Reel</button>
+        </div>
+      </div>
+      <div class="monthly-table-wrap">
+        <table class="monthly-table" id="monthly-returns-table"></table>
+      </div>
+      <div class="aylik-not" id="aylik-not" aria-live="polite"></div>
+    </div>
+
+    <!-- BENZER FONLAR (scripts/benzer_fonlar.py) -->
+    <div class="card" id="benzer" hidden>
+      <div class="kb"><h3>Benzer fonlar</h3><a class="btn" id="benzer-kars" href="karsilastirma" data-ikon="kars">İlk ikisiyle karşılaştır</a></div>
+      <div class="benzer-kutu"><table class="mini" id="benzer-tablo"></table></div>
+      <div id="benzer-skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
+      <p class="benzer-not">Aynı kategoride, son bir yılda fiyatı en benzer şekilde hareket eden ve varlık dağılımı en yakın fonlar. Getirisi yüksek olanlar öne alınmıyor; yatırım tavsiyesi değildir.</p>
+    </div>
+  </div>
+
+  <!-- PANEL: VARLIK DAĞILIMI -->
+  <div class="page-panel" id="panel-dagilim">
+    <a class="kap-rapor" target="_blank" rel="noopener" data-ikon="belge" hidden>
+      <span><b>Portföy dağılım raporları (KAP)</b><small>Fonun KAP’ta yayınlanan raporları yeni sekmede açılır</small></span>
+    </a>
+    <div class="card bos-not" id="alloc-empty" style="display:none;">TEFAS bu fon için varlık dağılımı bilgisi yayınlamıyor.</div>
+    <div class="card" id="alloc-latest-card">
+      <h3>Son varlık dağılımı</h3>
+      <canvas id="alloc-latest-chart"></canvas>
+    </div>
+    <div class="card" id="alloc-change-card">
+      <h3>Varlık dağılımının değişimi</h3>
+      <div class="tabs" data-group="alloc-change">
+        <button class="tab" data-period="1H">Haftalık</button>
+        <button class="tab" data-period="1A">Aylık</button>
+        <button class="tab" data-period="3A">3 Aylık</button>
+        <button class="tab" data-period="6A">6 Aylık</button>
+        <button class="tab" data-period="YB">Yılbaşından itibaren</button>
+        <button class="tab active" data-period="1Y">1 Yıllık</button>
+        <button class="tab" data-period="3Y">3 Yıllık</button>
+        <button class="tab" data-period="5Y">5 Yıllık</button>
+      </div>
+      <canvas id="alloc-change-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- PANEL: YATIRIMCI & DEĞER -->
+  <div class="page-panel" id="panel-yatirimci">
+    <div class="tabs" data-group="flows">
+      <button class="tab" data-period="1H">Haftalık</button>
+      <button class="tab" data-period="1A">Aylık</button>
+      <button class="tab" data-period="3A">3 Aylık</button>
+      <button class="tab" data-period="6A">6 Aylık</button>
+      <button class="tab" data-period="YB">Yılbaşından itibaren</button>
+      <button class="tab active" data-period="1Y">1 Yıllık</button>
+      <button class="tab" data-period="3Y">3 Yıllık</button>
+      <button class="tab" data-period="5Y">5 Yıllık</button>
+    </div>
+    <div class="row-2" id="flows-row">
+      <div class="card" id="investors-card">
+        <h3><span id="tt-investors">Fon</span> yatırımcı sayısı</h3>
+        <canvas id="investors-chart"></canvas>
+      </div>
+      <div class="card">
+        <h3><span id="tt-totalvalue">Fon</span> toplam değeri (milyar TL)</h3>
+        <canvas id="totalvalue-chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span id="tt-cashflow">Fon</span> para giriş çıkışı (net)</h3>
+      <div id="cashflow-list" class="flow-list"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: KIYASSO SKORU -->
+  <div class="page-panel" id="panel-skor">
+    <div class="score-panel">
+      <h2>Kiyasso Skoru</h2>
+      <div class="sub" id="score-sub">—</div>
+
+      <div id="skor-yeni" hidden style="font-size:14px;line-height:1.6;"></div>
+      <div class="score-grid" id="score-grid">
+        <div class="gauge-col">
+          <div class="gauge-wrap">
+            <canvas id="score-gauge"></canvas>
+            <div class="gauge-center">
+              <div class="num" id="gauge-num">—</div>
+              <div class="lbl" id="gauge-lbl">Kategori Skoru</div>
+            </div>
+          </div>
+          <div class="rank-ribbon">
+            <div class="txt" id="rank-txt">—</div>
+          </div>
+        </div>
+
+        <div class="radar-col">
+          <canvas id="score-radar"></canvas>
+        </div>
+      </div>
+
+      <div class="skor-not" hidden><p class="skor-acik"><a href="yontem#kiyasso-skoru">Geçmiş verilere dayanır, alım satım önerisi değildir.</a></p></div>
+      <div class="card" id="skor-detay-card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Skor nasıl oluştu?</h3>
+        <div style="overflow-x:auto;"><table class="skor-tablo" id="skor-detay"></table></div>
+        <p class="skor-notu" id="skor-bilgi"></p>
+      </div>
+
+      <div class="card" id="score-history-card" style="display:none; margin-top:20px;">
+        <h3 style="margin-top:0;">Skor geçmişi</h3>
+        <div style="height:280px;"><canvas id="score-history-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="page-note">Veriler TEFAS'tan alınmaktadır. Geçmiş getiriler gelecekteki getiriyi garanti etmez; bu sayfadaki bilgiler yatırım tavsiyesi değildir.</div>
+  <div id="spk-alt"><section class="card spk-kutu" aria-label="Uyarı"><p class="spk">Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında değildir. Yatırım danışmanlığı hizmeti, yetkili kuruluşlar tarafından kişilerin risk ve getiri tercihleri dikkate alınarak kişiye özel sunulmaktadır. Burada yer alan yorum ve tavsiyeler ise genel niteliktedir. Bu tavsiyeler mali durumunuz ile risk ve getiri tercihlerinize uygun olmayabilir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı verilmesi beklentilerinize uygun sonuçlar doğurmayabilir.</p></section></div>
+
+</div>
+
+<script src="fon-karti.js?v=24"></script>
+</body>
+</html>
